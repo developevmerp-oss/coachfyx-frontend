@@ -454,7 +454,7 @@ export const TierPurchaseModal = ({
       ? ` (Installment Plan: ${adminTotalInstallments} Instalments of ₹${autoInstallmentRounded.toLocaleString("en-IN")}, ${PERIOD_LABELS[customPeriod] || "Monthly"})`
       : ` at *₹${effectivePayAmount.toLocaleString("en-IN")}*`;
     const text = encodeURIComponent(
-      `Hello Vrajangna Ma'am / Team Ravishing Art Hub!\n\nI want to upgrade my LMS account to *${mergedTier.name} (${mergedTier.code})*${planText}.\n\nMy Details:\n• Name: ${user?.name || "Student"}\n• Email: ${user?.email || ""}\n• Current Level: ${currentLevel}\n\nPlease share alternative payment options.`
+      `Hello Vrajangna Ma'am / Team Coachfyx!\n\nI want to upgrade my LMS account to *${mergedTier.name} (${mergedTier.code})*${planText}.\n\nMy Details:\n• Name: ${user?.name || "Student"}\n• Email: ${user?.email || ""}\n• Current Level: ${currentLevel}\n\nPlease share alternative payment options.`
     );
     window.open(`https://wa.me/919429424263?text=${text}`, "_blank");
   };
@@ -475,14 +475,14 @@ export const TierPurchaseModal = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-stone-900/50 backdrop-blur-sm animate-in fade-in duration-200 font-sans">
-      <div className="relative w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-[#ecdccb] bg-[#faf8f5] shadow-2xl text-stone-900 max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-[#e5e9e5] bg-[#f8f7f2] shadow-2xl text-stone-900 max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
         {/* Mobile Drag Handle */}
         <div className="w-10 h-1 rounded-full bg-stone-300 mx-auto mt-2.5 sm:hidden shrink-0" />
 
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 pt-3 sm:pt-5 pb-3.5 border-b border-[#ecdccb]/80 shrink-0">
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 pt-3 sm:pt-5 pb-3.5 border-b border-[#e5e9e5]/80 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#fff5ee] border border-[#e5e9e5] flex items-center justify-center text-[#155e63] shrink-0">
               <Award size={20} />
             </div>
             <div className="min-w-0">
@@ -507,7 +507,7 @@ export const TierPurchaseModal = ({
         {/* Scrollable Content */}
         <div className="overflow-y-auto px-4 sm:px-6 py-4 space-y-3.5 sm:space-y-4 flex-1">
           {/* Card 1: Selected Membership Summary */}
-          <div className="bg-white border border-[#ecdccb] rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3">
+          <div className="bg-white border border-[#e5e9e5] rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3">
             {mergedTier.thumbnail && (
               <div className="w-full aspect-video rounded-xl overflow-hidden border border-stone-200/80 bg-stone-100">
                 <img
@@ -531,7 +531,7 @@ export const TierPurchaseModal = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="text-2xl sm:text-3xl font-black text-[#c4431d] font-mono tracking-tight">
+              <span className="text-2xl sm:text-3xl font-black text-[#155e63] font-mono tracking-tight">
                 {isPayingInstallment
                   ? `₹${autoInstallmentRounded.toLocaleString("en-IN")}`
                   : `₹${finalNumericPrice.toLocaleString("en-IN")}`}
@@ -546,7 +546,7 @@ export const TierPurchaseModal = ({
                   <span className="text-sm text-stone-400 line-through font-mono">
                     {mergedTier.price}
                   </span>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-[#c4431d] bg-[#fff5ee] border border-[#f5ded0] px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-[#155e63] bg-[#fff5ee] border border-[#e5e9e5] px-2.5 py-0.5 rounded-full">
                     {offerBadge}
                   </span>
                 </>
@@ -556,7 +556,7 @@ export const TierPurchaseModal = ({
                   <span className="text-sm text-stone-400 line-through font-mono">
                     {mergedTier.originalPrice}
                   </span>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-[#c4431d] bg-[#fff5ee] border border-[#f5ded0] px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-[#155e63] bg-[#fff5ee] border border-[#e5e9e5] px-2.5 py-0.5 rounded-full">
                     Special Offer
                   </span>
                 </>
@@ -572,7 +572,7 @@ export const TierPurchaseModal = ({
 
           {/* Multi-Offer Campaign Selector (When admin creates multiple offers for the same level) */}
           {matchingOffers.length > 1 && (
-            <div className="p-3.5 bg-white border border-[#ecdccb] rounded-2xl">
+            <div className="p-3.5 bg-white border border-[#e5e9e5] rounded-2xl">
               <span className="text-xs font-bold text-stone-600 block mb-2">
                 🎉 {matchingOffers.length} Active Offers Available (Click to Switch):
               </span>
@@ -590,13 +590,13 @@ export const TierPurchaseModal = ({
                       onClick={() => setSelectedOfferId(off.id)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center gap-1.5 ${
                         isSel
-                          ? "bg-[#fff5ee] border-[#c4431d] text-[#942008] shadow-xs"
+                          ? "bg-[#fff5ee] border-[#155e63] text-[#104b50] shadow-xs"
                           : "bg-stone-50 border-stone-200 text-stone-600 hover:border-stone-300"
                       }`}
                     >
                       <Tag size={11} />
                       <span>{off.title}</span>
-                      <span className="text-[10px] font-black bg-[#c4431d] text-white px-1.5 py-0.5 rounded">
+                      <span className="text-[10px] font-black bg-[#155e63] text-white px-1.5 py-0.5 rounded">
                         {bdg}
                       </span>
                     </button>
@@ -608,13 +608,13 @@ export const TierPurchaseModal = ({
 
           {/* Installment Payment Mode Toggle (When Admin enables installments on this level) */}
           {hasInstallmentOption && (
-            <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-white border border-[#ecdccb]">
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-white border border-[#e5e9e5]">
               <button
                 type="button"
                 onClick={() => setPaymentMode("full")}
                 className={`py-2 px-3 rounded-xl font-bold text-xs transition-all cursor-pointer ${
                   paymentMode === "full"
-                    ? "bg-[#fff5ee] text-[#942008] border border-[#f5ded0]"
+                    ? "bg-[#fff5ee] text-[#104b50] border border-[#e5e9e5]"
                     : "text-stone-500 hover:text-stone-800"
                 }`}
               >
@@ -625,7 +625,7 @@ export const TierPurchaseModal = ({
                 onClick={() => setPaymentMode("installment")}
                 className={`py-2 px-3 rounded-xl font-bold text-xs transition-all cursor-pointer ${
                   paymentMode === "installment"
-                    ? "bg-[#fff5ee] text-[#942008] border border-[#f5ded0]"
+                    ? "bg-[#fff5ee] text-[#104b50] border border-[#e5e9e5]"
                     : "text-stone-500 hover:text-stone-800"
                 }`}
               >
@@ -636,10 +636,10 @@ export const TierPurchaseModal = ({
 
           {/* Installment Breakdown (When EMI mode selected) */}
           {isPayingInstallment && (
-            <div className="p-4 rounded-2xl bg-white border border-[#ecdccb] space-y-3 shadow-2xs">
+            <div className="p-4 rounded-2xl bg-white border border-[#e5e9e5] space-y-3 shadow-2xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-black text-stone-900 uppercase tracking-wide flex items-center gap-1.5">
-                  <CreditCard size={14} className="text-[#c4431d]" /> Installment Schedule
+                  <CreditCard size={14} className="text-[#155e63]" /> Installment Schedule
                 </span>
                 <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
                   {adminTotalInstallments} × ₹{autoInstallmentRounded.toLocaleString("en-IN")}
@@ -649,7 +649,7 @@ export const TierPurchaseModal = ({
               <select
                 value={customPeriod}
                 onChange={(e) => setCustomPeriod(e.target.value)}
-                className="w-full bg-[#faf8f5] border border-stone-200 rounded-xl px-3 py-2 text-xs text-stone-900 font-bold focus:outline-none focus:border-[#c4431d] cursor-pointer"
+                className="w-full bg-[#f8f7f2] border border-stone-200 rounded-xl px-3 py-2 text-xs text-stone-900 font-bold focus:outline-none focus:border-[#155e63] cursor-pointer"
               >
                 {enabledFrequencies.map((f) => (
                   <option key={f.frequency} value={f.frequency}>
@@ -662,7 +662,7 @@ export const TierPurchaseModal = ({
                 {Array.from({ length: adminTotalInstallments }).map((_, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#faf8f5] border border-stone-200/80 text-xs"
+                    className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#f8f7f2] border border-stone-200/80 text-xs"
                   >
                     <span className="font-bold text-stone-800">
                       {getOrdinal(idx + 1)} Instalment ({getPeriodOffsetLabel(idx, customPeriod)})
@@ -677,7 +677,7 @@ export const TierPurchaseModal = ({
           )}
 
           {/* Card 2: What You Will Unlock */}
-          <div className="bg-white border border-[#ecdccb] rounded-2xl p-4 sm:p-5 shadow-2xs">
+          <div className="bg-white border border-[#e5e9e5] rounded-2xl p-4 sm:p-5 shadow-2xs">
             <h4 className="text-sm sm:text-base font-bold text-stone-900 mb-3">
               What You Will Unlock
             </h4>
@@ -726,12 +726,12 @@ export const TierPurchaseModal = ({
         </div>
 
         {/* Sticky Footer CTA */}
-        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#faf8f5] border-t border-[#ecdccb]/80 shrink-0">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#f8f7f2] border-t border-[#e5e9e5]/80 shrink-0">
           <button
             type="button"
             onClick={handleRazorpayPayment}
             disabled={isProcessing}
-            className="w-full py-3.5 px-5 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-sm sm:text-base rounded-2xl shadow-md shadow-[#c4431d]/25 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60"
+            className="w-full py-3.5 px-5 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold text-sm sm:text-base rounded-2xl shadow-md shadow-[#155e63]/25 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60"
           >
             {isProcessing ? <Loader2 size={17} className="animate-spin" /> : <Zap size={17} className="fill-white" />}
             <span>

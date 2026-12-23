@@ -202,14 +202,14 @@ export const AdminNav = ({ user, logout, title }: AdminNavProps) => {
         onLogout={logout}
       />
 
-      {/* Top Bar matching Reference Image 4 (Left: Page Title, Right: Profile Pill) */}
-      <header className="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-md border-b border-stone-200/80 px-4 sm:px-6 lg:px-8 h-16 sm:h-[68px] flex items-center justify-between shadow-[0_1px_3px_0_rgba(0,0,0,0.02)]">
+      {/* Top Bar */}
+      <header className="sticky top-0 z-30 w-full bg-[#f8f7f2]/95 backdrop-blur-md border-b border-stone-200/70 px-4 sm:px-6 lg:px-8 h-16 sm:h-[68px] flex items-center justify-between shadow-[0_1px_3px_0_rgba(0,0,0,0.02)]">
         {/* Left: Mobile Menu Toggle (< 1024px) + Page Title */}
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 transition-colors cursor-pointer shrink-0"
+            className="lg:hidden p-2 rounded-xl bg-white border border-stone-200 hover:bg-stone-50 text-stone-700 transition-colors cursor-pointer shrink-0"
             aria-label="Toggle navigation"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -234,7 +234,7 @@ export const AdminNav = ({ user, logout, title }: AdminNavProps) => {
           {rewardBadge.unreadCount > 0 && (
             <Link
               href="/admin/rewards?tab=claims"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs font-bold border transition-all shrink-0 bg-[#fff4ed] text-[#9b2c16] border-[#f5c2a3] shadow-2xs"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs font-bold border transition-all shrink-0 bg-[#d69b53] text-[#142729] border-[#c5ddd4] shadow-2xs"
               title="View new student reward redemptions"
             >
               <ShoppingBag size={14} className="shrink-0" />
@@ -246,7 +246,7 @@ export const AdminNav = ({ user, logout, title }: AdminNavProps) => {
 
           <Link
             href="/admin/notifications"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-stone-50 hover:bg-stone-100 border border-stone-200 text-stone-600 flex items-center justify-center transition-colors shrink-0"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-stone-50 border border-stone-200/90 text-stone-700 flex items-center justify-center transition-colors shrink-0 shadow-2xs"
             title="Broadcast Center & Notifications"
             aria-label="Notifications"
           >
@@ -273,12 +273,12 @@ export const AdminNav = ({ user, logout, title }: AdminNavProps) => {
                 e.stopPropagation();
                 setShowProfileMenu((prev) => !prev);
               }}
-              className="flex items-center gap-2.5 sm:gap-3 p-1.5 sm:p-2 rounded-2xl hover:bg-stone-50 transition-all cursor-pointer text-left shrink-0 group"
+              className="flex items-center gap-2.5 sm:gap-3 p-1.5 sm:p-2 rounded-2xl hover:bg-white/80 transition-all cursor-pointer text-left shrink-0 group"
               title="Profile & Settings"
               aria-expanded={showProfileMenu}
             >
               {/* Avatar Circle */}
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#c4431d] text-white font-bold text-sm sm:text-base flex items-center justify-center shrink-0 overflow-hidden shadow-xs ring-2 ring-[#c4431d]/20 group-hover:ring-[#c4431d]/40 transition-all">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#d69b53] text-[#142729] font-extrabold text-sm sm:text-base flex items-center justify-center shrink-0 overflow-hidden shadow-xs ring-2 ring-white group-hover:ring-[#d69b53]/60 transition-all">
                 {user?.avatarUrl ? (
                   <img
                     src={user.avatarUrl}
@@ -292,7 +292,7 @@ export const AdminNav = ({ user, logout, title }: AdminNavProps) => {
 
               {/* User Info (Name + Role Subtitle) */}
               <div className="hidden sm:flex flex-col min-w-0 max-w-[160px] md:max-w-[200px]">
-                <span className="text-xs sm:text-sm font-bold text-stone-900 truncate leading-snug group-hover:text-[#c4431d] transition-colors">
+                <span className="text-xs sm:text-sm font-bold text-stone-900 truncate leading-snug group-hover:text-[#142729] transition-colors">
                   {user?.name || 'Admin'}
                 </span>
                 <span className="text-[0.6875rem] sm:text-xs text-stone-500 font-medium truncate leading-tight mt-0.5">
@@ -347,25 +347,25 @@ export const AdminNav = ({ user, logout, title }: AdminNavProps) => {
 
       {/* Left Sidebar (Fixed on Desktop, Slide-over on Mobile) */}
       <aside
-        className={`fixed top-0 left-0 bottom-0 w-64 bg-white border-r border-stone-200/80 flex flex-col z-50 transition-all duration-300 ease-in-out ${isProfileModalOpen ? 'blur-[3px] pointer-events-none select-none' : ''
+        className={`fixed top-0 left-0 bottom-0 w-64 bg-gradient-to-b from-[#0e2a1b] via-[#0c2417] to-[#081a10] border-r border-white/10 flex flex-col z-50 transition-all duration-300 ease-in-out ${isProfileModalOpen ? 'blur-[3px] pointer-events-none select-none' : ''
           } ${mobileOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'
           }`}
       >
-        {/* Top Brand Header (Favicon icon without background, larger + text 'Ravishing Art') */}
-        <div className="p-3.5 sm:p-4 border-b border-stone-100/90 flex items-center shrink-0">
+        {/* Top Brand Header */}
+        <div className="p-3.5 sm:p-4 border-b border-white/10 flex items-center shrink-0">
           <Link href="/admin/dashboard" className="flex items-center gap-2.5 min-w-0 group cursor-pointer w-full">
             <img
-              src="/favicon.png"
-              alt="Ravishing Art"
+              src="/assets/favicon.svg"
+              alt="Coachfyx"
               className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0 group-hover:scale-105 transition-transform"
               onError={(e) => {
-                (e.target as HTMLImageElement).src = '/brand-emblem.png';
+                (e.target as HTMLImageElement).src = '/assets/logo.png';
               }}
             />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <span className="font-bold text-stone-900 text-xs sm:text-lg leading-tight tracking-tight">
-                  Ravishing Art
+                <span className="font-bold text-white text-xs sm:text-lg leading-tight tracking-tight">
+                  Coachfyx
                 </span>
               </div>
             </div>
@@ -378,14 +378,14 @@ export const AdminNav = ({ user, logout, title }: AdminNavProps) => {
           <Link
             href="/admin/dashboard"
             onClick={() => setMobileOpen(false)}
-            className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${isDashboardActive
-              ? 'bg-[#fff4ed] text-[#9b2c16] border border-[#f8dfd0]'
-              : 'text-stone-800 hover:text-stone-950 hover:bg-stone-50'
+            className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${isDashboardActive
+              ? 'bg-[#d69b53] text-[#142729] shadow-sm'
+              : 'text-[#a3b8ab] hover:text-white hover:bg-white/5'
               }`}
           >
             <Home
               size={18}
-              className={`shrink-0 ${isDashboardActive ? 'text-[#9b2c16]' : 'text-stone-600'}`}
+              className={`shrink-0 ${isDashboardActive ? 'text-[#142729]' : 'text-[#8da697]'}`}
             />
             <span>Dashboard</span>
           </Link>
@@ -394,19 +394,21 @@ export const AdminNav = ({ user, logout, title }: AdminNavProps) => {
           <Link
             href="/admin/assistant"
             onClick={() => setMobileOpen(false)}
-            className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${isAssistantActive
-              ? 'bg-[#fff4ed] text-[#9b2c16] border border-[#f8dfd0]'
-              : 'text-stone-800 hover:text-stone-950 hover:bg-stone-50'
+            className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${isAssistantActive
+              ? 'bg-[#d69b53] text-[#142729] shadow-sm'
+              : 'text-[#a3b8ab] hover:text-white hover:bg-white/5'
               }`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <Sparkles
                 size={18}
-                className={`shrink-0 ${isAssistantActive ? 'text-[#9b2c16]' : 'text-[#c4431d]'}`}
+                className={`shrink-0 ${isAssistantActive ? 'text-[#142729]' : 'text-[#d69b53]'}`}
               />
               <span className="truncate">AI Admin Assistant</span>
             </div>
-            <span className="text-[10px] uppercase font-extrabold px-1.5 py-0.5 rounded-md bg-amber-100 text-[#942008] shrink-0">
+            <span className={`text-[10px] uppercase font-extrabold px-1.5 py-0.5 rounded-md shrink-0 ${
+              isAssistantActive ? 'bg-[#142729]/15 text-[#142729]' : 'bg-white/10 text-[#d69b53]'
+            }`}>
               AI
             </span>
           </Link>
@@ -416,34 +418,34 @@ export const AdminNav = ({ user, logout, title }: AdminNavProps) => {
             <button
               type="button"
               onClick={() => toggleDropdown('crm')}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${isCrmActive
-                ? 'bg-[#fff4ed] text-[#9b2c16] border border-[#f8dfd0]'
-                : 'text-stone-800 hover:text-stone-950 hover:bg-stone-50'
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${isCrmActive
+                ? 'bg-white/10 text-white border border-white/10'
+                : 'text-[#a3b8ab] hover:text-white hover:bg-white/5'
                 }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <Users
                   size={18}
-                  className={`shrink-0 ${isCrmActive ? 'text-[#9b2c16]' : 'text-stone-600'}`}
+                  className={`shrink-0 ${isCrmActive ? 'text-[#d69b53]' : 'text-[#8da697]'}`}
                 />
                 <span className="truncate">Students &amp; CRM</span>
               </div>
               {openDropdown === 'crm' ? (
                 <ChevronUp
                   size={16}
-                  className={`shrink-0 ${isCrmActive ? 'text-[#9b2c16]' : 'text-stone-500'}`}
+                  className={`shrink-0 ${isCrmActive ? 'text-[#d69b53]' : 'text-[#8da697]'}`}
                 />
               ) : (
                 <ChevronDown
                   size={16}
-                  className={`shrink-0 ${isCrmActive ? 'text-[#9b2c16]' : 'text-stone-500'}`}
+                  className={`shrink-0 ${isCrmActive ? 'text-[#d69b53]' : 'text-[#8da697]'}`}
                 />
               )}
             </button>
 
             {/* Accordion Children with Left Connecting Line */}
             {openDropdown === 'crm' && (
-              <div className="relative pl-3.5 ml-5 border-l border-stone-200/90 my-1 space-y-0.5">
+              <div className="relative pl-3.5 ml-5 border-l border-white/15 my-1 space-y-0.5">
                 {crmItems.map((item) => {
                   const Icon = item.icon;
                   const isActive = isItemActive(item.path);
@@ -454,18 +456,18 @@ export const AdminNav = ({ user, logout, title }: AdminNavProps) => {
                       href={item.path}
                       onClick={() => setMobileOpen(false)}
                       className={`flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-xs sm:text-[0.8125rem] transition-all cursor-pointer ${isActive
-                        ? 'bg-[#fef3eb] text-[#9b2c16] font-bold border border-[#fcdcc5] shadow-2xs'
-                        : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50 font-medium'
+                        ? 'bg-[#d69b53] text-[#142729] font-bold shadow-2xs'
+                        : 'text-[#9fb5a8] hover:text-white hover:bg-white/5 font-medium'
                         }`}
                     >
                       <Icon
                         size={15}
-                        className={`shrink-0 ${isActive ? 'text-[#9b2c16]' : 'text-stone-400 group-hover:text-stone-600'
+                        className={`shrink-0 ${isActive ? 'text-[#142729]' : 'text-[#8da697]'
                           }`}
                       />
                       <span className="truncate flex-1">{item.name}</span>
                       {item.path === '/admin/rewards' && rewardBadge.unreadCount > 0 && (
-                        <span className="ml-auto text-[10px] font-extrabold px-1.5 py-0.5 rounded-full shrink-0 bg-[#c4431d] text-white">
+                        <span className="ml-auto text-[10px] font-extrabold px-1.5 py-0.5 rounded-full shrink-0 bg-[#d69b53] text-[#142729]">
                           {rewardBadge.unreadCount}
                         </span>
                       )}
@@ -481,34 +483,34 @@ export const AdminNav = ({ user, logout, title }: AdminNavProps) => {
             <button
               type="button"
               onClick={() => toggleDropdown('courses')}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${isCourseActive
-                ? 'bg-[#fff4ed] text-[#9b2c16] border border-[#f8dfd0]'
-                : 'text-stone-800 hover:text-stone-950 hover:bg-stone-50'
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${isCourseActive
+                ? 'bg-white/10 text-white border border-white/10'
+                : 'text-[#a3b8ab] hover:text-white hover:bg-white/5'
                 }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <BookOpen
                   size={18}
-                  className={`shrink-0 ${isCourseActive ? 'text-[#9b2c16]' : 'text-stone-600'}`}
+                  className={`shrink-0 ${isCourseActive ? 'text-[#d69b53]' : 'text-[#8da697]'}`}
                 />
                 <span className="truncate">Courses &amp; Coaching</span>
               </div>
               {openDropdown === 'courses' ? (
                 <ChevronUp
                   size={16}
-                  className={`shrink-0 ${isCourseActive ? 'text-[#9b2c16]' : 'text-stone-500'}`}
+                  className={`shrink-0 ${isCourseActive ? 'text-[#d69b53]' : 'text-[#8da697]'}`}
                 />
               ) : (
                 <ChevronDown
                   size={16}
-                  className={`shrink-0 ${isCourseActive ? 'text-[#9b2c16]' : 'text-stone-500'}`}
+                  className={`shrink-0 ${isCourseActive ? 'text-[#d69b53]' : 'text-[#8da697]'}`}
                 />
               )}
             </button>
 
             {/* Accordion Children with Left Connecting Line */}
             {openDropdown === 'courses' && (
-              <div className="relative pl-3.5 ml-5 border-l border-stone-200/90 my-1 space-y-0.5">
+              <div className="relative pl-3.5 ml-5 border-l border-white/15 my-1 space-y-0.5">
                 {courseItems.map((item) => {
                   const Icon = item.icon;
                   const isActive = isItemActive(item.path);
@@ -519,18 +521,18 @@ export const AdminNav = ({ user, logout, title }: AdminNavProps) => {
                       href={item.path}
                       onClick={() => setMobileOpen(false)}
                       className={`flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-xs sm:text-[0.8125rem] transition-all cursor-pointer ${isActive
-                        ? 'bg-[#fef3eb] text-[#9b2c16] font-bold border border-[#fcdcc5] shadow-2xs'
-                        : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50 font-medium'
+                        ? 'bg-[#d69b53] text-[#142729] font-bold shadow-2xs'
+                        : 'text-[#9fb5a8] hover:text-white hover:bg-white/5 font-medium'
                         }`}
                     >
                       <Icon
                         size={15}
-                        className={`shrink-0 ${isActive ? 'text-[#9b2c16]' : 'text-stone-400 group-hover:text-stone-600'
+                        className={`shrink-0 ${isActive ? 'text-[#142729]' : 'text-[#8da697]'
                           }`}
                       />
                       <span className="truncate flex-1">{item.name}</span>
                       {item.path === '/admin/rewards' && rewardBadge.unreadCount > 0 && (
-                        <span className="ml-auto text-[10px] font-extrabold px-1.5 py-0.5 rounded-full shrink-0 bg-[#c4431d] text-white">
+                        <span className="ml-auto text-[10px] font-extrabold px-1.5 py-0.5 rounded-full shrink-0 bg-[#d69b53] text-[#142729]">
                           {rewardBadge.unreadCount}
                         </span>
                       )}
@@ -546,14 +548,14 @@ export const AdminNav = ({ user, logout, title }: AdminNavProps) => {
             <Link
               href="/admin/leaderboard"
               onClick={() => setMobileOpen(false)}
-              className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${isLeaderboardActive
-                ? 'bg-[#fff4ed] text-[#9b2c16] border border-[#f8dfd0]'
-                : 'text-stone-800 hover:text-stone-950 hover:bg-stone-50'
+              className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${isLeaderboardActive
+                ? 'bg-[#d69b53] text-[#142729] shadow-sm'
+                : 'text-[#a3b8ab] hover:text-white hover:bg-white/5'
                 }`}
             >
               <Trophy
                 size={18}
-                className={`shrink-0 ${isLeaderboardActive ? 'text-[#9b2c16]' : 'text-stone-600'}`}
+                className={`shrink-0 ${isLeaderboardActive ? 'text-[#142729]' : 'text-[#8da697]'}`}
               />
               <span>Leaderboard</span>
             </Link>

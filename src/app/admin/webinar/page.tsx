@@ -323,11 +323,9 @@ export default function AdminWebinarCRM() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -355,7 +353,7 @@ export default function AdminWebinarCRM() {
         <div className="flex flex-wrap items-center justify-start gap-3 mb-6">
           <button
             onClick={handleOpenCreateModal}
-            className="px-4 py-2.5 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-xs sm:text-sm rounded-xl transition-all shadow-md shadow-[#c4431d]/25 flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2.5 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-xs sm:text-sm rounded-xl transition-all shadow-md shadow-[#142729]/25 flex items-center gap-2 cursor-pointer"
           >
             <Plus size={16} /> Schedule New Webinar
           </button>
@@ -371,21 +369,21 @@ export default function AdminWebinarCRM() {
 
         {/* Quick Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <div className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
+          <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-4 sm:p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
             <p className="text-xs sm:text-sm lg:text-xs font-bold text-stone-500 uppercase tracking-wider mb-1">Scheduled Webinars</p>
             <p className="text-2xl sm:text-3xl font-black text-stone-900">{events.length}</p>
-            <p className="text-xs text-[#c4431d] font-bold mt-1">Active upcoming sessions</p>
+            <p className="text-xs text-[#142729] font-bold mt-1">Active upcoming sessions</p>
           </div>
 
-          <div className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
+          <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-4 sm:p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
             <p className="text-xs sm:text-sm lg:text-xs font-bold text-stone-500 uppercase tracking-wider mb-1">Database Leads</p>
             <p className="text-2xl sm:text-3xl font-black text-emerald-400">{registrations.length || stats.totalRegistrations || 0}</p>
             <p className="text-xs text-stone-400 font-medium mt-1">Synced with PostgreSQL</p>
           </div>
 
-          <div className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
+          <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-4 sm:p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
             <p className="text-xs sm:text-sm lg:text-xs font-bold text-stone-500 uppercase tracking-wider mb-1">Next Session</p>
-            <p className="text-lg sm:text-xl font-black text-amber-500 mt-1">
+            <p className="text-lg sm:text-xl font-black text-teal-700 mt-1">
               {events[0]
                 ? new Date(events[0].scheduledAt).toLocaleDateString("en-IN", {
                     weekday: "short",
@@ -434,12 +432,12 @@ export default function AdminWebinarCRM() {
             const strokeDashoffset = circumference * (1 - pct / 100);
 
             return (
-              <div className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)] flex items-center gap-3.5 sm:gap-4">
+              <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-4 sm:p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)] flex items-center gap-3.5 sm:gap-4">
                 <div className="relative w-[4.5rem] h-[4.5rem] sm:w-[4.75rem] sm:h-[4.75rem] lg:w-[4.5rem] lg:h-[4.5rem] shrink-0 flex items-center justify-center">
                   <svg className="w-full h-full -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
                     <defs>
                       <linearGradient id="capacityRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#c4431d" />
+                        <stop offset="0%" stopColor="#142729" />
                         <stop offset="100%" stopColor="#d9521e" />
                       </linearGradient>
                     </defs>
@@ -448,7 +446,7 @@ export default function AdminWebinarCRM() {
                       cy="40"
                       r={radius}
                       fill="none"
-                      stroke="#fde5d6"
+                      stroke="#f8f7f2"
                       strokeWidth="7.5"
                     />
                     <circle
@@ -488,7 +486,7 @@ export default function AdminWebinarCRM() {
             onClick={() => setActiveTab("events")}
             className={`px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm md:text-base lg:text-sm transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === "events"
-                ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-md shadow-[#c4431d]/25"
+                ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-md shadow-[#142729]/25"
                 : "bg-white text-stone-600 hover:text-stone-900 border border-stone-200"
             }`}
           >
@@ -498,7 +496,7 @@ export default function AdminWebinarCRM() {
             onClick={() => setActiveTab("registrations")}
             className={`px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm md:text-base lg:text-sm transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === "registrations"
-                ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-md shadow-[#c4431d]/25"
+                ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-md shadow-[#142729]/25"
                 : "bg-white text-stone-600 hover:text-stone-900 border border-stone-200"
             }`}
           >
@@ -512,7 +510,7 @@ export default function AdminWebinarCRM() {
             {eventsLoading ? (
               <CardGridSkeleton count={2} />
             ) : events.length === 0 ? (
-              <div className="p-12 text-center bg-white/95 border border-[#ecdccb] rounded-3xl space-y-3">
+              <div className="p-12 text-center bg-white/95 border border-[#e5e9e5] rounded-3xl space-y-3">
                 <Calendar size={36} className="mx-auto text-stone-300" />
                 <h3 className="text-lg font-bold text-stone-900">No custom webinars scheduled yet</h3>
                 <p className="text-xs text-stone-500 max-w-md mx-auto">
@@ -520,7 +518,7 @@ export default function AdminWebinarCRM() {
                 </p>
                 <button
                   onClick={handleOpenCreateModal}
-                  className="px-5 py-2.5 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs rounded-xl shadow-md shadow-[#c4431d]/25 cursor-pointer inline-flex items-center gap-1.5"
+                  className="px-5 py-2.5 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-bold text-xs rounded-xl shadow-md shadow-[#142729]/25 cursor-pointer inline-flex items-center gap-1.5"
                 >
                   <Plus size={14} /> Schedule First Webinar
                 </button>
@@ -535,7 +533,7 @@ export default function AdminWebinarCRM() {
                   return (
                     <div
                       key={e.id}
-                      className="bg-white/95 border border-[#ecdccb] rounded-3xl p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] space-y-4 relative overflow-hidden flex flex-col justify-between hover:border-[#c4431d]/40 transition-all"
+                      className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] space-y-4 relative overflow-hidden flex flex-col justify-between hover:border-[#142729]/40 transition-all"
                     >
                       <div className="space-y-3">
                         <div className="flex justify-between items-start gap-3">
@@ -575,7 +573,7 @@ export default function AdminWebinarCRM() {
 
                         <div className="space-y-1.5 text-xs text-stone-600">
                           <p className="flex items-center gap-2">
-                            <Clock size={14} className="text-[#c4431d] shrink-0" />
+                            <Clock size={14} className="text-[#142729] shrink-0" />
                             <strong>Date &amp; Time:</strong>{" "}
                             {date.toLocaleDateString("en-IN", {
                               weekday: "short",
@@ -626,7 +624,7 @@ export default function AdminWebinarCRM() {
                             setSelectedEventFilter(e.id);
                             setActiveTab("registrations");
                           }}
-                          className="text-[#c4431d] hover:text-[#942008] font-bold flex items-center gap-1 cursor-pointer"
+                          className="text-[#142729] hover:text-[#155e63] font-bold flex items-center gap-1 cursor-pointer"
                         >
                           View Leads ({e.attendeesCount || 0}) →
                         </button>
@@ -651,7 +649,7 @@ export default function AdminWebinarCRM() {
                     placeholder="Search by name, email, phone, city..."
                     value={search}
                     onChange={e => setSearch(e.target.value)}
-                    className="w-full bg-white/95 border border-stone-300 rounded-xl px-4 py-2.5 pl-10 text-xs sm:text-sm md:text-base lg:text-xs xl:text-sm text-stone-900 placeholder:text-stone-400 shadow-2xs focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-white/95 border border-stone-300 rounded-xl px-4 py-2.5 pl-10 text-xs sm:text-sm md:text-base lg:text-xs xl:text-sm text-stone-900 placeholder:text-stone-400 shadow-2xs focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   />
                   <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
                 </form>
@@ -671,15 +669,15 @@ export default function AdminWebinarCRM() {
                           aria-expanded={isSessionDropdownOpen}
                           className={`w-full sm:w-auto bg-white/95 border rounded-xl pl-4 pr-3.5 py-2.5 text-xs sm:text-sm md:text-base lg:text-xs xl:text-sm font-medium text-stone-900 shadow-2xs transition-colors cursor-pointer flex items-center justify-between gap-4 ${
                             isSessionDropdownOpen
-                              ? "border-[#c4431d] ring-1 ring-[#c4431d]/30"
-                              : "border-stone-300 hover:border-[#c4431d]/50"
+                              ? "border-[#142729] ring-1 ring-[#142729]/30"
+                              : "border-stone-300 hover:border-[#142729]/50"
                           }`}
                         >
                           <span className="truncate">{selectedLabel}</span>
                           <ChevronDown
                             size={16}
                             className={`shrink-0 transition-transform duration-150 ${
-                              isSessionDropdownOpen ? "rotate-180 text-[#c4431d]" : "text-stone-500"
+                              isSessionDropdownOpen ? "rotate-180 text-[#142729]" : "text-stone-500"
                             }`}
                           />
                         </button>
@@ -688,7 +686,7 @@ export default function AdminWebinarCRM() {
                           <div
                             role="listbox"
                             aria-label="Filter by webinar session"
-                            className="absolute left-0 top-full mt-2 z-30 min-w-full w-max max-w-[calc(100vw-2rem)] sm:max-w-sm bg-white border border-[#ecdccb] rounded-2xl p-1.5 shadow-[0_14px_34px_-10px_rgba(90,55,20,0.2)] max-h-64 overflow-y-auto space-y-0.5"
+                            className="absolute left-0 top-full mt-2 z-30 min-w-full w-max max-w-[calc(100vw-2rem)] sm:max-w-sm bg-white border border-[#e5e9e5] rounded-2xl p-1.5 shadow-[0_14px_34px_-10px_rgba(20, 39, 41,0.2)] max-h-64 overflow-y-auto space-y-0.5"
                           >
                             <button
                               type="button"
@@ -700,12 +698,12 @@ export default function AdminWebinarCRM() {
                               }}
                               className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-left text-xs sm:text-sm md:text-base lg:text-xs xl:text-sm transition-colors cursor-pointer ${
                                 selectedEventFilter === ""
-                                  ? "bg-[#fff5ee] text-[#942008] font-bold"
-                                  : "text-stone-700 hover:bg-[#fff5ee] hover:text-[#942008] font-medium"
+                                  ? "bg-[#f8f7f2] text-[#155e63] font-bold"
+                                  : "text-stone-700 hover:bg-[#f8f7f2] hover:text-[#155e63] font-medium"
                               }`}
                             >
                               <span>All Webinar Sessions</span>
-                              {selectedEventFilter === "" && <Check size={14} className="text-[#c4431d] shrink-0" />}
+                              {selectedEventFilter === "" && <Check size={14} className="text-[#142729] shrink-0" />}
                             </button>
 
                             {events.map(ev => {
@@ -722,14 +720,14 @@ export default function AdminWebinarCRM() {
                                   }}
                                   className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-left text-xs sm:text-sm md:text-base lg:text-xs xl:text-sm transition-colors cursor-pointer ${
                                     isSelected
-                                      ? "bg-[#fff5ee] text-[#942008] font-bold"
-                                      : "text-stone-700 hover:bg-[#fff5ee] hover:text-[#942008] font-medium"
+                                      ? "bg-[#f8f7f2] text-[#155e63] font-bold"
+                                      : "text-stone-700 hover:bg-[#f8f7f2] hover:text-[#155e63] font-medium"
                                   }`}
                                 >
                                   <span className="truncate">
                                     {ev.title} ({new Date(ev.scheduledAt).toLocaleDateString()})
                                   </span>
-                                  {isSelected && <Check size={14} className="text-[#c4431d] shrink-0" />}
+                                  {isSelected && <Check size={14} className="text-[#142729] shrink-0" />}
                                 </button>
                               );
                             })}
@@ -745,24 +743,24 @@ export default function AdminWebinarCRM() {
                 <button
                   onClick={exportCSV}
                   disabled={registrations.length === 0}
-                  className="px-4 py-2.5 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs sm:text-sm md:text-base lg:text-xs xl:text-sm rounded-xl transition-all shadow-md shadow-[#c4431d]/25 flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2.5 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-bold text-xs sm:text-sm md:text-base lg:text-xs xl:text-sm rounded-xl transition-all shadow-md shadow-[#142729]/25 flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
                 >
                   <Download size={14} className="shrink-0" /> Export CSV
                 </button>
                 <button
                   onClick={() => { fetchRegistrations(); fetchStats(); }}
-                  className="px-4 py-2.5 bg-white hover:bg-[#fff5ee] text-[#c4431d] hover:text-[#942008] text-xs sm:text-sm md:text-base lg:text-xs xl:text-sm font-bold rounded-xl border border-[#f5ded0] hover:border-[#c4431d]/40 shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
+                  className="px-4 py-2.5 bg-white hover:bg-[#f8f7f2] text-[#142729] hover:text-[#155e63] text-xs sm:text-sm md:text-base lg:text-xs xl:text-sm font-bold rounded-xl border border-[#e5e9e5] hover:border-[#142729]/40 shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
                 >
-                  <RefreshCw size={14} className={loading ? "animate-spin text-[#c4431d]" : "text-[#c4431d]"} /> Refresh
+                  <RefreshCw size={14} className={loading ? "animate-spin text-[#142729]" : "text-[#142729]"} /> Refresh
                 </button>
               </div>
             </div>
 
             {/* Registrations Table */}
-            <div className="bg-white/95 border border-[#ecdccb] rounded-3xl overflow-hidden shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+            <div className="bg-white/95 border border-[#e5e9e5] rounded-3xl overflow-hidden shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-[#fcfaf7] border-b border-stone-200 text-xs font-bold uppercase tracking-wider text-stone-600">
+                  <thead className="bg-[#f1f5f2] border-b border-stone-200 text-xs font-bold uppercase tracking-wider text-stone-600">
                     <tr>
                       <th className="p-4 pl-6">Registrant</th>
                       <th className="p-4">WhatsApp Phone</th>
@@ -791,10 +789,10 @@ export default function AdminWebinarCRM() {
                         const whatsappLink = `https://wa.me/${cleanPhoneDigits.length === 10 ? "91" + cleanPhoneDigits : cleanPhoneDigits}`;
 
                         return (
-                          <tr key={r.id} className="hover:bg-[#fff5ee]/60 transition-colors">
+                          <tr key={r.id} className="hover:bg-[#f8f7f2]/60 transition-colors">
                             <td className="p-4 pl-6">
                               <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#942008] via-[#c4431d] to-[#ea580c] flex items-center justify-center font-bold text-white text-xs shrink-0 shadow-xs">
+                                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#155e63] via-[#142729] to-[#155e63] flex items-center justify-center font-bold text-white text-xs shrink-0 shadow-xs">
                                   {(r.name || "A")[0]}
                                 </div>
                                 <div>
@@ -810,7 +808,7 @@ export default function AdminWebinarCRM() {
 
                             <td className="p-4 text-xs text-stone-700">
                               {r.city ? (
-                                <span className="bg-[#fde5d6] text-[#942008] border border-[#f5ded0] font-bold px-2 py-0.5 rounded-md">
+                                <span className="bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5] font-bold px-2 py-0.5 rounded-md">
                                   {r.city}
                                 </span>
                               ) : (
@@ -879,7 +877,7 @@ export default function AdminWebinarCRM() {
       {/* ─── CREATE / EDIT WEBINAR MODAL ─── */}
       {isEventModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in">
-          <div className="bg-white border border-[#ecdccb] rounded-3xl p-6 sm:p-8 max-w-xl w-full shadow-2xl relative text-stone-900 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white border border-[#e5e9e5] rounded-3xl p-6 sm:p-8 max-w-xl w-full shadow-2xl relative text-stone-900 max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setIsEventModalOpen(false)}
               className="absolute top-5 right-5 text-stone-400 hover:text-stone-700"
@@ -910,7 +908,7 @@ export default function AdminWebinarCRM() {
                   type="text"
                   value={eventForm.title}
                   onChange={e => setEventForm(prev => ({ ...prev, title: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#fcfaf7] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#f1f5f2] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   required
                 />
               </div>
@@ -925,7 +923,7 @@ export default function AdminWebinarCRM() {
                     min={!editingEvent ? formatForDateTimeLocal(new Date()) : undefined}
                     value={eventForm.scheduledAt}
                     onChange={e => setEventForm(prev => ({ ...prev, scheduledAt: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#fcfaf7] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#f1f5f2] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                     required
                   />
                 </div>
@@ -937,7 +935,7 @@ export default function AdminWebinarCRM() {
                     type="number"
                     value={eventForm.durationMinutes}
                     onChange={e => setEventForm(prev => ({ ...prev, durationMinutes: parseInt(e.target.value, 10) }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#fcfaf7] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#f1f5f2] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   />
                 </div>
               </div>
@@ -951,7 +949,7 @@ export default function AdminWebinarCRM() {
                   placeholder="https://zoom.us/j/..."
                   value={eventForm.zoomJoinUrl}
                   onChange={e => setEventForm(prev => ({ ...prev, zoomJoinUrl: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#fcfaf7] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#f1f5f2] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                 />
               </div>
 
@@ -964,21 +962,21 @@ export default function AdminWebinarCRM() {
                   placeholder="https://chat.whatsapp.com/..."
                   value={eventForm.whatsappGroupUrl}
                   onChange={e => setEventForm(prev => ({ ...prev, whatsappGroupUrl: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#fcfaf7] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#f1f5f2] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
                   🎬 Prep Demo Video URL
-                  <span className="ml-1 text-[#c4431d] normal-case font-semibold">(shown on Thank-You page)</span>
+                  <span className="ml-1 text-[#142729] normal-case font-semibold">(shown on Thank-You page)</span>
                 </label>
                 <input
                   type="url"
                   placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..."
                   value={eventForm.prepVideoUrl}
                   onChange={e => setEventForm(prev => ({ ...prev, prepVideoUrl: e.target.value }))}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#fcfaf7] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#f1f5f2] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                 />
                 <p className="text-xs text-stone-400 font-medium mt-1">
                   Paste the YouTube video link here. Students will see this on the thank-you page after registering.
@@ -994,7 +992,7 @@ export default function AdminWebinarCRM() {
                     type="number"
                     value={eventForm.totalSeats}
                     onChange={e => setEventForm(prev => ({ ...prev, totalSeats: parseInt(e.target.value, 10) }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#fcfaf7] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#f1f5f2] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   />
                 </div>
                 <div>
@@ -1004,7 +1002,7 @@ export default function AdminWebinarCRM() {
                   <select
                     value={eventForm.status}
                     onChange={e => setEventForm(prev => ({ ...prev, status: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#fcfaf7] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#f1f5f2] border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   >
                     <option value="upcoming">Upcoming</option>
                     <option value="live">Live Now</option>
@@ -1026,7 +1024,7 @@ export default function AdminWebinarCRM() {
                 <button
                   type="submit"
                   disabled={isSavingEvent}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 disabled:opacity-50 text-white font-black text-xs shadow-md shadow-[#c4431d]/25 cursor-pointer flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 disabled:opacity-50 text-white font-black text-xs shadow-md shadow-[#142729]/25 cursor-pointer flex items-center gap-2"
                 >
                   {isSavingEvent ? (
                     <>

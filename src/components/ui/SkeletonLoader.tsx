@@ -24,7 +24,7 @@ export const PageHeaderSkeleton = () => (
 
 // --- Stat Card Skeleton ------------------------------------------------------
 export const StatCardSkeleton = () => (
-  <div className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
+  <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
     <div className="flex items-center justify-between">
       <Shimmer className="h-3.5 sm:h-4 w-24 sm:w-28" />
       <Shimmer className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl" />
@@ -47,7 +47,7 @@ export const TableRowSkeleton = ({ cols = 5 }: { cols?: number }) => (
 
 // --- Admin Table Skeleton ----------------------------------------------------
 export const AdminTableSkeleton = ({ rows = 6, cols = 5 }: { rows?: number; cols?: number }) => (
-  <div className="bg-white/95 border border-[#ecdccb] rounded-2xl overflow-hidden shadow-xs">
+  <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl overflow-hidden shadow-xs">
     <div className="p-4 sm:p-5 border-b border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <Shimmer className="h-5 sm:h-6 w-36 sm:w-48" />
       <div className="flex items-center gap-2">
@@ -71,7 +71,7 @@ export const AdminTableSkeleton = ({ rows = 6, cols = 5 }: { rows?: number; cols
 export const CardGridSkeleton = ({ count = 6 }: { count?: number }) => (
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
     {Array.from({ length: count }).map((_, i) => (
-      <div key={i} className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
+      <div key={i} className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
         <Shimmer className="h-36 sm:h-44 w-full rounded-xl" />
         <div className="flex items-center justify-between pt-1">
           <Shimmer className="h-4 w-20 rounded-full" />
@@ -92,7 +92,7 @@ export const CardGridSkeleton = ({ count = 6 }: { count?: number }) => (
 export const ListSkeleton = ({ count = 5 }: { count?: number }) => (
   <div className="space-y-3 sm:space-y-4">
     {Array.from({ length: count }).map((_, i) => (
-      <div key={i} className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-5 flex items-center gap-3 sm:gap-4 shadow-xs">
+      <div key={i} className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-4 sm:p-5 flex items-center gap-3 sm:gap-4 shadow-xs">
         <Shimmer className="h-10 w-10 sm:h-12 sm:w-12 rounded-xl shrink-0" />
         <div className="flex-1 space-y-2 min-w-0">
           <div className="flex items-center justify-between gap-2">
@@ -110,7 +110,7 @@ export const ListSkeleton = ({ count = 5 }: { count?: number }) => (
 export const LeaderboardSkeleton = ({ rows = 8 }: { rows?: number }) => (
   <div className="space-y-2.5 sm:space-y-3">
     {Array.from({ length: rows }).map((_, i) => (
-      <div key={i} className="bg-white/95 border border-[#ecdccb] rounded-2xl p-3 sm:p-4 flex items-center gap-3 sm:gap-4 shadow-xs">
+      <div key={i} className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-3 sm:p-4 flex items-center gap-3 sm:gap-4 shadow-xs">
         <Shimmer className="h-7 w-7 sm:h-8 sm:w-8 rounded-full shrink-0" />
         <Shimmer className="h-9 w-9 sm:h-10 sm:w-10 rounded-full shrink-0" />
         <div className="flex-1 space-y-1.5 min-w-0">
@@ -127,7 +127,7 @@ export const LeaderboardSkeleton = ({ rows = 8 }: { rows?: number }) => (
 export const FeedSkeleton = () => (
   <div className="space-y-4 sm:space-y-6 max-w-3xl mx-auto">
     {/* Composer skeleton */}
-    <div className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
+    <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
       <div className="flex items-center gap-3">
         <Shimmer className="h-10 w-10 rounded-full shrink-0" />
         <Shimmer className="h-10 flex-1 rounded-xl" />
@@ -143,7 +143,7 @@ export const FeedSkeleton = () => (
 
     {/* Posts skeleton */}
     {[1, 2, 3].map((i) => (
-      <div key={i} className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs">
+      <div key={i} className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs">
         <div className="flex items-center gap-3">
           <Shimmer className="h-10 w-10 rounded-full shrink-0" />
           <div className="flex-1 space-y-1.5">
@@ -167,7 +167,7 @@ export const FeedSkeleton = () => (
 // --- Profile Skeleton --------------------------------------------------------
 export const ProfileSkeleton = () => (
   <div className="space-y-5 sm:space-y-6">
-    <div className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-6 shadow-xs">
+    <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-4 sm:p-6 shadow-xs">
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
         <Shimmer className="h-16 w-16 sm:h-20 sm:w-20 rounded-full shrink-0" />
         <div className="flex-1 space-y-2">
@@ -195,7 +195,7 @@ export const ProfileSkeleton = () => (
 export const DashboardSkeleton = () => (
   <div className="space-y-6 sm:space-y-8">
     {/* Welcome header */}
-    <div className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-6 shadow-xs">
+    <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-4 sm:p-6 shadow-xs">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
         <div className="flex items-center gap-3 sm:gap-4">
           <Shimmer className="h-12 w-12 sm:h-14 sm:w-14 rounded-full shrink-0" />
@@ -219,14 +219,14 @@ export const DashboardSkeleton = () => (
 
     {/* Content row */}
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-      <div className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-5 space-y-4 shadow-xs">
+      <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-4 sm:p-5 space-y-4 shadow-xs">
         <div className="flex items-center justify-between">
           <Shimmer className="h-5 w-36" />
           <Shimmer className="h-4 w-16" />
         </div>
         <Shimmer className="h-48 sm:h-56 w-full rounded-xl" />
       </div>
-      <div className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
+      <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
         <div className="flex items-center justify-between">
           <Shimmer className="h-5 w-36" />
           <Shimmer className="h-4 w-16" />

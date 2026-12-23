@@ -105,19 +105,14 @@ export default function SoundFamiliarSection({
       id="sound-familiar"
       className="relative w-full py-16 sm:py-24 md:py-28 lg:py-32 overflow-hidden text-neutral-950"
       style={{
-        backgroundColor: "#ffffff",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
-        backgroundAttachment: "fixed",
-      }}
+        backgroundColor: "#f8f7f2",
+        }}
     >
       {/* ─── TOP CLOUDY WAVE ─── */}
       <div
         className="absolute -top-[27px] sm:-top-[31px] left-0 right-0 w-full h-[28px] sm:h-[32px] pointer-events-none z-20"
         style={{
-          backgroundColor: "#ffffff",
-          backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-          backgroundSize: "24px 24px",
+          backgroundColor: "#f8f7f2",
           WebkitMaskImage: "radial-gradient(circle at 50% 100%, #000 32px, transparent 32.5px)",
           maskImage: "radial-gradient(circle at 50% 100%, #000 32px, transparent 32.5px)",
           WebkitMaskSize: "64px 32px",
@@ -135,9 +130,7 @@ export default function SoundFamiliarSection({
       <div
         className="absolute -bottom-[27px] sm:-bottom-[31px] left-0 right-0 w-full h-[28px] sm:h-[32px] pointer-events-none z-20"
         style={{
-          backgroundColor: "#ffffff",
-          backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-          backgroundSize: "24px 24px",
+          backgroundColor: "#f8f7f2",
           WebkitMaskImage: "radial-gradient(circle at 50% 0%, #000 32px, transparent 32.5px)",
           maskImage: "radial-gradient(circle at 50% 0%, #000 32px, transparent 32.5px)",
           WebkitMaskSize: "64px 32px",
@@ -156,12 +149,12 @@ export default function SoundFamiliarSection({
         {/* Centered Header */}
         <div className="mx-auto mb-10 sm:mb-14 md:mb-16 max-w-3xl text-center">
           {eyebrow && (
-            <span className="mb-3 sm:mb-4 inline-flex items-center text-xs sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#942008]">
+            <span className="mb-3 sm:mb-4 inline-flex items-center text-xs sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#155e63]">
               {eyebrow}
             </span>
           )}
           <h2 className="mb-4 text-3xl sm:text-5xl md:text-5xl lg:text-[3.25rem] font-black tracking-tight text-neutral-950">
-            If any of this is true right now, this <span className="text-[#942008]">Masterclass is for you</span>
+            If any of this is true right now, this <span className="text-[#155e63]">Masterclass is for you</span>
           </h2>
           {subheading && (
             <p className="mx-auto max-w-2xl text-sm sm:text-xl  lg:text-lg text-neutral-600 leading-relaxed">
@@ -191,7 +184,7 @@ export default function SoundFamiliarSection({
                   className="absolute inset-x-2 inset-y-1.5 z-0 pointer-events-none rounded-xl sm:rounded-2xl overflow-hidden"
                 >
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#FFEADB] via-[#FFF3EA] to-[#FFF9F5] border border-[#F3D3C0]/80 rounded-xl sm:rounded-2xl shadow-[0_8px_24px_-6px_rgba(200,101,59,0.12)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    className="absolute inset-0 bg-gradient-to-t from-[#dcebe5] via-[#eaf4f0] to-[#f1f5f2] border border-[#155e63]/30 rounded-xl sm:rounded-2xl shadow-[0_8px_24px_-6px_rgba(21,94,99,0.12)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{
                       transformOrigin: "bottom",
                       transform: isHovered ? "scaleY(1)" : "scaleY(0)",
@@ -201,7 +194,7 @@ export default function SoundFamiliarSection({
 
                 {/* Left Number */}
                 <span
-                  className={`relative z-10 text-sm sm:text-lg lg:text-base font-mono font-medium shrink-0 w-8 sm:w-16 transition-colors duration-400 ${isHovered ? "text-[#C8653B] font-semibold" : "text-stone-400"
+                  className={`relative z-10 text-sm sm:text-lg lg:text-base font-mono font-medium shrink-0 w-8 sm:w-16 transition-colors duration-400 ${isHovered ? "text-[#155e63] font-semibold" : "text-stone-400"
                     }`}
                 >
                   {formattedNumber}
@@ -210,7 +203,7 @@ export default function SoundFamiliarSection({
                 {/* Center / Title and Subtitle Content */}
                 <div className="relative z-10 flex flex-col flex-1 px-3 sm:px-8">
                   <span
-                    className={`text-lg sm:text-2xl  lg:text-xl font-bold tracking-tight transition-colors duration-400 leading-snug ${isHovered ? "text-[#C8653B]" : "text-stone-900"
+                    className={`text-lg sm:text-2xl  lg:text-xl font-bold tracking-tight transition-colors duration-400 leading-snug ${isHovered ? "text-[#155e63]" : "text-stone-900"
                       }`}
                   >
                     {title}
@@ -239,12 +232,12 @@ export default function SoundFamiliarSection({
                       handleRedirect();
                     }
                   }}
-                  className="relative z-10 shrink-0 p-2 text-stone-400 group-hover:text-[#C8653B] transition-colors duration-300"
+                  className="relative z-10 shrink-0 p-2 text-stone-400 group-hover:text-[#155e63] transition-colors duration-300"
                   title="Register for Masterclass"
                 >
                   <ArrowRight
                     className={`w-5 h-5 sm:w-6 sm:h-6 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${isHovered
-                        ? "text-[#C8653B] translate-x-2"
+                        ? "text-[#155e63] translate-x-2"
                         : "text-stone-400"
                       }`}
                   />

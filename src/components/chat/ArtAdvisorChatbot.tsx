@@ -39,7 +39,7 @@ const QUICK_SUGGESTIONS = [
 const INITIAL_WELCOME_MESSAGE: Message = {
   id: 'welcome',
   role: 'assistant',
-  content: `Hi! I'm Vraj, your Ravishing Art Hub guide. I can help you explore our 30 step-by-step resin courses, membership pricing, and Vrajangna Patel's next live masterclass. What would you like to know?`
+  content: `Hi! I'm Vraj, your Coachfyx guide. I can help you explore our 30 step-by-step resin courses, membership pricing, and Vrajangna Patel's next live masterclass. What would you like to know?`
 };
 
 export const ArtAdvisorChatbot: React.FC = () => {
@@ -363,7 +363,7 @@ export const ArtAdvisorChatbot: React.FC = () => {
               setIsOpen(false);
               setIsCentered(false);
             }}
-            className="inline-flex items-center gap-1 font-semibold text-[#c45a28] hover:text-[#9e3f16] underline underline-offset-3 decoration-[#c45a28]/60 transition-colors"
+            className="inline-flex items-center gap-1 font-semibold text-[#155e63] hover:text-[#104b50] underline underline-offset-3 decoration-[#155e63]/60 transition-colors"
           >
             {linkText}
             <ExternalLink size={11} className="inline opacity-80" />
@@ -388,7 +388,7 @@ export const ArtAdvisorChatbot: React.FC = () => {
       if (line.trim().startsWith('•') || line.trim().startsWith('*')) {
         return (
           <div key={idx} className="flex items-start gap-2 my-1 pl-0.5 text-[0.875rem] text-stone-800 leading-[1.6]">
-            <span className="text-[#c45a28] font-black text-[0.875rem] leading-none select-none mt-1">•</span>
+            <span className="text-[#155e63] font-black text-[0.875rem] leading-none select-none mt-1">•</span>
             <div className="flex-1">{renderedParts}</div>
           </div>
         );
@@ -414,7 +414,7 @@ export const ArtAdvisorChatbot: React.FC = () => {
   const renderChatBody = (inCenterModal: boolean) => (
     <>
       {/* ─── HEADER ─── */}
-      <div className="relative flex items-center justify-between px-4 py-3.5 bg-gradient-to-r from-[#7c260a] via-[#b84217] to-[#e06a2b] text-white flex-shrink-0 overflow-hidden shadow-sm select-none">
+      <div className="relative flex items-center justify-between px-4 py-3.5 bg-gradient-to-r from-[#142729] via-[#155e63] to-[#1b7478] text-white flex-shrink-0 overflow-hidden shadow-sm select-none">
         {/* Subtle diagonal reflection overlay */}
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.12),transparent_50%)]" />
 
@@ -432,7 +432,7 @@ export const ArtAdvisorChatbot: React.FC = () => {
             </div>
             <p className="mt-1 flex items-center gap-1.5 text-white/90 text-[0.75rem]">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_6px_rgba(110,231,183,0.8)]" />
-              Ravishing Art Hub · Online
+              Coachfyx · Online
             </p>
           </div>
         </div>
@@ -447,7 +447,7 @@ export const ArtAdvisorChatbot: React.FC = () => {
               if (!nextState) stopSpeaking();
             }}
             title={isVoiceEnabled ? 'Voice: ON (Click to mute)' : 'Voice: OFF (Click to listen)'}
-            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${isVoiceEnabled ? 'bg-amber-400 text-stone-950 shadow-xs' : 'text-white/85 hover:text-white hover:bg-white/15'
+            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${isVoiceEnabled ? 'bg-[#e7b36b] text-stone-950 shadow-xs' : 'text-white/85 hover:text-white hover:bg-white/15'
               }`}
           >
             {isVoiceEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
@@ -488,7 +488,7 @@ export const ArtAdvisorChatbot: React.FC = () => {
                 className={`flex gap-2.5 ${isUser ? 'flex-row-reverse' : 'flex-row items-start'}`}
               >
                 {!isUser && (
-                  <span className="w-7 h-7 text-[0.75rem] rounded-full bg-gradient-to-tr from-[#8f3611] to-[#e0783f] text-white font-bold flex items-center justify-center flex-shrink-0 select-none shadow-xs ring-2 ring-white/40 mt-0.5">
+                  <span className="w-7 h-7 text-[0.75rem] rounded-full bg-gradient-to-tr from-[#142729] to-[#1b7478] text-white font-bold flex items-center justify-center flex-shrink-0 select-none shadow-xs ring-2 ring-white/40 mt-0.5">
                     V
                   </span>
                 )}
@@ -496,7 +496,7 @@ export const ArtAdvisorChatbot: React.FC = () => {
                 <div className={`max-w-[84%] flex flex-col ${isUser ? 'items-end' : 'items-start'}`}>
                   <div
                     className={`px-4 py-2.5 rounded-2xl text-[0.875rem] leading-[1.6] ${isUser
-                      ? 'bg-gradient-to-r from-[#8f3611] via-[#b84217] to-[#e06a2b] text-white rounded-tr-sm shadow-[0_4px_12px_rgba(184,66,23,0.22)] whitespace-pre-wrap'
+                      ? 'bg-gradient-to-r from-[#142729] via-[#155e63] to-[#1b7478] text-white rounded-tr-sm shadow-[0_4px_12px_rgba(184,66,23,0.22)] whitespace-pre-wrap'
                       : 'bg-white border border-stone-200/75 text-stone-700 rounded-tl-sm shadow-[0_1px_3px_rgba(0,0,0,0.04)]'
                       }`}
                   >
@@ -510,7 +510,7 @@ export const ArtAdvisorChatbot: React.FC = () => {
                         setIsOpen(false);
                         setIsCentered(false);
                       }}
-                      className="mt-2 inline-flex items-center gap-1.5 text-[0.75rem] font-semibold text-[#c45a28] bg-[#c45a28]/8 hover:bg-[#c45a28]/15 border border-[#c45a28]/20 px-3 py-1.5 rounded-full transition-colors cursor-pointer shadow-xs active:scale-95"
+                      className="mt-2 inline-flex items-center gap-1.5 text-[0.75rem] font-semibold text-[#155e63] bg-[#155e63]/8 hover:bg-[#155e63]/15 border border-[#155e63]/20 px-3 py-1.5 rounded-full transition-colors cursor-pointer shadow-xs active:scale-95"
                     >
                       {msg.action.label} <ExternalLink size={12} />
                     </Link>
@@ -520,12 +520,12 @@ export const ArtAdvisorChatbot: React.FC = () => {
                     <div className="flex items-center gap-2 mt-1 ml-1">
                       <button
                         onClick={() => speakMessage(msg.id, msg.content)}
-                        className="text-[0.6875rem] text-stone-400 hover:text-[#c45a28] flex items-center gap-1 transition-colors cursor-pointer"
+                        className="text-[0.6875rem] text-stone-400 hover:text-[#155e63] flex items-center gap-1 transition-colors cursor-pointer"
                       >
                         {currentlySpeakingId === msg.id ? (
                           <>
-                            <VolumeX size={12} className="text-[#c45a28]" />
-                            <span className="text-[#c45a28] font-medium">Mute</span>
+                            <VolumeX size={12} className="text-[#155e63]" />
+                            <span className="text-[#155e63] font-medium">Mute</span>
                           </>
                         ) : (
                           <>
@@ -544,13 +544,13 @@ export const ArtAdvisorChatbot: React.FC = () => {
           {/* TYPING INDICATOR */}
           {isLoading && (
             <div className="flex gap-2.5 items-end">
-              <span className="w-7 h-7 text-[0.75rem] rounded-full bg-gradient-to-tr from-[#8f3611] to-[#e0783f] text-white font-bold flex items-center justify-center flex-shrink-0 select-none shadow-xs ring-2 ring-white/40">
+              <span className="w-7 h-7 text-[0.75rem] rounded-full bg-gradient-to-tr from-[#142729] to-[#1b7478] text-white font-bold flex items-center justify-center flex-shrink-0 select-none shadow-xs ring-2 ring-white/40">
                 V
               </span>
               <div className="bg-white border border-stone-200/75 shadow-[0_1px_3px_rgba(0,0,0,0.04)] rounded-2xl rounded-tl-sm px-3.5 py-2.5 flex gap-1.5 items-center">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#c45a28]/60 animate-bounce" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#c45a28]/60 animate-bounce [animation-delay:0.15s]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#c45a28]/60 animate-bounce [animation-delay:0.3s]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#155e63]/60 animate-bounce" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#155e63]/60 animate-bounce [animation-delay:0.15s]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#155e63]/60 animate-bounce [animation-delay:0.3s]" />
               </div>
             </div>
           )}
@@ -563,7 +563,7 @@ export const ArtAdvisorChatbot: React.FC = () => {
                   key={idx}
                   disabled={isLoading}
                   onClick={() => handleSendMessage(s.prompt)}
-                  className="text-[0.6875rem] sm:text-[0.75rem] font-medium bg-white border border-stone-200/90 text-[#9e3f16] hover:border-[#c45a28]/50 hover:bg-[#c45a28]/5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full transition-all cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.03)] active:scale-95 disabled:opacity-50"
+                  className="text-[0.6875rem] sm:text-[0.75rem] font-medium bg-white border border-stone-200/90 text-[#104b50] hover:border-[#155e63]/50 hover:bg-[#155e63]/5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full transition-all cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.03)] active:scale-95 disabled:opacity-50"
                 >
                   {s.label}
                 </button>
@@ -576,13 +576,13 @@ export const ArtAdvisorChatbot: React.FC = () => {
 
         {/* ─── INPUT BAR ─── */}
         <div className="border-t border-stone-200/80 px-3.5 py-3 bg-white flex items-center gap-2.5 flex-shrink-0">
-          <div className="flex flex-1 items-center gap-2 rounded-xl border border-[#c45a28]/30 bg-white px-3 py-2 focus-within:border-[#c45a28]/60 focus-within:ring-2 focus-within:ring-[#c45a28]/15 transition-all">
+          <div className="flex flex-1 items-center gap-2 rounded-xl border border-[#155e63]/30 bg-white px-3 py-2 focus-within:border-[#155e63]/60 focus-within:ring-2 focus-within:ring-[#155e63]/15 transition-all">
             {/* Voice Mic Button */}
             <button
               type="button"
               onClick={toggleVoiceInput}
               title={isListening ? 'Listening... click to stop' : 'Click to speak your question'}
-              className={`p-0.5 rounded-full transition-colors cursor-pointer flex-shrink-0 ${isListening ? 'text-rose-600 animate-pulse' : 'text-stone-400 hover:text-[#c45a28]'
+              className={`p-0.5 rounded-full transition-colors cursor-pointer flex-shrink-0 ${isListening ? 'text-rose-600 animate-pulse' : 'text-stone-400 hover:text-[#155e63]'
                 }`}
             >
               {isListening ? <MicOff size={16} /> : <Mic size={16} />}
@@ -599,7 +599,7 @@ export const ArtAdvisorChatbot: React.FC = () => {
                   handleSendMessage();
                 }
               }}
-              placeholder={isListening ? 'Listening to your voice...' : 'Ask about Ravishing Art Hub...'}
+              placeholder={isListening ? 'Listening to your voice...' : 'Ask about Coachfyx...'}
               rows={1}
               disabled={isLoading}
               className="flex-1 resize-none text-[0.875rem] text-stone-800 placeholder-stone-400 outline-none bg-transparent leading-[1.5] max-h-24 overflow-y-auto"
@@ -610,7 +610,7 @@ export const ArtAdvisorChatbot: React.FC = () => {
               type="button"
               onClick={handleResetChat}
               title="Start new conversation"
-              className="text-stone-400 hover:text-[#c45a28] transition-colors p-0.5 cursor-pointer flex-shrink-0"
+              className="text-stone-400 hover:text-[#155e63] transition-colors p-0.5 cursor-pointer flex-shrink-0"
             >
               <RotateCcw size={15} />
             </button>
@@ -621,7 +621,7 @@ export const ArtAdvisorChatbot: React.FC = () => {
             type="button"
             onClick={() => handleSendMessage()}
             disabled={!input.trim() || isLoading}
-            className="bg-gradient-to-tr from-[#8f3611] via-[#c45a28] to-[#e0783f] hover:brightness-105 disabled:opacity-40 text-white rounded-full w-9 h-9 flex items-center justify-center flex-shrink-0 transition-all cursor-pointer disabled:cursor-not-allowed shadow-md shadow-[#9e3f16]/20"
+            className="bg-gradient-to-tr from-[#142729] via-[#155e63] to-[#1b7478] hover:brightness-105 disabled:opacity-40 text-white rounded-full w-9 h-9 flex items-center justify-center flex-shrink-0 transition-all cursor-pointer disabled:cursor-not-allowed shadow-md shadow-[#104b50]/20"
           >
             <Send size={14} className="-mr-0.5" />
           </button>
@@ -644,7 +644,7 @@ export const ArtAdvisorChatbot: React.FC = () => {
             }
           }}
           aria-label="Toggle Art Advisor Chat"
-          className="flex items-center gap-2 text-white transition-all cursor-pointer rounded-full px-5 py-2.5 bg-gradient-to-r from-[#8f3611] via-[#b84c1b] to-[#c45a28] hover:brightness-105 shadow-lg shadow-[#8f3611]/30 active:scale-95 border border-white/20"
+          className="flex items-center gap-2 text-white transition-all cursor-pointer rounded-full px-5 py-2.5 bg-gradient-to-r from-[#142729] via-[#155e63] to-[#155e63] hover:brightness-105 shadow-lg shadow-[#142729]/30 active:scale-95 border border-white/20"
         >
           {isOpen ? (
             <>

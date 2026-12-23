@@ -93,7 +93,7 @@ export default function StudentNotificationsPage() {
       case "event":
         return <Video size={16} className="text-blue-400" />;
       case "alert":
-        return <AlertTriangle size={16} className="text-amber-400" />;
+        return <AlertTriangle size={16} className="text-teal-600" />;
       default:
         return <Info size={16} className="text-emerald-400" />;
     }
@@ -106,7 +106,7 @@ export default function StudentNotificationsPage() {
       case "event":
         return "bg-blue-500/15 text-blue-400 border-blue-500/30";
       case "alert":
-        return "bg-amber-500/15 text-amber-400 border-amber-500/30";
+        return "bg-teal-700/15 text-teal-600 border-teal-700/30";
       default:
         return "bg-emerald-500/15 text-emerald-400 border-emerald-500/30";
     }
@@ -123,11 +123,9 @@ export default function StudentNotificationsPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 flex flex-col font-sans transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 flex flex-col font-sans transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -142,8 +140,8 @@ export default function StudentNotificationsPage() {
       <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
         {/* Level Access Pill */}
         <div className="mb-6 flex justify-end">
-          <div className="bg-white/95 border border-[#ecdccb] shadow-[0_4px_16px_-4px_rgba(90,55,20,0.06)] rounded-2xl px-4 py-2.5 flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-[#fde5d6] text-[#942008] flex items-center justify-center font-black">
+          <div className="bg-white/95 border border-[#e5e9e5] shadow-[0_4px_16px_-4px_rgba(20, 39, 41,0.06)] rounded-2xl px-4 py-2.5 flex items-center gap-3">
+            <div className="w-8 h-8 rounded-xl bg-[#f8f7f2] text-[#104b50] flex items-center justify-center font-black">
               <Sparkles size={16} />
             </div>
             <div>
@@ -169,7 +167,7 @@ export default function StudentNotificationsPage() {
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 border ${
                   activeCategory === cat.id
-                    ? "bg-[#fde5d6] border-[#f5ded0] text-[#942008] shadow-md"
+                    ? "bg-[#f8f7f2] border-[#e5e9e5] text-[#104b50] shadow-md"
                     : "bg-white/95 border-stone-200 text-stone-500 hover:text-stone-900 hover:border-stone-300"
                 }`}
               >
@@ -187,7 +185,7 @@ export default function StudentNotificationsPage() {
               placeholder="Search notifications..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white/95 border border-[#ecdccb] shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] rounded-xl pl-10 pr-4 py-2.5 text-xs text-stone-900 placeholder-slate-500 focus:outline-none focus:border-[#c4431d] transition-colors"
+              className="w-full bg-white/95 border border-[#e5e9e5] shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] rounded-xl pl-10 pr-4 py-2.5 text-xs text-stone-900 placeholder-slate-500 focus:outline-none focus:border-[#155e63] transition-colors"
             />
           </div>
         </div>
@@ -210,11 +208,11 @@ export default function StudentNotificationsPage() {
             {filteredNotifications.map((notif, idx) => (
               <div
                 key={notif.id || idx}
-                className="bg-white/95 border border-[#ecdccb] shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] hover:border-[#ecdccb] rounded-3xl p-6 md:p-7 transition-all duration-300 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6 group"
+                className="bg-white/95 border border-[#e5e9e5] shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] hover:border-[#e5e9e5] rounded-3xl p-6 md:p-7 transition-all duration-300 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6 group"
               >
                 <div className="flex items-start gap-4 flex-1">
                   {/* Category Icon Badge */}
-                  <div className="w-12 h-12 rounded-2xl bg-[#faf8f5] border border-stone-200 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                  <div className="w-12 h-12 rounded-2xl bg-[#f8f7f2] border border-stone-200 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                     {getCategoryIcon(notif.type)}
                   </div>
 
@@ -246,7 +244,7 @@ export default function StudentNotificationsPage() {
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-stone-900 mb-1.5 group-hover:text-[#942008] transition-colors leading-snug">
+                    <h3 className="text-lg font-bold text-stone-900 mb-1.5 group-hover:text-[#104b50] transition-colors leading-snug">
                       {notif.title}
                     </h3>
                     <p className="text-stone-600 text-xs leading-relaxed max-w-4xl">
@@ -260,7 +258,7 @@ export default function StudentNotificationsPage() {
                   <div className="shrink-0 pt-2 md:pt-0">
                     <Link
                       href={notif.link}
-                      className="inline-flex items-center justify-center gap-2 bg-[#faf8f5] hover:bg-[#c4431d] text-stone-700 hover:text-white border border-stone-200 hover:border-[#c4431d] px-5 py-3 rounded-2xl font-bold text-xs transition-all shadow-md group/btn"
+                      className="inline-flex items-center justify-center gap-2 bg-[#f8f7f2] hover:bg-[#155e63] text-stone-700 hover:text-white border border-stone-200 hover:border-[#155e63] px-5 py-3 rounded-2xl font-bold text-xs transition-all shadow-md group/btn"
                     >
                       <span>
                         {notif.type === "offer"

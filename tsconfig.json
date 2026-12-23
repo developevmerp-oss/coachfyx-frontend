@@ -31,5 +31,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "backend", "backend/**/*", "**/backend/**/*", "frontend/backend", "frontend/backend/**/*", "../backend", "../backend/**/*", "dist", "video", "mobile", "mobile/**/*"]
+  "exclude": ["node_modules", "frontend", "backend", "backend/**/*", "**/backend/**/*", "frontend/backend", "frontend/backend/**/*", "../backend", "../backend/**/*", "dist", "video", "mobile", "mobile/**/*"]
 }

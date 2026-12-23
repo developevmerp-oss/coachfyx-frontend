@@ -26,8 +26,8 @@ export const BrandLogo = ({
   const content = (
     <div className={`inline-flex items-center select-none group cursor-pointer ${className}`}>
       <img
-        src="/logo-transparent.png"
-        alt="Ravishing Art"
+        src="/assets/logo.png"
+        alt="Coachfyx"
         className={`${heightClass} w-auto object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-300`}
       />
     </div>

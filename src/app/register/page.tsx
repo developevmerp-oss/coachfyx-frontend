@@ -8,11 +8,16 @@ import {
   EyeOff,
   ArrowRight,
   Trophy,
-  Users,
   BookOpen,
   Zap,
-  Flame,
   AlertCircle,
+  Video,
+  Bot,
+  Award,
+  BarChart3,
+  CheckSquare,
+  Image as ImageIcon,
+  MessageSquare,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -22,24 +27,6 @@ import { useForm, type FieldErrors } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as Yup from "yup";
 import { IndiaFlag } from "@/components/ui/IndiaFlag";
-
-const PERKS = [
-  {
-    icon: <BookOpen size={18} className="text-[#c4431d]" />,
-    title: "Structured Curriculum",
-    desc: "4 progressive tiers from beginner to mastery",
-  },
-  {
-    icon: <Trophy size={18} className="text-amber-600" />,
-    title: "Real Business Goals",
-    desc: "Monetize your resin art — aim for ₹50k/mo",
-  },
-  {
-    icon: <Users size={18} className="text-purple-500" />,
-    title: "1-on-1 Mentor Critiques",
-    desc: "Direct feedback from Vrajangna Patel",
-  },
-];
 
 export type RegisterFormData = {
   name: string;
@@ -76,7 +63,7 @@ const registerSchema: Yup.ObjectSchema<RegisterFormData> = Yup.object().shape({
       "phone-format",
       "Phone number must be exactly 10 digits",
       (val) => {
-        if (!val || val.trim() === "") return true; // optional
+        if (!val || val.trim() === "") return true;
         const cleaned = val.replace(/\s+/g, "");
         return /^\d{10}$/.test(cleaned);
       }
@@ -93,6 +80,90 @@ const registerSchema: Yup.ObjectSchema<RegisterFormData> = Yup.object().shape({
     ),
   bio: Yup.string().optional(),
 });
+
+const PLATFORM_FEATURES = [
+  {
+    label: "Live Classes",
+    icon: Video,
+    tileBg: "from-[#FF6B3D] to-[#F43F5E]",
+    badge: "• Live",
+    badgeColor: "text-rose-500",
+    title: "Zoom Sessions",
+    subtitle: "Join batch classes",
+  },
+  {
+    label: "Courses",
+    icon: BookOpen,
+    tileBg: "from-[#38BDF8] to-[#0284C7]",
+    badge: "• Updated",
+    badgeColor: "text-sky-600",
+    title: "Video Modules",
+    subtitle: "Step-by-step lessons",
+  },
+  {
+    label: "AI Tutor",
+    icon: Bot,
+    tileBg: "from-[#34D399] to-[#059669]",
+    badge: "• Active",
+    badgeColor: "text-emerald-600",
+    title: "24/7 AI Guide",
+    subtitle: "Instant study help",
+  },
+  {
+    label: "Leaderboard",
+    icon: Trophy,
+    tileBg: "from-[#F472B6] to-[#EC4899]",
+    badge: "🏆 Top",
+    badgeColor: "text-amber-600",
+    title: "Weekly Rank",
+    subtitle: "2,450 XP earned",
+  },
+  {
+    label: "Certificate",
+    icon: Award,
+    tileBg: "from-[#FBBF24] to-[#F59E0B]",
+    badge: "• Verified",
+    badgeColor: "text-amber-600",
+    title: "Course Award",
+    subtitle: "Download & share",
+  },
+  {
+    label: "Dashboard",
+    icon: BarChart3,
+    tileBg: "from-[#60A5FA] to-[#4F46E5]",
+    badge: "• Insights",
+    badgeColor: "text-indigo-600",
+    title: "Progress Analytics",
+    subtitle: "Track learning milestones",
+  },
+  {
+    label: "Daily Tasks",
+    icon: CheckSquare,
+    tileBg: "from-[#2DD4BF] to-[#0D9488]",
+    badge: "• Streak",
+    badgeColor: "text-teal-600",
+    title: "Action Checklist",
+    subtitle: "Stay consistent daily",
+  },
+  {
+    label: "Portfolio",
+    icon: ImageIcon,
+    tileBg: "from-[#FB7185] to-[#E11D48]",
+    badge: "• Showcase",
+    badgeColor: "text-rose-600",
+    title: "Student Work",
+    subtitle: "Upload your creations",
+  },
+  {
+    label: "Community",
+    icon: MessageSquare,
+    tileBg: "from-[#A78BFA] to-[#7C3AED]",
+    badge: "• New",
+    badgeColor: "text-violet-600",
+    title: "Win Wall & Feed",
+    subtitle: "Grow with peers",
+  },
+];
 
 function RegisterForm() {
   const router = useRouter();
@@ -119,6 +190,8 @@ function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [activeTooltip, setActiveTooltip] = useState(0);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   const {
     register,
@@ -143,6 +216,15 @@ function RegisterForm() {
   const watchCity = watch("city");
   const watchPhone = watch("phone");
 
+  // Auto-cycle tooltip one by one across the 9 feature icons
+  useEffect(() => {
+    if (hoveredIdx !== null) return;
+    const timer = setInterval(() => {
+      setActiveTooltip((prev) => (prev + 1) % PLATFORM_FEATURES.length);
+    }, 2200);
+    return () => clearInterval(timer);
+  }, [hoveredIdx]);
+
   // Read query params if any pre-fill values are present
   useEffect(() => {
     const qName = searchParams.get("name") || "";
@@ -160,7 +242,6 @@ function RegisterForm() {
     }
   }, [searchParams, setValue]);
 
-  // Only allow alphabets (a-z, A-Z) and spaces for name and city; block numbers & special characters
   const handleAlphabetOnlyKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (
       [
@@ -180,7 +261,6 @@ function RegisterForm() {
     ) {
       return;
     }
-    // Block any non-alphabet and non-space characters
     if (!/^[a-zA-Z\s]$/.test(e.key)) {
       e.preventDefault();
     }
@@ -196,7 +276,6 @@ function RegisterForm() {
     setValue("city", cleaned, { shouldValidate: true });
   };
 
-  // Phone handlers: block alphabets/symbols, limit to 10 digits
   const handlePhoneKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (
       [
@@ -216,12 +295,10 @@ function RegisterForm() {
     ) {
       return;
     }
-    // Block non-digits
     if (!/^[0-9]$/.test(e.key)) {
       e.preventDefault();
       return;
     }
-    // Block if already 10 digits and no text selection
     const target = e.target as HTMLInputElement;
     const selectedLength = (target.selectionEnd ?? 0) - (target.selectionStart ?? 0);
     if (target.value.length >= 10 && selectedLength === 0) {
@@ -234,15 +311,17 @@ function RegisterForm() {
     setValue("phone", digitsOnly, { shouldValidate: true });
   };
 
-  // Form valid submission
   const onFormValid = async (data: RegisterFormData) => {
     setServerError("");
     setLoading(true);
 
     try {
-      const formattedPhone = data.phone && data.phone.trim().length > 0
-        ? (data.phone.startsWith("+91") ? data.phone.trim() : `+91 ${data.phone.trim()}`)
-        : undefined;
+      const formattedPhone =
+        data.phone && data.phone.trim().length > 0
+          ? data.phone.startsWith("+91")
+            ? data.phone.trim()
+            : `+91 ${data.phone.trim()}`
+          : undefined;
 
       const payload = {
         name: data.name.trim(),
@@ -266,7 +345,6 @@ function RegisterForm() {
         throw new Error(resData.message || "Registration failed");
       }
 
-      // Safely fire marketing registration event
       try {
         trackingService.trackRegistration({ method: "email" });
       } catch {
@@ -290,7 +368,6 @@ function RegisterForm() {
     }
   };
 
-  // Auto-focus and scroll smoothly to the first missing / invalid field on submit
   const onFormError = (formErrors: FieldErrors<RegisterFormData>) => {
     const fieldOrder: (keyof RegisterFormData)[] = [
       "name",
@@ -309,416 +386,362 @@ function RegisterForm() {
     }
   };
 
+  const displayedTooltipIdx = hoveredIdx !== null ? hoveredIdx : activeTooltip;
+
   return (
-    <div
-      className="min-h-screen bg-[#faf8f5] flex flex-col items-center justify-center p-3 sm:p-6 md:p-8 selection:bg-[#c4431d] selection:text-white text-stone-800"
-      style={{
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
-      }}
-    >
-      <div className="w-full max-w-5xl py-6 sm:py-10">
-        {/* Mobile & Tablet Header: Brand Logo & Title */}
-        <div className="lg:hidden text-center mb-6 sm:mb-8">
-          <BrandLogo href="/" size="md" />
-          <h1 className="mt-4 text-2xl sm:text-3xl font-black text-stone-900 leading-tight">
-            Transform Your Passion Into A{" "}
-            <span className="shimmer-text">Thriving Art Brand</span>
-          </h1>
-          <p className="mt-2 text-stone-600 text-xs sm:text-sm leading-relaxed max-w-md mx-auto">
-            Join 500+ artists mastering resin chemistry, crafting signature collections, and earning consistent revenue.
-          </p>
-        </div>
-
-        {/* Main Grid: Responsive 1 col on mobile/tablet, 2 cols on desktop */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-14 items-center">
-          {/* Left: Branding & Value Props (Desktop View) */}
-          <div className="hidden lg:block space-y-6">
-            <BrandLogo href="/" size="lg" />
-
-            {isFastStartBundle ? (
-              <div className="space-y-4 pt-2">
-                <div className="inline-flex items-center gap-2 bg-[#fde5d6] border border-[#f5ded0] text-[#942008] text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
-                  <Flame size={14} className="text-[#c4431d]" /> Fast-Track Special Access
-                </div>
-                <h1 className="text-4xl font-black text-stone-900 leading-tight">
-                  Resin Art Fast Start <span className="shimmer-text">Bundle (Level 0)</span>
-                </h1>
-                <p className="text-stone-600 text-sm leading-relaxed">
-                  Skip the webinar wait! Instant access to 4 foundational video lessons, chemical mixing cheat sheets, and student dashboard access.
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-4 pt-2">
-                <h1 className="text-4xl font-black text-stone-900 leading-tight">
-                  Transform Your Passion Into A{" "}
-                  <span className="shimmer-text">Thriving Art Brand</span>
-                </h1>
-                <p className="text-stone-600 text-sm leading-relaxed">
-                  Join 500+ artists mastering resin chemistry, crafting signature collections, and earning consistent revenue.
-                </p>
-              </div>
-            )}
-
-            <div className="space-y-3 pt-2">
-              {PERKS.map((perk, idx) => (
-                <div key={idx} className="flex items-start gap-3">
-                  <div className="p-2 rounded-xl bg-white border border-[#ecdccb] shadow-sm shrink-0 mt-0.5">
-                    {perk.icon}
-                  </div>
-                  <div>
-                    <h3 className="text-stone-900 font-bold text-sm">{perk.title}</h3>
-                    <p className="text-stone-500 text-xs mt-0.5">{perk.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 p-5 rounded-2xl bg-white border border-[#ecdccb] shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
-              <div className="flex gap-3 items-start">
-                <div className="text-3xl shrink-0">🎨</div>
-                <div>
-                  <p className="text-stone-900 font-bold text-sm">
-                    &quot;My first ₹15,000 sale happened within 3 weeks of starting Level 0!&quot;
-                  </p>
-                  <p className="text-stone-500 text-xs mt-1">— Priya S., Fast Start Graduate</p>
-                </div>
-              </div>
-            </div>
+    <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2 bg-[#f8f7f2] font-sans selection:bg-[#155e63] selection:text-white">
+      {/* ─── LEFT PANEL: CLEAN COACHFYX REGISTRATION FORM ─── */}
+      <div className="flex flex-col justify-center items-center px-6 py-10 sm:px-12 lg:px-14 bg-[#f8f7f2]">
+        <div className="w-full max-w-[460px]">
+          {/* Brand Logo */}
+          <div className="mb-7">
+            <BrandLogo href="/" size="md" />
           </div>
 
-          {/* Right: Form Card */}
-          <div className="w-full max-w-xl mx-auto lg:max-w-none bg-white/95 backdrop-blur-2xl border border-[#ecdccb] rounded-3xl p-5 sm:p-7 md:p-8 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
-            {isFastStartBundle ? (
-              <div className="mb-6 pb-4 border-b border-stone-200">
-                <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase text-[#942008] bg-[#fde5d6] border border-[#f5ded0] px-3 py-1 rounded-full mb-2">
-                  <Zap size={13} /> Fast Start Level 0
-                </div>
-                <h2 className="text-2xl font-black text-stone-900 tracking-tight">
-                  Create Your Academy Login
-                </h2>
-                <p className="text-stone-500 text-xs mt-1">
-                  Set your password to instantly unlock Level 0 courses &amp; dashboard.
-                </p>
+          {isFastStartBundle ? (
+            <div className="mb-6">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#155e63] bg-[#dcebe5] border border-[#155e63]/20 px-3 py-1 rounded-full mb-2.5">
+                <Zap size={13} /> Fast Start Level 0
               </div>
-            ) : (
-              <div className="mb-6">
-                <h2 className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight mb-1">
-                  Create your account
-                </h2>
-                <p className="text-stone-500 text-sm">
-                  Start your resin art journey today — it&apos;s free.
-                </p>
-              </div>
-            )}
+              <h1 className="text-3xl font-bold text-[#142729] tracking-tight mb-1.5">
+                Create Your Academy Login
+              </h1>
+              <p className="text-[#687775] text-sm leading-relaxed">
+                Set your password to instantly unlock Level 0 courses &amp; student dashboard.
+              </p>
+            </div>
+          ) : (
+            <div className="mb-6">
+              <h1 className="text-3xl font-bold text-[#142729] tracking-tight mb-1.5">
+                Create your account
+              </h1>
+              <p className="text-[#687775] text-sm leading-relaxed">
+                Start your learning journey with Coachfyx today — it&apos;s free.
+              </p>
+            </div>
+          )}
 
-            {serverError && (
-              <div className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm text-center font-medium">
-                {serverError}
-              </div>
-            )}
+          {serverError && (
+            <div className="mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-start gap-2.5">
+              <AlertCircle size={16} className="shrink-0 mt-0.5" />
+              <span>{serverError}</span>
+            </div>
+          )}
 
-            <form
-              onSubmit={handleSubmit(onFormValid, onFormError)}
-              className="space-y-4"
-              noValidate
-            >
-              {/* Row 1: Full Name * + City */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                <div>
-                  <label
-                    className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5"
-                    htmlFor="register-name"
-                  >
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="register-name"
-                    placeholder="Your full name"
-                    autoComplete="name"
-                    value={watchName || ""}
-                    onKeyDown={handleAlphabetOnlyKeyDown}
-                    onChange={handleNameChange}
-                    className={`w-full px-4 py-3 rounded-xl bg-[#fcfaf7] border text-stone-900 placeholder:text-stone-400 focus:outline-none transition-all text-sm ${
-                      errors.name
-                        ? "!border-rose-500 !ring-1 !ring-rose-400/40 bg-rose-50/15"
-                        : "border-stone-300 focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
-                    }`}
-                  />
-                  {errors.name && (
-                    <p
-                      className="mt-1.5 text-xs font-semibold text-rose-600 flex items-center gap-1 animate-in fade-in duration-150"
-                      role="alert"
-                    >
-                      <AlertCircle size={13} className="shrink-0 text-rose-500" />
-                      <span>{errors.name.message}</span>
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5"
-                    htmlFor="register-city"
-                  >
-                    City
-                  </label>
-                  <input
-                    type="text"
-                    id="register-city"
-                    placeholder="e.g. Mumbai"
-                    autoComplete="address-level2"
-                    value={watchCity || ""}
-                    onKeyDown={handleAlphabetOnlyKeyDown}
-                    onChange={handleCityChange}
-                    className={`w-full px-4 py-3 rounded-xl bg-[#fcfaf7] border text-stone-900 placeholder:text-stone-400 focus:outline-none transition-all text-sm ${
-                      errors.city
-                        ? "!border-rose-500 !ring-1 !ring-rose-400/40 bg-rose-50/15"
-                        : "border-stone-300 focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
-                    }`}
-                  />
-                  {errors.city && (
-                    <p
-                      className="mt-1.5 text-xs font-semibold text-rose-600 flex items-center gap-1 animate-in fade-in duration-150"
-                      role="alert"
-                    >
-                      <AlertCircle size={13} className="shrink-0 text-rose-500" />
-                      <span>{errors.city.message}</span>
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              {/* Row 2: Email Address * + Phone Number */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                <div>
-                  <label
-                    className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5"
-                    htmlFor="register-email"
-                  >
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    id="register-email"
-                    placeholder="artist@example.com"
-                    autoComplete="email"
-                    {...register("email")}
-                    className={`w-full px-4 py-3 rounded-xl bg-[#fcfaf7] border text-stone-900 placeholder:text-stone-400 focus:outline-none transition-all text-sm ${
-                      errors.email
-                        ? "!border-rose-500 !ring-1 !ring-rose-400/40 bg-rose-50/15"
-                        : "border-stone-300 focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
-                    }`}
-                  />
-                  {errors.email && (
-                    <p
-                      className="mt-1.5 text-xs font-semibold text-rose-600 flex items-center gap-1 animate-in fade-in duration-150"
-                      role="alert"
-                    >
-                      <AlertCircle size={13} className="shrink-0 text-rose-500" />
-                      <span>{errors.email.message}</span>
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5"
-                    htmlFor="register-phone"
-                  >
-                    Phone Number
-                  </label>
-                  <div className="relative">
-                    <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5 z-10 select-none">
-                      <IndiaFlag className="w-5 h-3.5" />
-                      <span className="text-xs sm:text-sm font-bold text-stone-700 tracking-tight">
-                        +91
-                      </span>
-                      <span className="h-4 w-px bg-stone-300 ml-0.5" />
-                    </div>
-                    <input
-                      type="tel"
-                      id="register-phone"
-                      inputMode="numeric"
-                      maxLength={10}
-                      placeholder="9876543210"
-                      autoComplete="tel-national"
-                      value={watchPhone || ""}
-                      onKeyDown={handlePhoneKeyDown}
-                      onChange={handlePhoneChange}
-                      className={`w-full !pl-[76px] pr-4 py-3 rounded-xl bg-[#fcfaf7] border text-stone-900 placeholder:text-stone-400 focus:outline-none transition-all text-sm ${
-                        errors.phone
-                          ? "!border-rose-500 !ring-1 !ring-rose-400/40 bg-rose-50/15"
-                          : "border-stone-300 focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
-                      }`}
-                    />
-                  </div>
-                  {errors.phone && (
-                    <p
-                      className="mt-1.5 text-xs font-semibold text-rose-600 flex items-center gap-1 animate-in fade-in duration-150"
-                      role="alert"
-                    >
-                      <AlertCircle size={13} className="shrink-0 text-rose-500" />
-                      <span>{errors.phone.message}</span>
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              {/* Password * */}
+          <form
+            onSubmit={handleSubmit(onFormValid, onFormError)}
+            className="space-y-4"
+            noValidate
+          >
+            {/* Row 1: Full Name * + City */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
                 <label
-                  className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5"
-                  htmlFor="register-password"
+                  className="block text-xs font-semibold text-[#202b2c] mb-1.5"
+                  htmlFor="register-name"
                 >
-                  Password *
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  id="register-name"
+                  placeholder="Your full name"
+                  autoComplete="name"
+                  value={watchName || ""}
+                  onKeyDown={handleAlphabetOnlyKeyDown}
+                  onChange={handleNameChange}
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-[#142729] placeholder:text-[#687775]/60 focus:outline-none transition-all text-sm ${
+                    errors.name
+                      ? "!border-rose-500 !ring-2 !ring-rose-500/20"
+                      : "border-[#e5e9e5] focus:border-[#155e63] focus:ring-2 focus:ring-[#155e63]/20"
+                  }`}
+                />
+                {errors.name && (
+                  <p className="mt-1 text-xs font-medium text-rose-600 flex items-center gap-1" role="alert">
+                    <AlertCircle size={12} className="shrink-0 text-rose-500" />
+                    <span>{errors.name.message}</span>
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label
+                  className="block text-xs font-semibold text-[#202b2c] mb-1.5"
+                  htmlFor="register-city"
+                >
+                  City
+                </label>
+                <input
+                  type="text"
+                  id="register-city"
+                  placeholder="e.g. Mumbai"
+                  autoComplete="address-level2"
+                  value={watchCity || ""}
+                  onKeyDown={handleAlphabetOnlyKeyDown}
+                  onChange={handleCityChange}
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-[#142729] placeholder:text-[#687775]/60 focus:outline-none transition-all text-sm ${
+                    errors.city
+                      ? "!border-rose-500 !ring-2 !ring-rose-500/20"
+                      : "border-[#e5e9e5] focus:border-[#155e63] focus:ring-2 focus:ring-[#155e63]/20"
+                  }`}
+                />
+                {errors.city && (
+                  <p className="mt-1 text-xs font-medium text-rose-600 flex items-center gap-1" role="alert">
+                    <AlertCircle size={12} className="shrink-0 text-rose-500" />
+                    <span>{errors.city.message}</span>
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Row 2: Email Address * + Phone Number */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label
+                  className="block text-xs font-semibold text-[#202b2c] mb-1.5"
+                  htmlFor="register-email"
+                >
+                  Email Address *
+                </label>
+                <input
+                  type="email"
+                  id="register-email"
+                  placeholder="name@example.com"
+                  autoComplete="email"
+                  {...register("email")}
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-[#142729] placeholder:text-[#687775]/60 focus:outline-none transition-all text-sm ${
+                    errors.email
+                      ? "!border-rose-500 !ring-2 !ring-rose-500/20"
+                      : "border-[#e5e9e5] focus:border-[#155e63] focus:ring-2 focus:ring-[#155e63]/20"
+                  }`}
+                />
+                {errors.email && (
+                  <p className="mt-1 text-xs font-medium text-rose-600 flex items-center gap-1" role="alert">
+                    <AlertCircle size={12} className="shrink-0 text-rose-500" />
+                    <span>{errors.email.message}</span>
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label
+                  className="block text-xs font-semibold text-[#202b2c] mb-1.5"
+                  htmlFor="register-phone"
+                >
+                  Phone Number
                 </label>
                 <div className="relative">
+                  <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5 z-10 select-none">
+                    <IndiaFlag className="w-4 h-3" />
+                    <span className="text-xs font-bold text-[#202b2c] tracking-tight">+91</span>
+                    <span className="h-4 w-px bg-[#e5e9e5] ml-0.5" />
+                  </div>
                   <input
-                    type={showPassword ? "text" : "password"}
-                    id="register-password"
-                    placeholder="Minimum 6 characters"
-                    autoComplete="new-password"
-                    {...register("password")}
-                    className={`w-full px-4 py-3 pr-12 rounded-xl bg-[#fcfaf7] border text-stone-900 placeholder:text-stone-400 focus:outline-none transition-all text-sm ${
-                      errors.password
-                        ? "!border-rose-500 !ring-1 !ring-rose-400/40 bg-rose-50/15"
-                        : "border-stone-300 focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
+                    type="tel"
+                    id="register-phone"
+                    inputMode="numeric"
+                    maxLength={10}
+                    placeholder="9876543210"
+                    autoComplete="tel-national"
+                    value={watchPhone || ""}
+                    onKeyDown={handlePhoneKeyDown}
+                    onChange={handlePhoneChange}
+                    className={`w-full !pl-[72px] pr-3.5 py-2.5 rounded-xl bg-white border text-[#142729] placeholder:text-[#687775]/60 focus:outline-none transition-all text-sm ${
+                      errors.phone
+                        ? "!border-rose-500 !ring-2 !ring-rose-500/20"
+                        : "border-[#e5e9e5] focus:border-[#155e63] focus:ring-2 focus:ring-[#155e63]/20"
                     }`}
                   />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 transition-colors p-1 cursor-pointer"
-                    tabIndex={-1}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
-                  >
-                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                  </button>
                 </div>
-                {!errors.password && (
-                  <p className="mt-1 text-[11px] text-stone-500">
-                    Must be at least 6 characters with a letter, number &amp; special character.
+                {errors.phone && (
+                  <p className="mt-1 text-xs font-medium text-rose-600 flex items-center gap-1" role="alert">
+                    <AlertCircle size={12} className="shrink-0 text-rose-500" />
+                    <span>{errors.phone.message}</span>
                   </p>
                 )}
-                {errors.password && (
-                  <p
-                    className="mt-1.5 text-xs font-semibold text-rose-600 flex items-center gap-1 animate-in fade-in duration-150"
-                    role="alert"
-                  >
-                    <AlertCircle size={13} className="shrink-0 text-rose-500" />
-                    <span>{errors.password.message}</span>
-                  </p>
-                )}
-              </div>
-
-              {/* Art Goals / Experience */}
-              <div>
-                <label
-                  className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5"
-                  htmlFor="register-bio"
-                >
-                  Art Goals / Experience{" "}
-                  <span className="text-stone-400 normal-case tracking-normal font-normal">
-                    (optional)
-                  </span>
-                </label>
-                <textarea
-                  id="register-bio"
-                  rows={2}
-                  {...register("bio")}
-                  className="w-full px-4 py-3 rounded-xl bg-[#fcfaf7] border border-stone-300 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-all text-sm resize-none"
-                  placeholder="Tell us about your resin art goals..."
-                />
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-4 px-4 rounded-xl font-black text-white bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-[#c4431d] transition-all shadow-md shadow-[#c4431d]/25 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-base mt-2 cursor-pointer"
-              >
-                {loading ? (
-                  <>
-                    <svg
-                      className="animate-spin h-5 w-5 text-white"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle
-                        className="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                      ></circle>
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      ></path>
-                    </svg>
-                    Setting up your student portal...
-                  </>
-                ) : (
-                  <>
-                    {isFastStartBundle ? "Unlock Level 0 & Enter Dashboard" : "Start My Journey"}{" "}
-                    <ArrowRight size={18} />
-                  </>
-                )}
-              </button>
-            </form>
-
-            <p className="mt-6 text-center text-sm text-stone-600">
-              Already have an account?{" "}
-              <Link
-                href={
-                  redirectUrl
-                    ? `/login?redirect=${encodeURIComponent(redirectUrl)}`
-                    : "/login"
-                }
-                className="font-bold text-[#c4431d] hover:text-[#942008] transition-colors"
-              >
-                Log in here →
-              </Link>
-            </p>
-          </div>
-        </div>
-
-        {/* Mobile & Tablet Perks and Testimonial Card */}
-        <div className="lg:hidden mt-8 max-w-xl mx-auto space-y-4">
-          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#ecdccb] shadow-sm">
-            <div className="flex gap-3 items-start">
-              <div className="text-2xl sm:text-3xl shrink-0">🎨</div>
-              <div>
-                <p className="text-stone-900 font-bold text-xs sm:text-sm leading-snug">
-                  &quot;My first ₹15,000 sale happened within 3 weeks of starting Level 0!&quot;
-                </p>
-                <p className="text-stone-500 text-[11px] sm:text-xs mt-1">
-                  — Priya S., Fast Start Graduate
-                </p>
               </div>
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
-            {PERKS.map((perk, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-3 p-3 rounded-xl bg-white border border-[#ecdccb]/80 shadow-xs"
+            {/* Password * */}
+            <div>
+              <label
+                className="block text-xs font-semibold text-[#202b2c] mb-1.5"
+                htmlFor="register-password"
               >
-                <div className="p-1.5 rounded-lg bg-stone-50 border border-[#ecdccb] shadow-xs shrink-0">
-                  {perk.icon}
-                </div>
-                <div>
-                  <h3 className="text-stone-900 font-bold text-xs sm:text-sm">{perk.title}</h3>
-                  <p className="text-stone-500 text-[11px] sm:text-xs">{perk.desc}</p>
-                </div>
+                Password *
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  id="register-password"
+                  placeholder="Minimum 6 characters"
+                  autoComplete="new-password"
+                  {...register("password")}
+                  className={`w-full px-3.5 py-2.5 pr-11 rounded-xl bg-white border text-[#142729] placeholder:text-[#687775]/60 focus:outline-none transition-all text-sm ${
+                    errors.password
+                      ? "!border-rose-500 !ring-2 !ring-rose-500/20"
+                      : "border-[#e5e9e5] focus:border-[#155e63] focus:ring-2 focus:ring-[#155e63]/20"
+                  }`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#687775] hover:text-[#142729] transition-colors p-1 cursor-pointer"
+                  tabIndex={-1}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
               </div>
-            ))}
+              {!errors.password && (
+                <p className="mt-1 text-[11px] text-[#687775]">
+                  Must be at least 6 characters with a letter, number &amp; special character.
+                </p>
+              )}
+              {errors.password && (
+                <p className="mt-1 text-xs font-medium text-rose-600 flex items-center gap-1" role="alert">
+                  <AlertCircle size={12} className="shrink-0 text-rose-500" />
+                  <span>{errors.password.message}</span>
+                </p>
+              )}
+            </div>
+
+            {/* Learning Goals / Experience */}
+            <div>
+              <label
+                className="block text-xs font-semibold text-[#202b2c] mb-1.5"
+                htmlFor="register-bio"
+              >
+                Learning Goals / Experience{" "}
+                <span className="text-[#687775] font-normal">(optional)</span>
+              </label>
+              <textarea
+                id="register-bio"
+                rows={2}
+                {...register("bio")}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#e5e9e5] text-[#142729] placeholder:text-[#687775]/60 focus:outline-none focus:border-[#155e63] focus:ring-2 focus:ring-[#155e63]/20 transition-all text-sm resize-none"
+                placeholder="Tell us about your learning goals..."
+              />
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-3.5 px-5 rounded-xl font-semibold text-white bg-gradient-to-r from-[#155e63] via-[#1b7478] to-[#104b50] hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-[#155e63] transition-all shadow-lg shadow-[#155e63]/25 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm mt-2 cursor-pointer"
+            >
+              {loading ? "Setting up your student portal..." : (
+                <>
+                  {isFastStartBundle ? "Unlock Level 0 & Enter Dashboard" : "Start My Journey"}{" "}
+                  <ArrowRight size={16} />
+                </>
+              )}
+            </button>
+          </form>
+
+          <p className="mt-6 text-center text-xs text-[#687775]">
+            Already have an account?{" "}
+            <Link
+              href={redirectUrl ? `/login?redirect=${encodeURIComponent(redirectUrl)}` : "/login"}
+              className="font-semibold text-[#155e63] hover:text-[#104b50] transition-colors"
+            >
+              Log in here →
+            </Link>
+          </p>
+
+          <p className="mt-6 text-center text-[11px] text-[#687775]/80">
+            By continuing, you agree to our{" "}
+            <Link href="/terms" className="text-[#155e63] underline hover:text-[#104b50]">
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy" className="text-[#155e63] underline hover:text-[#104b50]">
+              Privacy Policy
+            </Link>
+            .
+          </p>
+        </div>
+      </div>
+
+      {/* ─── RIGHT PANEL: COACHFYX TEAL FEATURE SHOWCASE ─── */}
+      <div className="relative hidden lg:flex flex-col items-center justify-center px-10 py-14 overflow-hidden bg-gradient-to-br from-[#142729] via-[#155e63] to-[#1b7478] text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-12 left-20 w-24 h-24 rounded-2xl border border-[#e7b36b]/20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-12 right-20 w-28 h-28 rounded-2xl border border-[#dcebe5]/15"
+        />
+
+        <div className="relative z-10 w-full max-w-[540px] text-center">
+          <h2 className="text-3xl xl:text-[2.15rem] font-bold tracking-tight leading-tight mb-4">
+            Coachfyx – The Complete{" "}
+            <span className="text-[#e7b36b]">Learning and Engagement</span> Platform
+          </h2>
+          <p className="text-sm xl:text-[15px] text-[#dcebe5]/90 leading-relaxed max-w-md mx-auto mb-12">
+            Structured courses, live Zoom classes, AI mentorship, and progress tracking designed to enhance skills, engagement, and growth.
+          </p>
+
+          {/* 3x3 Feature Grid with Animated Active Icon & Auto-Cycling Tooltips */}
+          <div className="grid grid-cols-3 gap-4 sm:gap-5">
+            {PLATFORM_FEATURES.map((feat, idx) => {
+              const IconComp = feat.icon;
+              const showTip = displayedTooltipIdx === idx;
+              return (
+                <div
+                  key={feat.label}
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                  onMouseLeave={() => setHoveredIdx(null)}
+                  className={`relative flex flex-col items-center justify-center rounded-2xl border px-3 py-5 transition-all duration-500 ease-out cursor-default ${
+                    showTip
+                      ? "bg-white/20 border-[#e7b36b]/70 -translate-y-1.5 scale-[1.06] shadow-[0_18px_40px_-10px_rgba(0,0,0,0.45)] ring-2 ring-[#e7b36b]/40"
+                      : "bg-white/10 border-white/15 hover:bg-white/15"
+                  }`}
+                >
+                  {/* Floating Auto Tooltip with smooth pop-in */}
+                  <div
+                    className={`pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 z-30 w-[152px] rounded-xl bg-white px-3 py-2 text-left shadow-2xl transition-all duration-500 ease-out ${
+                      showTip
+                        ? "opacity-100 translate-y-0 -rotate-2 scale-100"
+                        : "opacity-0 translate-y-2 rotate-0 scale-90"
+                    }`}
+                  >
+                    <div className={`text-[10px] font-bold leading-tight ${feat.badgeColor}`}>
+                      {feat.badge}
+                    </div>
+                    <div className="text-[11px] font-bold text-[#142729] leading-tight mt-0.5 truncate">
+                      {feat.title}
+                    </div>
+                    <div className="text-[10px] text-[#687775] leading-tight truncate">
+                      {feat.subtitle}
+                    </div>
+                  </div>
+
+                  {/* Colorful Icon Tile with animated transition */}
+                  <div
+                    className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${feat.tileBg} flex items-center justify-center shadow-lg mb-3 transition-all duration-500 ease-out ${
+                      showTip ? "scale-115 rotate-6 shadow-xl" : "scale-100 rotate-0"
+                    }`}
+                  >
+                    <IconComp
+                      className={`w-5 h-5 text-white transition-transform duration-500 ${
+                        showTip ? "scale-110 -rotate-6" : ""
+                      }`}
+                      strokeWidth={2.2}
+                    />
+                  </div>
+
+                  <span
+                    className={`text-xs font-semibold tracking-tight transition-colors duration-300 ${
+                      showTip ? "text-[#e7b36b]" : "text-white/95"
+                    }`}
+                  >
+                    {feat.label}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -730,7 +753,7 @@ export default function RegisterPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#faf8f5] text-stone-600 flex items-center justify-center">
+        <div className="min-h-screen bg-[#f8f7f2] text-[#687775] flex items-center justify-center">
           Loading...
         </div>
       }

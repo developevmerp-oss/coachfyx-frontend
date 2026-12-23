@@ -39,7 +39,7 @@ const DEFAULT_REWARDS: Reward[] = [
   },
   {
     id: "reward-4",
-    title: "Ravishing Art Physical Merch Kit",
+    title: "Coachfyx Physical Merch Kit",
     description: "Complete 9-Piece Merch Bundle: Badge/Fridge Magnet, Keychain.",
     pointCost: 8000,
     imageUrl: "/images/student-art/art-1.jpg",
@@ -110,12 +110,12 @@ export const RewardsStore = ({
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.5 }}
-      className="bg-white/95 border border-[#ecdccb] p-6 sm:p-7 rounded-3xl h-full min-h-[300px] sm:min-h-[340px] shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex flex-col justify-between"
+      className="bg-white/95 border border-[#e5e9e5] p-6 sm:p-7 rounded-3xl h-full min-h-[300px] sm:min-h-[340px] shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] flex flex-col justify-between"
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#fff2ea] flex items-center justify-center text-[#e86034] shrink-0 shadow-2xs">
+          <div className="w-8 h-8 rounded-xl bg-[#f8f7f2] flex items-center justify-center text-[#155e63] shrink-0 shadow-2xs">
             <Gift size={18} />
           </div>
           <h2 className="text-base sm:text-lg font-bold text-stone-900">Rewards Store</h2>
@@ -123,7 +123,7 @@ export const RewardsStore = ({
 
         <Link
           href="/student/rewards"
-          className="text-xs sm:text-sm font-bold text-[#c4431d] hover:text-[#942008] transition-colors flex items-center gap-1 cursor-pointer shrink-0"
+          className="text-xs sm:text-sm font-bold text-[#155e63] hover:text-[#104b50] transition-colors flex items-center gap-1 cursor-pointer shrink-0"
         >
           <span>View All</span>
           <ArrowRight size={14} />
@@ -136,7 +136,7 @@ export const RewardsStore = ({
         <button
           type="button"
           onClick={handlePrev}
-          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-stone-200 hover:border-[#c4431d] text-stone-600 hover:text-[#c4431d] shadow-2xs flex items-center justify-center cursor-pointer transition-all shrink-0 z-10"
+          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-stone-200 hover:border-[#155e63] text-stone-600 hover:text-[#155e63] shadow-2xs flex items-center justify-center cursor-pointer transition-all shrink-0 z-10"
           aria-label="Previous reward"
         >
           <ChevronLeft size={16} />
@@ -151,7 +151,7 @@ export const RewardsStore = ({
               className="group flex flex-col items-center cursor-pointer"
               title={`${reward.title} (${reward.pointCost} XP)`}
             >
-              <div className="w-full h-28 sm:h-34 rounded-2xl overflow-hidden bg-stone-100 border border-stone-200 relative group-hover:border-[#e86034] transition-all shadow-2xs">
+              <div className="w-full h-28 sm:h-34 rounded-2xl overflow-hidden bg-stone-100 border border-stone-200 relative group-hover:border-[#155e63] transition-all shadow-2xs">
                 <img
                   src={reward.imageUrl}
                   alt={reward.title}
@@ -159,11 +159,11 @@ export const RewardsStore = ({
                 />
               </div>
               {/* Reward title */}
-              <p className="text-xs sm:text-sm font-bold text-stone-800 truncate w-full text-center mt-2 group-hover:text-[#c4431d] transition-colors">
+              <p className="text-xs sm:text-sm font-bold text-stone-800 truncate w-full text-center mt-2 group-hover:text-[#155e63] transition-colors">
                 {reward.title}
               </p>
               {/* XP Pill Tag */}
-              <span className="mt-1 text-xs font-black px-2.5 py-1 rounded-lg bg-[#fff2ea] text-[#c4431d] border border-[#fbdcd0] transition-colors whitespace-nowrap shadow-2xs">
+              <span className="mt-1 text-xs font-black px-2.5 py-1 rounded-lg bg-[#f8f7f2] text-[#155e63] border border-[#f8f7f2] transition-colors whitespace-nowrap shadow-2xs">
                 {reward.pointCost} XP
               </span>
             </Link>
@@ -174,7 +174,7 @@ export const RewardsStore = ({
         <button
           type="button"
           onClick={handleNext}
-          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-stone-200 hover:border-[#c4431d] text-stone-600 hover:text-[#c4431d] shadow-2xs flex items-center justify-center cursor-pointer transition-all shrink-0 z-10"
+          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-stone-200 hover:border-[#155e63] text-stone-600 hover:text-[#155e63] shadow-2xs flex items-center justify-center cursor-pointer transition-all shrink-0 z-10"
           aria-label="Next reward"
         >
           <ChevronRight size={16} />

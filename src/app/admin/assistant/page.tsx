@@ -190,7 +190,7 @@ export default function AdminAssistantPage() {
       // H4 headers
       if (line.startsWith("#### ")) {
         return (
-          <h4 key={idx} className="text-sm sm:text-base font-bold text-[#942008] mt-2.5 mb-1">
+          <h4 key={idx} className="text-sm sm:text-base font-bold text-[#155e63] mt-2.5 mb-1">
             {line.replace("#### ", "")}
           </h4>
         );
@@ -255,26 +255,26 @@ export default function AdminAssistantPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fbf8f4] flex flex-col">
+    <div className="min-h-screen bg-[#f8f7f2] flex flex-col">
       <AdminNav user={user} logout={logout} title="AI Admin Assistant" />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col gap-4">
         {/* 1. TOP QUICK-STATS RIBBON */}
-        <section className="bg-white border border-[#ecdccb] rounded-3xl p-4 sm:p-5 shadow-[0_4px_20px_-8px_rgba(90,55,20,0.06)] shrink-0">
+        <section className="bg-white border border-[#e5e9e5] rounded-3xl p-4 sm:p-5 shadow-[0_4px_20px_-8px_rgba(20, 39, 41,0.06)] shrink-0">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-stone-100">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#942008] to-[#c4431d] flex items-center justify-center text-white shadow-sm shadow-[#c4431d]/20 shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#155e63] to-[#142729] flex items-center justify-center text-white shadow-sm shadow-[#142729]/20 shrink-0">
                 <Sparkles size={20} />
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h1 className="text-base sm:text-lg font-bold text-stone-900 leading-tight">
-                    Ravishing Art Hub — AI Admin Assistant
+                    Coachfyx — AI Admin Assistant
                   </h1>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                     <Database size={10} /> Live DB
                   </span>
-                  <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                  <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#f8f7f2] text-teal-900 border border-[#e5e9e5]">
                     <ShieldCheck size={10} /> Read-Only Secure
                   </span>
                 </div>
@@ -307,8 +307,8 @@ export default function AdminAssistantPage() {
 
           {/* Quick Stats Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-3">
-            <div className="bg-[#fbf8f4] border border-[#f0e4d7] rounded-2xl p-3 flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-orange-100 text-[#c4431d] flex items-center justify-center shrink-0">
+            <div className="bg-[#f8f7f2] border border-[#f0e4d7] rounded-2xl p-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-teal-100 text-[#142729] flex items-center justify-center shrink-0">
                 <Users size={18} />
               </div>
               <div>
@@ -319,7 +319,7 @@ export default function AdminAssistantPage() {
               </div>
             </div>
 
-            <div className="bg-[#fbf8f4] border border-[#f0e4d7] rounded-2xl p-3 flex items-center gap-3">
+            <div className="bg-[#f8f7f2] border border-[#f0e4d7] rounded-2xl p-3 flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
                 <IndianRupee size={18} />
               </div>
@@ -331,7 +331,7 @@ export default function AdminAssistantPage() {
               </div>
             </div>
 
-            <div className="bg-[#fbf8f4] border border-[#f0e4d7] rounded-2xl p-3 flex items-center gap-3">
+            <div className="bg-[#f8f7f2] border border-[#f0e4d7] rounded-2xl p-3 flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
                 <ClipboardList size={18} />
               </div>
@@ -343,7 +343,7 @@ export default function AdminAssistantPage() {
               </div>
             </div>
 
-            <div className="bg-[#fbf8f4] border border-[#f0e4d7] rounded-2xl p-3 flex items-center gap-3">
+            <div className="bg-[#f8f7f2] border border-[#f0e4d7] rounded-2xl p-3 flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
                 <BookOpen size={18} />
               </div>
@@ -358,20 +358,20 @@ export default function AdminAssistantPage() {
         </section>
 
         {/* 2. CHAT STREAM CONTAINER */}
-        <section className="bg-white border border-[#ecdccb] rounded-3xl shadow-[0_4px_24px_-8px_rgba(90,55,20,0.06)] flex-1 flex flex-col overflow-hidden min-h-[500px]">
+        <section className="bg-white border border-[#e5e9e5] rounded-3xl shadow-[0_4px_24px_-8px_rgba(20, 39, 41,0.06)] flex-1 flex flex-col overflow-hidden min-h-[500px]">
           {/* Messages Scroll Area */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 custom-scrollbar">
             {/* Initial Welcome Bubble if no messages */}
             {messages.length === 0 && (
               <div className="max-w-2xl mx-auto my-6 text-center flex flex-col items-center">
-                <div className="w-14 h-14 rounded-3xl bg-gradient-to-br from-[#942008] via-[#c4431d] to-[#ea580c] text-white flex items-center justify-center shadow-md shadow-[#c4431d]/25 mb-4">
+                <div className="w-14 h-14 rounded-3xl bg-gradient-to-br from-[#155e63] via-[#142729] to-[#155e63] text-white flex items-center justify-center shadow-md shadow-[#142729]/25 mb-4">
                   <Bot size={28} />
                 </div>
                 <h2 className="text-lg sm:text-xl font-bold text-stone-900">
                   Welcome, {user?.name || "Administrator"}!
                 </h2>
                 <p className="text-xs sm:text-sm text-stone-600 mt-2 max-w-lg leading-relaxed">
-                  Hello! I'm your Ravishing Art Hub AI Admin Assistant. I can help you understand student activity, course performance, enrollments, payments and business reports. What would you like to know?
+                  Hello! I'm your Coachfyx AI Admin Assistant. I can help you understand student activity, course performance, enrollments, payments and business reports. What would you like to know?
                 </p>
 
                 {/* Suggested Quick Question Chips */}
@@ -384,10 +384,10 @@ export default function AdminAssistantPage() {
                       <button
                         key={i}
                         onClick={() => handleSend(item)}
-                        className="px-3.5 py-2 rounded-xl bg-[#fbf8f4] hover:bg-[#fff4ed] border border-[#f0e4d7] hover:border-[#f8dfd0] text-xs font-semibold text-stone-800 hover:text-[#9b2c16] transition-all cursor-pointer shadow-2xs hover:scale-[1.01] active:scale-95 flex items-center gap-1.5"
+                        className="px-3.5 py-2 rounded-xl bg-[#f8f7f2] hover:bg-[#f8f7f2] border border-[#f0e4d7] hover:border-[#e5e9e5] text-xs font-semibold text-stone-800 hover:text-[#142729] transition-all cursor-pointer shadow-2xs hover:scale-[1.01] active:scale-95 flex items-center gap-1.5"
                       >
                         <span>{item}</span>
-                        <ArrowRight size={12} className="text-[#c4431d]" />
+                        <ArrowRight size={12} className="text-[#142729]" />
                       </button>
                     ))}
                   </div>
@@ -409,7 +409,7 @@ export default function AdminAssistantPage() {
                     className={`w-9 h-9 rounded-2xl flex items-center justify-center text-white shrink-0 shadow-xs ${
                       isUser
                         ? "bg-stone-800 text-stone-100"
-                        : "bg-gradient-to-br from-[#942008] to-[#c4431d]"
+                        : "bg-gradient-to-br from-[#155e63] to-[#142729]"
                     }`}
                   >
                     {isUser ? <UserIcon size={18} /> : <Bot size={18} />}
@@ -420,7 +420,7 @@ export default function AdminAssistantPage() {
                     className={`max-w-[85%] sm:max-w-2xl rounded-2xl p-4 sm:p-5 transition-all shadow-xs ${
                       isUser
                         ? "bg-stone-900 text-white rounded-tr-none"
-                        : "bg-[#fffaf6] border border-[#f5e5d5] text-stone-900 rounded-tl-none"
+                        : "bg-[#f8f7f2] border border-[#e5e9e5] text-stone-900 rounded-tl-none"
                     }`}
                   >
                     {/* Timestamp & Copy Header */}
@@ -466,10 +466,10 @@ export default function AdminAssistantPage() {
                             <button
                               key={idx}
                               onClick={() => handleSend(fu)}
-                              className="px-2.5 py-1 rounded-lg bg-white hover:bg-[#fff4ed] border border-[#f0e4d7] hover:border-[#c4431d]/30 text-[11px] font-medium text-stone-700 hover:text-[#9b2c16] transition-all cursor-pointer flex items-center gap-1 shadow-2xs"
+                              className="px-2.5 py-1 rounded-lg bg-white hover:bg-[#f8f7f2] border border-[#f0e4d7] hover:border-[#142729]/30 text-[11px] font-medium text-stone-700 hover:text-[#142729] transition-all cursor-pointer flex items-center gap-1 shadow-2xs"
                             >
                               <span>{fu}</span>
-                              <ArrowRight size={10} className="text-[#c4431d]" />
+                              <ArrowRight size={10} className="text-[#142729]" />
                             </button>
                           ))}
                         </div>
@@ -483,11 +483,11 @@ export default function AdminAssistantPage() {
             {/* Loading Indicator */}
             {isLoading && (
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#942008] to-[#c4431d] flex items-center justify-center text-white shrink-0 shadow-xs">
+                <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#155e63] to-[#142729] flex items-center justify-center text-white shrink-0 shadow-xs">
                   <Bot size={18} />
                 </div>
-                <div className="bg-[#fffaf6] border border-[#f5e5d5] rounded-2xl rounded-tl-none p-4 max-w-sm flex items-center gap-3">
-                  <Loader2 size={18} className="animate-spin text-[#c4431d]" />
+                <div className="bg-[#f8f7f2] border border-[#e5e9e5] rounded-2xl rounded-tl-none p-4 max-w-sm flex items-center gap-3">
+                  <Loader2 size={18} className="animate-spin text-[#142729]" />
                   <p className="text-xs text-stone-600 font-medium">
                     Querying PostgreSQL &amp; preparing verified report...
                   </p>
@@ -507,8 +507,8 @@ export default function AdminAssistantPage() {
           </div>
 
           {/* 3. INPUT BAR */}
-          <div className="border-t border-[#ecdccb] p-3 sm:p-4 bg-[#fdfbf9]">
-            <div className="relative flex items-end gap-2 bg-white border border-[#e2d5c8] focus-within:border-[#c4431d] rounded-2xl p-2 shadow-inner transition-all">
+          <div className="border-t border-[#e5e9e5] p-3 sm:p-4 bg-[#fdfbf9]">
+            <div className="relative flex items-end gap-2 bg-white border border-[#e2d5c8] focus-within:border-[#142729] rounded-2xl p-2 shadow-inner transition-all">
               <textarea
                 ref={inputRef}
                 value={inputQuery}
@@ -525,7 +525,7 @@ export default function AdminAssistantPage() {
                 disabled={!inputQuery.trim() || isLoading}
                 className={`p-2.5 rounded-xl font-bold transition-all shrink-0 cursor-pointer ${
                   inputQuery.trim() && !isLoading
-                    ? "bg-gradient-to-r from-[#942008] to-[#c4431d] text-white hover:opacity-95 shadow-sm shadow-[#c4431d]/30"
+                    ? "bg-gradient-to-r from-[#155e63] to-[#142729] text-white hover:opacity-95 shadow-sm shadow-[#142729]/30"
                     : "bg-stone-100 text-stone-400 cursor-not-allowed"
                 }`}
                 aria-label="Send query"

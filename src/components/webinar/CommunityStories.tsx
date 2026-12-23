@@ -17,43 +17,43 @@ export type CommunitySectionData = {
 
 const LOOKS = [
   {
-    bg: "#FFF5EA",
-    mark: "#C03C17",
-    plus: "#C03C17",
-    tape: "#D8C5A8",
+    bg: "#f1f5f2",
+    mark: "#155e63",
+    plus: "#155e63",
+    tape: "#dcebe5",
     textColor: "#292524",
     nameColor: "#1c1917",
     roleColor: "#78716c",
     dividerColor: "rgba(0,0,0,0.08)",
   },
   {
-    bg: "#B83A17",
+    bg: "#155e63",
     mark: "#FFFFFF",
-    plus: "#8B230E",
-    tape: "#7D230B",
+    plus: "#104b50",
+    tape: "#0d3b3f",
     textColor: "#FFFFFF",
     nameColor: "#FFFFFF",
-    roleColor: "#FED7AA",
+    roleColor: "#dcebe5",
     dividerColor: "rgba(255,255,255,0.25)",
   },
   {
-    bg: "#FFF5EA",
-    mark: "#C03C17",
-    plus: "#C03C17",
-    tape: "#D8C5A8",
+    bg: "#f1f5f2",
+    mark: "#155e63",
+    plus: "#155e63",
+    tape: "#dcebe5",
     textColor: "#292524",
     nameColor: "#1c1917",
     roleColor: "#78716c",
     dividerColor: "rgba(0,0,0,0.08)",
   },
   {
-    bg: "#701405",
+    bg: "#142729",
     mark: "#FFFFFF",
-    plus: "#4A0B02",
-    tape: "#4A0B02",
+    plus: "#0d1c1e",
+    tape: "#0d1c1e",
     textColor: "#FFFFFF",
     nameColor: "#FFFFFF",
-    roleColor: "#FECACA",
+    roleColor: "#e7b36b",
     dividerColor: "rgba(255,255,255,0.25)",
   },
 ];
@@ -210,9 +210,6 @@ export default function CommunityStories({ section }: { section: CommunitySectio
       className="relative w-full overflow-hidden py-14 sm:py-18 lg:py-24"
       style={{
         backgroundColor: "#ffffff",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
-        backgroundAttachment: "fixed",
       }}
       aria-label={section.heading}
     >
@@ -234,14 +231,14 @@ export default function CommunityStories({ section }: { section: CommunitySectio
           />
 
           {/* Eyebrow */}
-          <p className="mb-3 text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#942008]">
+          <p className="mb-3 text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#104b50]">
             {section.eyebrow || "STUDENT STORIES"}
           </p>
 
           {/* Heading: Exactly 2 lines in bold BLACK color */}
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-black leading-[1.15] tracking-tight text-neutral-950">
             {line1} <br />
-            <span className="text-[#942008]">{line2}</span>
+            <span className="text-[#104b50]">{line2}</span>
           </h2>
 
           {/* Subheading */}

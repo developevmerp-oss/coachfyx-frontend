@@ -308,11 +308,9 @@ export default function StudentWebinarPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 font-sans transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 font-sans transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -324,33 +322,27 @@ export default function StudentWebinarPage() {
         notifications={stats?.notifications}
       />
 
-      <main className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-8">
+      <main className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6">
         <>
-          {/* Header: Webinar Schedule Hub + Tabs */}
-          <div className="flex flex-col md:flex-row md:items-end justify-end gap-4 pt-1 mb-6">
-            {/*
-          <div>
-            <div className="flex items-center gap-1.5 text-xs text-stone-500 mb-1 font-medium">
-              <span>Live Events</span>
-              <span className="text-stone-300">/</span>
-              <span className="text-stone-700 font-medium">Webinar Schedule Hub</span>
+          {/* Top Row: Search Bar on Left, Upcoming Webinars & Past & Recordings on Right */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+            <div className="relative w-full sm:w-80">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" size={15} />
+              <input
+                type="text"
+                placeholder="Search webinars..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-white border border-stone-200/90 rounded-full pl-10 pr-4 py-2 text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#142729] shadow-2xs transition-colors"
+              />
             </div>
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-stone-900 tracking-tight">
-              Webinar Schedule Hub
-            </h1>
-            <p className="text-stone-500 text-xs sm:text-sm mt-0.5">
-              Browse, register, and join upcoming masterclasses and live webinars.
-            </p>
-          </div>
-          */}
 
-            {/* Top Right Tab Buttons */}
-            <div className="flex items-center gap-3 self-start md:self-auto shrink-0 flex-wrap">
+            <div className="flex items-center gap-2.5 self-start md:self-auto shrink-0 flex-wrap">
               <button
                 type="button"
                 onClick={() => setActiveTab("upcoming")}
-                className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer shadow-xs ${activeTab === "upcoming"
-                  ? "bg-[#c4431d] hover:bg-[#a83210] text-white shadow-md shadow-[#c4431d]/20"
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer shadow-2xs ${activeTab === "upcoming"
+                  ? "bg-[#142729] hover:bg-[#155e63] text-white shadow-sm"
                   : "bg-white hover:bg-stone-50 text-stone-700 border border-stone-200/90"
                   }`}
               >
@@ -360,33 +352,14 @@ export default function StudentWebinarPage() {
               <button
                 type="button"
                 onClick={() => setActiveTab("past")}
-                className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer shadow-xs ${activeTab === "past"
-                  ? "bg-[#c4431d] hover:bg-[#a83210] text-white shadow-md shadow-[#c4431d]/20"
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer shadow-2xs ${activeTab === "past"
+                  ? "bg-[#142729] hover:bg-[#155e63] text-white shadow-sm"
                   : "bg-white hover:bg-stone-50 text-stone-700 border border-stone-200/90"
                   }`}
               >
                 <PlayCircle size={15} />
                 <span>Past &amp; Recordings ({pastWebinars.length})</span>
               </button>
-            </div>
-          </div>
-
-          {/* Search Bar & VIP Access Card (Exact Image Style) */}
-          <div className="bg-white rounded-3xl border border-stone-200/80 p-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
-            <div className="relative w-full sm:w-80">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" size={15} />
-              <input
-                type="text"
-                placeholder="Search webinars..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#faf8f5] border border-stone-200/80 rounded-full pl-10 pr-4 py-2 text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#c4431d] transition-colors"
-              />
-            </div>
-
-            <div className="inline-flex items-center gap-2 bg-[#eaf8ee] border border-emerald-200/80 px-4 py-1.5 rounded-full text-emerald-700 font-bold text-xs shadow-2xs shrink-0 self-start sm:self-auto">
-              <CheckCircle2 size={15} className="text-emerald-600 fill-emerald-100" />
-              <span>VIP Student Access Confirmed</span>
             </div>
           </div>
 
@@ -432,11 +405,11 @@ export default function StudentWebinarPage() {
                         <h3 className="text-lg sm:text-xl font-bold text-stone-900">
                           {webinar.status === "live" ? "🔴 Live Masterclass" : "Upcoming Masterclass"}
                         </h3>
-                        <span className="text-xs text-[#c4431d] font-bold flex items-center gap-1.5 bg-[#fff5ee] border border-[#fde5d6] px-3 py-1 rounded-full">
-                          <Clock size={13} className="text-[#c4431d]" /> {webinar.durationMinutes || 90} Mins
+                        <span className="text-xs text-[#155e63] font-bold flex items-center gap-1.5 bg-[#f8f7f2] border border-[#f8f7f2] px-3 py-1 rounded-full">
+                          <Clock size={13} className="text-[#155e63]" /> {webinar.durationMinutes || 90} Mins
                         </span>
-                        <span className="text-xs text-[#c4431d] font-bold flex items-center gap-1.5 bg-[#fff5ee] border border-[#fde5d6] px-3 py-1 rounded-full">
-                          <Users size={13} className="text-[#c4431d]" /> {webinar.totalSeats || 500} Max Seats
+                        <span className="text-xs text-[#155e63] font-bold flex items-center gap-1.5 bg-[#f8f7f2] border border-[#f8f7f2] px-3 py-1 rounded-full">
+                          <Users size={13} className="text-[#155e63]" /> {webinar.totalSeats || 500} Max Seats
                         </span>
                       </div>
 
@@ -445,8 +418,8 @@ export default function StudentWebinarPage() {
                         {/* Left: Date Block & Description */}
                         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6 flex-1 min-w-0">
                           {/* Prominent Date Block */}
-                          <div className="w-20 sm:w-22 py-3 px-2 rounded-2xl bg-[#fff7f2] border border-[#fde5d6] flex flex-col items-center justify-center text-center shrink-0">
-                            <span className="text-xs font-black uppercase tracking-wider text-[#942008]">
+                          <div className="w-20 sm:w-22 py-3 px-2 rounded-2xl bg-[#f8f7f2] border border-[#f8f7f2] flex flex-col items-center justify-center text-center shrink-0">
+                            <span className="text-xs font-black uppercase tracking-wider text-[#104b50]">
                               {dayName}
                             </span>
                             <span className="text-2xl sm:text-3xl font-black text-stone-900 leading-none my-1">
@@ -470,11 +443,11 @@ export default function StudentWebinarPage() {
                             {/* Meta: Sun, 22 Nov, 2026       08:00 pm IST */}
                             <div className="flex items-center gap-6 text-xs text-stone-700 font-semibold flex-wrap">
                               <div className="flex items-center gap-1.5">
-                                <Calendar size={14} className="text-[#c4431d]" />
+                                <Calendar size={14} className="text-[#155e63]" />
                                 <span>{fullDateStr}</span>
                               </div>
                               <div className="flex items-center gap-1.5">
-                                <Clock size={14} className="text-[#c4431d]" />
+                                <Clock size={14} className="text-[#155e63]" />
                                 <span>{timeStr}</span>
                               </div>
                             </div>
@@ -487,7 +460,7 @@ export default function StudentWebinarPage() {
                             <button
                               type="button"
                               onClick={() => openRegisterModal(webinar)}
-                              className="w-full inline-flex items-center justify-between bg-[#c4431d] hover:bg-[#a83210] text-white font-bold text-xs sm:text-sm py-3 px-4 sm:px-5 rounded-2xl shadow-sm transition-all cursor-pointer hover:scale-[1.01]"
+                              className="w-full inline-flex items-center justify-between bg-[#155e63] hover:bg-[#a83210] text-white font-bold text-xs sm:text-sm py-3 px-4 sm:px-5 rounded-2xl shadow-sm transition-all cursor-pointer hover:scale-[1.01]"
                             >
                               <Calendar size={18} className="stroke-[2.2] shrink-0" />
                               <span className="whitespace-nowrap px-2 text-center flex-1">
@@ -500,7 +473,7 @@ export default function StudentWebinarPage() {
                               href={zoomUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="w-full inline-flex items-center justify-between bg-[#c4431d] hover:bg-[#a83210] text-white font-bold text-xs sm:text-sm py-3 px-4 sm:px-5 rounded-2xl shadow-sm transition-all cursor-pointer hover:scale-[1.01]"
+                              className="w-full inline-flex items-center justify-between bg-[#155e63] hover:bg-[#a83210] text-white font-bold text-xs sm:text-sm py-3 px-4 sm:px-5 rounded-2xl shadow-sm transition-all cursor-pointer hover:scale-[1.01]"
                             >
                               <Video size={18} className="stroke-[2.2] shrink-0" />
                               <span className="whitespace-nowrap px-2 text-center flex-1">Join Live Zoom Webinar</span>
@@ -508,7 +481,7 @@ export default function StudentWebinarPage() {
                             </a>
                           ) : (
                             <div className="w-full inline-flex items-center justify-between bg-stone-100 text-stone-700 font-bold text-xs sm:text-sm py-3 px-4 sm:px-5 rounded-2xl border border-stone-200">
-                              <Video size={18} className="stroke-[2.2] shrink-0 text-[#c4431d]" />
+                              <Video size={18} className="stroke-[2.2] shrink-0 text-[#155e63]" />
                               <span className="whitespace-nowrap px-2 text-center flex-1">Zoom Link Emailed Before Class</span>
                               <span className="w-4 shrink-0" aria-hidden="true" />
                             </div>
@@ -521,9 +494,9 @@ export default function StudentWebinarPage() {
                               rel="noopener noreferrer"
                               className="w-full inline-flex items-center justify-between bg-white hover:bg-stone-50 text-stone-900 border border-stone-200/90 font-bold text-xs sm:text-sm py-2.5 sm:py-3 px-4 sm:px-5 rounded-2xl transition-all cursor-pointer hover:border-stone-300 shadow-2xs"
                             >
-                              <MessageCircle size={18} className="text-[#c4431d] stroke-[2.2] shrink-0" />
+                              <MessageCircle size={18} className="text-[#155e63] stroke-[2.2] shrink-0" />
                               <span className="whitespace-nowrap px-2 text-center flex-1">Join VIP WhatsApp</span>
-                              <ExternalLink size={16} className="text-[#c4431d] stroke-[2.2] shrink-0" />
+                              <ExternalLink size={16} className="text-[#155e63] stroke-[2.2] shrink-0" />
                             </a>
                           )}
 
@@ -539,7 +512,7 @@ export default function StudentWebinarPage() {
                               }
                               className="w-full inline-flex items-center justify-between bg-white hover:bg-stone-50 text-stone-900 border border-stone-200/90 font-bold text-xs sm:text-sm py-2.5 sm:py-3 px-4 sm:px-5 rounded-2xl transition-all cursor-pointer hover:border-stone-300 shadow-2xs"
                             >
-                              <PlayCircle size={18} className="text-[#c4431d] stroke-[2.2] shrink-0" />
+                              <PlayCircle size={18} className="text-[#155e63] stroke-[2.2] shrink-0" />
                               <span className="whitespace-nowrap px-2 text-center flex-1">Watch Prep Video</span>
                               <span className="w-4 shrink-0" aria-hidden="true" />
                             </button>
@@ -576,12 +549,12 @@ export default function StudentWebinarPage() {
                       <div>
                         {/* Top Badges Row: Concluded | Date (Exact Image 2 Style) */}
                         <div className="flex items-center gap-2.5 mb-3 flex-wrap">
-                          <span className="rounded-xl bg-[#f5f3f0] text-stone-700 px-3 py-1 text-xs font-semibold">
+                          <span className="rounded-xl bg-[#f8f7f2] text-stone-700 px-3 py-1 text-xs font-semibold">
                             Concluded
                           </span>
                           <div className="flex items-center gap-1.5 text-stone-700 text-xs font-semibold">
                             <span className="text-stone-300 mr-1 font-normal">|</span>
-                            <Calendar size={15} className="text-[#c4431d]" />
+                            <Calendar size={15} className="text-[#155e63]" />
                             <span>{fullDateStr}</span>
                           </div>
                         </div>
@@ -611,9 +584,9 @@ export default function StudentWebinarPage() {
                                 url: webinar.prepVideoUrl!,
                               })
                             }
-                            className="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-[#fff9f5] text-stone-900 font-bold text-xs sm:text-sm py-3 px-4 rounded-2xl border border-[#c4431d] transition-all cursor-pointer shadow-2xs hover:scale-[1.01]"
+                            className="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-[#f8f7f2] text-stone-900 font-bold text-xs sm:text-sm py-3 px-4 rounded-2xl border border-[#155e63] transition-all cursor-pointer shadow-2xs hover:scale-[1.01]"
                           >
-                            <PlayCircle size={16} className="text-[#c4431d]" />
+                            <PlayCircle size={16} className="text-[#155e63]" />
                             <span>Watch Workshop Video</span>
                           </button>
                         ) : (
@@ -630,10 +603,10 @@ export default function StudentWebinarPage() {
           )}
 
           {/* Fast-Track Option Banner (Exact Image Style) */}
-          <div className="rounded-3xl border border-[#fde5d6] bg-[#fff4ed]/80 p-5 sm:p-6 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="rounded-3xl border border-[#f8f7f2] bg-[#f8f7f2]/80 p-5 sm:p-6 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="flex flex-col sm:flex-row sm:items-center gap-6">
-              <div className="flex items-center gap-2 text-[#c4431d] font-bold text-sm sm:text-base shrink-0">
-                <Zap size={16} className="text-[#c4431d]" />
+              <div className="flex items-center gap-2 text-[#155e63] font-bold text-sm sm:text-base shrink-0">
+                <Zap size={16} className="text-[#155e63]" />
                 <span>Fast-Track Option</span>
               </div>
               <div>
@@ -649,7 +622,7 @@ export default function StudentWebinarPage() {
             <button
               type="button"
               onClick={() => setPurchaseModal(true)}
-              className="shrink-0 py-2.5 px-6 bg-white hover:bg-[#fff9f5] border border-[#c4431d] text-[#c4431d] font-bold text-xs sm:text-sm rounded-full shadow-2xs flex items-center justify-center gap-2 transition-all hover:scale-[1.01] cursor-pointer self-start md:self-auto whitespace-nowrap"
+              className="shrink-0 py-2.5 px-6 bg-white hover:bg-[#f8f7f2] border border-[#155e63] text-[#155e63] font-bold text-xs sm:text-sm rounded-full shadow-2xs flex items-center justify-center gap-2 transition-all hover:scale-[1.01] cursor-pointer self-start md:self-auto whitespace-nowrap"
             >
               <span>Instant Fast Track Upgrade (from ₹499) →</span>
             </button>
@@ -657,11 +630,11 @@ export default function StudentWebinarPage() {
 
           {/* Video Modal */}
           {activePrepVideo.isOpen && (
-            <div className="fixed inset-0 z-50 bg-[#faf8f5]/80 backdrop-blur-md flex items-center justify-center p-4">
-              <div className="bg-white/95 border border-[#ecdccb] shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] rounded-3xl max-w-2xl w-full p-6 shadow-2xl relative animate-scale-up">
+            <div className="fixed inset-0 z-50 bg-[#f8f7f2]/80 backdrop-blur-md flex items-center justify-center p-4">
+              <div className="bg-white/95 border border-[#e5e9e5] shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] rounded-3xl max-w-2xl w-full p-6 shadow-2xl relative animate-scale-up">
                 <div className="flex justify-between items-center mb-4 pb-2 border-b border-stone-200">
                   <h3 className="text-base font-black text-stone-900 flex items-center gap-2">
-                    <PlayCircle className="text-[#942008]" size={18} /> {activePrepVideo.title}
+                    <PlayCircle className="text-[#104b50]" size={18} /> {activePrepVideo.title}
                   </h3>
                   <button
                     onClick={() => setActivePrepVideo({ isOpen: false, title: "", url: "" })}
@@ -671,7 +644,7 @@ export default function StudentWebinarPage() {
                   </button>
                 </div>
 
-                <div className="aspect-video w-full rounded-2xl overflow-hidden bg-[#faf8f5] border border-stone-200">
+                <div className="aspect-video w-full rounded-2xl overflow-hidden bg-[#f8f7f2] border border-stone-200">
                   <iframe
                     className="w-full h-full"
                     src={toYouTubeEmbed(activePrepVideo.url)}
@@ -689,10 +662,10 @@ export default function StudentWebinarPage() {
       {/* Webinar Registration Form Modal */}
       {registerModal.isOpen && registerModal.webinar && (
         <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-[#ecdccb] rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl text-stone-900">
+          <div className="bg-white border border-[#e5e9e5] rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl text-stone-900">
             <div className="flex justify-between items-start gap-3 mb-4 pb-3 border-b border-stone-100">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#c4431d]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#155e63]">
                   Reserve Your Free Seat
                 </span>
                 <h3 className="text-lg font-black text-stone-900 leading-snug mt-0.5">
@@ -725,7 +698,7 @@ export default function StudentWebinarPage() {
                   value={watchName || ""}
                   onKeyDown={handleNameKeyDown}
                   onChange={handleNameChange}
-                  className={`w-full bg-[#fcfaf7] border rounded-xl px-3.5 py-2.5 text-sm text-stone-900 outline-none focus:border-[#c4431d] ${regErrors.name ? "border-rose-500 ring-1 ring-rose-400/40" : "border-stone-300"
+                  className={`w-full bg-[#f1f5f2] border rounded-xl px-3.5 py-2.5 text-sm text-stone-900 outline-none focus:border-[#155e63] ${regErrors.name ? "border-rose-500 ring-1 ring-rose-400/40" : "border-stone-300"
                     }`}
                 />
                 {regErrors.name && (
@@ -754,7 +727,7 @@ export default function StudentWebinarPage() {
                     className={`w-full border rounded-xl px-3.5 py-2.5 text-sm outline-none ${
                       isEmailLocked
                         ? "bg-stone-100 border-stone-200 text-stone-500 font-medium cursor-not-allowed select-none pr-9"
-                        : `bg-[#fcfaf7] text-stone-900 focus:border-[#c4431d] ${
+                        : `bg-[#f1f5f2] text-stone-900 focus:border-[#155e63] ${
                             regErrors.email ? "border-rose-500 ring-1 ring-rose-400/40" : "border-stone-300"
                           }`
                     }`}
@@ -798,7 +771,7 @@ export default function StudentWebinarPage() {
                     className={`w-full border rounded-xl pl-[76px] py-2.5 text-sm outline-none ${
                       isPhoneLocked
                         ? "bg-stone-100 border-stone-200 text-stone-500 font-medium cursor-not-allowed select-none pr-9"
-                        : `bg-[#fcfaf7] text-stone-900 pr-3.5 focus:border-[#c4431d] ${
+                        : `bg-[#f1f5f2] text-stone-900 pr-3.5 focus:border-[#155e63] ${
                             regErrors.phone ? "border-rose-500 ring-1 ring-rose-400/40" : "border-stone-300"
                           }`
                     }`}
@@ -823,7 +796,7 @@ export default function StudentWebinarPage() {
                   type="text"
                   placeholder="e.g. Mumbai"
                   {...registerField("city")}
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 outline-none focus:border-[#c4431d]"
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 outline-none focus:border-[#155e63]"
                 />
               </div>
 
@@ -835,7 +808,7 @@ export default function StudentWebinarPage() {
                   rows={2}
                   placeholder="Share your resin art goal or question..."
                   {...registerField("challenge")}
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2 text-sm text-stone-900 outline-none focus:border-[#c4431d] resize-none"
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2 text-sm text-stone-900 outline-none focus:border-[#155e63] resize-none"
                 />
               </div>
 
@@ -850,7 +823,7 @@ export default function StudentWebinarPage() {
                 <button
                   type="submit"
                   disabled={registeringId === registerModal.webinar.id}
-                  className="flex-1 py-2.5 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 disabled:opacity-60 text-white font-bold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 py-2.5 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 disabled:opacity-60 text-white font-bold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {registeringId === registerModal.webinar.id && (
                     <Loader2 size={15} className="animate-spin" />

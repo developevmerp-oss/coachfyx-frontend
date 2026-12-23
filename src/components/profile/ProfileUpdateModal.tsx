@@ -267,13 +267,13 @@ export const ProfileUpdateModal = ({ isOpen, onClose, onSuccess, onLogout }: Pro
 
   return (
         <div className="fixed inset-0 z-[100] bg-stone-900/50 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-[#ecdccb] rounded-3xl max-w-xl w-full p-6 md:p-8 shadow-2xl relative my-8 animate-scale-up">
+          <div className="bg-white border border-[#e5e9e5] rounded-3xl max-w-xl w-full p-6 md:p-8 shadow-2xl relative my-8 animate-scale-up">
 
             {/* Header */}
               <div className="flex justify-between items-center pb-4 mb-6 border-b border-stone-200">
                 <div>
                     <h2 className="text-xl font-black text-stone-900 flex items-center gap-2">
-                      <User className="text-[#c4431d]" size={22} />
+                      <User className="text-[#155e63]" size={22} />
                       Edit Profile & Photo
                     </h2>
                       <p className="text-stone-500 text-xs mt-0.5 font-medium">
@@ -303,11 +303,11 @@ export const ProfileUpdateModal = ({ isOpen, onClose, onSuccess, onLogout }: Pro
                         <form onSubmit={handleFormSubmit(onSubmitProfile)} noValidate className="space-y-5">
 
                           {/* Avatar Upload Section */}
-                            <div className="flex flex-col sm:flex-row items-center gap-6 p-4 bg-[#fcfaf7] border border-stone-200 rounded-2xl">
+                            <div className="flex flex-col sm:flex-row items-center gap-6 p-4 bg-[#f1f5f2] border border-stone-200 rounded-2xl">
 
                               {/* Avatar Preview + Upload Trigger */}
                               <div className="relative group cursor-pointer" onClick={() => fileInputRef.current?.click()}>
-                                  <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#f5ded0] shadow-md bg-[#fde5d6] flex items-center justify-center text-3xl font-black text-[#942008]">
+                                  <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#e5e9e5] shadow-md bg-[#f8f7f2] flex items-center justify-center text-3xl font-black text-[#104b50]">
                                     {previewAvatar ? (
                                       <img src={previewAvatar} alt="Profile" className="w-full h-full object-cover" />
                                     ) : (
@@ -337,7 +337,7 @@ export const ProfileUpdateModal = ({ isOpen, onClose, onSuccess, onLogout }: Pro
                                       <button
                                         type="button"
                                         onClick={() => fileInputRef.current?.click()}
-                                        className="px-4 py-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs rounded-xl transition-all shadow-md shadow-[#c4431d]/20 inline-flex items-center gap-1.5 cursor-pointer"
+                                        className="px-4 py-2 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold text-xs rounded-xl transition-all shadow-md shadow-[#155e63]/20 inline-flex items-center gap-1.5 cursor-pointer"
                                       >
                                         <Upload size={14} className="stroke-[2.5]" /> Upload Photo from Computer
                                       </button>
@@ -353,7 +353,7 @@ export const ProfileUpdateModal = ({ isOpen, onClose, onSuccess, onLogout }: Pro
                                             key={idx}
                                             type="button"
                                             onClick={() => handlePresetSelect(preset)}
-                      className={`w-8 h-8 rounded-full overflow-hidden border-2 transition-all hover:scale-110 cursor-pointer ${previewAvatar === preset ? "border-[#c4431d] scale-110 shadow-md" : "border-stone-300 opacity-70 hover:opacity-100"
+                      className={`w-8 h-8 rounded-full overflow-hidden border-2 transition-all hover:scale-110 cursor-pointer ${previewAvatar === preset ? "border-[#155e63] scale-110 shadow-md" : "border-stone-300 opacity-70 hover:opacity-100"
                                               }`}
                                           >
                                             <img src={preset} alt={`preset-${idx}`} className="w-full h-full object-cover" />
@@ -379,7 +379,7 @@ export const ProfileUpdateModal = ({ isOpen, onClose, onSuccess, onLogout }: Pro
                                         value={watchName || ""}
                                         onKeyDown={handleNameKeyDown}
                                         onChange={handleNameChange}
-                                        className={`w-full bg-[#fcfaf7] border rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-stone-900 font-medium focus:outline-none focus:border-[#c4431d] transition-colors ${
+                                        className={`w-full bg-[#f1f5f2] border rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-stone-900 font-medium focus:outline-none focus:border-[#155e63] transition-colors ${
                                           errors.name ? "border-rose-500 ring-1 ring-rose-400/40" : "border-stone-300"
                                         }`}
                                       />
@@ -415,7 +415,7 @@ export const ProfileUpdateModal = ({ isOpen, onClose, onSuccess, onLogout }: Pro
                                         type="text"
                                         placeholder="e.g. Mumbai, Delhi"
                                         {...register("city")}
-                                        className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-stone-900 font-medium focus:outline-none focus:border-[#c4431d] transition-colors"
+                                        className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-stone-900 font-medium focus:outline-none focus:border-[#155e63] transition-colors"
                                       />
                                     </div>
                                   </div>
@@ -437,7 +437,7 @@ export const ProfileUpdateModal = ({ isOpen, onClose, onSuccess, onLogout }: Pro
                                         onKeyDown={handlePhoneKeyDown}
                                         onChange={handlePhoneChange}
                                         placeholder="9876543210"
-                                        className={`w-full bg-[#fcfaf7] border rounded-xl pl-[76px] pr-3.5 py-2.5 text-sm text-stone-900 font-medium focus:outline-none focus:border-[#c4431d] transition-colors ${
+                                        className={`w-full bg-[#f1f5f2] border rounded-xl pl-[76px] pr-3.5 py-2.5 text-sm text-stone-900 font-medium focus:outline-none focus:border-[#155e63] transition-colors ${
                                           errors.phone ? "border-rose-500 ring-1 ring-rose-400/40" : "border-stone-300"
                                         }`}
                                       />
@@ -461,7 +461,7 @@ export const ProfileUpdateModal = ({ isOpen, onClose, onSuccess, onLogout }: Pro
                                       rows={2}
                                       placeholder="Share your resin art journey, business goals, or artistic specialty..."
                                       {...register("bio")}
-                                      className={`w-full bg-[#fcfaf7] border rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-stone-900 font-medium focus:outline-none focus:border-[#c4431d] transition-colors resize-none ${
+                                      className={`w-full bg-[#f1f5f2] border rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-stone-900 font-medium focus:outline-none focus:border-[#155e63] transition-colors resize-none ${
                                         errors.bio ? "border-rose-500 ring-1 ring-rose-400/40" : "border-stone-300"
                                       }`}
                                     />
@@ -485,7 +485,7 @@ export const ProfileUpdateModal = ({ isOpen, onClose, onSuccess, onLogout }: Pro
                                         type="password"
                                         placeholder="New password (min 6 chars)"
                                         {...register("password")}
-                                        className={`w-full bg-[#fcfaf7] border rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-stone-900 font-medium focus:outline-none focus:border-[#c4431d] transition-colors ${
+                                        className={`w-full bg-[#f1f5f2] border rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-stone-900 font-medium focus:outline-none focus:border-[#155e63] transition-colors ${
                                           errors.password ? "border-rose-500 ring-1 ring-rose-400/40" : "border-stone-300"
                                         }`}
                                       />
@@ -521,7 +521,7 @@ export const ProfileUpdateModal = ({ isOpen, onClose, onSuccess, onLogout }: Pro
                                       <button
                                         type="submit"
                                         disabled={isSaving}
-                                        className="px-5 sm:px-6 py-2.5 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs rounded-xl transition-all shadow-md shadow-[#c4431d]/20 disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+                                        className="px-5 sm:px-6 py-2.5 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold text-xs rounded-xl transition-all shadow-md shadow-[#155e63]/20 disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
                                       >
                                         {isSaving && <Loader2 size={13} className="animate-spin" />}
                                         {isSaving ? "Saving..." : "Save Changes"}

@@ -52,8 +52,8 @@ export default function SiteNavbar() {
   };
 
   const surface = onHome
-    ? "border-orange-200/80 bg-white/95 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.22)] backdrop-blur-xl"
-    : "border-orange-200/80 bg-white/95 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.18)] backdrop-blur-xl";
+    ? "border-teal-200/80 bg-white/95 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.22)] backdrop-blur-xl"
+    : "border-teal-200/80 bg-white/95 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.18)] backdrop-blur-xl";
 
   return (
     <div className="site-navbar sticky top-0 z-50 bg-transparent">
@@ -71,7 +71,7 @@ export default function SiteNavbar() {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="whitespace-nowrap transition-colors hover:text-orange-600"
+                className="whitespace-nowrap transition-colors hover:text-teal-800"
               >
                 {link.label}
               </a>
@@ -81,13 +81,13 @@ export default function SiteNavbar() {
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
               href="/login"
-              className="hidden rounded-full px-2.5 py-1.5 xl:px-3 xl:py-2 text-xs xl:text-sm font-medium text-stone-700 hover:bg-orange-50 hover:text-orange-700 lg:inline-flex"
+              className="hidden rounded-full px-2.5 py-1.5 xl:px-3 xl:py-2 text-xs xl:text-sm font-medium text-stone-700 hover:bg-teal-50 hover:text-teal-800 lg:inline-flex"
             >
               Sign In
             </Link>
             <Link
               href="/webinar"
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-950 shadow-lg shadow-orange-500/20 transition hover:from-orange-600 hover:to-amber-600 sm:px-4 sm:py-2.5 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-teal-700 to-teal-700 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-950 shadow-lg shadow-teal-700/20 transition hover:from-teal-800 hover:to-teal-800 sm:px-4 sm:py-2.5 whitespace-nowrap"
             >
               <span className="sm:hidden">Join</span>
               <span className="hidden sm:inline">Free Masterclass</span>
@@ -114,7 +114,7 @@ export default function SiteNavbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="rounded-2xl px-3 py-2.5 text-sm font-medium text-stone-700 transition hover:bg-black/5 hover:text-orange-600"
+                  className="rounded-2xl px-3 py-2.5 text-sm font-medium text-stone-700 transition hover:bg-black/5 hover:text-teal-800"
                   onClick={(e) => {
                     handleNavClick(e, link.href);
                     setMenuOpen(false);
@@ -125,7 +125,7 @@ export default function SiteNavbar() {
               ))}
               <Link
                 href="/login"
-                className="rounded-2xl px-3 py-2.5 text-sm font-medium text-stone-700 transition hover:bg-black/5 hover:text-orange-600"
+                className="rounded-2xl px-3 py-2.5 text-sm font-medium text-stone-700 transition hover:bg-black/5 hover:text-teal-800"
                 onClick={() => setMenuOpen(false)}
               >
                 Sign In

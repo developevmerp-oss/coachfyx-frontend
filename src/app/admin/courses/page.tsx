@@ -58,7 +58,7 @@ export const PRESET_COURSE_BANNERS = [
 export const LEVEL_TIER_CONFIG: Record<string, { name: string; price: string; color: string; bg: string; border: string }> = {
   L0: { name: "Fast Track", price: "₹499", color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/30" },
   L1: { name: "Silver Member", price: "₹4,999", color: "text-stone-700", bg: "bg-stone-100", border: "border-stone-200" },
-  L2: { name: "Gold Member", price: "₹19,999", color: "text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/30" },
+  L2: { name: "Gold Member", price: "₹19,999", color: "text-teal-600", bg: "bg-teal-700/10", border: "border-teal-700/30" },
   L3: { name: "Diamond Club", price: "₹59,999", color: "text-cyan-400", bg: "bg-cyan-500/10", border: "border-cyan-500/30" },
   "L3+": { name: "Masters Club", price: "Custom", color: "text-purple-400", bg: "bg-purple-500/10", border: "border-purple-500/30" },
 };
@@ -897,11 +897,9 @@ export default function AdminCourses() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 font-sans transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 font-sans transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -912,7 +910,7 @@ export default function AdminCourses() {
           <button
             onClick={handleSyncCurriculum}
             disabled={isSubmitting}
-            className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-stone-50 text-amber-700 font-bold text-xs border border-amber-300 shadow-xs transition-all cursor-pointer"
+            className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-stone-50 text-teal-800 font-bold text-xs border border-[#f6e9d6] shadow-xs transition-all cursor-pointer"
             title="Populate or sync all 30 standard courses into the database"
           >
             <Sparkles size={16} /> Sync 30 Curriculum Courses
@@ -941,7 +939,7 @@ export default function AdminCourses() {
                 });
                 setShowCourseModal(true);
               }}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-xs px-5 py-3 rounded-2xl shadow-md shadow-[#c4431d]/25 transition-all hover:scale-105 cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-xs px-5 py-3 rounded-2xl shadow-md shadow-[#142729]/25 transition-all hover:scale-105 cursor-pointer shrink-0"
             >
               <Plus size={18} /> Create New Course
             </button>
@@ -962,8 +960,8 @@ export default function AdminCourses() {
                 setSelectedCourse(null);
               }}
               className={`shrink-0 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${activeLevelFilter === "all"
-                ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-black shadow-md shadow-[#c4431d]/25 border border-transparent"
-                : "bg-white border border-[#ecdccb] text-stone-700 hover:text-[#942008] hover:bg-[#fff5ee] hover:border-[#f5ded0] shadow-2xs"
+                ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white font-black shadow-md shadow-[#142729]/25 border border-transparent"
+                : "bg-white border border-[#e5e9e5] text-stone-700 hover:text-[#155e63] hover:bg-[#f8f7f2] hover:border-[#e5e9e5] shadow-2xs"
                 }`}
             >
               <LayoutGrid size={15} className="shrink-0" />
@@ -977,15 +975,15 @@ export default function AdminCourses() {
                 setSelectedCourse(null);
               }}
               className={`shrink-0 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${activeLevelFilter === "NONE"
-                ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-black shadow-md shadow-[#c4431d]/25 border border-transparent"
-                : "bg-white border border-[#ecdccb] text-stone-700 hover:text-[#942008] hover:bg-[#fff5ee] hover:border-[#f5ded0] shadow-2xs"
+                ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white font-black shadow-md shadow-[#142729]/25 border border-transparent"
+                : "bg-white border border-[#e5e9e5] text-stone-700 hover:text-[#155e63] hover:bg-[#f8f7f2] hover:border-[#e5e9e5] shadow-2xs"
                 }`}
             >
               <Layers size={15} className={`shrink-0 ${activeLevelFilter === "NONE" ? "text-white" : "text-stone-600"}`} />
               <span
                 className={`px-2 py-0.5 rounded-full text-xs font-black ${activeLevelFilter === "NONE"
                   ? "bg-white/20 text-white"
-                  : "bg-[#fde5d6] text-[#942008]"
+                  : "bg-[#f8f7f2] text-[#155e63]"
                   }`}
               >
                 NONE
@@ -1022,7 +1020,7 @@ export default function AdminCourses() {
                   : lvlUpper === "L1"
                     ? "bg-rose-100/90 text-rose-800"
                     : lvlUpper === "L2"
-                      ? "bg-amber-100/90 text-amber-800"
+                      ? "bg-[#f1f5f2]/90 text-teal-900"
                       : lvlUpper === "L3"
                         ? "bg-sky-100/90 text-sky-800"
                         : "bg-purple-100/90 text-purple-800";
@@ -1035,8 +1033,8 @@ export default function AdminCourses() {
                     setSelectedCourse(null);
                   }}
                   className={`shrink-0 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${isActive
-                    ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-black shadow-md shadow-[#c4431d]/25 border border-transparent"
-                    : "bg-white border border-[#ecdccb] text-stone-700 hover:text-[#942008] hover:bg-[#fff5ee] hover:border-[#f5ded0] shadow-2xs"
+                    ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white font-black shadow-md shadow-[#142729]/25 border border-transparent"
+                    : "bg-white border border-[#e5e9e5] text-stone-700 hover:text-[#155e63] hover:bg-[#f8f7f2] hover:border-[#e5e9e5] shadow-2xs"
                     }`}
                 >
                   <span
@@ -1096,7 +1094,7 @@ export default function AdminCourses() {
                 });
                 setShowCourseModal(true);
               }}
-              className="bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs h-10 px-5 rounded-xl shadow-xs cursor-pointer"
+              className="bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-bold text-xs h-10 px-5 rounded-xl shadow-xs cursor-pointer"
             >
               + Create Course
             </button>
@@ -1117,8 +1115,8 @@ export default function AdminCourses() {
               return (
                 <div
                   key={course.id}
-                  className={`relative bg-white/95 border rounded-3xl p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] transition-all ${isMenuOpen ? "z-30" : ""
-                    } ${isSelected ? "border-[#c4431d] ring-2 ring-[#c4431d]/30" : "border-[#ecdccb] hover:border-[#d8c1aa]"}`}
+                  className={`relative bg-white/95 border rounded-3xl p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] transition-all ${isMenuOpen ? "z-30" : ""
+                    } ${isSelected ? "border-[#142729] ring-2 ring-[#142729]/30" : "border-[#e5e9e5] hover:border-[#d8c1aa]"}`}
                 >
                   <div>
                     {/* Card Header Row Above Image: Course Badge (Left) & Smooth Animated Slide Toggle (Right) */}
@@ -1127,8 +1125,8 @@ export default function AdminCourses() {
                         <span
                           title={isStandalone ? "Individual Course" : `${lvl} • ${cfg.name}`}
                           className={`px-2.5 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-bold border shadow-2xs min-w-0 truncate ${isStandalone
-                            ? "bg-[#fde5d6]/70 text-[#942008] border-[#f5ded0]"
-                            : "bg-[#fff5ee] text-stone-800 border-[#ecdccb]"
+                            ? "bg-[#f8f7f2]/70 text-[#155e63] border-[#e5e9e5]"
+                            : "bg-[#f8f7f2] text-stone-800 border-[#e5e9e5]"
                             }`}
                         >
                           {isStandalone ? "✨ Individual Course" : `${lvl} • ${cfg.name}`}
@@ -1156,7 +1154,7 @@ export default function AdminCourses() {
                       >
                         <span
                           className={`relative w-6 h-6 rounded-full flex items-center justify-center transition-all duration-500 ease-in-out ${isCourseEnabled
-                            ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] shadow-[0_2px_8px_rgba(196,67,29,0.35)]"
+                            ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] shadow-[0_2px_8px_rgba(21, 94, 99,0.35)]"
                             : "bg-[#dfd0be] shadow-xs"
                             }`}
                           style={{
@@ -1184,7 +1182,7 @@ export default function AdminCourses() {
                     {/* Course Banner Thumbnail */}
                     <div
                       onClick={() => (course.flyerImage || course.image) && setPreviewFlyerModal(course.flyerImage || course.image)}
-                      className={`relative w-full h-52 sm:h-56 rounded-2xl overflow-hidden mb-4 border border-[#ecdccb]/80 bg-[#fcfaf7] group flex items-center justify-center ${(course.flyerImage || course.image) ? "cursor-pointer" : ""}`}
+                      className={`relative w-full h-52 sm:h-56 rounded-2xl overflow-hidden mb-4 border border-[#e5e9e5]/80 bg-[#f1f5f2] group flex items-center justify-center ${(course.flyerImage || course.image) ? "cursor-pointer" : ""}`}
                       title={(course.flyerImage || course.image) ? "Click to view full original flyer" : undefined}
                     >
                       {(course.image || course.flyerImage) ? (
@@ -1198,19 +1196,19 @@ export default function AdminCourses() {
                           <div className="absolute inset-0 bg-gradient-to-t from-stone-900/40 via-transparent to-transparent pointer-events-none z-10" />
                         </>
                       ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-[#fcfaf7] via-[#fff5ee]/70 to-[#fde5d6]/40 flex items-center justify-center">
-                          <BookOpen size={40} className="text-[#c4431d]/25" />
+                        <div className="w-full h-full bg-gradient-to-br from-[#f1f5f2] via-[#f8f7f2]/70 to-[#f8f7f2]/40 flex items-center justify-center">
+                          <BookOpen size={40} className="text-[#142729]/25" />
                         </div>
                       )}
 
                       {/* Bottom Thumbnail Pills: Price, Offer & Order */}
                       <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 z-20 pointer-events-none">
                         <div className="pointer-events-auto flex items-center gap-1.5 min-w-0">
-                          <span className={`px-2.5 py-1 rounded-full text-xs font-mono font-extrabold bg-white/95 backdrop-blur-md border border-stone-200/90 shadow-sm shrink-0 ${isStandalone ? "text-[#942008]" : "text-amber-800"}`}>
+                          <span className={`px-2.5 py-1 rounded-full text-xs font-mono font-extrabold bg-white/95 backdrop-blur-md border border-stone-200/90 shadow-sm shrink-0 ${isStandalone ? "text-[#155e63]" : "text-teal-900"}`}>
                             {displayPrice}
                           </span>
                           {course.offerActive && (
-                            <span className="bg-gradient-to-r from-[#942008] to-[#ea580c] text-white font-extrabold text-xs px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1 shrink-0">
+                            <span className="bg-gradient-to-r from-[#155e63] to-[#155e63] text-white font-extrabold text-xs px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1 shrink-0">
                               <Tag size={11} />
                               {course.discountType === "percentage" ? `${course.discountValue}% OFF` : `₹${course.discountValue} OFF`}
                             </span>
@@ -1224,7 +1222,7 @@ export default function AdminCourses() {
 
                     {/* Lessons Count Above Title */}
                     <p className="text-stone-600 text-xs sm:text-sm flex items-center gap-1.5 font-semibold mb-1.5">
-                      <Layers size={14} className="text-[#c4431d] shrink-0" />
+                      <Layers size={14} className="text-[#142729] shrink-0" />
                       <span>{course.chapters?.length || 0} Lessons</span>
                     </p>
 
@@ -1239,8 +1237,8 @@ export default function AdminCourses() {
                     </p>
 
                     {isStandalone && (
-                      <div className="mb-4 px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border bg-[#fff5ee]/90 text-[#942008] border-[#f5ded0]">
-                        <Clock size={14} className="shrink-0 text-[#c4431d]" />
+                      <div className="mb-4 px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border bg-[#f8f7f2]/90 text-[#155e63] border-[#e5e9e5]">
+                        <Clock size={14} className="shrink-0 text-[#142729]" />
                         <span>
                           {course.validityMonths && Number(course.validityMonths) > 0
                             ? `Validity: ${course.validityMonths} Month${Number(course.validityMonths) > 1 ? 's' : ''} (from student purchase date)`
@@ -1253,13 +1251,13 @@ export default function AdminCourses() {
                   {/* Card Footer: Single Visible Pill Option (Left) + 3-Vertical-Dot Actions Menu (Right) */}
                   <div
                     data-course-menu-root
-                    className="mt-auto pt-3.5 border-t border-[#f5ded0]/80 flex items-center justify-between gap-2 relative"
+                    className="mt-auto pt-3.5 border-t border-[#e5e9e5]/80 flex items-center justify-between gap-2 relative"
                   >
                     <button
                       onClick={() => setSelectedCourse(isSelected ? null : course)}
                       className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all cursor-pointer max-w-[calc(100%-2.75rem)] ${isSelected
-                        ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white border-transparent shadow-sm"
-                        : "bg-[#fff8f3] border-[#f5ded0] text-[#c4431d] hover:bg-[#fde5d6]/60 hover:border-[#ebcbb6]"
+                        ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white border-transparent shadow-sm"
+                        : "bg-[#f8f7f2] border-[#e5e9e5] text-[#142729] hover:bg-[#f8f7f2]/60 hover:border-[#ebcbb6]"
                         }`}
                     >
                       <FolderOpen size={16} className="shrink-0" />
@@ -1277,8 +1275,8 @@ export default function AdminCourses() {
                         aria-expanded={isMenuOpen}
                         title="More course actions"
                         className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer border ${isMenuOpen
-                          ? "bg-[#fff5ee] text-[#942008] border-[#f5ded0]"
-                          : "text-stone-700 border-transparent hover:bg-[#fff5ee] hover:text-[#942008] hover:border-[#f5ded0]"
+                          ? "bg-[#f8f7f2] text-[#155e63] border-[#e5e9e5]"
+                          : "text-stone-700 border-transparent hover:bg-[#f8f7f2] hover:text-[#155e63] hover:border-[#e5e9e5]"
                           }`}
                       >
                         <MoreVertical size={18} />
@@ -1288,7 +1286,7 @@ export default function AdminCourses() {
                         <div
                           role="menu"
                           onClick={(e) => e.stopPropagation()}
-                          className="absolute right-0 bottom-full mb-2 w-60 bg-white border border-[#ecdccb] rounded-2xl shadow-[0_14px_34px_-10px_rgba(90,55,20,0.22)] p-1.5 z-40 animate-in fade-in duration-150"
+                          className="absolute right-0 bottom-full mb-2 w-60 bg-white border border-[#e5e9e5] rounded-2xl shadow-[0_14px_34px_-10px_rgba(20, 39, 41,0.22)] p-1.5 z-40 animate-in fade-in duration-150"
                         >
                           {/* Add Chapter / Video Lesson */}
                           <button
@@ -1300,7 +1298,7 @@ export default function AdminCourses() {
                               setChapterForm({ title: "", videoType: "url", videoUrl: "", pdfType: "url", pdfUrl: "" });
                               setShowChapterModal(course.id);
                             }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold text-[#c4431d] hover:bg-[#fff5ee] transition-colors cursor-pointer"
+                            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold text-[#142729] hover:bg-[#f8f7f2] transition-colors cursor-pointer"
                           >
                             <Plus size={15} className="shrink-0" />
                             <span>Add Chapter / Video Lesson</span>
@@ -1314,7 +1312,7 @@ export default function AdminCourses() {
                               setOpenActionMenuId(null);
                               setQrModalCourse(course);
                             }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-stone-700 hover:bg-[#fff5ee] hover:text-[#942008] transition-colors cursor-pointer"
+                            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-stone-700 hover:bg-[#f8f7f2] hover:text-[#155e63] transition-colors cursor-pointer"
                           >
                             <QrCode size={15} className="shrink-0 text-stone-600" />
                             <span>QR Code &amp; Promotional Flyer</span>
@@ -1363,13 +1361,13 @@ export default function AdminCourses() {
                               });
                               setShowCourseModal(true);
                             }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-stone-700 hover:bg-[#fff5ee] hover:text-[#942008] transition-colors cursor-pointer"
+                            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-stone-700 hover:bg-[#f8f7f2] hover:text-[#155e63] transition-colors cursor-pointer"
                           >
                             <Edit2 size={15} className="shrink-0 text-stone-600" />
                             <span>Edit Course</span>
                           </button>
 
-                          <div className="my-1 border-t border-[#f5ded0]/70" />
+                          <div className="my-1 border-t border-[#e5e9e5]/70" />
 
                           {/* Delete Course */}
                           <button
@@ -1392,9 +1390,9 @@ export default function AdminCourses() {
 
                   {/* Inline Expanded Chapters Accordion */}
                   {isSelected && (
-                    <div className="mt-4 pt-4 border-t border-[#f5ded0] space-y-3 bg-[#fcfaf7] p-4 rounded-2xl border border-stone-200 animate-in fade-in">
+                    <div className="mt-4 pt-4 border-t border-[#e5e9e5] space-y-3 bg-[#f1f5f2] p-4 rounded-2xl border border-stone-200 animate-in fade-in">
                       <div className="flex items-center justify-between pb-2 border-b border-stone-200">
-                        <span className="text-xs sm:text-sm font-black text-[#c4431d] flex items-center gap-1.5">
+                        <span className="text-xs sm:text-sm font-black text-[#142729] flex items-center gap-1.5">
                           <Layers size={14} /> Chapters in this Course ({course.chapters?.length || 0})
                         </span>
                         <button
@@ -1403,7 +1401,7 @@ export default function AdminCourses() {
                             setChapterForm({ title: "", videoType: "url", videoUrl: "", pdfType: "url", pdfUrl: "" });
                             setShowChapterModal(course.id);
                           }}
-                          className="text-xs font-bold bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white px-3 py-1 rounded-lg hover:opacity-90 cursor-pointer shadow-xs"
+                          className="text-xs font-bold bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white px-3 py-1 rounded-lg hover:opacity-90 cursor-pointer shadow-xs"
                         >
                           + Add Lesson
                         </button>
@@ -1418,7 +1416,7 @@ export default function AdminCourses() {
                               setChapterForm({ title: "", videoType: "url", videoUrl: "", pdfType: "url", pdfUrl: "" });
                               setShowChapterModal(course.id);
                             }}
-                            className="bg-[#fff5ee] text-[#942008] border border-[#f5ded0] text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer"
+                            className="bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5] text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer"
                           >
                             + Add First Lesson Video
                           </button>
@@ -1427,10 +1425,10 @@ export default function AdminCourses() {
                         course.chapters.map((chapter: any, chIndex: number) => (
                           <div
                             key={chapter.id}
-                            className="bg-white border border-[#ecdccb] p-3 rounded-xl flex items-center justify-between gap-2"
+                            className="bg-white border border-[#e5e9e5] p-3 rounded-xl flex items-center justify-between gap-2"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <span className="w-6 h-6 rounded-full bg-[#fde5d6] text-[#942008] border border-[#f5ded0] text-xs font-bold flex items-center justify-center shrink-0">
+                              <span className="w-6 h-6 rounded-full bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5] text-xs font-bold flex items-center justify-center shrink-0">
                                 {chIndex + 1}
                               </span>
                               <div className="min-w-0">
@@ -1463,10 +1461,10 @@ export default function AdminCourses() {
                               {chapter.videoUrl && (
                                 <button
                                   onClick={() => setPreviewVideoUrl(chapter.videoUrl)}
-                                  className="p-1.5 rounded-lg bg-[#fff5ee] text-[#942008] border border-[#f5ded0] hover:bg-[#fde5d6] cursor-pointer"
+                                  className="p-1.5 rounded-lg bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5] hover:bg-[#f8f7f2] cursor-pointer"
                                   title="Preview Video"
                                 >
-                                  <Play size={12} className="fill-[#c4431d]" />
+                                  <Play size={12} className="fill-[#142729]" />
                                 </button>
                               )}
                               <button
@@ -1531,15 +1529,15 @@ export default function AdminCourses() {
 
         {/* Opened Course Chapters Drawer / View */}
         {selectedCourse && (
-          <div className="mt-12 bg-white/90 border border-[#ecdccb] rounded-3xl shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] p-6 sm:p-8 shadow-2xl animate-in fade-in duration-300">
+          <div className="mt-12 bg-white/90 border border-[#e5e9e5] rounded-3xl shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] p-6 sm:p-8 shadow-2xl animate-in fade-in duration-300">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-200">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#142729] shrink-0">
                   <FolderOpen size={24} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs font-black uppercase tracking-wider text-[#c4431d]">
+                    <span className="text-xs font-black uppercase tracking-wider text-[#142729]">
                       Tier: {!selectedCourse.levelCode || selectedCourse.levelCode === "NONE" ? "Individual Course" : selectedCourse.levelCode}
                     </span>
                     <span className="text-xs text-stone-500 font-mono">
@@ -1561,7 +1559,7 @@ export default function AdminCourses() {
                     setChapterForm({ title: "", videoType: "url", videoUrl: "", pdfType: "url", pdfUrl: "" });
                     setShowChapterModal(selectedCourse.id);
                   }}
-                  className="inline-flex items-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-xs px-4 py-2.5 rounded-xl shadow-md cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-xs px-4 py-2.5 rounded-xl shadow-md cursor-pointer"
                 >
                   <Plus size={15} /> Add Lesson to this Course
                 </button>
@@ -1586,7 +1584,7 @@ export default function AdminCourses() {
                       setChapterForm({ title: "", videoType: "url", videoUrl: "", pdfType: "url", pdfUrl: "" });
                       setShowChapterModal(selectedCourse.id);
                     }}
-                    className="bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs h-9 px-4 rounded-xl cursor-pointer shadow-xs"
+                    className="bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-bold text-xs h-9 px-4 rounded-xl cursor-pointer shadow-xs"
                   >
                     + Add First Chapter
                   </button>
@@ -1595,10 +1593,10 @@ export default function AdminCourses() {
                 selectedCourse.chapters.map((chapter: any, index: number) => (
                   <div
                     key={chapter.id}
-                    className="bg-white border border-[#ecdccb] hover:border-[#f5ded0] p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs transition-all"
+                    className="bg-white border border-[#e5e9e5] hover:border-[#e5e9e5] p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs transition-all"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-8 h-8 rounded-full bg-[#fff5ee] text-[#942008] border border-[#f5ded0] flex items-center justify-center font-bold text-xs shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5] flex items-center justify-center font-bold text-xs shrink-0">
                         {index + 1}
                       </div>
                       <div className="min-w-0">
@@ -1624,9 +1622,9 @@ export default function AdminCourses() {
                       {chapter.videoUrl && (
                         <button
                           onClick={() => setPreviewVideoUrl(chapter.videoUrl)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#fff5ee] hover:bg-[#fde5d6] text-[#942008] border border-[#f5ded0] text-xs font-bold transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#f8f7f2] hover:bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5] text-xs font-bold transition-all cursor-pointer"
                         >
-                          <Play size={13} className="fill-[#c4431d]" /> Preview Video
+                          <Play size={13} className="fill-[#142729]" /> Preview Video
                         </button>
                       )}
 
@@ -1677,7 +1675,7 @@ export default function AdminCourses() {
                           });
                           setShowChapterModal(selectedCourse.id);
                         }}
-                        className="p-2 text-stone-500 hover:text-white bg-white border border-[#ecdccb] hover:border-stone-300 rounded-xl transition-colors cursor-pointer"
+                        className="p-2 text-stone-500 hover:text-white bg-white border border-[#e5e9e5] hover:border-stone-300 rounded-xl transition-colors cursor-pointer"
                         title="Edit Chapter"
                       >
                         <Edit2 size={14} />
@@ -1686,7 +1684,7 @@ export default function AdminCourses() {
                       <button
                         onClick={() => handleDeleteChapter(chapter.id)}
                         disabled={deletingChapterId === chapter.id}
-                        className="p-2 text-stone-400 hover:text-red-400 bg-white border border-[#ecdccb] hover:border-red-500/30 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                        className="p-2 text-stone-400 hover:text-red-400 bg-white border border-[#e5e9e5] hover:border-red-500/30 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
                         title="Delete Chapter"
                       >
                         {deletingChapterId === chapter.id ? <Loader2 size={14} className="animate-spin text-rose-600" /> : <Trash2 size={14} />}
@@ -1703,11 +1701,11 @@ export default function AdminCourses() {
       {/* Course Modal (Create / Edit) */}
       {showCourseModal && (
         <div className="fixed inset-0 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4 sm:p-6 overflow-y-auto">
-          <div className="bg-white border border-[#ecdccb] rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col my-auto shadow-2xl text-stone-900 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white border border-[#e5e9e5] rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col my-auto shadow-2xl text-stone-900 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             {/* Modal Header */}
             <div className="flex justify-between items-center px-6 sm:px-8 py-5 border-b border-stone-200/80 bg-white/60 backdrop-blur shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d]">
+                <div className="w-10 h-10 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#142729]">
                   <BookOpen size={20} />
                 </div>
                 <div>
@@ -1723,7 +1721,7 @@ export default function AdminCourses() {
               </div>
               <button
                 onClick={() => setShowCourseModal(false)}
-                className="p-2 hover:bg-[#fff5ee] rounded-xl text-stone-400 hover:text-[#942008] transition-colors cursor-pointer"
+                className="p-2 hover:bg-[#f8f7f2] rounded-xl text-stone-400 hover:text-[#155e63] transition-colors cursor-pointer"
                 title="Close"
               >
                 <X size={20} />
@@ -1733,7 +1731,7 @@ export default function AdminCourses() {
             {/* Modal Body */}
             <form onSubmit={handleSaveCourse} className="flex-1 overflow-y-auto px-6 sm:px-8 py-6 space-y-6">
               {/* Course Status: Enable / Disable */}
-              <div className="p-4 rounded-2xl bg-[#faf8f5] border border-[#ecdccb] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <label className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
                     {courseForm.isPublished ? <Eye size={14} className="text-emerald-500" /> : <EyeOff size={14} className="text-red-500" />}
@@ -1778,7 +1776,7 @@ export default function AdminCourses() {
                     required
                     value={courseForm.title}
                     onChange={(e) => setCourseForm({ ...courseForm, title: e.target.value })}
-                    className="w-full bg-white border border-[#ecdccb] rounded-xl px-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 font-semibold transition-colors"
+                    className="w-full bg-white border border-[#e5e9e5] rounded-xl px-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 font-semibold transition-colors"
                     placeholder="e.g. 1. Resin Fundamentals & Safety"
                   />
                 </div>
@@ -1788,7 +1786,7 @@ export default function AdminCourses() {
                   <select
                     value={courseForm.levelCode}
                     onChange={(e) => setCourseForm({ ...courseForm, levelCode: e.target.value })}
-                    className="w-full bg-white border border-[#ecdccb] rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 font-medium transition-colors"
+                    className="w-full bg-white border border-[#e5e9e5] rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 font-medium transition-colors"
                   >
                     <option value="NONE">✨ None (Individual / Standalone Course)</option>
                     {(levels.length > 0
@@ -1814,7 +1812,7 @@ export default function AdminCourses() {
                     type="number"
                     value={courseForm.order}
                     onChange={(e) => setCourseForm({ ...courseForm, order: parseInt(e.target.value) || 0 })}
-                    className="w-full bg-white border border-[#ecdccb] rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 font-semibold"
+                    className="w-full bg-white border border-[#e5e9e5] rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 font-semibold"
                   />
                 </div>
               </div>
@@ -1822,13 +1820,13 @@ export default function AdminCourses() {
               {/* Conditional Standalone Course Section: Price & Validity side-by-side */}
               {/* Conditional Standalone Course Section: Price & Validity side-by-side */}
               {(!courseForm.levelCode || courseForm.levelCode === "NONE") && (
-                <div className="p-5 rounded-2xl bg-[#fff8f5] border border-[#f5ded0] space-y-4 animate-in fade-in">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#f5ded0]">
-                    <span className="text-xs font-black text-[#942008] flex items-center gap-2">
-                      <Tag size={14} className="text-[#c4431d]" />
+                <div className="p-5 rounded-2xl bg-[#fff8f5] border border-[#e5e9e5] space-y-4 animate-in fade-in">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#e5e9e5]">
+                    <span className="text-xs font-black text-[#155e63] flex items-center gap-2">
+                      <Tag size={14} className="text-[#142729]" />
                       Individual / Standalone Course Configuration
                     </span>
-                    <span className="text-xs text-[#c4431d] font-medium">
+                    <span className="text-xs text-[#142729] font-medium">
                       Applies exclusively to this single course
                     </span>
                   </div>
@@ -1846,7 +1844,7 @@ export default function AdminCourses() {
                           required
                           value={courseForm.price}
                           onChange={(e) => setCourseForm({ ...courseForm, price: e.target.value })}
-                          className="w-full bg-white border border-[#ecdccb] rounded-xl pl-8 pr-4 py-2.5 text-xs text-stone-900 font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/20 placeholder:text-stone-400 shadow-xs"
+                          className="w-full bg-white border border-[#e5e9e5] rounded-xl pl-8 pr-4 py-2.5 text-xs text-stone-900 font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/20 placeholder:text-stone-400 shadow-xs"
                           placeholder="e.g. 999 or 1499"
                         />
                       </div>
@@ -1858,7 +1856,7 @@ export default function AdminCourses() {
                     {/* Right: Course Validity Duration Dropdown */}
                     <div className="sm:col-span-7 space-y-2">
                       <label className="text-xs font-bold text-stone-800 flex items-center gap-1.5">
-                        <Clock size={13} className="text-[#c4431d]" /> Course Validity Duration (Rolling from Purchase Date)
+                        <Clock size={13} className="text-[#142729]" /> Course Validity Duration (Rolling from Purchase Date)
                       </label>
                       <div className="relative">
                         <select
@@ -1870,7 +1868,7 @@ export default function AdminCourses() {
                               validityMonths: val === "lifetime" ? null : parseInt(val, 10),
                             });
                           }}
-                          className="w-full bg-white border border-[#ecdccb] rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/20 font-semibold cursor-pointer shadow-xs appearance-none"
+                          className="w-full bg-white border border-[#e5e9e5] rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/20 font-semibold cursor-pointer shadow-xs appearance-none"
                         >
                           <option value="1">1 Month (30 Days from student registration / purchase)</option>
                           <option value="3">3 Months (90 Days from student registration / purchase)</option>
@@ -1892,11 +1890,11 @@ export default function AdminCourses() {
               )}
 
               {/* Dual Image Media Studio (16:9 Banner & 9:16 Portrait Flyer) */}
-              <div className="bg-[#faf8f5] border border-[#ecdccb] p-5 sm:p-6 rounded-2xl space-y-6">
+              <div className="bg-[#f8f7f2] border border-[#e5e9e5] p-5 sm:p-6 rounded-2xl space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-stone-200/80 gap-2">
                   <div>
                     <span className="text-xs font-black text-stone-900 flex items-center gap-2">
-                      <ImageIcon size={16} className="text-[#942008]" />
+                      <ImageIcon size={16} className="text-[#155e63]" />
                       Course Media Studio (Dual Image Support)
                     </span>
                     <p className="text-xs text-stone-500 mt-0.5">
@@ -1910,11 +1908,11 @@ export default function AdminCourses() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {/* Slot 1: Horizontal Card Banner (16:9 Landscape) */}
-                  <div className="bg-white border border-[#ecdccb] rounded-2xl p-4 space-y-3.5 flex flex-col justify-between shadow-xs">
+                  <div className="bg-white border border-[#e5e9e5] rounded-2xl p-4 space-y-3.5 flex flex-col justify-between shadow-xs">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-black text-[#942008] uppercase tracking-wider bg-[#fde5d6] border border-[#f5ded0] px-2 py-0.5 rounded-lg">
+                          <span className="text-xs font-black text-[#155e63] uppercase tracking-wider bg-[#f8f7f2] border border-[#e5e9e5] px-2 py-0.5 rounded-lg">
                             16:9 Landscape Banner
                           </span>
                           <span className="text-xs text-stone-500">Card &amp; Player</span>
@@ -1936,7 +1934,7 @@ export default function AdminCourses() {
                             type="url"
                             value={courseForm.image}
                             onChange={(e) => setCourseForm({ ...courseForm, image: e.target.value })}
-                            className="w-full bg-white border border-[#ecdccb] rounded-xl px-3 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/20 pr-8 font-medium transition-colors"
+                            className="w-full bg-white border border-[#e5e9e5] rounded-xl px-3 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/20 pr-8 font-medium transition-colors"
                             placeholder="Paste 16:9 banner URL..."
                           />
                           <LinkIcon size={13} className="absolute right-2.5 top-2.5 text-stone-400" />
@@ -1969,8 +1967,8 @@ export default function AdminCourses() {
                                 onClick={() => setCourseForm({ ...courseForm, image: preset.url })}
                                 className={`text-xs px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
                                   isSelected
-                                    ? "bg-[#fde5d6] text-[#942008] border-[#f5ded0] font-black shadow-xs ring-1 ring-[#c4431d]/30"
-                                    : "bg-white text-stone-700 border-stone-200 hover:border-[#c4431d] hover:bg-[#fff5ee] hover:text-[#942008] font-semibold"
+                                    ? "bg-[#f8f7f2] text-[#155e63] border-[#e5e9e5] font-black shadow-xs ring-1 ring-[#142729]/30"
+                                    : "bg-white text-stone-700 border-stone-200 hover:border-[#142729] hover:bg-[#f8f7f2] hover:text-[#155e63] font-semibold"
                                 }`}
                               >
                                 {preset.name}
@@ -1982,7 +1980,7 @@ export default function AdminCourses() {
                     </div>
 
                     {/* Live Preview Box 1 */}
-                    <div className="relative w-full h-44 rounded-xl overflow-hidden border border-stone-200 bg-[#faf8f5] flex items-center justify-center mt-2">
+                    <div className="relative w-full h-44 rounded-xl overflow-hidden border border-stone-200 bg-[#f8f7f2] flex items-center justify-center mt-2">
                       {courseForm.image ? (
                         <>
                           <img
@@ -2016,11 +2014,11 @@ export default function AdminCourses() {
                   </div>
 
                   {/* Slot 2: Vertical Marketing Poster / Story Flyer (9:16 Portrait) */}
-                  <div className="bg-white border border-[#ecdccb] rounded-2xl p-4 space-y-3.5 flex flex-col justify-between shadow-xs">
+                  <div className="bg-white border border-[#e5e9e5] rounded-2xl p-4 space-y-3.5 flex flex-col justify-between shadow-xs">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-black text-[#942008] uppercase tracking-wider bg-[#fde5d6] border border-[#f5ded0] px-2 py-0.5 rounded-lg">
+                          <span className="text-xs font-black text-[#155e63] uppercase tracking-wider bg-[#f8f7f2] border border-[#e5e9e5] px-2 py-0.5 rounded-lg">
                             9:16 Portrait Flyer
                           </span>
                           <span className="text-xs text-stone-500">Marketing &amp; Stories</span>
@@ -2042,7 +2040,7 @@ export default function AdminCourses() {
                             type="url"
                             value={courseForm.flyerImage}
                             onChange={(e) => setCourseForm({ ...courseForm, flyerImage: e.target.value })}
-                            className="w-full bg-white border border-[#ecdccb] rounded-xl px-3 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/20 pr-8 font-medium transition-colors"
+                            className="w-full bg-white border border-[#e5e9e5] rounded-xl px-3 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/20 pr-8 font-medium transition-colors"
                             placeholder="Paste 9:16 poster / flyer URL..."
                           />
                           <LinkIcon size={13} className="absolute right-2.5 top-2.5 text-stone-400" />
@@ -2066,7 +2064,7 @@ export default function AdminCourses() {
                     </div>
 
                     {/* Live Preview Box 2 */}
-                    <div className="relative w-full h-44 rounded-xl overflow-hidden border border-stone-200 bg-[#faf8f5] flex items-center justify-center mt-2">
+                    <div className="relative w-full h-44 rounded-xl overflow-hidden border border-stone-200 bg-[#f8f7f2] flex items-center justify-center mt-2">
                       {courseForm.flyerImage ? (
                         <>
                           <img
@@ -2110,10 +2108,10 @@ export default function AdminCourses() {
               </div>
 
               {/* Special Offer & Discount Configuration */}
-              <div className="bg-[#faf8f5] border border-[#ecdccb] p-5 rounded-2xl space-y-4">
+              <div className="bg-[#f8f7f2] border border-[#e5e9e5] p-5 rounded-2xl space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#942008]">
+                    <div className="w-8 h-8 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#155e63]">
                       <Percent size={15} />
                     </div>
                     <div>
@@ -2129,7 +2127,7 @@ export default function AdminCourses() {
                       onChange={(e) => setCourseForm({ ...courseForm, offerActive: e.target.checked })}
                       className="sr-only peer"
                     />
-                    <div className="w-10 h-5 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-[#942008] peer-checked:to-[#ea580c]"></div>
+                    <div className="w-10 h-5 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-[#155e63] peer-checked:to-[#155e63]"></div>
                   </label>
                 </div>
 
@@ -2139,14 +2137,14 @@ export default function AdminCourses() {
                       {/* Discount Type */}
                       <div className="sm:col-span-6 space-y-1.5">
                         <label className="block text-xs font-bold text-stone-600">Discount Type</label>
-                        <div className="grid grid-cols-2 gap-2 bg-white p-1 rounded-xl border border-[#ecdccb]">
+                        <div className="grid grid-cols-2 gap-2 bg-white p-1 rounded-xl border border-[#e5e9e5]">
                           <button
                             type="button"
                             onClick={() => setCourseForm({ ...courseForm, discountType: "percentage" })}
                             className={`py-2 text-xs rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                               courseForm.discountType === "percentage"
-                                ? "bg-gradient-to-r from-[#942008] to-[#c4431d] text-white shadow-xs font-black"
-                                : "text-stone-600 hover:text-[#942008] hover:bg-[#fff5ee] font-semibold"
+                                ? "bg-gradient-to-r from-[#155e63] to-[#142729] text-white shadow-xs font-black"
+                                : "text-stone-600 hover:text-[#155e63] hover:bg-[#f8f7f2] font-semibold"
                             }`}
                           >
                             <Percent size={12} /> Percentage (%)
@@ -2156,8 +2154,8 @@ export default function AdminCourses() {
                             onClick={() => setCourseForm({ ...courseForm, discountType: "flat" })}
                             className={`py-2 text-xs rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                               courseForm.discountType === "flat"
-                                ? "bg-gradient-to-r from-[#942008] to-[#c4431d] text-white shadow-xs font-black"
-                                : "text-stone-600 hover:text-[#942008] hover:bg-[#fff5ee] font-semibold"
+                                ? "bg-gradient-to-r from-[#155e63] to-[#142729] text-white shadow-xs font-black"
+                                : "text-stone-600 hover:text-[#155e63] hover:bg-[#f8f7f2] font-semibold"
                             }`}
                           >
                             <Tag size={12} /> Flat (₹)
@@ -2176,7 +2174,7 @@ export default function AdminCourses() {
                           max={courseForm.discountType === "percentage" ? "100" : undefined}
                           value={courseForm.discountValue || ""}
                           onChange={(e) => setCourseForm({ ...courseForm, discountValue: parseFloat(e.target.value) || 0 })}
-                          className="w-full bg-white border border-[#ecdccb] rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/20 font-bold"
+                          className="w-full bg-white border border-[#e5e9e5] rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/20 font-bold"
                           placeholder={courseForm.discountType === "percentage" ? "e.g. 25 for 25% OFF" : "e.g. 500 for ₹500 OFF"}
                         />
                       </div>
@@ -2186,25 +2184,25 @@ export default function AdminCourses() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold text-stone-600 mb-1 flex items-center gap-1">
-                          <Calendar size={11} className="text-[#c4431d]" /> Offer Start Date &amp; Time
+                          <Calendar size={11} className="text-[#142729]" /> Offer Start Date &amp; Time
                         </label>
                         <input
                           type="datetime-local"
                           value={courseForm.offerStartDate}
                           onChange={(e) => setCourseForm({ ...courseForm, offerStartDate: e.target.value })}
-                          className="w-full bg-white border border-[#ecdccb] rounded-xl px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/20"
+                          className="w-full bg-white border border-[#e5e9e5] rounded-xl px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/20"
                         />
                       </div>
 
                       <div>
                         <label className="block text-xs font-bold text-stone-600 mb-1 flex items-center gap-1">
-                          <Clock size={11} className="text-[#c4431d]" /> Offer End Date &amp; Time
+                          <Clock size={11} className="text-[#142729]" /> Offer End Date &amp; Time
                         </label>
                         <input
                           type="datetime-local"
                           value={courseForm.offerEndDate}
                           onChange={(e) => setCourseForm({ ...courseForm, offerEndDate: e.target.value })}
-                          className="w-full bg-white border border-[#ecdccb] rounded-xl px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/20"
+                          className="w-full bg-white border border-[#e5e9e5] rounded-xl px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/20"
                         />
                       </div>
                     </div>
@@ -2219,13 +2217,13 @@ export default function AdminCourses() {
                   rows={3}
                   value={courseForm.description}
                   onChange={(e) => setCourseForm({ ...courseForm, description: e.target.value })}
-                  className="w-full bg-white border border-[#ecdccb] rounded-xl p-3.5 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 resize-none leading-relaxed font-medium"
+                  className="w-full bg-white border border-[#e5e9e5] rounded-xl p-3.5 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 resize-none leading-relaxed font-medium"
                   placeholder="Describe what students will master in this module..."
                 />
               </div>
 
               {/* Modal Footer */}
-              <div className="sticky bottom-0 bg-white/95 backdrop-blur border-t border-[#ecdccb] -mx-6 sm:-mx-8 -mb-6 px-6 sm:px-8 py-4 flex items-center justify-end gap-3 shrink-0">
+              <div className="sticky bottom-0 bg-white/95 backdrop-blur border-t border-[#e5e9e5] -mx-6 sm:-mx-8 -mb-6 px-6 sm:px-8 py-4 flex items-center justify-end gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowCourseModal(false)}
@@ -2236,7 +2234,7 @@ export default function AdminCourses() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="h-10 px-6 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
+                  className="h-10 px-6 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
                 >
                   {isSubmitting && <Loader2 size={14} className="animate-spin" />}
                   <span>{isSubmitting ? "Saving..." : editingCourse ? "Update Course" : "Create Course"}</span>
@@ -2272,17 +2270,17 @@ export default function AdminCourses() {
 
         const pillBtnClass = (isActive: boolean) =>
           `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${isActive
-            ? "bg-[#fdeee2] text-[#942008]"
+            ? "bg-[#fdeee2] text-[#155e63]"
             : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
           }`;
 
         return (
           <div className="fixed inset-0 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-6 overflow-y-auto">
-            <div className="bg-white border border-[#ecdccb]/90 rounded-3xl p-5 sm:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto my-auto shadow-[0_24px_60px_-15px_rgba(90,55,20,0.16)] text-stone-900">
+            <div className="bg-white border border-[#e5e9e5]/90 rounded-3xl p-5 sm:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto my-auto shadow-[0_24px_60px_-15px_rgba(20, 39, 41,0.16)] text-stone-900">
               {/* Modal Header */}
               <div className="flex justify-between items-center gap-3 mb-5 sm:mb-6">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#fdeee2] text-[#c4431d] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#fdeee2] text-[#142729] flex items-center justify-center shrink-0">
                     <FileVideo size={20} />
                   </span>
                   <h2 className="text-xl sm:text-2xl font-bold text-stone-900 tracking-tight truncate">
@@ -2301,7 +2299,7 @@ export default function AdminCourses() {
 
               <form onSubmit={handleSaveChapter} className="space-y-4">
                 {/* Chapter Title Card */}
-                <div className="rounded-2xl border border-stone-200 bg-white focus-within:border-[#c4431d] focus-within:ring-2 focus-within:ring-[#c4431d]/15 px-4 sm:px-5 py-3.5 transition-all">
+                <div className="rounded-2xl border border-stone-200 bg-white focus-within:border-[#142729] focus-within:ring-2 focus-within:ring-[#142729]/15 px-4 sm:px-5 py-3.5 transition-all">
                   <div className="flex items-start gap-3.5">
                     <Type size={18} className="text-stone-400 mt-0.5 shrink-0" />
                     <div className="min-w-0 flex-1">
@@ -2328,9 +2326,9 @@ export default function AdminCourses() {
                 <div className="rounded-2xl border border-stone-200/90 bg-[#faf9f7] px-4 py-3 transition-all">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <span className="w-10 h-10 rounded-full bg-[#fdeee2] text-[#c4431d] flex items-center justify-center shrink-0">
-                        <span className="w-5 h-5 rounded-full border-[1.5px] border-[#c4431d] flex items-center justify-center">
-                          <Play size={10} className="fill-[#c4431d] text-[#c4431d] ml-0.5" />
+                      <span className="w-10 h-10 rounded-full bg-[#fdeee2] text-[#142729] flex items-center justify-center shrink-0">
+                        <span className="w-5 h-5 rounded-full border-[1.5px] border-[#142729] flex items-center justify-center">
+                          <Play size={10} className="fill-[#142729] text-[#142729] ml-0.5" />
                         </span>
                       </span>
                       <span className="text-sm sm:text-base font-semibold text-stone-900">
@@ -2376,7 +2374,7 @@ export default function AdminCourses() {
                             autoFocus
                             value={chapterForm.videoUrl}
                             onChange={(e) => setChapterForm({ ...chapterForm, videoUrl: e.target.value })}
-                            className="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                            className="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                             placeholder="https://youtube.com/watch?v=... or Google Drive / MP4 URL"
                           />
                           <p className="text-xs text-stone-500 mt-1.5">
@@ -2389,10 +2387,10 @@ export default function AdminCourses() {
                             type="file"
                             accept="video/mp4,video/webm,video/quicktime"
                             onChange={handleDirectVideoUpload}
-                            className="w-full bg-white border border-stone-200 rounded-xl px-3 py-2 text-sm sm:text-xs text-stone-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#fde5d6] file:text-[#942008] hover:file:bg-[#f8d4bf] cursor-pointer"
+                            className="w-full bg-white border border-stone-200 rounded-xl px-3 py-2 text-sm sm:text-xs text-stone-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#f8f7f2] file:text-[#155e63] hover:file:bg-[#f8d4bf] cursor-pointer"
                           />
                           {uploadingVideo ? (
-                            <p className="text-xs text-[#c4431d] mt-1.5 font-bold animate-pulse flex items-center gap-1">
+                            <p className="text-xs text-[#142729] mt-1.5 font-bold animate-pulse flex items-center gap-1">
                               ⏳ Uploading video file to server... Please wait
                             </p>
                           ) : chapterForm.videoUrl && (
@@ -2428,7 +2426,7 @@ export default function AdminCourses() {
                 <div className="rounded-2xl border border-stone-200/90 bg-[#faf9f7] px-4 py-3 transition-all">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <span className="w-10 h-10 rounded-xl bg-[#fdeee2] text-[#c4431d] flex items-center justify-center shrink-0">
+                      <span className="w-10 h-10 rounded-xl bg-[#fdeee2] text-[#142729] flex items-center justify-center shrink-0">
                         <FileText size={18} />
                       </span>
                       <span className="text-sm sm:text-base font-semibold text-stone-900">
@@ -2474,7 +2472,7 @@ export default function AdminCourses() {
                             autoFocus
                             value={chapterForm.pdfUrl}
                             onChange={(e) => setChapterForm({ ...chapterForm, pdfUrl: e.target.value })}
-                            className="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                            className="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                             placeholder="https://drive.google.com/... (PDF Link)"
                           />
                           <p className="text-xs text-stone-500 mt-1.5">
@@ -2487,10 +2485,10 @@ export default function AdminCourses() {
                             type="file"
                             accept="application/pdf"
                             onChange={handleDirectPdfUpload}
-                            className="w-full bg-white border border-stone-200 rounded-xl px-3 py-2 text-sm sm:text-xs text-stone-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#fde5d6] file:text-[#942008] hover:file:bg-[#f8d4bf] cursor-pointer"
+                            className="w-full bg-white border border-stone-200 rounded-xl px-3 py-2 text-sm sm:text-xs text-stone-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#f8f7f2] file:text-[#155e63] hover:file:bg-[#f8d4bf] cursor-pointer"
                           />
                           {uploadingPdf ? (
-                            <p className="text-xs text-[#c4431d] mt-1.5 font-bold animate-pulse flex items-center gap-1">
+                            <p className="text-xs text-[#142729] mt-1.5 font-bold animate-pulse flex items-center gap-1">
                               ⏳ Uploading PDF document... Please wait
                             </p>
                           ) : chapterForm.pdfUrl && (
@@ -2537,7 +2535,7 @@ export default function AdminCourses() {
                     disabled={isSubmitting || uploadingVideo || uploadingPdf}
                     className={`w-full sm:w-auto px-6 py-2.5 rounded-2xl font-semibold text-base sm:text-sm shadow-md transition-all inline-flex items-center justify-center gap-2 cursor-pointer ${uploadingVideo || uploadingPdf || isSubmitting
                       ? "bg-stone-100 text-stone-400 cursor-not-allowed border border-stone-300 shadow-none"
-                      : "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white shadow-[#c4431d]/25"
+                      : "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white shadow-[#142729]/25"
                       }`}
                   >
                     <span>
@@ -2575,10 +2573,10 @@ export default function AdminCourses() {
 
         return (
           <div className="fixed inset-0 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-6 overflow-y-auto">
-            <div className="bg-white border border-[#ecdccb] rounded-3xl max-w-3xl w-full p-5 sm:p-7 max-h-[90vh] overflow-y-auto my-auto shadow-2xl text-stone-900 relative">
+            <div className="bg-white border border-[#e5e9e5] rounded-3xl max-w-3xl w-full p-5 sm:p-7 max-h-[90vh] overflow-y-auto my-auto shadow-2xl text-stone-900 relative">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="text-lg font-black text-stone-900 flex items-center gap-2">
-                  <Video className="text-[#c4431d]" size={18} /> Video Lesson Player
+                  <Video className="text-[#142729]" size={18} /> Video Lesson Player
                 </h3>
                 <button
                   onClick={() => setPreviewVideoUrl(null)}
@@ -2624,7 +2622,7 @@ export default function AdminCourses() {
               <button
                 type="button"
                 onClick={() => handleOpenImageFullSize(previewFlyerModal)}
-                className="px-3 py-1.5 bg-white hover:bg-[#fff5ee] border border-stone-200 hover:border-[#f5ded0] rounded-xl text-xs font-bold text-stone-700 hover:text-[#942008] flex items-center gap-1.5 shadow-lg transition-colors cursor-pointer"
+                className="px-3 py-1.5 bg-white hover:bg-[#f8f7f2] border border-stone-200 hover:border-[#e5e9e5] rounded-xl text-xs font-bold text-stone-700 hover:text-[#155e63] flex items-center gap-1.5 shadow-lg transition-colors cursor-pointer"
                 title="Open full size in new tab"
               >
                 <ExternalLink size={12} /> Open Full Size
@@ -2632,7 +2630,7 @@ export default function AdminCourses() {
               <button
                 type="button"
                 onClick={() => handleDownloadFlyer(previewFlyerModal)}
-                className="px-3 py-1.5 bg-white hover:bg-[#fff5ee] border border-stone-200 hover:border-[#f5ded0] rounded-xl text-xs font-bold text-stone-700 hover:text-[#942008] flex items-center gap-1.5 shadow-lg transition-colors cursor-pointer"
+                className="px-3 py-1.5 bg-white hover:bg-[#f8f7f2] border border-stone-200 hover:border-[#e5e9e5] rounded-xl text-xs font-bold text-stone-700 hover:text-[#155e63] flex items-center gap-1.5 shadow-lg transition-colors cursor-pointer"
                 title="Download poster image"
               >
                 <Download size={12} /> Download
@@ -2676,7 +2674,7 @@ export default function AdminCourses() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="course-status-confirm-title"
-            className="bg-white border border-[#ecdccb] rounded-2xl shadow-2xl max-w-md w-full p-6 animate-in fade-in zoom-in-95 duration-150"
+            className="bg-white border border-[#e5e9e5] rounded-2xl shadow-2xl max-w-md w-full p-6 animate-in fade-in zoom-in-95 duration-150"
           >
             <h3 id="course-status-confirm-title" className="text-base sm:text-lg lg:text-xl font-black text-stone-900">
               {statusConfirmCourse.isPublished !== false ? "Disable course?" : "Enable course?"}
@@ -2690,7 +2688,7 @@ export default function AdminCourses() {
               <button
                 type="button"
                 onClick={() => setStatusConfirmCourse(null)}
-                className="px-4 py-2 rounded-xl border border-[#ecdccb] bg-white hover:bg-[#fcfaf7] active:scale-95 text-stone-700 text-xs sm:text-sm font-bold transition-all duration-150 cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-[#e5e9e5] bg-white hover:bg-[#f1f5f2] active:scale-95 text-stone-700 text-xs sm:text-sm font-bold transition-all duration-150 cursor-pointer"
               >
                 Cancel
               </button>
@@ -2701,7 +2699,7 @@ export default function AdminCourses() {
                   setStatusConfirmCourse(null);
                   handleToggleCourseStatus(targetCourse);
                 }}
-                className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-[#c4431d]/25 transition-all duration-150 cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-[#142729]/25 transition-all duration-150 cursor-pointer"
               >
                 {statusConfirmCourse.isPublished !== false ? "Disable" : "Enable"}
               </button>

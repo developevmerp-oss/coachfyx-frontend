@@ -82,22 +82,20 @@ export default function StudentPortfolio() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
       <StudentNav user={user} level={user?.membershipLevel || "General"} points={user?.points || 0} logout={logout} />
 
       <main className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-        {/* Actions Bar - Left Aligned */}
-        <div className="mb-6 flex flex-wrap items-center justify-start gap-4">
+        {/* Actions Bar - Right Aligned */}
+        <div className="mb-6 flex flex-wrap items-center justify-end gap-4">
           <button
             onClick={() => setIsModalOpen(true)}
-            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold py-2.5 sm:py-3 px-5 sm:px-6 rounded-2xl shadow-md shadow-[#c4431d]/20 transition-all transform hover:scale-[1.02] cursor-pointer text-xs sm:text-sm shrink-0 self-start sm:self-auto"
+            className="inline-flex items-center justify-center gap-2 bg-[#142729] hover:bg-[#155e63] text-white font-bold py-2.5 sm:py-3 px-5 sm:px-6 rounded-full shadow-sm transition-all cursor-pointer text-xs sm:text-sm shrink-0 self-start sm:self-auto"
           >
             <Plus size={16} />
             <span>Upload Artwork</span>
@@ -105,16 +103,16 @@ export default function StudentPortfolio() {
         </div>
 
         {!mounted || !user ? (
-          <div className="bg-white/95 border border-[#ecdccb] p-8 rounded-3xl min-h-[50vh] flex flex-col items-center justify-center text-center shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] space-y-4">
+          <div className="bg-white/95 border border-[#e5e9e5] p-8 rounded-3xl min-h-[50vh] flex flex-col items-center justify-center text-center shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] space-y-4">
             <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full shimmer-box" />
             <div className="w-48 sm:w-64 h-8 rounded-lg shimmer-box" />
             <div className="w-72 sm:w-96 max-w-full h-12 rounded-xl shimmer-box" />
             <div className="w-40 sm:w-48 h-10 rounded-full shimmer-box" />
           </div>
         ) : portfolios.length === 0 ? (
-          <div className="bg-white/95 backdrop-blur-xl border border-[#ecdccb] p-6 sm:p-10 md:p-14 rounded-3xl min-h-[55vh] flex flex-col items-center justify-center text-center shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 bg-[#fde5d6] rounded-full flex items-center justify-center mb-5 sm:mb-6 shadow-md shadow-[#c4431d]/20 border border-[#f5ded0] text-[#942008]">
-              <ImageIcon size={36} className="text-[#c4431d]" />
+          <div className="bg-white/95 backdrop-blur-xl border border-[#e5e9e5] p-6 sm:p-10 md:p-14 rounded-3xl min-h-[55vh] flex flex-col items-center justify-center text-center shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 bg-[#f8f7f2] rounded-full flex items-center justify-center mb-5 sm:mb-6 shadow-md shadow-[#155e63]/20 border border-[#e5e9e5] text-[#104b50]">
+              <ImageIcon size={36} className="text-[#155e63]" />
             </div>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-stone-900 mb-2">
               Showcase Your Journey
@@ -125,7 +123,7 @@ export default function StudentPortfolio() {
 
             <button
               onClick={() => setIsModalOpen(true)}
-              className="bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold py-3 sm:py-3.5 px-6 sm:px-8 rounded-full shadow-md shadow-[#c4431d]/25 transition-all transform hover:scale-105 flex items-center gap-2 cursor-pointer text-xs sm:text-sm md:text-base"
+              className="bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold py-3 sm:py-3.5 px-6 sm:px-8 rounded-full shadow-md shadow-[#155e63]/25 transition-all transform hover:scale-105 flex items-center gap-2 cursor-pointer text-xs sm:text-sm md:text-base"
             >
               <Send size={16} />
               <span>Submit New Artwork</span>
@@ -138,7 +136,7 @@ export default function StudentPortfolio() {
               return (
                 <div
                   key={item.id || idx}
-                  className="bg-white/95 border border-[#ecdccb] rounded-3xl overflow-hidden shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex flex-col transition-all hover:shadow-[0_15px_35px_-10px_rgba(90,55,20,0.12)] group"
+                  className="bg-white/95 border border-[#e5e9e5] rounded-3xl overflow-hidden shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] flex flex-col transition-all hover:shadow-[0_15px_35px_-10px_rgba(20, 39, 41,0.12)] group"
                 >
                   <div className="relative aspect-video w-full bg-stone-100 overflow-hidden flex items-center justify-center">
                     {isVideo ? (
@@ -163,7 +161,7 @@ export default function StudentPortfolio() {
                         <span className="text-xs mt-1">No preview available</span>
                       </div>
                     )}
-                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-bold text-[#942008] border border-stone-200/60 shadow-2xs">
+                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-bold text-[#104b50] border border-stone-200/60 shadow-2xs">
                       {item.technique}
                     </div>
                   </div>
@@ -184,8 +182,8 @@ export default function StudentPortfolio() {
                           </p>
                         </div>
                       ) : (
-                        <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
-                          <Clock size={12} className="text-amber-600" />
+                        <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f8f7f2] border border-[#e5e9e5] text-teal-900 text-xs font-semibold">
+                          <Clock size={12} className="text-teal-800" />
                           <span>Under Mentor Review</span>
                         </div>
                       )}
@@ -200,7 +198,7 @@ export default function StudentPortfolio() {
                           href={item.imageUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#c4431d] hover:text-[#942008] font-semibold inline-flex items-center gap-1 hover:underline"
+                          className="text-[#155e63] hover:text-[#104b50] font-semibold inline-flex items-center gap-1 hover:underline"
                         >
                           View <ExternalLink size={11} />
                         </a>

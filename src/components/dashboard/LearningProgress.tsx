@@ -71,12 +71,12 @@ export const LearningProgress = ({
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.1 }}
-      className="bg-white/95 border border-[#ecdccb] p-5 sm:p-6 rounded-3xl h-full shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex flex-col justify-between"
+      className="bg-white/95 border border-[#e5e9e5] p-5 sm:p-6 rounded-3xl h-full shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] flex flex-col justify-between"
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2 mb-2">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-[#fff2ea] flex items-center justify-center text-[#e86034] shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-[#f8f7f2] flex items-center justify-center text-[#155e63] shrink-0">
             <BarChart2 size={16} />
           </div>
           <h2 className="text-base sm:text-lg font-bold text-stone-900">Learning Progress</h2>
@@ -105,7 +105,7 @@ export const LearningProgress = ({
             <path
               d="M 18 108 A 85 85 0 0 1 188 108"
               fill="none"
-              stroke="#fde5d6"
+              stroke="#f8f7f2"
               strokeWidth={strokeWidth}
               strokeLinecap="round"
             />
@@ -113,7 +113,7 @@ export const LearningProgress = ({
             <path
               d="M 18 108 A 85 85 0 0 1 188 108"
               fill="none"
-              stroke="#e86034"
+              stroke="#155e63"
               strokeWidth={strokeWidth}
               strokeDasharray={arcLength}
               strokeDashoffset={strokeDashoffset}
@@ -124,7 +124,7 @@ export const LearningProgress = ({
 
           {/* Centered Large percentage & label inside arc */}
           <div className="absolute bottom-2 flex flex-col items-center text-center">
-            <span className="text-3xl sm:text-4xl font-black text-stone-900 tracking-tight leading-none group-hover:text-[#c4431d] transition-colors">
+            <span className="text-3xl sm:text-4xl font-black text-stone-900 tracking-tight leading-none group-hover:text-[#155e63] transition-colors">
               {progress}%
             </span>
             <span className="text-xs sm:text-sm font-semibold text-stone-500 mt-1.5">
@@ -137,7 +137,7 @@ export const LearningProgress = ({
         <div className="w-full sm:w-auto flex flex-col justify-center space-y-2.5 min-w-[170px] pl-1 sm:pl-3">
           <div className="flex items-center justify-between gap-4 text-xs sm:text-sm py-1 border-b border-stone-100/80">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#e86034] shrink-0" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#155e63] shrink-0" />
               <span className="text-stone-700 font-medium">Completed Lessons</span>
             </div>
             <span className="font-bold text-stone-900 font-mono text-sm">{completedLessons}</span>
@@ -145,7 +145,7 @@ export const LearningProgress = ({
 
           <div className="flex items-center justify-between gap-4 text-xs sm:text-sm py-1 border-b border-stone-100/80">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#f97316] shrink-0" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#155e63] shrink-0" />
               <span className="text-stone-700 font-medium">In Progress</span>
             </div>
             <span className="font-bold text-stone-900 font-mono text-sm">{inProgressLessons}</span>

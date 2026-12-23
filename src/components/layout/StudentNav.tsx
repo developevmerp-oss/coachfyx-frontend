@@ -27,6 +27,7 @@ import {
   ChevronUp,
   Users,
   TrendingUp,
+  Zap,
 } from 'lucide-react';
 import { ProfileUpdateModal } from '@/components/profile/ProfileUpdateModal';
 import { AccessLockModal } from '@/components/layout/AccessLockModal';
@@ -180,6 +181,9 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
     return [];
   });
 
+  const [activeOffer, setActiveOffer] = useState<any | null>(null);
+  const [offerCountdown, setOfferCountdown] = useState<string>('');
+
   useEffect(() => {
     fetch(`${API_BASE_URL}/dashboard/levels`, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
@@ -192,7 +196,46 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
         }
       })
       .catch(() => {});
+
+    fetch(`${API_BASE_URL}/dashboard/offers`, { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (Array.isArray(data)) {
+          const now = Date.now();
+          const active = data.find(
+            (o: any) =>
+              o.isActive !== false &&
+              (!o.startDate || new Date(o.startDate).getTime() <= now) &&
+              (!o.endDate || new Date(o.endDate).getTime() >= now)
+          );
+          setActiveOffer(active || null);
+        }
+      })
+      .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (!activeOffer?.endDate) {
+      setOfferCountdown('');
+      return;
+    }
+    const targetMs = new Date(activeOffer.endDate).getTime();
+    if (isNaN(targetMs)) {
+      setOfferCountdown('');
+      return;
+    }
+    const update = () => {
+      const diff = Math.max(0, targetMs - Date.now());
+      const totalHours = Math.floor(diff / (1000 * 60 * 60));
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      const pad = (n: number) => String(n).padStart(2, '0');
+      setOfferCountdown(`${pad(totalHours)}:${pad(mins)}:${pad(secs)}`);
+    };
+    update();
+    const id = setInterval(update, 1000);
+    return () => clearInterval(id);
+  }, [activeOffer]);
 
   const notifRef = useRef<HTMLDivElement>(null);
   const mobileNotifRef = useRef<HTMLDivElement>(null);
@@ -435,7 +478,7 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
     <div className="flex flex-col text-stone-900">
       <div className="flex items-center justify-between border-b border-stone-200 pb-3 mb-3">
         <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500">Notifications</h4>
-        <span className="text-xs text-[#c4431d] font-semibold">{unreadCount} new</span>
+        <span className="text-xs text-[#155e63] font-semibold">{unreadCount} new</span>
       </div>
       <div className="max-h-72 overflow-y-auto space-y-2.5 custom-scrollbar">
         {notifications.length === 0 ? (
@@ -447,22 +490,22 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
                 key={i}
                 className={`p-3 rounded-xl border text-xs transition-all ${
                   n.link
-                    ? 'bg-[#faf8f5] border-stone-200 hover:border-[#c4431d]/50 hover:bg-white cursor-pointer group'
-                    : 'bg-[#faf8f5]/60 border-stone-200'
+                    ? 'bg-[#f8f7f2] border-stone-200 hover:border-[#155e63]/50 hover:bg-white cursor-pointer group'
+                    : 'bg-[#f8f7f2]/60 border-stone-200'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="text-[0.625rem] font-black text-[#942008] uppercase tracking-wider">
+                  <span className="text-[0.625rem] font-black text-[#104b50] uppercase tracking-wider">
                     {n.type === 'offer' ? '🔥 Special Offer' : n.type === 'event' ? '🎥 Live Class' : '📢 Update'}
                   </span>
                   <span className="text-[0.625rem] text-stone-400 font-mono">
                     {n.createdAt ? new Date(n.createdAt).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }) : 'Today'}
                   </span>
                 </div>
-                <p className="font-bold text-stone-900 mb-0.5 group-hover:text-[#c4431d] transition-colors">{n.title}</p>
+                <p className="font-bold text-stone-900 mb-0.5 group-hover:text-[#155e63] transition-colors">{n.title}</p>
                 <p className="text-stone-600 leading-relaxed text-[0.6875rem]">{n.message}</p>
                 {n.link && (
-                  <div className="mt-2 text-[0.625rem] font-bold text-[#c4431d] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                  <div className="mt-2 text-[0.625rem] font-bold text-[#155e63] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                     <span>Open Page</span>
                     <span>→</span>
                   </div>
@@ -496,7 +539,7 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
             setShowMobileNotifications(false);
             if (isMobile) setMobileOpen(false);
           }}
-          className="text-xs font-bold text-[#c4431d] hover:text-[#942008] flex items-center justify-center gap-1.5 transition-colors py-1 cursor-pointer"
+          className="text-xs font-bold text-[#155e63] hover:text-[#104b50] flex items-center justify-center gap-1.5 transition-colors py-1 cursor-pointer"
         >
           <span>View All Notifications</span>
           <ChevronRight size={14} />
@@ -529,65 +572,107 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
         studentLevelCode={studentLevelCode}
       />
 
-      {/* Top Bar matching Reference Image 4 (Left: Page Title, Right: Profile Pill) */}
-      <header className="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-md border-b border-stone-200/80 px-4 sm:px-6 lg:px-8 h-16 sm:h-[68px] flex items-center justify-between shadow-[0_1px_3px_0_rgba(0,0,0,0.02)]">
-        {/* Left: Mobile Menu Toggle (< 1024px) + Page Title */}
+      {/* Top Bar matching Reference Image */}
+      <header className="sticky top-0 z-30 w-full bg-[#f8f7f2]/95 backdrop-blur-md border-b border-stone-200/70 px-4 sm:px-6 lg:px-8 h-16 sm:h-[68px] flex items-center justify-between gap-3">
+        {/* Left: Mobile Menu Toggle (< 1024px) + Student Space / Page Title */}
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 transition-colors cursor-pointer shrink-0"
+            className="lg:hidden p-2 rounded-xl bg-white border border-stone-200 hover:bg-stone-50 text-stone-700 transition-colors cursor-pointer shrink-0"
             aria-label="Toggle navigation"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
 
-          <h1 className="text-base sm:text-xl lg:text-2xl font-bold text-stone-900 tracking-tight truncate">
-            {pageTitle}
-          </h1>
+          <div className="min-w-0">
+            <span className="block text-[10px] font-bold uppercase tracking-widest text-stone-400 leading-none">
+              STUDENT SPACE
+            </span>
+            <h1 className="text-base sm:text-xl font-extrabold text-stone-900 tracking-tight truncate leading-tight mt-0.5">
+              {pageTitle}
+            </h1>
+          </div>
         </div>
- 
-        {/* Right: Global Search + Notifications & User Profile Pill */}
-        <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-          {/* Global Search Bar on Left of Notification Icon */}
-          <StudentGlobalSearch
-            navItems={[...topLinks, ...navGroups.flatMap((g) => g.items)]}
-            isLiveClassAccessible={isEventsAccessible}
-            onLockedClick={(item) =>
-              setLockModal({
-                isOpen: true,
-                featureName: item.name,
-                requiredLevel: item.requiredLevel || 'Level 0 (Fast Track)',
-                requiredPoints: item.requiredPoints || 0,
-                description: item.description/*  */ || '',
-              })
-            }
-          />
+
+        {/* Center: Active Special Offer Pill (matching reference image) */}
+        {activeOffer && (
+          <div className="hidden lg:inline-flex items-center gap-2.5 bg-[#142729] text-white rounded-full pl-3.5 pr-1.5 py-1 shadow-sm border border-[#1b462f] max-w-md min-w-0">
+            <Sparkles size={13} className="text-[#d69b53] shrink-0" />
+            <span className="text-xs font-bold truncate">
+              {activeOffer.title}
+              {offerCountdown && (
+                <span className="font-medium text-emerald-100/80 ml-1.5 font-mono">
+                  ends in {offerCountdown}
+                </span>
+              )}
+            </span>
+            <Link
+              href={`/student/courses?level=${encodeURIComponent(
+                activeOffer.levelCode && activeOffer.levelCode !== 'ALL'
+                  ? activeOffer.levelCode.toUpperCase()
+                  : 'L1'
+              )}`}
+              className="px-2.5 py-1 rounded-full bg-[#d69b53] hover:bg-[#c28740] text-[#142729] text-[11px] font-extrabold transition-colors shrink-0"
+            >
+              View offer
+            </Link>
+          </div>
+        )}
+
+        {/* Right: Notifications, XP Pill & Student Profile Circle */}
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          {/* Global Search */}
+          <div className="hidden xl:block">
+            <StudentGlobalSearch
+              navItems={[...topLinks, ...navGroups.flatMap((g) => g.items)]}
+              isLiveClassAccessible={isEventsAccessible}
+              onLockedClick={(item) =>
+                setLockModal({
+                  isOpen: true,
+                  featureName: item.name,
+                  requiredLevel: item.requiredLevel || 'Level 0 (Fast Track)',
+                  requiredPoints: item.requiredPoints || 0,
+                  description: item.description || '',
+                })
+              }
+            />
+          </div>
 
           {/* Notifications Bell */}
           <div className="relative" ref={mobileNotifRef}>
             <button
               type="button"
               onClick={() => setShowMobileNotifications((prev) => !prev)}
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-stone-50 hover:bg-stone-100 border border-stone-200 text-stone-600 flex items-center justify-center transition-colors relative cursor-pointer"
+              className="w-9 h-9 rounded-full bg-white hover:bg-stone-50 border border-stone-200/90 text-stone-700 flex items-center justify-center transition-colors relative cursor-pointer shadow-2xs"
               aria-label="Notifications"
             >
-              <Bell size={17} />
+              <Bell size={16} />
               {unreadCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[1.125rem] h-[1.125rem] px-1 bg-gradient-to-r from-[#942008] to-[#ea580c] text-white rounded-full text-[0.625rem] font-black flex items-center justify-center ring-2 ring-white shadow-xs animate-pulse">
+                <span className="absolute -top-1 -right-1 min-w-[1.05rem] h-[1.05rem] px-1 bg-[#142729] text-[#d69b53] rounded-full text-[9px] font-black flex items-center justify-center ring-2 ring-[#f8f7f2] shadow-xs">
                   {unreadCount > 99 ? '99+' : unreadCount}
                 </span>
               )}
             </button>
 
             {showMobileNotifications && (
-              <div className="fixed left-3 right-3 top-18 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 rounded-2xl bg-white border border-[#ecdccb] shadow-2xl p-4 z-50 animate-in fade-in duration-200">
+              <div className="fixed left-3 right-3 top-18 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 rounded-2xl bg-white border border-stone-200 shadow-2xl p-4 z-50 animate-in fade-in duration-200">
                 {renderNotificationList(true)}
               </div>
             )}
           </div>
 
-          {/* User Profile Pill with Hover & Click Dropdown */}
+          {/* XP Pill */}
+          <Link
+            href="/student/profile"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-stone-50 border border-stone-200/90 text-stone-900 text-xs font-extrabold shadow-2xs transition-colors"
+            title="Your XP"
+          >
+            <Zap size={13} className="text-amber-500 fill-amber-400 shrink-0" />
+            <span>{(points || 0).toLocaleString()} XP</span>
+          </Link>
+
+          {/* Student Profile Circle with Hover & Click Dropdown */}
           <div
             ref={profileMenuRef}
             className="relative shrink-0"
@@ -608,12 +693,11 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
                 e.stopPropagation();
                 setShowProfileMenu((prev) => !prev);
               }}
-              className="flex items-center gap-2.5 sm:gap-3 p-1.5 sm:p-2 rounded-2xl hover:bg-stone-50 transition-all cursor-pointer text-left shrink-0 group"
-              title="Profile & Settings"
+              className="relative flex items-center justify-center rounded-full cursor-pointer group focus:outline-none"
+              title={`${studentName} · ${studentLevelCode !== 'GENERAL' ? studentLevelTitle : 'Student'}`}
               aria-expanded={showProfileMenu}
             >
-              {/* Avatar Circle */}
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#c4431d] text-white font-bold text-sm sm:text-base flex items-center justify-center shrink-0 overflow-hidden shadow-xs ring-2 ring-[#c4431d]/20 group-hover:ring-[#c4431d]/40 transition-all">
+              <div className="w-9 h-9 rounded-full bg-[#d69b53] text-[#142729] font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0 overflow-hidden shadow-xs ring-2 ring-white group-hover:ring-[#d69b53]/60 transition-all">
                 {effectiveUser?.avatarUrl ? (
                   <img
                     src={effectiveUser.avatarUrl}
@@ -624,16 +708,7 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
                   <span>{studentInitial}</span>
                 )}
               </div>
-
-              {/* User Info (Name + Level Subtitle) */}
-              <div className="hidden sm:flex flex-col min-w-0 max-w-[160px] md:max-w-[200px]">
-                <span className="text-xs sm:text-sm font-bold text-stone-900 truncate leading-snug group-hover:text-[#c4431d] transition-colors">
-                  {studentName}
-                </span>
-                <span className="text-[0.6875rem] sm:text-xs text-stone-500 font-medium truncate leading-tight mt-0.5">
-                  {studentLevelCode !== 'GENERAL' ? studentLevelTitle : 'Student'}
-                </span>
-              </div>
+              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#f8f7f2]" />
             </button>
 
             {/* Floating Dropdown Menu matching Reference Image */}
@@ -680,29 +755,29 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
         />
       )}
 
-      {/* Left Sidebar (Fixed on Desktop, Slide-over on Mobile) Matching AdminNav UI */}
+      {/* Left Sidebar (Fixed on Desktop, Slide-over on Mobile) */}
       <aside
-        className={`fixed top-0 left-0 bottom-0 w-64 bg-white border-r border-stone-200/80 flex flex-col z-50 transition-all duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 bottom-0 w-64 bg-gradient-to-b from-[#0e2a1b] via-[#0c2417] to-[#081a10] border-r border-white/10 flex flex-col z-50 transition-all duration-300 ease-in-out ${
           isProfileModalOpen ? 'blur-[3px] pointer-events-none select-none' : ''
         } ${
           mobileOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        {/* Top Brand Header (Favicon icon without background, larger + text 'Ravishing Art') */}
-        <div className="p-3.5 sm:p-4 border-b border-stone-100/90 flex items-center shrink-0">
+        {/* Top Brand Header */}
+        <div className="p-3.5 sm:p-4 border-b border-white/10 flex items-center shrink-0">
           <Link href="/student/dashboard" className="flex items-center gap-2.5 min-w-0 group cursor-pointer w-full">
             <img
-              src="/favicon.png"
-              alt="Ravishing Art"
+              src="/assets/favicon.svg"
+              alt="Coachfyx"
               className="w-9 h-9 sm:w-15 sm:h-15 object-contain shrink-0 group-hover:scale-105 transition-transform"
               onError={(e) => {
-                (e.target as HTMLImageElement).src = '/brand-emblem.png';
+                (e.target as HTMLImageElement).src = '/assets/logo.png';
               }}
             />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <span className="font-bold text-stone-900 text-xs sm:text-lg leading-tight tracking-tight">
-                  Ravishing Art
+                <span className="font-bold text-white text-xs sm:text-lg leading-tight tracking-tight">
+                  Coachfyx
                 </span>
               </div>
             </div>
@@ -715,10 +790,10 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
           <Link
             href="/student/profile"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 text-stone-800 hover:text-[#942008] transition-colors group cursor-pointer"
+            className="flex items-center gap-2 text-stone-800 hover:text-[#104b50] transition-colors group cursor-pointer"
             title="My XP & Level"
           >
-            <Trophy size={14} className="text-[#c4431d] shrink-0 group-hover:scale-110 transition-transform" />
+            <Trophy size={14} className="text-[#155e63] shrink-0 group-hover:scale-110 transition-transform" />
             <span className="text-xs font-bold text-stone-800 tracking-tight">
               XP {points.toLocaleString()} <span className="text-stone-400 font-normal mx-0.5">·</span> <span className="font-bold text-stone-800">{studentLevelCode === "GENERAL" ? "General" : studentLevelCode}</span>
             </span>
@@ -733,14 +808,14 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
             >
               <Bell size={16} />
               {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 bg-gradient-to-r from-[#942008] to-[#ea580c] text-white rounded-full text-[0.625rem] font-black flex items-center justify-center animate-pulse">
+                <span className="absolute -top-1 -right-1 w-4 h-4 bg-gradient-to-r from-[#104b50] to-[#104b50] text-white rounded-full text-[0.625rem] font-black flex items-center justify-center animate-pulse">
                   {unreadCount}
                 </span>
               )}
             </button>
 
             {showNotifications && (
-              <div className="fixed lg:absolute left-4 right-4 lg:left-full lg:right-auto top-24 lg:top-0 lg:ml-3 w-auto lg:w-88 rounded-2xl bg-white border border-[#ecdccb] shadow-2xl p-4 z-50 animate-in fade-in duration-200">
+              <div className="fixed lg:absolute left-4 right-4 lg:left-full lg:right-auto top-24 lg:top-0 lg:ml-3 w-auto lg:w-88 rounded-2xl bg-white border border-[#e5e9e5] shadow-2xl p-4 z-50 animate-in fade-in duration-200">
                 {renderNotificationList(false)}
               </div>
             )}
@@ -759,15 +834,15 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
                 key={item.name}
                 href={item.path}
                 onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#fff4ed] text-[#9b2c16] border border-[#f8dfd0]'
-                    : 'text-stone-800 hover:text-stone-950 hover:bg-stone-50'
+                    ? 'bg-[#d69b53] text-[#142729] shadow-sm'
+                    : 'text-[#a3b8ab] hover:text-white hover:bg-white/5'
                 }`}
               >
                 <ItemIcon
                   size={18}
-                  className={`shrink-0 ${isActive ? 'text-[#9b2c16]' : 'text-stone-600'}`}
+                  className={`shrink-0 ${isActive ? 'text-[#142729]' : 'text-[#8da697]'}`}
                 />
                 <span className="truncate">{item.name}</span>
               </Link>
@@ -785,34 +860,34 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
                 <button
                   type="button"
                   onClick={() => toggleDropdown(group.key)}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                     isGroupActive
-                      ? 'bg-[#fff4ed] text-[#9b2c16] border border-[#f8dfd0]'
-                      : 'text-stone-800 hover:text-stone-950 hover:bg-stone-50'
+                      ? 'bg-white/10 text-white border border-white/10'
+                      : 'text-[#a3b8ab] hover:text-white hover:bg-white/5'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <GroupIcon
                       size={18}
-                      className={`shrink-0 ${isGroupActive ? 'text-[#9b2c16]' : 'text-stone-600'}`}
+                      className={`shrink-0 ${isGroupActive ? 'text-[#d69b53]' : 'text-[#8da697]'}`}
                     />
                     <span className="truncate">{group.name}</span>
                   </div>
                   {isOpen ? (
                     <ChevronUp
                       size={16}
-                      className={`shrink-0 ${isGroupActive ? 'text-[#9b2c16]' : 'text-stone-500'}`}
+                      className={`shrink-0 ${isGroupActive ? 'text-[#d69b53]' : 'text-[#8da697]'}`}
                     />
                   ) : (
                     <ChevronDown
                       size={16}
-                      className={`shrink-0 ${isGroupActive ? 'text-[#9b2c16]' : 'text-stone-500'}`}
+                      className={`shrink-0 ${isGroupActive ? 'text-[#d69b53]' : 'text-[#8da697]'}`}
                     />
                   )}
                 </button>
 
                 {isOpen && (
-                  <div className="relative pl-3.5 ml-5 border-l border-stone-200/90 my-1 space-y-0.5">
+                  <div className="relative pl-3.5 ml-5 border-l border-white/15 my-1 space-y-0.5">
                     {group.items.map((link) => {
                       const isActive = isPathMatch(link.path);
                       const IconComponent = link.icon;
@@ -826,10 +901,10 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
                           }}
                           className={`flex items-center justify-between px-3 py-1.5 rounded-xl text-xs sm:text-[0.8125rem] transition-all cursor-pointer ${
                             isActive
-                              ? 'bg-[#fef3eb] text-[#9b2c16] font-bold border border-[#fcdcc5] shadow-2xs'
+                              ? 'bg-[#d69b53] text-[#142729] font-bold shadow-2xs'
                               : link.isAccessible
-                              ? 'text-stone-600 hover:text-stone-900 hover:bg-stone-50 font-medium'
-                              : 'text-stone-400 hover:text-stone-600 hover:bg-stone-50/60 font-medium opacity-75'
+                              ? 'text-[#9fb5a8] hover:text-white hover:bg-white/5 font-medium'
+                              : 'text-white/40 hover:text-white/65 hover:bg-white/5 font-medium opacity-80'
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -837,16 +912,16 @@ export const StudentNav = ({ user, level, points, logout, notifications = [], ti
                               size={15}
                               className={`shrink-0 ${
                                 isActive
-                                  ? 'text-[#9b2c16]'
+                                  ? 'text-[#142729]'
                                   : link.isAccessible
-                                  ? 'text-stone-500'
-                                  : 'text-stone-300'
+                                  ? 'text-[#8da697]'
+                                  : 'text-white/30'
                               }`}
                             />
                             <span className="truncate">{link.name}</span>
                           </div>
                           {!link.isAccessible && (
-                            <span className="flex items-center justify-center w-5 h-5 rounded-md bg-stone-100 border border-stone-200 text-[#c4431d] text-[0.625rem] shrink-0 ml-1.5">
+                            <span className="flex items-center justify-center w-5 h-5 rounded-md bg-white/10 border border-white/15 text-[#d69b53] text-[0.625rem] shrink-0 ml-1.5">
                               <Lock size={11} />
                             </span>
                           )}

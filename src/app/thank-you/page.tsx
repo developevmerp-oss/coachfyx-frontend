@@ -166,7 +166,7 @@ export default function ThankYouPage() {
 
   return (
     <div
-      className="landing-page relative min-h-screen bg-white text-stone-900 selection:bg-orange-500 selection:text-white flex flex-col justify-between"
+      className="landing-page relative min-h-screen bg-white text-stone-900 selection:bg-teal-700 selection:text-white flex flex-col justify-between"
       style={{
         backgroundColor: "#ffffff",
         backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
@@ -176,7 +176,7 @@ export default function ThankYouPage() {
     >
       {/* Ambient background lighting gradient */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-[8%] left-[10%] w-[500px] h-[500px] bg-orange-400/10 rounded-full blur-[140px]" />
+        <div className="absolute top-[8%] left-[10%] w-[500px] h-[500px] bg-teal-600/10 rounded-full blur-[140px]" />
         <div className="absolute top-[40%] right-[10%] w-[450px] h-[450px] bg-amber-400/10 rounded-full blur-[130px]" />
         <div className="absolute bottom-[15%] left-[20%] w-[500px] h-[500px] bg-emerald-400/10 rounded-full blur-[140px]" />
       </div>
@@ -212,8 +212,8 @@ export default function ThankYouPage() {
         {/* 3 Overview Action Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           {/* Card 01 */}
-          <div className="bg-white/95 backdrop-blur-sm border border-[#eadfd4] hover:border-orange-300 rounded-2xl p-6 shadow-[0_10px_25px_-5px_rgba(45,30,15,0.06),0_4px_10px_-2px_rgba(45,30,15,0.03)] space-y-2.5 transition-all duration-300 hover:shadow-lg">
-            <div className="w-8 h-8 rounded-xl bg-orange-100/80 text-orange-700 border border-orange-200 flex items-center justify-center font-black text-xs">
+          <div className="bg-white/95 backdrop-blur-sm border border-[#eadfd4] hover:border-teal-300 rounded-2xl p-6 shadow-[0_10px_25px_-5px_rgba(45,30,15,0.06),0_4px_10px_-2px_rgba(45,30,15,0.03)] space-y-2.5 transition-all duration-300 hover:shadow-lg">
+            <div className="w-8 h-8 rounded-xl bg-teal-100/80 text-teal-800 border border-teal-200 flex items-center justify-center font-black text-xs">
               01
             </div>
             <h3 className="font-bold text-stone-900 text-base">Check your email</h3>
@@ -253,8 +253,8 @@ export default function ThankYouPage() {
         {/* ─── SECTION: WATCH THIS BEFORE YOU JOIN ─── */}
         <div className="bg-white/95 backdrop-blur-sm border border-[#eadfd4] rounded-3xl p-6 sm:p-8 md:p-10 shadow-[0_18px_40px_-12px_rgba(45,30,15,0.08),0_4px_12px_-2px_rgba(45,30,15,0.04)] space-y-6">
           <div className="space-y-2 text-center md:text-left">
-            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#942008] bg-orange-50 px-3.5 py-1.5 rounded-full border border-orange-200/80">
-              <Video size={14} className="text-[#942008]" /> Masterclass Prep Video
+            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#104b50] bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-200/80">
+              <Video size={14} className="text-[#104b50]" /> Masterclass Prep Video
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-stone-900 flex items-center justify-center md:justify-start gap-2">
               Watch this before you join
@@ -279,11 +279,11 @@ export default function ThankYouPage() {
                 onClick={handleStartVideo}
                 className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer bg-gradient-to-tr from-stone-950 via-stone-900 to-stone-950 group-hover:bg-stone-900/90 transition-all p-6 text-center"
               >
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-orange-500 to-amber-500 border-2 border-white/60 flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform shadow-2xl shadow-orange-500/40">
+                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-teal-700 to-amber-500 border-2 border-white/60 flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform shadow-2xl shadow-teal-700/40">
                   <PlayCircle size={44} />
                 </div>
                 <p className="text-lg font-bold text-white">Masterclass Preparation &amp; Roadmap Walkthrough</p>
-                <p className="text-xs text-orange-300 font-semibold mt-1">Duration: 3 mins · Click to Play</p>
+                <p className="text-xs text-teal-300 font-semibold mt-1">Duration: 3 mins · Click to Play</p>
               </div>
             ) : (
               <div className="flex flex-col items-center justify-center gap-3 text-stone-400 p-8 text-center bg-stone-50 h-full w-full">
@@ -297,7 +297,7 @@ export default function ThankYouPage() {
           {/* Subtle indicator while watching before 10s */}
           {videoStarted && !showOfferButtons && (
             <div className="flex items-center justify-center gap-2 text-xs text-stone-500 pt-2 animate-pulse font-medium">
-              <Clock size={13} className="text-orange-500" />
+              <Clock size={13} className="text-teal-700" />
               <span>Special fast-track options revealing in {secondsRemaining}s...</span>
             </div>
           )}
@@ -306,11 +306,11 @@ export default function ThankYouPage() {
           {showOfferButtons && (
             <div
               ref={offerSectionRef}
-              className="bg-[#fffcf7] border-2 border-orange-400 rounded-3xl p-6 md:p-8 space-y-5 animate-in fade-in slide-in-from-bottom-4 duration-700 shadow-2xl shadow-orange-500/15"
+              className="bg-[#fffcf7] border-2 border-teal-600 rounded-3xl p-6 md:p-8 space-y-5 animate-in fade-in slide-in-from-bottom-4 duration-700 shadow-2xl shadow-teal-700/15"
             >
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-[#f3d7c4] pb-4">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-[11px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full mb-1 shadow-sm">
+                  <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-teal-700 to-amber-500 text-white text-[11px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full mb-1 shadow-sm">
                     <Flame size={12} className="fill-white" /> Fast-Track Unlocked
                   </div>
                   <h3 className="text-xl md:text-2xl font-black text-stone-900">
@@ -330,19 +330,19 @@ export default function ThankYouPage() {
                 <button
                   type="button"
                   onClick={handleFastStartCheckout}
-                  className="p-6 rounded-2xl bg-gradient-to-br from-orange-50 via-amber-50/50 to-white border-2 border-orange-400 hover:border-orange-500 transition-all flex flex-col justify-between group text-left shadow-lg shadow-orange-500/10 hover:shadow-xl hover:scale-[1.01] cursor-pointer relative overflow-hidden"
+                  className="p-6 rounded-2xl bg-gradient-to-br from-teal-50 via-amber-50/50 to-white border-2 border-teal-600 hover:border-teal-700 transition-all flex flex-col justify-between group text-left shadow-lg shadow-teal-700/10 hover:shadow-xl hover:scale-[1.01] cursor-pointer relative overflow-hidden"
                 >
                   <div className="absolute top-3 right-3">
-                    <span className="bg-gradient-to-r from-orange-500 to-amber-500 text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full shadow-sm">
+                    <span className="bg-gradient-to-r from-teal-700 to-amber-500 text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full shadow-sm">
                       Instant Access
                     </span>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 text-xs font-bold text-orange-600 uppercase tracking-wider mb-2">
+                    <div className="flex items-center gap-2 text-xs font-bold text-teal-800 uppercase tracking-wider mb-2">
                       <Sparkles size={14} /> Option 1 (Skip The Wait)
                     </div>
-                    <h4 className="text-lg md:text-xl font-black text-stone-900 mb-2 group-hover:text-orange-600 transition-colors">
+                    <h4 className="text-lg md:text-xl font-black text-stone-900 mb-2 group-hover:text-teal-800 transition-colors">
                       1. Resin Art Fast Start Bundle
                     </h4>
                     <p className="text-xs text-stone-600 leading-relaxed mb-4">
@@ -350,9 +350,9 @@ export default function ThankYouPage() {
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-orange-200 flex items-center justify-between text-xs font-black text-orange-600">
+                  <div className="pt-3 border-t border-teal-200 flex items-center justify-between text-xs font-black text-teal-800">
                     <span className="flex items-center gap-1.5">
-                      <Zap size={14} className="text-orange-500" /> Unlock Level 0 &amp; Join Course
+                      <Zap size={14} className="text-teal-700" /> Unlock Level 0 &amp; Join Course
                     </span>
                     <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -458,7 +458,7 @@ export default function ThankYouPage() {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-6 py-4 bg-stone-100 hover:bg-stone-200 border border-stone-300/80 text-stone-800 font-bold rounded-2xl text-sm transition-all flex items-center justify-center gap-2 shadow-sm"
               >
-                <Calendar size={16} className="text-orange-500" />
+                <Calendar size={16} className="text-teal-700" />
                 Add to Google Calendar
               </a>
             </div>
@@ -469,7 +469,7 @@ export default function ThankYouPage() {
         <div className="text-center pt-2 pb-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-bold text-stone-500 hover:text-orange-600 transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-bold text-stone-500 hover:text-teal-800 transition-colors"
           >
             ← Back to the homepage
           </Link>

@@ -145,16 +145,21 @@ export const GeneralStudentDashboard = ({
         </p>
       </div>
 
-      {/* Row 1: Membership + Total XP (+ Activity Days Card when no highlights) */}
-      <div
-        className={`grid grid-cols-1 md:grid-cols-2 ${
-          hasHighlights ? "" : "xl:grid-cols-4"
-        } gap-4 items-stretch`}
-      >
+      {/* Hero Bento Grid (Special Offer + Live Class + Live Webinar) */}
+      <DashboardHighlightsSlider
+        token={token}
+        campaignOffers={campaignOffers}
+        liveTiers={liveTiers}
+        studentLevelCode="GENERAL"
+        layout="grid"
+      />
+
+      {/* Row 1: Membership + Total XP + Activity Days Card */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
         {/* Current Membership */}
-        <div className="bg-white/95 border border-[#ecdccb] rounded-2xl p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)] flex flex-col justify-between min-h-[12rem]">
+        <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)] flex flex-col justify-between min-h-[12rem]">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#155e63] shrink-0">
               <Layers size={18} />
             </div>
             <div className="min-w-0">
@@ -170,7 +175,7 @@ export const GeneralStudentDashboard = ({
           <div className="mt-4 pt-3 border-t border-stone-100">
             <Link
               href="/student/courses"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#c4431d] hover:text-[#942008] transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#155e63] hover:text-[#104b50] transition-colors"
             >
               <span>Explore Memberships</span>
               <ArrowRight size={13} />
@@ -179,9 +184,9 @@ export const GeneralStudentDashboard = ({
         </div>
 
         {/* Total XP */}
-        <div className="bg-white/95 border border-[#ecdccb] rounded-2xl p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)] flex flex-col justify-between min-h-[12rem]">
+        <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)] flex flex-col justify-between min-h-[12rem]">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#155e63] shrink-0">
               <Star size={18} />
             </div>
             <div className="min-w-0">
@@ -195,7 +200,7 @@ export const GeneralStudentDashboard = ({
           <div className="mt-4 pt-3 border-t border-stone-100">
             <Link
               href="/student/leaderboard"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#c4431d] hover:text-[#942008] transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#155e63] hover:text-[#104b50] transition-colors"
             >
               <span>View Leaderboard</span>
               <ArrowRight size={13} />
@@ -203,44 +208,20 @@ export const GeneralStudentDashboard = ({
           </div>
         </div>
 
-        {/* When no offer/webinar/live class: show Days Card right beside XP Points Card */}
-        {!hasHighlights && (
-          <div className="md:col-span-2 min-w-0">
-            <ActivityDaysCard
-              weekStatus={stats?.weekStatus}
-              streak={stats?.streak}
-            />
-          </div>
-        )}
-      </div>
-
-      {/* When offer/webinar/live class exists: show Slider on Left and Days Card on Right */}
-      <div className={hasHighlights ? "grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 items-stretch" : "hidden"}>
-        <div className="lg:col-span-8 min-w-0">
-          <DashboardHighlightsSlider
-            token={token}
-            campaignOffers={campaignOffers}
-            liveTiers={liveTiers}
-            studentLevelCode="GENERAL"
-            variant="banner"
-            onSlidesCountChange={(count) => setHasHighlights(count > 0)}
+        {/* Days Card right beside XP Points Card */}
+        <div className="md:col-span-2 min-w-0">
+          <ActivityDaysCard
+            weekStatus={stats?.weekStatus}
+            streak={stats?.streak}
           />
         </div>
-        {hasHighlights && (
-          <div className="lg:col-span-4 min-w-0">
-            <ActivityDaysCard
-              weekStatus={stats?.weekStatus}
-              streak={stats?.streak}
-            />
-          </div>
-        )}
       </div>
 
       {/* Row 2: Explore Memberships */}
-      <section className="bg-white/95 border border-[#ecdccb] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+      <section className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d]">
+            <div className="w-8 h-8 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#155e63]">
               <Layers size={16} />
             </div>
             <div>
@@ -254,7 +235,7 @@ export const GeneralStudentDashboard = ({
           </div>
           <Link
             href="/student/courses"
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#c4431d] hover:text-[#942008] transition-colors"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#155e63] hover:text-[#104b50] transition-colors"
           >
             <span>View All</span>
             <ArrowRight size={13} />
@@ -265,10 +246,10 @@ export const GeneralStudentDashboard = ({
           {membershipCards.map((tier) => (
             <div
               key={tier.code}
-              className="rounded-2xl border border-stone-200/90 bg-[#fcfaf7] overflow-hidden flex flex-col justify-between hover:border-[#c4431d]/50 transition-all shadow-2xs"
+              className="rounded-2xl border border-stone-200/90 bg-[#f1f5f2] overflow-hidden flex flex-col justify-between hover:border-[#155e63]/50 transition-all shadow-2xs"
             >
               <div>
-                <div className="relative w-full aspect-video bg-gradient-to-br from-[#fde5d6] via-[#fff5ee] to-[#f8e7dc] overflow-hidden">
+                <div className="relative w-full aspect-video bg-gradient-to-br from-[#f8f7f2] via-[#f8f7f2] to-[#f8e7dc] overflow-hidden">
                   {tier.thumbnail ? (
                     <img
                       src={getImageUrl(tier.thumbnail)}
@@ -276,11 +257,11 @@ export const GeneralStudentDashboard = ({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[#c4431d]/40">
+                    <div className="w-full h-full flex items-center justify-center text-[#155e63]/40">
                       <Sparkles size={28} />
                     </div>
                   )}
-                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-white/95 border border-[#f5ded0] text-[#942008] text-[10px] font-black shadow-2xs max-w-[85%] truncate">
+                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-white/95 border border-[#e5e9e5] text-[#104b50] text-[10px] font-black shadow-2xs max-w-[85%] truncate">
                     {tier.name}
                   </span>
                 </div>
@@ -306,7 +287,7 @@ export const GeneralStudentDashboard = ({
                 <button
                   type="button"
                   onClick={() => onSelectTier(tier.code)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#c4431d] hover:text-[#942008] cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#155e63] hover:text-[#104b50] cursor-pointer shrink-0"
                 >
                   <span>View Details</span>
                   <ArrowRight size={13} />
@@ -320,11 +301,11 @@ export const GeneralStudentDashboard = ({
       {/* Row 3: Standalone Courses + Leaderboard */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Standalone Courses */}
-        <section className="bg-white/95 border border-[#ecdccb] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex flex-col justify-between">
+        <section className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2 mb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d]">
+                <div className="w-8 h-8 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#155e63]">
                   <BookOpen size={16} />
                 </div>
                 <div>
@@ -336,7 +317,7 @@ export const GeneralStudentDashboard = ({
               </div>
               <Link
                 href="/student/courses"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#c4431d] hover:text-[#942008]"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#155e63] hover:text-[#104b50]"
               >
                 <span>View All</span>
                 <ArrowRight size={13} />
@@ -352,10 +333,10 @@ export const GeneralStudentDashboard = ({
                 {discoverCourses.map((course: any) => (
                   <div
                     key={course.id}
-                    className="rounded-2xl border border-stone-200/90 bg-[#fcfaf7] overflow-hidden flex flex-col justify-between hover:border-[#c4431d]/50 transition-all shadow-2xs"
+                    className="rounded-2xl border border-stone-200/90 bg-[#f1f5f2] overflow-hidden flex flex-col justify-between hover:border-[#155e63]/50 transition-all shadow-2xs"
                   >
                     <div>
-                      <div className="relative w-full aspect-video bg-gradient-to-br from-[#fde5d6] via-[#fff5ee] to-[#f8e7dc] overflow-hidden">
+                      <div className="relative w-full aspect-video bg-gradient-to-br from-[#f8f7f2] via-[#f8f7f2] to-[#f8e7dc] overflow-hidden">
                         {course.image || course.flyerImage ? (
                           <img
                             src={getImageUrl(course.image || course.flyerImage)}
@@ -363,11 +344,11 @@ export const GeneralStudentDashboard = ({
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-[#c4431d]/40">
+                          <div className="w-full h-full flex items-center justify-center text-[#155e63]/40">
                             <BookOpen size={28} />
                           </div>
                         )}
-                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-white/95 border border-[#f5ded0] text-[#942008] text-[10px] font-black shadow-2xs">
+                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-white/95 border border-[#e5e9e5] text-[#104b50] text-[10px] font-black shadow-2xs">
                           STANDALONE
                         </span>
                       </div>
@@ -393,7 +374,7 @@ export const GeneralStudentDashboard = ({
                       </div>
                       <Link
                         href="/student/courses"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#c4431d] hover:text-[#942008] shrink-0"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#155e63] hover:text-[#104b50] shrink-0"
                       >
                         <span>View Course</span>
                         <ArrowRight size={13} />
@@ -407,17 +388,17 @@ export const GeneralStudentDashboard = ({
         </section>
 
         {/* Leaderboard */}
-        <section className="bg-white/95 border border-[#ecdccb] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+        <section className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
           <div className="flex items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d]">
+              <div className="w-8 h-8 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#155e63]">
                 <Trophy size={16} />
               </div>
               <h2 className="text-base sm:text-lg font-bold text-stone-900">Leaderboard</h2>
             </div>
             <Link
               href="/student/leaderboard"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#c4431d] hover:text-[#942008]"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#155e63] hover:text-[#104b50]"
             >
               <span>View All</span>
               <ArrowRight size={13} />
@@ -439,7 +420,7 @@ export const GeneralStudentDashboard = ({
                     <span className="w-6 text-center text-xs font-black text-stone-500 shrink-0">
                       {idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`}
                     </span>
-                    <div className="w-8 h-8 rounded-full bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-xs font-black text-[#942008] shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-xs font-black text-[#104b50] shrink-0">
                       {(entry.name || "S").charAt(0).toUpperCase()}
                     </div>
                     <span className="text-sm font-semibold text-stone-800 truncate">
@@ -459,17 +440,17 @@ export const GeneralStudentDashboard = ({
       {/* Row 4: Badges Earned + Upcoming Webinars */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Badges Earned */}
-        <section className="bg-white/95 border border-[#ecdccb] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+        <section className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="w-8 h-8 rounded-xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d]">
+            <div className="w-8 h-8 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#155e63]">
               <Award size={16} />
             </div>
             <h2 className="text-base sm:text-lg font-bold text-stone-900">Badges Earned</h2>
           </div>
 
           {earnedBadges.length === 0 ? (
-            <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#fcfaf7] border border-stone-200/80">
-              <div className="w-12 h-12 rounded-2xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
+            <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#f1f5f2] border border-stone-200/80">
+              <div className="w-12 h-12 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#155e63] shrink-0">
                 <Award size={22} />
               </div>
               <div>
@@ -484,7 +465,7 @@ export const GeneralStudentDashboard = ({
               {earnedBadges.map((b: any) => (
                 <div
                   key={b.id || b.name}
-                  className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#fff5ee] border border-[#f5ded0] text-xs font-bold text-[#942008]"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] text-xs font-bold text-[#104b50]"
                 >
                   <span>{b.icon || "🏅"}</span>
                   <span>{b.name}</span>
@@ -502,17 +483,17 @@ export const GeneralStudentDashboard = ({
       </div>
 
       {/* Row 5: Community Inspiration */}
-      <section className="bg-white/95 border border-[#ecdccb] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+      <section className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
         <div className="flex items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d]">
+            <div className="w-8 h-8 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#155e63]">
               <Users size={16} />
             </div>
             <h2 className="text-base sm:text-lg font-bold text-stone-900">Community Inspiration</h2>
           </div>
           <Link
             href="/student/feed"
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#c4431d] hover:text-[#942008]"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#155e63] hover:text-[#104b50]"
           >
             <span>Explore Feed</span>
             <ArrowRight size={13} />
@@ -522,7 +503,7 @@ export const GeneralStudentDashboard = ({
         {winsWithImages.length === 0 ? (
           <div className="py-8 text-center text-xs text-stone-400">
             Explore student creations in the{" "}
-            <Link href="/student/feed" className="text-[#c4431d] font-bold hover:underline">
+            <Link href="/student/feed" className="text-[#155e63] font-bold hover:underline">
               Sisterhood Community Feed
             </Link>
             .

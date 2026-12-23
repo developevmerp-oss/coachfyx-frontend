@@ -57,8 +57,8 @@ export default function SiteFooter() {
                 className="inline-flex items-center select-none transition-transform duration-300 hover:scale-105"
               >
                 <img
-                  src="/logo-transparent.png"
-                  alt="Ravishing Art"
+                  src="/assets/logo.png"
+                  alt="Coachfyx"
                   className="h-12 sm:h-14 md:h-16 w-auto object-contain drop-shadow-[0_0_24px_rgba(255,255,255,0.45)] drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] filter brightness-110 contrast-105"
                 />
               </Link>
@@ -88,7 +88,7 @@ export default function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="w-10 h-10 rounded-full bg-white/10 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-500 border border-white/20 hover:border-transparent flex items-center justify-center text-white/90 hover:text-white transition-all duration-300 shadow-sm hover:scale-110"
+                  className="w-10 h-10 rounded-full bg-white/10 hover:bg-gradient-to-tr hover:from-teal-700 hover:via-pink-500 hover:to-purple-500 border border-white/20 hover:border-transparent flex items-center justify-center text-white/90 hover:text-white transition-all duration-300 shadow-sm hover:scale-110"
                 >
                   <InstagramIcon className="w-4 h-4" />
                 </a>
@@ -121,7 +121,7 @@ export default function SiteFooter() {
 
           <div className="finale-rule mt-6" />
           <p className="finale-copy mt-6 text-center text-sm">
-            © 2026 Ravishing Art Hub. All Rights Reserved. Mastered with Passion.
+            © 2026 Coachfyx. All Rights Reserved. Mastered with Passion.
           </p>
         </div>
       </div>

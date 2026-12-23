@@ -16,9 +16,9 @@ export default function RoadPage() {
       <div className="fixed top-4 left-4 z-50">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-orange-500/50 px-3.5 py-2 rounded-2xl text-xs font-bold text-slate-300 hover:text-white backdrop-blur-md transition-all shadow-xl"
+          className="inline-flex items-center gap-2 bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-teal-700/50 px-3.5 py-2 rounded-2xl text-xs font-bold text-slate-300 hover:text-white backdrop-blur-md transition-all shadow-xl"
         >
-          <ArrowLeft size={14} className="text-orange-400" />
+          <ArrowLeft size={14} className="text-teal-600" />
           <span>Back to Home</span>
         </Link>
       </div>

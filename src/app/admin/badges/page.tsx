@@ -36,20 +36,20 @@ interface Badge {
 }
 
 const COLOR_OPTIONS = [
-  { label: 'Terracotta / Artistry', value: 'orange', bg: 'bg-[#c4431d]', pillBg: 'bg-[#fff1eb]', text: 'text-[#942008]', border: 'border-[#f5ded0]/70' },
-  { label: 'Emerald / Green', value: 'emerald', bg: 'bg-emerald-500', pillBg: 'bg-[#fff1eb]', text: 'text-[#942008]', border: 'border-[#f5ded0]/70' },
-  { label: 'Purple / Crystal', value: 'purple', bg: 'bg-purple-500', pillBg: 'bg-[#fff1eb]', text: 'text-[#942008]', border: 'border-[#f5ded0]/70' },
-  { label: 'Amber / Gold', value: 'amber', bg: 'bg-amber-500', pillBg: 'bg-[#fff1eb]', text: 'text-[#942008]', border: 'border-[#f5ded0]/70' },
-  { label: 'Rose / Passion', value: 'rose', bg: 'bg-rose-500', pillBg: 'bg-[#fff1eb]', text: 'text-[#942008]', border: 'border-[#f5ded0]/70' },
-  { label: 'Cyan / Ocean', value: 'cyan', bg: 'bg-cyan-500', pillBg: 'bg-[#fff1eb]', text: 'text-[#942008]', border: 'border-[#f5ded0]/70' },
-  { label: 'Pink / Bridal', value: 'pink', bg: 'bg-pink-500', pillBg: 'bg-[#fff1eb]', text: 'text-[#942008]', border: 'border-[#f5ded0]/70' },
-  { label: 'Yellow / Royalty', value: 'yellow', bg: 'bg-yellow-500', pillBg: 'bg-[#fff1eb]', text: 'text-[#942008]', border: 'border-[#f5ded0]/70' },
+  { label: 'Terracotta / Artistry', value: 'orange', bg: 'bg-[#142729]', pillBg: 'bg-[#fff1eb]', text: 'text-[#155e63]', border: 'border-[#e5e9e5]/70' },
+  { label: 'Emerald / Green', value: 'emerald', bg: 'bg-emerald-500', pillBg: 'bg-[#fff1eb]', text: 'text-[#155e63]', border: 'border-[#e5e9e5]/70' },
+  { label: 'Purple / Crystal', value: 'purple', bg: 'bg-purple-500', pillBg: 'bg-[#fff1eb]', text: 'text-[#155e63]', border: 'border-[#e5e9e5]/70' },
+  { label: 'Amber / Gold', value: 'amber', bg: 'bg-teal-700', pillBg: 'bg-[#fff1eb]', text: 'text-[#155e63]', border: 'border-[#e5e9e5]/70' },
+  { label: 'Rose / Passion', value: 'rose', bg: 'bg-rose-500', pillBg: 'bg-[#fff1eb]', text: 'text-[#155e63]', border: 'border-[#e5e9e5]/70' },
+  { label: 'Cyan / Ocean', value: 'cyan', bg: 'bg-cyan-500', pillBg: 'bg-[#fff1eb]', text: 'text-[#155e63]', border: 'border-[#e5e9e5]/70' },
+  { label: 'Pink / Bridal', value: 'pink', bg: 'bg-pink-500', pillBg: 'bg-[#fff1eb]', text: 'text-[#155e63]', border: 'border-[#e5e9e5]/70' },
+  { label: 'Yellow / Royalty', value: 'yellow', bg: 'bg-yellow-500', pillBg: 'bg-[#fff1eb]', text: 'text-[#155e63]', border: 'border-[#e5e9e5]/70' },
 ];
 
 const EMOJI_PRESETS = ['🎨', '💰', '💎', '⏰', '🔥', '🌊', '💐', '👑', '⭐', '⚡', '🏆', '🚀', '🔮', '🛡️', '🌟'];
 
 const PASTEL_BG_COLORS = [
-  "bg-[#fff2e8]",
+  "bg-[#f8f7f2]",
   "bg-[#fef9e7]",
   "bg-[#fdf0f4]",
   "bg-[#edf5fd]",
@@ -258,11 +258,9 @@ export default function AdminBadges() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 font-sans transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 font-sans transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -273,7 +271,7 @@ export default function AdminBadges() {
         <div className="flex flex-wrap items-center justify-start gap-4 mb-6">
           <button
             onClick={openCreateModal}
-            className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs sm:text-sm h-10 px-4 sm:px-5 rounded-xl shadow-md shadow-[#c4431d]/25 transition-all cursor-pointer self-start sm:self-auto shrink-0"
+            className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-bold text-xs sm:text-sm h-10 px-4 sm:px-5 rounded-xl shadow-md shadow-[#142729]/25 transition-all cursor-pointer self-start sm:self-auto shrink-0"
           >
             <Plus size={16} /> Create New Badge
           </button>
@@ -297,7 +295,7 @@ export default function AdminBadges() {
               placeholder="Search badges by title or criteria..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-stone-200/90 rounded-xl pl-9 pr-4 py-2 text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-[#c4431d] shadow-2xs transition-colors"
+              className="w-full bg-white border border-stone-200/90 rounded-xl pl-9 pr-4 py-2 text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-[#142729] shadow-2xs transition-colors"
             />
           </div>
 
@@ -320,7 +318,7 @@ export default function AdminBadges() {
             <p className="text-xs sm:text-sm text-stone-500 mb-4 font-medium">Create badges to reward students for milestones and achievements.</p>
             <button
               onClick={openCreateModal}
-              className="bg-[#c4431d] hover:bg-[#a93313] text-white font-bold text-xs h-9 px-4 rounded-xl shadow-xs cursor-pointer"
+              className="bg-[#142729] hover:bg-[#a93313] text-white font-bold text-xs h-9 px-4 rounded-xl shadow-xs cursor-pointer"
             >
               + Create First Badge
             </button>
@@ -351,7 +349,7 @@ export default function AdminBadges() {
                           {badge.name}
                         </h3>
 
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[0.6875rem] font-bold bg-[#fef5ee] text-[#c4431d] border border-[#fbdcd0] shrink-0 font-mono whitespace-nowrap">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[0.6875rem] font-bold bg-[#fef5ee] text-[#142729] border border-[#fbdcd0] shrink-0 font-mono whitespace-nowrap">
                           {badge.pointsRequired ? `${badge.pointsRequired} XP` : "Milestone"}
                         </span>
                       </div>
@@ -370,7 +368,7 @@ export default function AdminBadges() {
                         setAwardModal({ isOpen: true, badge });
                         setSelectedStudentId("all");
                       }}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#c4431d] hover:text-[#942008] transition-colors cursor-pointer group/btn"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#142729] hover:text-[#155e63] transition-colors cursor-pointer group/btn"
                     >
                       <ArrowDownRight size={13} className="stroke-[2.5] transition-transform group-hover/btn:translate-x-0.5" />
                       <span>Award to Student</span>
@@ -406,10 +404,10 @@ export default function AdminBadges() {
         {/* Create / Edit Badge Modal */}
         {isModalOpen && (
           <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white border border-[#ecdccb] rounded-3xl max-w-md w-full p-6 shadow-2xl relative text-stone-900 animate-scale-up">
+            <div className="bg-white border border-[#e5e9e5] rounded-3xl max-w-md w-full p-6 shadow-2xl relative text-stone-900 animate-scale-up">
               <div className="flex justify-between items-center mb-5 pb-3 border-b border-stone-200">
                 <h3 className="text-lg font-black text-stone-900 flex items-center gap-2">
-                  <Award className="text-[#c4431d]" size={18} />
+                  <Award className="text-[#142729]" size={18} />
                   {editingBadge ? `Edit Badge: ${editingBadge.name}` : "Create New Badge"}
                 </h3>
                 <button
@@ -429,7 +427,7 @@ export default function AdminBadges() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Geode Master"
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                     required
                   />
                 </div>
@@ -442,7 +440,7 @@ export default function AdminBadges() {
                     value={formData.pointsRequired}
                     onChange={(e) => setFormData({ ...formData, pointsRequired: parseInt(e.target.value) || 0 })}
                     placeholder="e.g. 500"
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-amber-700 font-mono font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-teal-800 font-mono font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   />
                 </div>
 
@@ -456,8 +454,8 @@ export default function AdminBadges() {
                         type="button"
                         onClick={() => setFormData({ ...formData, icon: em })}
                         className={`w-9 h-9 rounded-xl border flex items-center justify-center text-lg transition-all cursor-pointer ${formData.icon === em
-                            ? "bg-[#fff5ee] border-[#c4431d] scale-110 shadow-xs"
-                            : "bg-[#fcfaf7] border-stone-200 hover:border-stone-300"
+                            ? "bg-[#f8f7f2] border-[#142729] scale-110 shadow-xs"
+                            : "bg-[#f1f5f2] border-stone-200 hover:border-stone-300"
                           }`}
                       >
                         {em}
@@ -469,7 +467,7 @@ export default function AdminBadges() {
                     value={formData.icon}
                     onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
                     placeholder="Or type custom emoji"
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   />
                 </div>
 
@@ -483,8 +481,8 @@ export default function AdminBadges() {
                         type="button"
                         onClick={() => setFormData({ ...formData, color: c.value })}
                         className={`p-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${formData.color === c.value
-                            ? "bg-stone-200 border-[#c4431d] text-stone-900 shadow-xs"
-                            : "bg-[#fcfaf7] border-stone-200 text-stone-600 hover:border-stone-300"
+                            ? "bg-stone-200 border-[#142729] text-stone-900 shadow-xs"
+                            : "bg-[#f1f5f2] border-stone-200 text-stone-600 hover:border-stone-300"
                           }`}
                       >
                         <span className={`w-2.5 h-2.5 rounded-full ${c.bg}`} />
@@ -502,7 +500,7 @@ export default function AdminBadges() {
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     placeholder="e.g. Mastered 3D geode crystal inlays & agate shapes."
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl p-3 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 resize-none transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl p-3 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 resize-none transition-colors"
                   />
                 </div>
 
@@ -510,7 +508,7 @@ export default function AdminBadges() {
                   <button
                     type="submit"
                     disabled={isSavingBadge}
-                    className="flex-1 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-sm h-11 rounded-xl shadow-md shadow-[#c4431d]/25 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="flex-1 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-sm h-11 rounded-xl shadow-md shadow-[#142729]/25 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {isSavingBadge && <Loader2 size={16} className="animate-spin" />}
                     <span>{isSavingBadge ? "Saving..." : editingBadge ? "Update Badge" : "Create Badge"}</span>
@@ -531,10 +529,10 @@ export default function AdminBadges() {
         {/* Award Badge Modal */}
         {awardModal.isOpen && awardModal.badge && (
           <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white border border-[#ecdccb] rounded-3xl max-w-md w-full p-6 shadow-2xl relative text-stone-900 animate-scale-up">
+            <div className="bg-white border border-[#e5e9e5] rounded-3xl max-w-md w-full p-6 shadow-2xl relative text-stone-900 animate-scale-up">
               <div className="flex justify-between items-center mb-5 pb-3 border-b border-stone-200">
                 <h3 className="text-lg font-black text-stone-900 flex items-center gap-2">
-                  <Send className="text-[#c4431d]" size={18} /> Award Badge
+                  <Send className="text-[#142729]" size={18} /> Award Badge
                 </h3>
                 <button
                   onClick={() => setAwardModal({ isOpen: false, badge: null })}
@@ -544,7 +542,7 @@ export default function AdminBadges() {
                 </button>
               </div>
 
-              <div className="rounded-2xl bg-[#fcfaf7] border border-stone-200 p-4 mb-4 flex items-center gap-3">
+              <div className="rounded-2xl bg-[#f1f5f2] border border-stone-200 p-4 mb-4 flex items-center gap-3">
                 <span className="text-3xl">{awardModal.badge.icon}</span>
                 <div>
                   <h4 className="font-black text-stone-900 text-sm">{awardModal.badge.name}</h4>
@@ -558,7 +556,7 @@ export default function AdminBadges() {
                   <select
                     value={selectedStudentId}
                     onChange={(e) => setSelectedStudentId(e.target.value)}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors cursor-pointer"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors cursor-pointer"
                   >
                     <option value="all">⭐ All Enrolled Students ({students.length} Students)</option>
                     {students.map((st) => (
@@ -573,7 +571,7 @@ export default function AdminBadges() {
                   <button
                     onClick={handleAwardBadge}
                     disabled={isAwarding}
-                    className="flex-1 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-sm h-11 rounded-xl shadow-md shadow-[#c4431d]/25 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="flex-1 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-sm h-11 rounded-xl shadow-md shadow-[#142729]/25 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {isAwarding ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
                     <span>{isAwarding ? "Awarding..." : "Confirm & Award"}</span>

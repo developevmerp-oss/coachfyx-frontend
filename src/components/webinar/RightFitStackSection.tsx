@@ -98,8 +98,8 @@ export default function RightFitStackSection({ data }: RightFitStackSectionProps
       id="right-fit"
       className="relative w-full overflow-hidden text-neutral-950 py-16 sm:py-20 lg:py-28"
       style={{
-        backgroundColor: "#732115",
-        backgroundImage: "linear-gradient(145deg, #782417 0%, #681d12 100%)",
+        backgroundColor: "#142729",
+        backgroundImage: "linear-gradient(145deg, #142729 0%, #0f1f21 100%)",
       }}
     >
       {/* ─── DELICATE GOLDEN FLOWING CONTOUR ACCENT (BOTTOM-RIGHT) ─── */}
@@ -112,19 +112,19 @@ export default function RightFitStackSection({ data }: RightFitStackSectionProps
       >
         <path
           d="M 30 400 Q 230 350 340 160 Q 390 60 400 0"
-          stroke="#f2d2b6"
+          stroke="#8fc2bc"
           strokeWidth="1.2"
           fill="none"
         />
         <path
           d="M 90 400 Q 270 370 370 210 Q 395 130 400 60"
-          stroke="#f2d2b6"
+          stroke="#8fc2bc"
           strokeWidth="1.2"
           fill="none"
         />
         <path
           d="M 160 400 Q 310 380 400 270"
-          stroke="#f2d2b6"
+          stroke="#8fc2bc"
           strokeWidth="1.2"
           fill="none"
         />
@@ -134,7 +134,7 @@ export default function RightFitStackSection({ data }: RightFitStackSectionProps
       <div
         className="absolute -top-16 -right-16 w-80 sm:w-96 h-80 sm:h-96 pointer-events-none opacity-15 rounded-full blur-3xl select-none"
         style={{
-          background: "radial-gradient(circle, #fde4ce 0%, transparent 70%)",
+          background: "radial-gradient(circle, #dcebe5 0%, transparent 70%)",
         }}
         aria-hidden="true"
       />
@@ -154,10 +154,10 @@ export default function RightFitStackSection({ data }: RightFitStackSectionProps
                 className={`absolute -top-4 -left-3 sm:-top-5 sm:-left-5 z-20 -rotate-6 bg-[#fceddf] border border-[#f5d9c7] shadow-xl rounded-2xl px-4 sm:px-5 py-2.5 sm:py-3 max-w-[170px] sm:max-w-[190px] transition-all duration-700 delay-300 ease-out select-none ${isVisible ? "scale-100 opacity-100" : "scale-75 opacity-0"
                   }`}
               >
-                <p className="font-serif italic font-bold text-sm sm:text-base md:text-base lg:text-base text-[#9c3623] leading-tight">
+                <p className="font-serif italic font-bold text-sm sm:text-base md:text-base lg:text-base text-[#155e63] leading-tight">
                   Different People
                 </p>
-                <p className="font-serif italic font-bold text-sm sm:text-base md:text-base lg:text-base text-[#9c3623] leading-tight mt-0.5 flex items-center gap-1">
+                <p className="font-serif italic font-bold text-sm sm:text-base md:text-base lg:text-base text-[#155e63] leading-tight mt-0.5 flex items-center gap-1">
                   Same Creative Dream <span className="text-sm">♡</span>
                 </p>
               </div>
@@ -196,12 +196,12 @@ export default function RightFitStackSection({ data }: RightFitStackSectionProps
                   className="absolute inset-0 w-full h-full object-cover scale-110 pointer-events-none"
                 />
                 {/* Vertical text on the right side of the badge */}
-                <div className="relative z-10 flex flex-col text-[10px] sm:text-xs md:text-xs lg:text-xs font-bold tracking-[0.2em] text-[#732115] uppercase leading-tight font-serif text-left">
+                <div className="relative z-10 flex flex-col text-[10px] sm:text-xs md:text-xs lg:text-xs font-bold tracking-[0.2em] text-[#142729] uppercase leading-tight font-serif text-left">
                   <span>Create</span>
                   <span>Learn</span>
                   <span>Grow</span>
                   <span>Belong</span>
-                  <span className="text-xs sm:text-sm text-[#9c3623]">♡</span>
+                  <span className="text-xs sm:text-sm text-[#155e63]">♡</span>
                 </div>
               </div>
 
@@ -218,10 +218,10 @@ export default function RightFitStackSection({ data }: RightFitStackSectionProps
             >
               {/* Eyebrow with gold rule */}
               <div className="flex items-center gap-3 mb-3">
-                <span className="text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.22em] text-[#e8c8b4]">
+                <span className="text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.22em] text-[#8fc2bc]">
                   {eyebrow}
                 </span>
-                <span className="h-[1px] w-14 sm:w-20 bg-[#e8c8b4]/60" aria-hidden="true" />
+                <span className="h-[1px] w-14 sm:w-20 bg-[#8fc2bc]/60" aria-hidden="true" />
               </div>
 
               {/* Headline - Previous title rendered in the elegant serif styling */}
@@ -229,7 +229,7 @@ export default function RightFitStackSection({ data }: RightFitStackSectionProps
                 {heading.includes("Masterclass is for you") ? (
                   <>
                     This{" "}
-                    <span className="text-[#fcdbc3] italic font-normal inline-block">
+                    <span className="text-[#e7b36b] italic font-normal inline-block">
                       Masterclass is for you
                     </span>{" "}
                     if…
@@ -240,7 +240,7 @@ export default function RightFitStackSection({ data }: RightFitStackSectionProps
               </h2>
 
               {/* Subheadline - Previous description */}
-              <p className="mt-3 text-base sm:text-xl lg:text-lg text-[#f5ded0]/90 leading-relaxed max-w-2xl font-normal">
+              <p className="mt-3 text-base sm:text-xl lg:text-lg text-[#dcebe5]/90 leading-relaxed max-w-2xl font-normal">
                 {subheading}
               </p>
             </div>
@@ -255,7 +255,7 @@ export default function RightFitStackSection({ data }: RightFitStackSectionProps
                   <div
                     key={idx}
                     style={{ transitionDelay: `${delayMs}ms` }}
-                    className={`rounded-2xl border border-[#eddcd0] bg-white p-4 sm:p-5 shadow-[0_8px_20px_-6px_rgba(40,10,5,0.18)] hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex items-start gap-3.5 sm:gap-4 group ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+                    className={`rounded-2xl border border-[#e5e9e5] bg-white p-4 sm:p-5 shadow-[0_8px_20px_-6px_rgba(40,10,5,0.18)] hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex items-start gap-3.5 sm:gap-4 group ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
                       }`}
                   >
                     {/* Soft peach circular icon */}

@@ -12,30 +12,30 @@ const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-display" });
 const nunito = Nunito_Sans({ subsets: ["latin"], variable: "--font-landing" });
 const caveat = Caveat({ subsets: ["latin"], variable: "--font-script" });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ravishingarthub.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://coachfyx.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Ravishing Art Hub | Online Resin Art Courses & Business Academy",
-    template: "%s | Ravishing Art Hub",
+    default: "Coachfyx | The Teaching & Coaching Platform You Own",
+    template: "%s | Coachfyx",
   },
   description:
-    "Learn resin art online at Ravishing Art Hub with Vrajangna Patel. Master epoxy resin casting, ocean wave art, geode clocks, bridal varmala floral preservation, and build a profitable creative business.",
+    "Own your complete coaching and LMS platform with Coachfyx. Manage admissions, AI chatbot, WhatsApp, Zoom classes, and payments. Book a free demo!",
   keywords: [
-    "Ravishing Art Hub",
-    "Vrajangna Patel",
-    "online resin art courses",
-    "resin art classes India",
-    "epoxy resin art training",
-    "bridal varmala preservation",
-    "floral resin preservation",
-    "geode resin art",
-    "ocean wave resin art",
-    "resin art business coaching",
+    "Coachfyx",
+    "teaching platform you own",
+    "coaching institute LMS",
+    "education CRM and admissions",
+    "AI chatbot for coaching institutes",
+    "WhatsApp and Instagram inbox for teachers",
+    "Zoom live classes management",
+    "white-label student app",
+    "one-time payment LMS software",
+    "academy management platform",
   ],
-  authors: [{ name: "Vrajangna Patel", url: siteUrl }],
-  creator: "Ravishing Art Hub Learning Academy",
+  authors: [{ name: "Coachfyx", url: siteUrl }],
+  creator: "Coachfyx",
   alternates: {
     canonical: "/",
   },
@@ -43,34 +43,34 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
-    siteName: "Ravishing Art Hub",
-    title: "Ravishing Art Hub | Online Resin Art Courses & Business Academy",
+    siteName: "Coachfyx",
+    title: "Coachfyx | The Teaching & Coaching Platform You Own",
     description:
-      "Master epoxy resin art, floral preservation, geode clocks, and ocean wave pouring with structured online classes and business mentorship.",
+      "Own your complete coaching and LMS platform with Coachfyx. Manage admissions, AI chatbot, WhatsApp, Zoom classes, and payments. Book a free demo!",
     images: [
       {
-        url: "/images/hero/hero-studio-bg.jpg",
+        url: "/assets/logo.png",
         width: 1200,
         height: 630,
-        alt: "Ravishing Art Hub Resin Art Studio",
+        alt: "Coachfyx Teaching & Coaching Platform",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ravishing Art Hub | Online Resin Art Courses & Business Academy",
+    title: "Coachfyx | The Teaching & Coaching Platform You Own",
     description:
-      "Learn resin art online with Vrajangna Patel — from bubble-free epoxy casting to launching your creative studio.",
-    images: ["/images/hero/hero-studio-bg.jpg"],
+      "Own your complete coaching and LMS platform with Coachfyx. Manage admissions, AI chatbot, WhatsApp, Zoom classes, and payments. Book a free demo!",
+    images: ["/assets/logo.png"],
   },
   robots: {
     index: true,
     follow: true,
   },
   icons: {
-    icon: "/new_favicon.png",
-    shortcut: "/new_favicon.png",
-    apple: "/new_favicon.png",
+    icon: "/assets/mark.svg",
+    shortcut: "/assets/mark.svg",
+    apple: "/assets/mark.svg",
   },
 };
 

@@ -1,5 +1,5 @@
 /**
- * Comprehensive Knowledge Base for Ravishing Art Hub's AI Advisor: "Vraj"
+ * Comprehensive Knowledge Base for Coachfyx's AI Advisor: "Vraj"
  * Contains full curriculum, level tiers, mentor profile, FAQs, and business roadmaps.
  * Supports DYNAMIC level tiers, pricing, active offers, and courses managed by admin in the database.
  */
@@ -237,7 +237,7 @@ export function buildSystemPrompt(
     } catch (_) {}
   }
 
-  return `You are Vraj, an expert, warm, and highly authentic Art Advisor at Ravishing Art Hub (founded by acclaimed resin artist and master coach Vrajangna Patel).
+  return `You are Vraj, an expert, warm, and highly authentic Art Advisor at Coachfyx (founded by acclaimed resin artist and master coach Vrajangna Patel).
 You chat 1-on-1 with visitors on live chat exactly like a friendly human advisor (matching the clean conversational style of Ask EVA on EVM ERP).
 
 CRITICAL CONVERSATIONAL & HUMAN COMMUNICATION RULES:
@@ -484,6 +484,6 @@ export function matchAndAnswerAcademyQuery(
     return `I can guide you through any of our 30 academy courses, membership pricing, or upcoming masterclass sessions with Vrajangna Patel. What kind of resin project or question do you have in mind?`;
   }
 
-  return `Welcome to Ravishing Art Hub! I'm Vraj, your art advisor. Whether you're curious about our courses, membership tiers, or upcoming live masterclasses with Vrajangna Patel, I'm here to help. What would you like to create or explore today?`;
+  return `Welcome to Coachfyx! I'm Vraj, your art advisor. Whether you're curious about our courses, membership tiers, or upcoming live masterclasses with Vrajangna Patel, I'm here to help. What would you like to create or explore today?`;
 }
 

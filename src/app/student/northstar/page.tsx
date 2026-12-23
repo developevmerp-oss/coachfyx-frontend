@@ -278,11 +278,9 @@ export default function NorthstarTrackingPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 font-sans transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 font-sans transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -295,25 +293,13 @@ export default function NorthstarTrackingPage() {
       />
 
       <main className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-        {/* Actions Bar - Left Aligned */}
-        {isAccessible && (
-          <div className="flex flex-wrap items-center justify-start gap-4 mb-6">
-            <button
-              onClick={() => setShowAddSaleModal(true)}
-              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs md:text-sm h-11 px-6 rounded-2xl shadow-md shadow-[#c4431d]/20 transition-all hover:scale-105 cursor-pointer"
-            >
-              <Plus size={16} /> Log New Client Sale (+100 XP)
-            </button>
-          </div>
-        )}
-
         {/* Level Lock Check */}
         {!isAccessible ? (
-          <div className="rounded-3xl border border-[#ecdccb] bg-white/95 p-8 md:p-12 text-center max-w-2xl mx-auto shadow-2xl">
-            <div className="size-16 rounded-3xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#942008] mx-auto mb-4">
+          <div className="rounded-3xl border border-[#e5e9e5] bg-white/95 p-8 md:p-12 text-center max-w-2xl mx-auto shadow-2xl">
+            <div className="size-16 rounded-3xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#104b50] mx-auto mb-4">
               <Lock size={32} />
             </div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#942008] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#104b50] block mb-1">
               Level 3 (Diamond Membership) Required
             </span>
             <h2 className="text-2xl font-black text-stone-900 mb-3">
@@ -322,15 +308,15 @@ export default function NorthstarTrackingPage() {
             <p className="text-sm text-stone-600 leading-relaxed mb-6">
               The full commercial revenue tracker, client conversion analytics, and 90-day milestone scorecards are exclusive to <strong>Level 3 (Diamond Membership)</strong> and <strong>Level 3+ (Masters Club)</strong> members.
             </p>
-            <div className="rounded-2xl border border-stone-200 bg-[#faf8f5] p-4 mb-6 text-left">
+            <div className="rounded-2xl border border-stone-200 bg-[#f8f7f2] p-4 mb-6 text-left">
               <div className="flex justify-between text-xs font-bold text-stone-600">
                 <span>Your Current Membership:</span>
-                <span className="text-[#942008] font-bold">{stats?.membershipLevel || "L0 Fast Track"}</span>
+                <span className="text-[#104b50] font-bold">{stats?.membershipLevel || "L0 Fast Track"}</span>
               </div>
             </div>
             <Link
               href="/student/courses"
-              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-bold text-sm h-11 px-8 rounded-xl shadow-md shadow-[#c4431d]/20 hover:scale-105 transition-all"
+              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] text-white font-bold text-sm h-11 px-8 rounded-xl shadow-md shadow-[#155e63]/20 hover:scale-105 transition-all"
             >
               Explore Available Courses
             </Link>
@@ -349,172 +335,293 @@ export default function NorthstarTrackingPage() {
               </div>
             ) : (
               <>
-                {/* Northstar KPI Summary Cards */}
+                {/* Dark Forest-Green Hero Banner (Reference Image 1 UI) */}
+                <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#142729] via-[#155e63] to-[#0f1f21] border border-[#1d6b70] p-6 sm:p-8 text-white shadow-md">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-[#f6e9d6]/10 blur-3xl"
+                  />
+                  <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    {/* Left: Title, Description & Log Sale CTA */}
+                    <div className="lg:col-span-7 space-y-4">
+                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f6e9d6] text-[#155e63] text-[11px] font-extrabold uppercase tracking-wider">
+                        <span className="w-2 h-2 rounded-full bg-[#155e63]" />
+                        <span>NORTHSTAR</span>
+                      </span>
+
+                      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black leading-[1.1] tracking-tight text-white">
+                        Build something.{" "}
+                        <span className="text-[#d69b53] block sm:inline">Put it out there.</span>
+                      </h2>
+
+                      <p className="text-xs sm:text-sm text-emerald-100/80 max-w-xl leading-relaxed">
+                        Log your custom client sales toward your ₹3,00,000 monthly Northstar target. Every approved order earns you <strong className="text-white">+100 XP</strong> and tracks your business growth.
+                      </p>
+
+                      <div className="pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setShowAddSaleModal(true)}
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#f6e9d6] hover:bg-[#edd9bc] text-[#142729] text-xs sm:text-sm font-extrabold shadow-sm transition-colors cursor-pointer"
+                        >
+                          <Plus size={16} />
+                          <span>Log New Client Sale (+100 XP)</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Right: 3-Step System Method */}
+                    <div className="lg:col-span-5 space-y-2.5">
+                      {[
+                        { num: "01", title: "Log your sale", desc: "Add product name, sale amount, date and artwork photo." },
+                        { num: "02", title: "Admin review", desc: "Admin verifies your client order and approves it." },
+                        { num: "03", title: "Earn XP & track goal", desc: "Get +100 XP and move closer to your ₹3,00,000 target." },
+                      ].map((step) => (
+                        <div
+                          key={step.num}
+                          className="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.06] border border-white/10"
+                        >
+                          <span className="w-7 h-7 rounded-full bg-[#155e63] border border-white/15 text-[#d69b53] text-[11px] font-black flex items-center justify-center shrink-0">
+                            {step.num}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-xs font-extrabold text-white leading-tight">{step.title}</p>
+                            <p className="text-[11px] text-emerald-100/70 truncate mt-0.5">{step.desc}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Northstar KPI Summary Cards (Image 1 Pill Card Style) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="rounded-3xl border border-stone-200 bg-white/95 p-6 shadow-xl">
-                    <div className="flex items-center justify-between text-stone-500 text-xs font-bold uppercase mb-2">
-                      <span>Total Revenue Logged</span>
-                      <DollarSign size={16} className="text-emerald-400" />
+                  <div className="rounded-2xl border border-stone-200/80 bg-white p-4 sm:p-5 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-[#f6e9d6] border border-[#ebd2b0] flex items-center justify-center text-[#4b7c18] shrink-0">
+                      <DollarSign size={20} />
                     </div>
-                    <p className="text-3xl font-black text-stone-900">₹{totalRevenue.toLocaleString()}</p>
-                    <p className="text-xs text-emerald-400 mt-1 font-semibold">Real client transactions</p>
+                    <div className="min-w-0">
+                      <span className="text-xs font-medium text-stone-500 block">Total Revenue Logged</span>
+                      <p className="text-xl font-black text-stone-900 truncate">₹{totalRevenue.toLocaleString()}</p>
+                      <p className="text-[11px] text-stone-400 truncate">Real client transactions</p>
+                    </div>
                   </div>
 
-                  <div className="rounded-3xl border border-stone-200 bg-white/95 p-6 shadow-xl">
-                    <div className="flex items-center justify-between text-stone-500 text-xs font-bold uppercase mb-2">
-                      <span>Northstar Target</span>
-                      <Target size={16} className="text-[#942008]" />
+                  <div className="rounded-2xl border border-stone-200/80 bg-white p-4 sm:p-5 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-[#fef6d8] border border-[#f5e6b3] flex items-center justify-center text-[#b47b09] shrink-0">
+                      <Target size={20} />
                     </div>
-                    <p className="text-3xl font-black text-stone-900">₹3,00,000</p>
-                    <p className="text-xs text-stone-500 mt-1">Monthly business ambition</p>
+                    <div className="min-w-0">
+                      <span className="text-xs font-medium text-stone-500 block">Northstar Target</span>
+                      <p className="text-xl font-black text-stone-900 truncate">₹3,00,000</p>
+                      <p className="text-[11px] text-stone-400 truncate">Monthly business ambition</p>
+                    </div>
                   </div>
 
-                  <div className="rounded-3xl border border-stone-200 bg-white/95 p-6 shadow-xl">
-                    <div className="flex items-center justify-between text-stone-500 text-xs font-bold uppercase mb-2">
-                      <span>Total Custom Orders</span>
-                      <Layers size={16} className="text-cyan-400" />
+                  <div className="rounded-2xl border border-stone-200/80 bg-white p-4 sm:p-5 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-[#efeafd] border border-[#dfd5fa] flex items-center justify-center text-[#6d4ce6] shrink-0">
+                      <Layers size={20} />
                     </div>
-                    <p className="text-3xl font-black text-stone-900">{approvedSales.length}</p>
-                    <p className="text-xs text-cyan-400 mt-1 font-semibold">Approved customer sales</p>
+                    <div className="min-w-0">
+                      <span className="text-xs font-medium text-stone-500 block">Total Custom Orders</span>
+                      <p className="text-xl font-black text-stone-900 truncate">{approvedSales.length}</p>
+                      <p className="text-[11px] text-stone-400 truncate">Approved customer sales</p>
+                    </div>
                   </div>
 
-                  <div className="rounded-3xl border border-stone-200 bg-white/95 p-6 shadow-xl">
-                    <div className="flex items-center justify-between text-stone-500 text-xs font-bold uppercase mb-2">
-                      <span>Average Order Value</span>
-                      <TrendingUp size={16} className="text-amber-400" />
+                  <div className="rounded-2xl border border-[#1d6b70] bg-[#142729] p-4 sm:p-5 shadow-sm flex items-center gap-3.5 text-white">
+                    <div className="w-11 h-11 rounded-xl bg-[#155e63] border border-white/15 flex items-center justify-center text-[#d69b53] shrink-0">
+                      <TrendingUp size={20} />
                     </div>
-                    <p className="text-3xl font-black text-stone-900">
-                      ₹{approvedSales.length > 0 ? Math.round(totalRevenue / approvedSales.length).toLocaleString() : "0"}
-                    </p>
-                    <p className="text-xs text-amber-400 mt-1 font-semibold">Per approved order</p>
+                    <div className="min-w-0">
+                      <span className="text-xs font-medium text-emerald-100/75 block">Average Order Value</span>
+                      <p className="text-xl font-black text-white truncate">
+                        ₹{approvedSales.length > 0 ? Math.round(totalRevenue / approvedSales.length).toLocaleString() : "0"}
+                      </p>
+                      <p className="text-[11px] text-[#d69b53] truncate">Per approved order</p>
+                    </div>
                   </div>
                 </div>
 
                 {/* Target Progress Bar */}
-                <div className="rounded-3xl border border-stone-200 bg-white/95 p-6 sm:p-8 shadow-xl">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div className="rounded-3xl border border-stone-200/80 bg-white p-5 sm:p-6 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                     <div>
-                      <h3 className="text-lg font-black text-stone-900">Roadmap Milestone Progress</h3>
+                      <h3 className="text-base sm:text-lg font-extrabold text-stone-900">Roadmap Milestone Progress</h3>
                       <p className="text-xs text-stone-500">Current progress toward ₹3 Lakh/Month target</p>
                     </div>
-                    <span className="text-xl font-black text-[#942008]">{goalPercent}% Reached</span>
+                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#f6e9d6] text-[#3d6b14] text-xs font-black self-start sm:self-auto">
+                      {goalPercent}% Reached
+                    </span>
                   </div>
-                  <div className="h-4 overflow-hidden rounded-full bg-[#faf8f5] p-0.5 border border-stone-200">
+                  <div className="h-3 overflow-hidden rounded-full bg-stone-100 p-0.5 border border-stone-200/70">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#942008] via-[#c4431d] to-emerald-500 transition-all duration-1000"
+                      className="h-full rounded-full bg-[#142729] transition-all duration-1000"
                       style={{ width: `${Math.max(2, goalPercent)}%` }}
-                    ></div>
+                    />
                   </div>
                 </div>
 
-                {/* Sales Table */}
-                <div className="rounded-3xl border border-stone-200 bg-white/95 p-6 sm:p-8 shadow-xl">
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <h3 className="text-lg font-black text-stone-900">Logged Client Orders</h3>
+                {/* Filter Tabs + Logged Client Orders Product Cards Grid (Reference Image 1 UI) */}
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       {(
                         [
-                          { key: "all", label: "All" },
+                          { key: "all", label: "All orders" },
+                          { key: "approved", label: "Approved" },
                           { key: "pending", label: "Pending" },
                           { key: "rejected", label: "Rejected" },
-                          { key: "approved", label: "Approved" },
                         ] as const
                       ).map((tab) => (
                         <button
                           key={tab.key}
                           type="button"
                           onClick={() => setStatusFilter(tab.key)}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${statusFilter === tab.key
-                            ? "bg-[#c4431d] text-white shadow-xs"
-                            : "bg-stone-100 hover:bg-stone-200 text-stone-600"
+                          className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${statusFilter === tab.key
+                            ? "bg-white text-stone-900 border border-stone-200 shadow-2xs"
+                            : "text-stone-500 hover:text-stone-800"
                             }`}
                         >
                           {tab.label}
                         </button>
                       ))}
                     </div>
+
+                    <span className="text-xs font-medium text-stone-400">
+                      {filteredSales.length} {filteredSales.length === 1 ? "order" : "orders"}
+                    </span>
                   </div>
 
                   {salesRecords.length === 0 ? (
-                    <div className="text-center py-12 border border-dashed border-stone-200 rounded-2xl">
+                    <div className="text-center py-12 border border-dashed border-stone-200 rounded-3xl bg-white p-6">
                       <p className="text-stone-500 text-sm mb-3">No sales logged yet. Start recording your custom resin orders!</p>
                       <button
+                        type="button"
                         onClick={() => setShowAddSaleModal(true)}
-                        className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-bold text-xs h-9 px-4 rounded-xl"
+                        className="inline-flex items-center justify-center gap-2 bg-[#142729] hover:bg-[#155e63] text-white font-bold text-xs px-5 py-2.5 rounded-full cursor-pointer"
                       >
                         <Plus size={14} /> Log First Sale
                       </button>
                     </div>
                   ) : filteredSales.length === 0 ? (
-                    <div className="text-center py-10 border border-dashed border-stone-200 rounded-2xl text-stone-400 text-sm font-medium">
-                      No {statusFilter} products found.
+                    <div className="text-center py-10 border border-dashed border-stone-200 rounded-3xl bg-white text-stone-400 text-sm font-medium">
+                      No {statusFilter} orders found.
                     </div>
                   ) : (
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left text-sm">
-                        <thead>
-                          <tr className="border-b border-stone-200 text-xs font-bold text-stone-500 uppercase">
-                            <th className="pb-3">Product Name / Commission</th>
-                            <th className="pb-3">Date</th>
-                            <th className="pb-3">Amount</th>
-                            <th className="pb-3">Status</th>
-                            <th className="pb-3 text-right">Action</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-800/60">
-                          {filteredSales.map((sale) => (
-                            <tr key={sale.id} className="hover:bg-stone-100/30 transition-colors">
-                              <td className="py-4 font-semibold text-stone-900">
-                                <div className="flex items-center gap-3">
-                                  {(sale.imageUrl || saleImages[sale.id]) && (
-                                    <img
-                                      src={getImageUrl(sale.imageUrl || saleImages[sale.id])}
-                                      alt={sale.productName}
-                                      className="w-10 h-10 rounded-xl object-cover border border-stone-200 shrink-0"
-                                    />
-                                  )}
-                                  <span>{sale.productName}</span>
-                                </div>
-                              </td>
-                              <td className="py-4 text-xs text-stone-500">
-                                {sale.date ? new Date(sale.date).toLocaleDateString("en-IN") : "Recent"}
-                              </td>
-                              <td className="py-4 font-black text-emerald-400">
-                                ₹{parseFloat(sale.amount).toLocaleString()}
-                              </td>
-                              <td className="py-4">
-                                {sale.status === "rejected" ? (
-                                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200">
-                                    Rejected
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                      {filteredSales.map((sale) => {
+                        const isRejected = sale.status === "rejected";
+                        const isPending = sale.status === "pending";
+                        const imgSrc = sale.imageUrl || saleImages[sale.id];
+
+                        const headerBg = isRejected
+                          ? "from-[#fdebe6] to-[#fadcd4]"
+                          : isPending
+                            ? "from-[#e0f2fe] to-[#d0ebfc]"
+                            : "from-[#fef6d8] to-[#fceec0]";
+
+                        return (
+                          <div
+                            key={sale.id}
+                            className="rounded-3xl bg-white border border-stone-200/80 overflow-hidden shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] hover:shadow-md transition-all flex flex-col justify-between"
+                          >
+                            {/* Top Header: Whole Product Image (when present) or Pastel Gradient Banner */}
+                            <div className={`relative w-full aspect-[16/10] bg-gradient-to-br ${headerBg} flex items-center justify-center overflow-hidden border-b border-stone-100`}>
+                              {imgSrc ? (
+                                <>
+                                  <img
+                                    src={getImageUrl(imgSrc)}
+                                    alt={sale.productName}
+                                    className="w-full h-full object-cover"
+                                  />
+                                  <div className="absolute inset-0 bg-gradient-to-t from-stone-900/30 via-transparent to-transparent pointer-events-none" />
+                                </>
+                              ) : (
+                                <>
+                                  <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute -bottom-8 -right-6 w-28 h-28 rounded-full border-[14px] border-white/40"
+                                  />
+                                  <div className="relative z-10 w-12 h-12 rounded-2xl bg-white/90 border border-white shadow-xs flex items-center justify-center text-[#142729]">
+                                    <Layers size={22} />
+                                  </div>
+                                </>
+                              )}
+
+                              <div className="absolute top-3 right-3 z-10">
+                                {isRejected ? (
+                                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#fdebe6] text-[#d9583b] border border-[#f5c7ba]">
+                                    REJECTED
                                   </span>
-                                ) : sale.status === "pending" ? (
-                                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                                    Pending Approval
+                                ) : isPending ? (
+                                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#fef6d8] text-[#9a6b08] border border-[#f0dc9c]">
+                                    PENDING APPROVAL
                                   </span>
                                 ) : (
-                                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                    Approved (+100 XP)
+                                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#f6e9d6] text-[#3d6b14] border border-[#d6eab0]">
+                                    APPROVED (+100 XP)
                                   </span>
                                 )}
-                              </td>
-                              <td className="py-4 text-right">
+                              </div>
+                            </div>
+
+                            {/* Card Body */}
+                            <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                              <div>
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">
+                                  CLIENT ORDER · {sale.date ? new Date(sale.date).toLocaleDateString("en-IN") : "RECENT"}
+                                </span>
+                                <h4 className="text-base font-extrabold text-stone-900 line-clamp-2 leading-snug">
+                                  {sale.productName}
+                                </h4>
+                              </div>
+
+                              <div
+                                className={`px-3 py-2 rounded-xl border text-xs font-medium ${
+                                  isRejected
+                                    ? "bg-[#fdf2ef] border-[#fad5ca] text-[#d9583b]"
+                                    : isPending
+                                      ? "bg-[#fef9e7] border-[#f5e6b3] text-[#9a6b08]"
+                                      : "bg-[#f1f5f2] border-[#ebd2b0] text-[#3d6b14]"
+                                }`}
+                              >
+                                {isRejected
+                                  ? "Rejected — please review details and re-log."
+                                  : isPending
+                                    ? "In review — waiting for admin approval."
+                                    : "Approved! +100 XP earned toward Northstar."}
+                              </div>
+
+                              <div className="pt-2 border-t border-stone-100 flex items-center justify-between gap-2">
+                                <div>
+                                  <span className="block text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                                    SALE AMOUNT
+                                  </span>
+                                  <span className="text-xl font-black text-stone-900">
+                                    ₹{parseFloat(sale.amount).toLocaleString()}
+                                  </span>
+                                </div>
+
                                 <button
+                                  type="button"
                                   onClick={() => handleDeleteSale(sale.id)}
                                   disabled={deletingSaleId === sale.id}
-                                  className="text-stone-400 hover:text-red-400 p-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-stone-50 hover:bg-rose-50 text-stone-400 hover:text-rose-600 border border-stone-200/80 hover:border-rose-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
                                   title="Delete entry"
                                 >
                                   {deletingSaleId === sale.id ? (
-                                    <Loader2 size={15} className="animate-spin text-red-500" />
+                                    <Loader2 size={13} className="animate-spin text-rose-500" />
                                   ) : (
-                                    <Trash2 size={15} />
+                                    <Trash2 size={13} />
                                   )}
+                                  <span>Delete</span>
                                 </button>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -525,8 +632,8 @@ export default function NorthstarTrackingPage() {
 
         {/* Add Sale Modal */}
         {showAddSaleModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#faf8f5]/80 backdrop-blur-md">
-            <div className="relative w-full max-w-md rounded-3xl border border-[#ecdccb] bg-white/95 p-6 sm:p-8 shadow-2xl text-stone-900">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#f8f7f2]/80 backdrop-blur-md">
+            <div className="relative w-full max-w-md rounded-3xl border border-[#e5e9e5] bg-white/95 p-6 sm:p-8 shadow-2xl text-stone-900">
               <h3 className="text-xl font-black text-stone-900 mb-2">Log New Client Sale</h3>
               <p className="text-xs text-stone-500 mb-6">
                 Record your real custom resin commissions with a product photo. You earn +100 XP once approved by Admin!
@@ -541,7 +648,7 @@ export default function NorthstarTrackingPage() {
                     placeholder="e.g. 18-inch Geode Wall Clock"
                     value={saleForm.productName}
                     onChange={(e) => setSaleForm({ ...saleForm, productName: e.target.value })}
-                    className="flex h-11 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-4 text-sm text-stone-900 placeholder-slate-500 focus:border-[#c4431d] focus:outline-none"
+                    className="flex h-11 w-full rounded-xl border border-stone-200 bg-[#f8f7f2] px-4 text-sm text-stone-900 placeholder-slate-500 focus:border-[#155e63] focus:outline-none"
                   />
                 </div>
 
@@ -554,7 +661,7 @@ export default function NorthstarTrackingPage() {
                     placeholder="e.g. 5500"
                     value={saleForm.amount}
                     onChange={(e) => setSaleForm({ ...saleForm, amount: e.target.value })}
-                    className="flex h-11 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-4 text-sm text-stone-900 placeholder-slate-500 focus:border-[#c4431d] focus:outline-none"
+                    className="flex h-11 w-full rounded-xl border border-stone-200 bg-[#f8f7f2] px-4 text-sm text-stone-900 placeholder-slate-500 focus:border-[#155e63] focus:outline-none"
                   />
                 </div>
 
@@ -574,7 +681,7 @@ export default function NorthstarTrackingPage() {
                       setDateError("");
                       setSaleForm({ ...saleForm, date: val });
                     }}
-                    className={`flex h-11 w-full rounded-xl border bg-[#faf8f5] px-4 text-sm text-stone-900 placeholder-slate-500 focus:border-[#c4431d] focus:outline-none ${dateError ? "border-rose-500" : "border-stone-200"
+                    className={`flex h-11 w-full rounded-xl border bg-[#f8f7f2] px-4 text-sm text-stone-900 placeholder-slate-500 focus:border-[#155e63] focus:outline-none ${dateError ? "border-rose-500" : "border-stone-200"
                       }`}
                   />
                   {dateError && (
@@ -585,12 +692,12 @@ export default function NorthstarTrackingPage() {
                 {/* Product Image / Media Upload (Required) */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-stone-600 flex items-center gap-1.5">
-                    <ImageIcon size={13} className="text-[#c4431d]" />
+                    <ImageIcon size={13} className="text-[#155e63]" />
                     <span>Product Image / Media <span className="text-red-500">*</span></span>
                   </label>
 
                   {saleForm.imageUrl ? (
-                    <div className="relative rounded-xl border border-stone-200 bg-[#faf8f5] p-2">
+                    <div className="relative rounded-xl border border-stone-200 bg-[#f8f7f2] p-2">
                       <button
                         type="button"
                         onClick={() => {
@@ -609,15 +716,15 @@ export default function NorthstarTrackingPage() {
                       />
                     </div>
                   ) : (
-                    <label className="relative flex flex-col items-center justify-center gap-1.5 w-full rounded-xl border border-dashed border-stone-300 bg-[#faf8f5] hover:border-[#c4431d] px-4 py-4 text-center cursor-pointer transition-colors">
+                    <label className="relative flex flex-col items-center justify-center gap-1.5 w-full rounded-xl border border-dashed border-stone-300 bg-[#f8f7f2] hover:border-[#155e63] px-4 py-4 text-center cursor-pointer transition-colors">
                       {uploadingImage ? (
-                        <div className="flex items-center gap-2 text-xs font-bold text-[#c4431d]">
+                        <div className="flex items-center gap-2 text-xs font-bold text-[#155e63]">
                           <Loader2 size={15} className="animate-spin" />
                           <span>Uploading image...</span>
                         </div>
                       ) : (
                         <>
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-[#942008]">
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-[#104b50]">
                             <Upload size={14} />
                             <span>Upload Product Image</span>
                           </div>
@@ -643,7 +750,7 @@ export default function NorthstarTrackingPage() {
                   <button
                     type="submit"
                     disabled={savingSale || uploadingImage || !saleForm.imageUrl}
-                    className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-black text-sm h-11 rounded-xl shadow-lg hover:scale-105 transition-all cursor-pointer disabled:opacity-50"
+                    className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] text-white font-black text-sm h-11 rounded-xl shadow-lg hover:scale-105 transition-all cursor-pointer disabled:opacity-50"
                   >
                     {savingSale && <Loader2 size={16} className="animate-spin" />}
                     {savingSale ? "Submitting..." : "Submit Sale for Approval"}
@@ -666,7 +773,7 @@ export default function NorthstarTrackingPage() {
           <>
             <ConfettiBlast />
             <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-stone-900/50 backdrop-blur-sm animate-in fade-in duration-200">
-              <div className="relative w-full max-w-md rounded-3xl border border-[#ecdccb] bg-white p-6 sm:p-8 shadow-2xl text-stone-900 text-center animate-in zoom-in-95 duration-200">
+              <div className="relative w-full max-w-md rounded-3xl border border-[#e5e9e5] bg-white p-6 sm:p-8 shadow-2xl text-stone-900 text-center animate-in zoom-in-95 duration-200">
                 <button
                   type="button"
                   onClick={() => setCelebrationModal(null)}
@@ -696,9 +803,9 @@ export default function NorthstarTrackingPage() {
                       </span>{" "}
                       has been sent for admin review.
                     </p>
-                    <div className="mt-4 p-3.5 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] text-[#942008] text-xs sm:text-sm font-bold">
+                    <div className="mt-4 p-3.5 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] text-[#104b50] text-xs sm:text-sm font-bold">
                       You will receive{" "}
-                      <span className="px-2 py-0.5 rounded-md bg-white border border-[#f5ded0] font-black text-[#c4431d]">
+                      <span className="px-2 py-0.5 rounded-md bg-white border border-[#e5e9e5] font-black text-[#155e63]">
                         +100 XP
                       </span>{" "}
                       once approved by Admin!
@@ -732,7 +839,7 @@ export default function NorthstarTrackingPage() {
                 <button
                   type="button"
                   onClick={() => setCelebrationModal(null)}
-                  className="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-sm shadow-md cursor-pointer transition-all"
+                  className="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold text-sm shadow-md cursor-pointer transition-all"
                 >
                   Awesome, Got It!
                 </button>

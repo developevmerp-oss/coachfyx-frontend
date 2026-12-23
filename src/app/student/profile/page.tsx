@@ -149,11 +149,9 @@ export default function StudentProfile() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -194,9 +192,9 @@ export default function StudentProfile() {
         ) : (
           <>
           {/* Single unified card container matching Reference Image 3 */}
-        <div className="bg-white/95 border border-[#ecdccb] shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] rounded-3xl p-4 sm:p-6 lg:p-7 relative overflow-hidden">
+        <div className="bg-white/95 border border-[#e5e9e5] shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] rounded-3xl p-4 sm:p-6 lg:p-7 relative overflow-hidden">
           {/* Subtle peach warm ambient glow in top right */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#fde5d6]/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#f8f7f2]/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
 
           <div className="relative z-10 space-y-4 sm:space-y-5 lg:space-y-6">
             
@@ -209,7 +207,7 @@ export default function StudentProfile() {
               <div className="flex items-center gap-3 sm:gap-4">
                 <div
                   onClick={() => setIsProfileModalOpen(true)}
-                  className="w-12 h-12 sm:w-14 sm:h-14 lg:w-14 lg:h-14 rounded-2xl bg-[#fde5d6]/70 border border-[#f5ded0] flex items-center justify-center text-2xl sm:text-3xl shrink-0 group relative cursor-pointer shadow-sm overflow-hidden"
+                  className="w-12 h-12 sm:w-14 sm:h-14 lg:w-14 lg:h-14 rounded-2xl bg-[#f8f7f2]/70 border border-[#e5e9e5] flex items-center justify-center text-2xl sm:text-3xl shrink-0 group relative cursor-pointer shadow-sm overflow-hidden"
                   title="Click to change profile picture"
                 >
                   {user?.avatarUrl ? (
@@ -217,7 +215,7 @@ export default function StudentProfile() {
                   ) : (
                     <span>{isGeneral ? "🌱" : (currentTier?.icon || "👑")}</span>
                   )}
-                  <div className="absolute inset-0 bg-[#faf8f5]/80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-xs font-bold text-stone-900">
+                  <div className="absolute inset-0 bg-[#f8f7f2]/80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-xs font-bold text-stone-900">
                     Change 📷
                   </div>
                 </div>
@@ -233,7 +231,7 @@ export default function StudentProfile() {
                         General Member
                       </span>
                     ) : (
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#fde5d6]/70 border border-[#f5ded0] text-[#942008] text-xs sm:text-xs font-bold inline-flex items-center gap-1.5">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#f8f7f2]/70 border border-[#e5e9e5] text-[#104b50] text-xs sm:text-xs font-bold inline-flex items-center gap-1.5">
                         <span>{currentTier?.icon || "👑"}</span>
                         <span>{currentTier?.name || "Masters Club: Artistry Pinnacle"}</span>
                       </span>
@@ -245,7 +243,7 @@ export default function StudentProfile() {
                   <div className="flex items-center gap-2 sm:gap-3 mt-1.5 flex-wrap">
                     <button
                       onClick={() => setIsProfileModalOpen(true)}
-                      className="px-3 py-1 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs sm:text-xs rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold text-xs sm:text-xs rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
                     >
                       Edit Profile & Photo ⚙️
                     </button>
@@ -263,8 +261,8 @@ export default function StudentProfile() {
               <div className="grid grid-cols-2 gap-3 pt-3 border-t border-stone-200/50 sm:border-t-0 sm:pt-0 sm:flex sm:flex-row sm:items-center sm:gap-5 lg:gap-8 lg:ml-auto">
                 <div className="text-left sm:text-center">
                   <span className="text-xs sm:text-xs text-stone-400 font-medium block">Total XP</span>
-                  <span className="text-sm sm:text-base lg:text-lg font-black text-amber-500 flex items-center gap-1 font-mono">
-                    <Star size={14} className="text-amber-500 fill-amber-500" />
+                  <span className="text-sm sm:text-base lg:text-lg font-black text-teal-700 flex items-center gap-1 font-mono">
+                    <Star size={14} className="text-teal-700 fill-teal-700" />
                     {currentPoints.toLocaleString()}
                   </span>
                 </div>
@@ -272,7 +270,7 @@ export default function StudentProfile() {
                 <div className="text-left sm:text-center">
                   <span className="text-xs sm:text-xs text-stone-400 font-medium block">Login Streak</span>
                   <span className="text-sm sm:text-base lg:text-lg font-black text-stone-900 flex items-center gap-1 font-mono">
-                    <Flame size={14} className="text-[#c4431d] fill-[#c4431d]" />
+                    <Flame size={14} className="text-[#155e63] fill-[#155e63]" />
                     {stats.streak || 1}d
                   </span>
                 </div>
@@ -280,7 +278,7 @@ export default function StudentProfile() {
                 <div className="text-left sm:text-center">
                   <span className="text-xs sm:text-xs text-stone-400 font-medium block">Badges</span>
                   <span className="text-sm sm:text-base lg:text-lg font-black text-stone-900 flex items-center gap-1 font-mono">
-                    <Medal size={14} className="text-amber-500" />
+                    <Medal size={14} className="text-teal-700" />
                     {(stats.badges || []).length || 1}
                   </span>
                 </div>
@@ -306,7 +304,7 @@ export default function StudentProfile() {
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
                 <div>
                   <h2 className="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
-                    <Trophy className="text-[#942008] shrink-0" size={19} />
+                    <Trophy className="text-[#104b50] shrink-0" size={19} />
                     Artpreneur Career Levels & Progress
                   </h2>
                   <p className="text-xs sm:text-xs text-stone-400 mt-0.5">
@@ -338,7 +336,7 @@ export default function StudentProfile() {
                       key={tier.id || tier.code || idx}
                       className={`transition-colors duration-200 rounded-xl px-2.5 sm:px-3.5 py-2 sm:py-2.5 ${
                         isCurrent
-                          ? "bg-[#fff2ea] border border-[#f5ded0]"
+                          ? "bg-[#f8f7f2] border border-[#e5e9e5]"
                           : "border border-transparent hover:bg-stone-50/60"
                       }`}
                     >
@@ -367,14 +365,14 @@ export default function StudentProfile() {
                         {/* Middle: Status indicator (matching Image 3: text with checkmark or lightning) */}
                         <div className="shrink-0 flex items-center">
                           {isCompleted && (
-                            <span className="text-xs sm:text-xs font-black text-[#c4431d] flex items-center gap-1">
-                              <Check size={13} strokeWidth={3} className="text-[#c4431d]" />
+                            <span className="text-xs sm:text-xs font-black text-[#155e63] flex items-center gap-1">
+                              <Check size={13} strokeWidth={3} className="text-[#155e63]" />
                               COMPLETED
                             </span>
                           )}
                           {isCurrent && (
-                            <span className="text-xs sm:text-xs font-black text-[#c4431d] flex items-center gap-1">
-                              <Zap size={13} className="fill-[#c4431d] text-[#c4431d]" />
+                            <span className="text-xs sm:text-xs font-black text-[#155e63] flex items-center gap-1">
+                              <Zap size={13} className="fill-[#155e63] text-[#155e63]" />
                               CURRENT LEVEL ({progressPercent}%)
                             </span>
                           )}
@@ -399,9 +397,9 @@ export default function StudentProfile() {
                             <div
                               className={`h-full rounded-full transition-all duration-500 ${
                                 isCompleted
-                                  ? "bg-[#c4431d]"
+                                  ? "bg-[#155e63]"
                                   : isCurrent
-                                  ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c]"
+                                  ? "bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50]"
                                   : "bg-stone-200"
                               }`}
                               style={{ width: `${progressPercent}%` }}
@@ -426,14 +424,14 @@ export default function StudentProfile() {
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
                 <div>
                   <h2 className="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
-                    <Medal className="text-amber-500 shrink-0" size={19} />
+                    <Medal className="text-teal-700 shrink-0" size={19} />
                     Badges & Awards Collection
                   </h2>
                   <p className="text-xs sm:text-xs text-stone-400 mt-0.5">
                     Official achievement badges awarded for master projects, milestones, and streak records.
                   </p>
                 </div>
-                <span className="px-3 py-1 rounded-xl bg-[#fde5d6]/70 border border-[#f5ded0] text-xs sm:text-xs font-bold text-[#942008] shrink-0 self-start sm:self-auto mt-1 sm:mt-0">
+                <span className="px-3 py-1 rounded-xl bg-[#f8f7f2]/70 border border-[#e5e9e5] text-xs sm:text-xs font-bold text-[#104b50] shrink-0 self-start sm:self-auto mt-1 sm:mt-0">
                   {(stats.badges || []).length || 1} Badges Earned
                 </span>
               </div>
@@ -453,10 +451,10 @@ export default function StudentProfile() {
                 ).map((badge: any, i: number) => (
                   <div
                     key={badge.id || i}
-                    className="bg-[#fff8f5] border border-[#f5ded0] rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-3 shadow-none hover:border-[#ecdccb] transition-all"
+                    className="bg-[#fff8f5] border border-[#e5e9e5] rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-3 shadow-none hover:border-[#e5e9e5] transition-all"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white border border-[#f5ded0] flex items-center justify-center text-xl sm:text-2xl shrink-0 shadow-sm">
+                      <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white border border-[#e5e9e5] flex items-center justify-center text-xl sm:text-2xl shrink-0 shadow-sm">
                         {badge.icon || "🎨"}
                       </div>
                       <div className="min-w-0">
@@ -469,7 +467,7 @@ export default function StudentProfile() {
                       </div>
                     </div>
 
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#fde5d6]/70 border border-[#f5ded0] text-xs font-bold text-[#c4431d] flex items-center gap-1 shrink-0">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#f8f7f2]/70 border border-[#e5e9e5] text-xs font-bold text-[#155e63] flex items-center gap-1 shrink-0">
                       <Check size={11} strokeWidth={3} />
                       Unlocked
                     </span>
@@ -489,7 +487,7 @@ export default function StudentProfile() {
               {/* Left Column: Career Milestones Checklist */}
               <div>
                 <h3 className="text-sm sm:text-base font-black text-stone-900 mb-2.5 flex items-center gap-2">
-                  <Target className="text-[#c4431d] shrink-0" size={18} />
+                  <Target className="text-[#155e63] shrink-0" size={18} />
                   Career Milestones Checklist
                 </h3>
 
@@ -509,17 +507,17 @@ export default function StudentProfile() {
                         key={m.id || i}
                         className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors ${
                           isCompleted
-                            ? "bg-[#fde5d6]/40 border border-[#f5ded0]/60"
+                            ? "bg-[#f8f7f2]/40 border border-[#e5e9e5]/60"
                             : "border border-transparent hover:bg-stone-50/50"
                         }`}
                       >
                         <span className="flex items-center gap-2 min-w-0">
                           {isCompleted ? (
-                            <Lock size={14} className="text-[#c4431d] shrink-0" />
+                            <Lock size={14} className="text-[#155e63] shrink-0" />
                           ) : (
                             <Lock size={14} className="text-stone-400 shrink-0" />
                           )}
-                          <span className={`truncate ${isCompleted ? "text-[#942008] font-bold text-xs sm:text-sm" : "text-stone-700 font-medium text-xs sm:text-sm"}`}>
+                          <span className={`truncate ${isCompleted ? "text-[#104b50] font-bold text-xs sm:text-sm" : "text-stone-700 font-medium text-xs sm:text-sm"}`}>
                             {m.name}
                           </span>
                         </span>
@@ -527,7 +525,7 @@ export default function StudentProfile() {
                         <span
                           className={`text-xs sm:text-xs px-2.5 py-0.5 rounded-full shrink-0 ${
                             isCompleted
-                              ? "bg-[#fde5d6] text-[#942008] border border-[#f5ded0] font-bold"
+                              ? "bg-[#f8f7f2] text-[#104b50] border border-[#e5e9e5] font-bold"
                               : "bg-stone-100 text-stone-400 font-medium"
                           }`}
                         >
@@ -542,7 +540,7 @@ export default function StudentProfile() {
               {/* Right Column: Technical Skill Scores */}
               <div>
                 <h3 className="text-sm sm:text-base font-black text-stone-900 mb-2.5 flex items-center gap-2">
-                  <Sparkles className="text-amber-500 shrink-0" size={18} />
+                  <Sparkles className="text-teal-700 shrink-0" size={18} />
                   Technical Skill Scores
                 </h3>
 
@@ -557,11 +555,11 @@ export default function StudentProfile() {
                     <div key={i}>
                       <div className="flex justify-between text-xs font-bold mb-1">
                         <span className="text-stone-700 font-medium text-xs sm:text-sm">{skill.name}</span>
-                        <span className="text-amber-500 font-mono font-bold text-xs sm:text-sm">{skill.score}%</span>
+                        <span className="text-teal-700 font-mono font-bold text-xs sm:text-sm">{skill.score}%</span>
                       </div>
                       <div className="w-full h-1.5 sm:h-2 bg-stone-200/80 rounded-full overflow-hidden relative">
                         <div
-                          className="h-full bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] rounded-full transition-all duration-500"
+                          className="h-full bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] rounded-full transition-all duration-500"
                           style={{
                             width: `${skill.score}%`,
                             minWidth: skill.score > 0 ? "6px" : "0px",

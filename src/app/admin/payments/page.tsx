@@ -274,8 +274,8 @@ export default function AdminPaymentTransactions() {
         );
       case "pending":
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#FFFBEB] text-amber-700 border border-amber-200">
-            <Clock size={13} className="text-amber-600" /> Pending
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#f8f7f2] text-teal-800 border border-[#e5e9e5]">
+            <Clock size={13} className="text-teal-800" /> Pending
           </span>
         );
       case "failed":
@@ -303,11 +303,9 @@ export default function AdminPaymentTransactions() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -321,7 +319,7 @@ export default function AdminPaymentTransactions() {
               onClick={() => handleMainTabChange("transactions")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-xs ${
                 activeMainTab === "transactions"
-                  ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-md shadow-[#c4431d]/20"
+                  ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-md shadow-[#142729]/20"
                   : "bg-white border border-stone-200/90 text-stone-700 hover:bg-stone-50"
               }`}
             >
@@ -331,7 +329,7 @@ export default function AdminPaymentTransactions() {
               onClick={() => handleMainTabChange("installments")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-xs ${
                 activeMainTab === "installments"
-                  ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-md shadow-[#c4431d]/20"
+                  ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-md shadow-[#142729]/20"
                   : "bg-white border border-stone-200/90 text-stone-700 hover:bg-stone-50"
               }`}
             >
@@ -461,7 +459,7 @@ export default function AdminPaymentTransactions() {
             <div className="bg-white border border-stone-200/70 rounded-2xl shadow-xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm min-w-[850px]">
-                  <thead className="bg-[#FFFFFF] border-b border-stone-100 text-xs font-semibold text-stone-700">
+                  <thead className="bg-[#f8f7f2] border-b border-stone-100 text-xs font-semibold text-stone-700">
                     <tr>
                       <th className="py-4 pl-6 pr-4">Student</th>
                       <th className="py-4 px-4">Level / Plan</th>
@@ -680,12 +678,12 @@ export default function AdminPaymentTransactions() {
               <div className="bg-white border border-stone-200/70 rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex items-start justify-between">
                 <div>
                   <p className="text-stone-600 text-xs sm:text-sm font-medium">Pending Sessions</p>
-                  <p className="text-2xl sm:text-3xl font-bold text-amber-500 mt-2 tracking-tight">
+                  <p className="text-2xl sm:text-3xl font-bold text-teal-700 mt-2 tracking-tight">
                     {stats.pendingCount}
                   </p>
                   <p className="text-xs text-stone-400 mt-1 font-normal">Checkout opened / awaiting auth</p>
                 </div>
-                <div className="w-10 h-10 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#f8f7f2] text-teal-700 flex items-center justify-center shrink-0">
                   <Hourglass size={18} />
                 </div>
               </div>
@@ -720,7 +718,7 @@ export default function AdminPaymentTransactions() {
                     onClick={() => handleStatusFilterChange(tab.value)}
                     className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
                       statusFilter === tab.value
-                        ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-md shadow-[#c4431d]/20"
+                        ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-md shadow-[#142729]/20"
                         : "text-stone-600 hover:text-stone-900 hover:bg-stone-100/60"
                     }`}
                   >
@@ -731,7 +729,7 @@ export default function AdminPaymentTransactions() {
 
               {/* Search Box */}
               <form onSubmit={handleSearch} className="w-full md:w-[360px] lg:w-[400px]">
-                <div className="bg-white border border-stone-200/90 rounded-2xl flex items-center p-1 pl-3.5 shadow-xs transition-all focus-within:border-[#c4431d] focus-within:ring-1 focus-within:ring-[#c4431d]/20">
+                <div className="bg-white border border-stone-200/90 rounded-2xl flex items-center p-1 pl-3.5 shadow-xs transition-all focus-within:border-[#142729] focus-within:ring-1 focus-within:ring-[#142729]/20">
                   <Search size={16} className="text-stone-400 shrink-0 mr-2" />
                   <input
                     type="text"
@@ -742,7 +740,7 @@ export default function AdminPaymentTransactions() {
                   />
                   <button
                     type="submit"
-                    className="bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-opacity cursor-pointer shrink-0 shadow-sm shadow-[#c4431d]/20"
+                    className="bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-opacity cursor-pointer shrink-0 shadow-sm shadow-[#142729]/20"
                   >
                     Search
                   </button>
@@ -754,7 +752,7 @@ export default function AdminPaymentTransactions() {
             <div className="bg-white border border-stone-200/70 rounded-2xl shadow-xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm min-w-[850px]">
-                  <thead className="bg-[#FFFFFF] border-b border-stone-100 text-xs font-semibold text-stone-700">
+                  <thead className="bg-[#f8f7f2] border-b border-stone-100 text-xs font-semibold text-stone-700">
                     <tr>
                       <th className="py-4 pl-6 pr-4">Student Details</th>
                       <th className="py-4 px-4">Tier / Product</th>

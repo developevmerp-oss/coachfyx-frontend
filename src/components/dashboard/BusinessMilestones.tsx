@@ -21,11 +21,11 @@ export const BusinessMilestones = ({ milestones }: { milestones?: Milestone[] })
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.25 }}
-      className="bg-white/95 border border-[#ecdccb] p-5 sm:p-6 rounded-3xl h-full flex flex-col justify-between shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]"
+      className="bg-white/95 border border-[#e5e9e5] p-5 sm:p-6 rounded-3xl h-full flex flex-col justify-between shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]"
     >
       <div>
         <div className="flex items-center gap-2 mb-4">
-          <Target className="text-[#c4431d]" size={18} />
+          <Target className="text-[#155e63]" size={18} />
           <h2 className="text-base sm:text-lg font-bold text-stone-900">Business Milestones</h2>
         </div>
         
@@ -53,14 +53,14 @@ export const BusinessMilestones = ({ milestones }: { milestones?: Milestone[] })
                     </div>
                   ) : (
                     <div className="absolute -left-[10px] top-0.5 bg-white rounded-full">
-                      <Circle size={18} className={i === displayMilestones.findIndex(m => !m.completed && !m.completedAt) ? "text-[#c4431d] animate-pulse" : "text-stone-400"} />
+                      <Circle size={18} className={i === displayMilestones.findIndex(m => !m.completed && !m.completedAt) ? "text-[#155e63] animate-pulse" : "text-stone-400"} />
                     </div>
                   )}
                   <h3 className={`text-xs sm:text-sm font-semibold leading-tight ${
                     isCompleted 
                       ? 'text-stone-900' 
                       : i === displayMilestones.findIndex(m => !m.completed && !m.completedAt)
-                        ? 'text-[#c4431d] font-bold' 
+                        ? 'text-[#155e63] font-bold' 
                         : 'text-stone-500'
                   }`}>
                     {label}

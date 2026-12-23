@@ -66,7 +66,7 @@ export const UploadPortfolioModal: React.FC<UploadPortfolioModalProps> = ({
   const pillBtnClass = (active: boolean) =>
     `inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
       active
-        ? "bg-[#942008] text-white shadow-2xs"
+        ? "bg-[#104b50] text-white shadow-2xs"
         : "text-stone-600 hover:text-stone-900 hover:bg-stone-200/60"
     }`;
 
@@ -107,7 +107,7 @@ export const UploadPortfolioModal: React.FC<UploadPortfolioModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-stone-900/60 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200">
-      <div className="bg-white border border-[#ecdccb] rounded-3xl p-5 sm:p-6 md:p-8 max-w-lg w-full relative shadow-[0_20px_50px_-15px_rgba(90,55,20,0.2)] my-auto max-h-[92vh] overflow-y-auto">
+      <div className="bg-white border border-[#e5e9e5] rounded-3xl p-5 sm:p-6 md:p-8 max-w-lg w-full relative shadow-[0_20px_50px_-15px_rgba(20, 39, 41,0.2)] my-auto max-h-[92vh] overflow-y-auto">
         {/* Close Button */}
         <button
           type="button"
@@ -120,7 +120,7 @@ export const UploadPortfolioModal: React.FC<UploadPortfolioModalProps> = ({
 
         {/* Modal Header */}
         <div className="flex items-center gap-3 mb-5 sm:mb-6 pr-8">
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#fff2ea] border border-[#f5ded0] flex items-center justify-center text-[#e86034] shrink-0">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#fff2ea] border border-[#e5e9e5] flex items-center justify-center text-[#e86034] shrink-0">
             <ImageIcon size={20} />
           </div>
           <div>
@@ -144,7 +144,7 @@ export const UploadPortfolioModal: React.FC<UploadPortfolioModalProps> = ({
               required
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="w-full bg-[#faf8f5] border border-[#ecdccb] rounded-xl px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#c4431d] focus:bg-white focus:ring-2 focus:ring-[#c4431d]/10 transition-all"
+              className="w-full bg-[#f8f7f2] border border-[#e5e9e5] rounded-xl px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#155e63] focus:bg-white focus:ring-2 focus:ring-[#155e63]/10 transition-all"
               placeholder="e.g. Ocean Wave Coaster"
             />
           </div>
@@ -158,7 +158,7 @@ export const UploadPortfolioModal: React.FC<UploadPortfolioModalProps> = ({
               required
               value={formData.technique}
               onChange={(e) => setFormData({ ...formData, technique: e.target.value })}
-              className="w-full bg-[#faf8f5] border border-[#ecdccb] rounded-xl px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm text-stone-900 focus:outline-none focus:border-[#c4431d] focus:bg-white focus:ring-2 focus:ring-[#c4431d]/10 transition-all cursor-pointer"
+              className="w-full bg-[#f8f7f2] border border-[#e5e9e5] rounded-xl px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm text-stone-900 focus:outline-none focus:border-[#155e63] focus:bg-white focus:ring-2 focus:ring-[#155e63]/10 transition-all cursor-pointer"
             >
               <option value="">Select a technique...</option>
               <option value="Resin Basics">Resin Basics</option>
@@ -173,9 +173,9 @@ export const UploadPortfolioModal: React.FC<UploadPortfolioModalProps> = ({
           <div className="rounded-2xl border border-stone-200/90 bg-[#faf9f7] p-3.5 sm:p-4 transition-all">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#fdeee2] text-[#c4431d] flex items-center justify-center shrink-0">
-                  <span className="w-5 h-5 rounded-full border-[1.5px] border-[#c4431d] flex items-center justify-center">
-                    <ImageIcon size={11} className="text-[#c4431d]" />
+                <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#fdeee2] text-[#155e63] flex items-center justify-center shrink-0">
+                  <span className="w-5 h-5 rounded-full border-[1.5px] border-[#155e63] flex items-center justify-center">
+                    <ImageIcon size={11} className="text-[#155e63]" />
                   </span>
                 </span>
                 <span className="text-xs sm:text-sm md:text-base font-semibold text-stone-900">
@@ -215,7 +215,7 @@ export const UploadPortfolioModal: React.FC<UploadPortfolioModalProps> = ({
                     type="text"
                     value={formData.imageUrl}
                     onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                    className="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors font-mono"
+                    className="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#155e63] focus:ring-1 focus:ring-[#155e63]/30 transition-colors font-mono"
                     placeholder="https://... or Google Drive / MP4 / Image URL"
                   />
                   <p className="text-xs text-stone-500 mt-1.5">
@@ -229,10 +229,10 @@ export const UploadPortfolioModal: React.FC<UploadPortfolioModalProps> = ({
                     accept="image/*,video/*,.pdf,.doc,.docx"
                     onChange={handleMediaUpload}
                     disabled={uploadingMedia}
-                    className="w-full bg-white border border-stone-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-stone-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#fde5d6] file:text-[#942008] hover:file:bg-[#f8d4bf] cursor-pointer"
+                    className="w-full bg-white border border-stone-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-stone-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#f8f7f2] file:text-[#104b50] hover:file:bg-[#f8d4bf] cursor-pointer"
                   />
                   {uploadingMedia ? (
-                    <p className="text-xs text-[#c4431d] mt-1.5 font-bold animate-pulse flex items-center gap-1.5">
+                    <p className="text-xs text-[#155e63] mt-1.5 font-bold animate-pulse flex items-center gap-1.5">
                       <span className="inline-block animate-spin">⏳</span> Uploading media file... Please wait
                     </p>
                   ) : formData.imageUrl ? (
@@ -279,7 +279,7 @@ export const UploadPortfolioModal: React.FC<UploadPortfolioModalProps> = ({
           <button
             type="submit"
             disabled={isSubmitting || uploadingMedia || !formData.title || !formData.technique || !formData.imageUrl}
-            className="w-full mt-4 sm:mt-5 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold py-3 sm:py-3.5 px-4 rounded-xl transition-all shadow-md shadow-[#c4431d]/20 disabled:opacity-50 cursor-pointer text-xs sm:text-sm md:text-base flex items-center justify-center gap-2"
+            className="w-full mt-4 sm:mt-5 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold py-3 sm:py-3.5 px-4 rounded-xl transition-all shadow-md shadow-[#155e63]/20 disabled:opacity-50 cursor-pointer text-xs sm:text-sm md:text-base flex items-center justify-center gap-2"
           >
             {isSubmitting ? (
               <>

@@ -487,9 +487,9 @@ export const WinWall = ({
   return (
     <>
       {/* 1. Dedicated Composer Card (Matches Reference Image 2) */}
-      <div className="bg-white rounded-3xl border border-[#ecdccb]/80 p-5 sm:p-6 shadow-[0_4px_20px_-4px_rgba(90,55,20,0.05)] mb-6">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#fde5d6] text-[#c4431d] font-bold text-sm flex items-center justify-center shrink-0">
+      <div className="bg-white rounded-3xl border border-[#dcd6f7] p-4 sm:p-5 shadow-[0_2px_12px_-3px_rgba(0,0,0,0.04)] mb-6">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-full bg-[#d69b53] text-[#142729] font-extrabold text-sm flex items-center justify-center shrink-0">
             {userInitial}
           </div>
 
@@ -501,36 +501,42 @@ export const WinWall = ({
               }
               setIsModalOpen(true);
             }}
-            className="flex-1 bg-[#faf8f5] hover:bg-[#f6f2ed] border border-stone-200/80 rounded-full px-5 py-2.5 sm:py-3 text-stone-400 text-xs sm:text-sm cursor-pointer transition-colors truncate"
+            className="flex-1 min-h-[72px] bg-[#f8f7f2] hover:bg-[#f3f2eb] border border-stone-200/70 rounded-2xl px-4 py-3 text-stone-400 text-xs sm:text-sm cursor-pointer transition-colors"
           >
             <span>Share your win, artwork, or learning...</span>
           </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (!canPost) {
-                alert("Only Level 3 (Diamond Club) members can post.");
-                return;
-              }
-              setIsModalOpen(true);
-            }}
-            className="inline-flex items-center gap-1.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-md shadow-[#c4431d]/20 transition-all hover:scale-[1.02] cursor-pointer whitespace-nowrap shrink-0"
-          >
-            <span>+ Post a Win (+100 XP)</span>
-          </button>
         </div>
 
-        <div className="mt-4 pt-3 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-stone-500">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-amber-500">💎</span>
+        <div className="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-center gap-1.5 flex-wrap text-xs text-stone-500">
+            <span className="text-teal-700">💎</span>
             <span>Only L3 Diamond earns XP</span>
             <span className="text-stone-300 hidden sm:inline">·</span>
-            <span>Only Level 3 (Diamond Club) members can post.</span>
+            <span className="flex items-center gap-1 text-[#142729] font-semibold">
+              <Flame size={13} className="text-[#d9583b]" /> Active Sisterhood
+            </span>
           </div>
-          <span className="flex items-center gap-1 text-[#942008] font-semibold shrink-0">
-            <Flame size={13} /> Active Sisterhood
-          </span>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#fef6d8] text-[#9a6b08] text-[11px] font-bold">
+              +100 XP for posting a win
+            </span>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (!canPost) {
+                  alert("Only Level 3 (Diamond Club) members can post.");
+                  return;
+                }
+                setIsModalOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#142729] hover:bg-[#155e63] text-white font-bold text-xs sm:text-sm shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <span>Post</span>
+              <Send size={13} />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -540,7 +546,7 @@ export const WinWall = ({
           {[1, 2].map((i) => (
             <div
               key={i}
-              className="bg-white rounded-3xl border border-[#ecdccb]/80 p-5 sm:p-6 shadow-[0_4px_20px_-4px_rgba(90,55,20,0.05)] space-y-4 animate-pulse w-full"
+              className="bg-white rounded-3xl border border-[#e5e9e5]/80 p-5 sm:p-6 shadow-[0_4px_20px_-4px_rgba(20, 39, 41,0.05)] space-y-4 animate-pulse w-full"
             >
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full shimmer-box" />
@@ -561,8 +567,8 @@ export const WinWall = ({
           ))}
         </div>
       ) : displayWins.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-[#ecdccb]/80 p-8 sm:p-10 shadow-[0_4px_20px_-4px_rgba(90,55,20,0.05)] text-center space-y-3">
-          <div className="w-14 h-14 rounded-full bg-[#fde5d6] text-[#c4431d] flex items-center justify-center mx-auto text-2xl">
+        <div className="bg-white rounded-3xl border border-[#e5e9e5]/80 p-8 sm:p-10 shadow-[0_4px_20px_-4px_rgba(20, 39, 41,0.05)] text-center space-y-3">
+          <div className="w-14 h-14 rounded-full bg-[#f8f7f2] text-[#155e63] flex items-center justify-center mx-auto text-2xl">
             ✨
           </div>
           <h3 className="text-base font-bold text-stone-900">No Community Wins Yet</h3>
@@ -574,7 +580,7 @@ export const WinWall = ({
               <button
                 type="button"
                 onClick={() => setIsModalOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-bold text-xs shadow-md shadow-[#c4431d]/20 hover:scale-[1.02] transition-transform cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] text-white font-bold text-xs shadow-md shadow-[#155e63]/20 hover:scale-[1.02] transition-transform cursor-pointer"
               >
                 <span>+ Share Your First Win</span>
               </button>
@@ -595,13 +601,13 @@ export const WinWall = ({
             return (
               <div
                 key={win.id}
-                className="bg-white rounded-3xl border border-[#ecdccb]/80 p-5 sm:p-6 shadow-[0_4px_20px_-4px_rgba(90,55,20,0.05)] flex flex-col justify-between transition-all hover:shadow-[0_8px_30px_-6px_rgba(90,55,20,0.08)] w-full"
+                className="bg-white rounded-3xl border border-[#e5e9e5]/80 p-5 sm:p-6 shadow-[0_4px_20px_-4px_rgba(20, 39, 41,0.05)] flex flex-col justify-between transition-all hover:shadow-[0_8px_30px_-6px_rgba(20, 39, 41,0.08)] w-full"
               >
                 <div>
                   {/* 1. Header: Avatar + Stacked Name & Time + Three Dots (Only visible to post author) */}
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-full bg-[#fde5d6] text-[#c4431d] font-bold text-sm flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-[#f8f7f2] text-[#155e63] font-bold text-sm flex items-center justify-center shrink-0">
                         {authorInitial}
                       </div>
                       <div className="min-w-0 flex flex-col">
@@ -727,9 +733,9 @@ export const WinWall = ({
 
                     if (isDoc) {
                       return (
-                        <div className="p-4 rounded-2xl bg-[#faf8f5] border border-stone-200 flex items-center justify-between gap-3 shadow-xs">
+                        <div className="p-4 rounded-2xl bg-[#f8f7f2] border border-stone-200 flex items-center justify-between gap-3 shadow-xs">
                           <div className="flex items-center gap-2.5 overflow-hidden">
-                            <div className="w-10 h-10 rounded-xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#942008] font-bold shrink-0 text-base">
+                            <div className="w-10 h-10 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#104b50] font-bold shrink-0 text-base">
                               📄
                             </div>
                             <div className="truncate">
@@ -742,7 +748,7 @@ export const WinWall = ({
                             download="community-file"
                             target="_blank"
                             rel="noreferrer"
-                            className="px-3.5 py-1.5 rounded-xl bg-[#fde5d6] hover:bg-[#fde5d6]/80 text-[#942008] text-xs font-bold transition-all shrink-0"
+                            className="px-3.5 py-1.5 rounded-xl bg-[#f8f7f2] hover:bg-[#f8f7f2]/80 text-[#104b50] text-xs font-bold transition-all shrink-0"
                           >
                             Download
                           </a>
@@ -776,7 +782,7 @@ export const WinWall = ({
 
                     if (brokenMedia[win.id]) {
                       return (
-                        <div className="rounded-2xl border border-dashed border-stone-300 bg-[#faf8f5] w-full py-10 flex flex-col items-center justify-center gap-2 text-stone-400">
+                        <div className="rounded-2xl border border-dashed border-stone-300 bg-[#f8f7f2] w-full py-10 flex flex-col items-center justify-center gap-2 text-stone-400">
                           <Image size={28} />
                           <span className="text-xs">Image is no longer available</span>
                         </div>
@@ -784,7 +790,7 @@ export const WinWall = ({
                     }
 
                     return (
-                      <div className="relative rounded-2xl overflow-hidden border border-stone-200/80 bg-[#faf8f5] w-full max-h-[580px] shadow-xs flex items-center justify-center">
+                      <div className="relative rounded-2xl overflow-hidden border border-stone-200/80 bg-[#f8f7f2] w-full max-h-[580px] shadow-xs flex items-center justify-center">
                         <img
                           src={getMediaUrl(mediaUrl)}
                           alt={win.title || "Post artwork"}
@@ -812,7 +818,7 @@ export const WinWall = ({
                     <button
                       type="button"
                       onClick={() => setExpandedCommentsId(isExpanded ? null : win.id)}
-                      className="hover:text-[#c4431d] transition-colors cursor-pointer text-stone-800"
+                      className="hover:text-[#155e63] transition-colors cursor-pointer text-stone-800"
                       title="Comments"
                     >
                       <MessageCircle size={22} />
@@ -850,7 +856,7 @@ export const WinWall = ({
                               href={part}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-[#942008] font-bold underline hover:text-[#c4431d] break-all inline-flex items-center gap-0.5 ml-1"
+                              className="text-[#104b50] font-bold underline hover:text-[#155e63] break-all inline-flex items-center gap-0.5 ml-1"
                               onClick={(e) => e.stopPropagation()}
                             >
                               🔗 {part} ↗
@@ -870,7 +876,7 @@ export const WinWall = ({
                         onClick={() => setExpandedCommentsId(isExpanded ? null : win.id)}
                         className="text-xs font-semibold text-stone-500 hover:text-stone-800 transition-colors cursor-pointer flex items-center gap-1.5"
                       >
-                        <MessageCircle size={14} className="text-[#c4431d]" />
+                        <MessageCircle size={14} className="text-[#155e63]" />
                         <span>
                           {isExpanded
                             ? 'Hide comments'
@@ -878,7 +884,7 @@ export const WinWall = ({
                         </span>
                       </button>
                       {!isExpanded && (
-                        <div className="mt-1 text-xs text-stone-600 line-clamp-1 bg-[#faf8f5]/80 px-2.5 py-1.5 rounded-lg border border-stone-200/50">
+                        <div className="mt-1 text-xs text-stone-600 line-clamp-1 bg-[#f8f7f2]/80 px-2.5 py-1.5 rounded-lg border border-stone-200/50">
                           <span className="font-bold text-stone-900 mr-1.5">
                             {win.comments[win.comments.length - 1].author}:
                           </span>
@@ -892,7 +898,7 @@ export const WinWall = ({
                     <button
                       type="button"
                       onClick={() => setExpandedCommentsId(isExpanded ? null : win.id)}
-                      className="mt-1.5 text-xs text-stone-400 hover:text-[#c4431d] transition-colors cursor-pointer flex items-center gap-1"
+                      className="mt-1.5 text-xs text-stone-400 hover:text-[#155e63] transition-colors cursor-pointer flex items-center gap-1"
                     >
                       <MessageCircle size={13} />
                       <span>Add a comment...</span>
@@ -911,8 +917,8 @@ export const WinWall = ({
                               ? c.author
                               : 'Artist Member';
                           return (
-                            <div key={i} className="bg-[#faf8f5] p-2.5 rounded-xl text-xs">
-                              <span className="font-bold text-[#942008] mr-2">{commentAuthor}:</span>
+                            <div key={i} className="bg-[#f8f7f2] p-2.5 rounded-xl text-xs">
+                              <span className="font-bold text-[#104b50] mr-2">{commentAuthor}:</span>
                               <span className="text-stone-700">{c.text}</span>
                             </div>
                           );
@@ -930,13 +936,13 @@ export const WinWall = ({
                           value={commentText[win.id] || ''}
                           onChange={(e) => setCommentText({ ...commentText, [win.id]: e.target.value })}
                           onKeyDown={(e) => e.key === 'Enter' && handleAddComment(win.id)}
-                          className="flex-1 bg-[#faf8f5] border border-stone-200 rounded-xl px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d]"
+                          className="flex-1 bg-[#f8f7f2] border border-stone-200 rounded-xl px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#155e63]"
                         />
                         <button
                           type="button"
                           onClick={() => handleAddComment(win.id)}
                           disabled={commenting}
-                          className="px-3.5 py-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white rounded-xl font-bold text-xs hover:opacity-95 transition-all cursor-pointer shrink-0 disabled:opacity-50 flex items-center justify-center"
+                          className="px-3.5 py-2 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] text-white rounded-xl font-bold text-xs hover:opacity-95 transition-all cursor-pointer shrink-0 disabled:opacity-50 flex items-center justify-center"
                         >
                           {commenting ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} />}
                         </button>
@@ -956,8 +962,8 @@ export const WinWall = ({
 
       {/* Post Win Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#faf8f5]/80 backdrop-blur-md">
-          <div className="relative w-full max-w-md rounded-3xl border border-[#ecdccb] bg-white p-6 sm:p-7 shadow-2xl text-stone-900">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#f8f7f2]/80 backdrop-blur-md">
+          <div className="relative w-full max-w-md rounded-3xl border border-[#e5e9e5] bg-white p-6 sm:p-7 shadow-2xl text-stone-900">
             <button
               onClick={() => setIsModalOpen(false)}
               className="absolute right-4 top-4 text-stone-500 hover:text-stone-900"
@@ -966,7 +972,7 @@ export const WinWall = ({
             </button>
 
             <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 sm:w-11 sm:h-11 lg:w-9 lg:h-9 rounded-xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#942008] shrink-0">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 lg:w-9 lg:h-9 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#104b50] shrink-0">
                 <Trophy size={18} />
               </div>
               <div>
@@ -993,7 +999,7 @@ export const WinWall = ({
                     placeholder="e.g. Sold my first 3D Geode Wall Clock!"
                     value={winForm.title}
                     onChange={(e) => setWinForm({ ...winForm, title: e.target.value })}
-                    className="flex h-10 sm:h-12 lg:h-10 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3.5 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#c4431d] focus:outline-none"
+                    className="flex h-10 sm:h-12 lg:h-10 w-full rounded-xl border border-stone-200 bg-[#f8f7f2] px-3.5 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#155e63] focus:outline-none"
                   />
                 </div>
 
@@ -1005,7 +1011,7 @@ export const WinWall = ({
                       placeholder="e.g. 4500"
                       value={winForm.salesAmount}
                       onChange={(e) => setWinForm({ ...winForm, salesAmount: e.target.value })}
-                      className="flex h-10 sm:h-12 lg:h-10 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3.5 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#c4431d] focus:outline-none"
+                      className="flex h-10 sm:h-12 lg:h-10 w-full rounded-xl border border-stone-200 bg-[#f8f7f2] px-3.5 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#155e63] focus:outline-none"
                     />
                   </div>
 
@@ -1016,7 +1022,7 @@ export const WinWall = ({
                       placeholder="e.g. Ocean Wave Lacing"
                       value={winForm.technique}
                       onChange={(e) => setWinForm({ ...winForm, technique: e.target.value })}
-                      className="flex h-10 sm:h-12 lg:h-10 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3.5 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#c4431d] focus:outline-none"
+                      className="flex h-10 sm:h-12 lg:h-10 w-full rounded-xl border border-stone-200 bg-[#f8f7f2] px-3.5 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#155e63] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1025,7 +1031,7 @@ export const WinWall = ({
                 <div className="space-y-1.5">
                   <label className="text-xs sm:text-lg lg:text-sm font-bold text-stone-600 flex items-center justify-between">
                     <span className="flex items-center gap-1.5">
-                      <Image size={14} className="text-[#942008]" /> Upload File (Image, Video, Document)
+                      <Image size={14} className="text-[#104b50]" /> Upload File (Image, Video, Document)
                     </span>
                     <span className="text-xs sm:text-base lg:text-xs text-slate-500 font-normal">Browser File Picker</span>
                   </label>
@@ -1037,10 +1043,10 @@ export const WinWall = ({
                         accept="image/*,video/*,.pdf,.doc,.docx"
                         onChange={handleFileBrowserSelect}
                         disabled={uploadingFile}
-                        className="w-full text-xs sm:text-base lg:text-xs text-stone-600 file:mr-3 file:py-1.5 sm:file:py-2.5 file:px-3 sm:file:px-4 file:rounded-lg file:border-0 file:text-xs sm:file:text-base lg:file:text-xs file:font-bold file:bg-[#fde5d6] file:text-[#942008] hover:file:bg-[#fde5d6]/80 cursor-pointer bg-[#faf8f5] border border-stone-200 rounded-xl p-1 disabled:opacity-50"
+                        className="w-full text-xs sm:text-base lg:text-xs text-stone-600 file:mr-3 file:py-1.5 sm:file:py-2.5 file:px-3 sm:file:px-4 file:rounded-lg file:border-0 file:text-xs sm:file:text-base lg:file:text-xs file:font-bold file:bg-[#f8f7f2] file:text-[#104b50] hover:file:bg-[#f8f7f2]/80 cursor-pointer bg-[#f8f7f2] border border-stone-200 rounded-xl p-1 disabled:opacity-50"
                       />
                       {uploadingFile && (
-                        <span className="absolute inset-0 flex items-center justify-center bg-[#faf8f5]/80 rounded-xl text-xs sm:text-base lg:text-xs font-bold text-[#942008]">
+                        <span className="absolute inset-0 flex items-center justify-center bg-[#f8f7f2]/80 rounded-xl text-xs sm:text-base lg:text-xs font-bold text-[#104b50]">
                           ⏳ Uploading file...
                         </span>
                       )}
@@ -1052,14 +1058,14 @@ export const WinWall = ({
                       placeholder="Or paste external file / image URL..."
                       value={winForm.imageUrl}
                       onChange={(e) => setWinForm({ ...winForm, imageUrl: e.target.value })}
-                      className="flex h-9 sm:h-11 lg:h-9 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#c4431d] focus:outline-none"
+                      className="flex h-9 sm:h-11 lg:h-9 w-full rounded-xl border border-stone-200 bg-[#f8f7f2] px-3 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#155e63] focus:outline-none"
                     />
                     */}
                   </div>
 
                   {/* Preview — shows after file is uploaded to server or URL is typed */}
                   {winForm.imageUrl && (
-                    <div className="mt-2 p-2 rounded-xl bg-[#faf8f5] border border-stone-200 relative">
+                    <div className="mt-2 p-2 rounded-xl bg-[#f8f7f2] border border-stone-200 relative">
                       <button
                         type="button"
                         onClick={() => { discardUploadedFile(winForm.imageUrl, localStorage.getItem('token')); setWinForm({ ...winForm, imageUrl: '' }); }}
@@ -1092,7 +1098,7 @@ export const WinWall = ({
                     placeholder="How did you achieve this? What did you learn?"
                     value={winForm.notes}
                     onChange={(e) => setWinForm({ ...winForm, notes: e.target.value })}
-                    className="flex w-full rounded-xl border border-stone-200 bg-[#faf8f5] p-3 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#c4431d] focus:outline-none resize-none"
+                    className="flex w-full rounded-xl border border-stone-200 bg-[#f8f7f2] p-3 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#155e63] focus:outline-none resize-none"
                   />
                 </div>
 
@@ -1100,7 +1106,7 @@ export const WinWall = ({
                   <button
                     type="submit"
                     disabled={posting || uploadingFile}
-                    className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs sm:text-base lg:text-xs h-10 sm:h-12 lg:h-10 rounded-xl shadow-md hover:scale-105 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold text-xs sm:text-base lg:text-xs h-10 sm:h-12 lg:h-10 rounded-xl shadow-md hover:scale-105 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {(posting || uploadingFile) && <Loader2 size={14} className="animate-spin" />}
                     {posting ? 'Publishing...' : `Publish Win ${canEarnWinXp ? '(+100 XP)' : ''}`}
@@ -1155,8 +1161,8 @@ export const WinWall = ({
 
       {/* ─── Edit Post Modal (Matches Reference Design) ─── */}
       {editingPost && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#faf8f5]/80 backdrop-blur-md">
-          <div className="relative w-full max-w-md rounded-3xl border border-[#ecdccb] bg-white p-6 sm:p-7 shadow-2xl text-stone-900 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#f8f7f2]/80 backdrop-blur-md">
+          <div className="relative w-full max-w-md rounded-3xl border border-[#e5e9e5] bg-white p-6 sm:p-7 shadow-2xl text-stone-900 max-h-[90vh] overflow-y-auto">
             <button
               type="button"
               onClick={() => setEditingPost(null)}
@@ -1166,7 +1172,7 @@ export const WinWall = ({
             </button>
 
             <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 sm:w-11 sm:h-11 lg:w-9 lg:h-9 rounded-xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#942008] shrink-0">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 lg:w-9 lg:h-9 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#104b50] shrink-0">
                 <Trophy size={18} />
               </div>
               <div>
@@ -1192,7 +1198,7 @@ export const WinWall = ({
                   placeholder="e.g. Sold my first 3D Geode Wall Clock!"
                   value={editForm.title}
                   onChange={(e) => setEditForm((prev) => ({ ...prev, title: e.target.value }))}
-                  className="flex h-10 sm:h-12 lg:h-10 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3.5 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#c4431d] focus:outline-none"
+                  className="flex h-10 sm:h-12 lg:h-10 w-full rounded-xl border border-stone-200 bg-[#f8f7f2] px-3.5 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#155e63] focus:outline-none"
                 />
               </div>
 
@@ -1204,7 +1210,7 @@ export const WinWall = ({
                     placeholder="e.g. 4500"
                     value={editForm.salesAmount}
                     onChange={(e) => setEditForm((prev) => ({ ...prev, salesAmount: e.target.value }))}
-                    className="flex h-10 sm:h-12 lg:h-10 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3.5 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#c4431d] focus:outline-none"
+                    className="flex h-10 sm:h-12 lg:h-10 w-full rounded-xl border border-stone-200 bg-[#f8f7f2] px-3.5 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#155e63] focus:outline-none"
                   />
                 </div>
 
@@ -1215,7 +1221,7 @@ export const WinWall = ({
                     placeholder="e.g. Ocean Wave Lacing"
                     value={editForm.technique}
                     onChange={(e) => setEditForm((prev) => ({ ...prev, technique: e.target.value }))}
-                    className="flex h-10 sm:h-12 lg:h-10 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3.5 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#c4431d] focus:outline-none"
+                    className="flex h-10 sm:h-12 lg:h-10 w-full rounded-xl border border-stone-200 bg-[#f8f7f2] px-3.5 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#155e63] focus:outline-none"
                   />
                 </div>
               </div>
@@ -1224,7 +1230,7 @@ export const WinWall = ({
               <div className="space-y-1.5">
                 <label className="text-xs sm:text-lg lg:text-sm font-bold text-stone-600 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
-                    <Image size={14} className="text-[#942008]" /> Upload File (Image, Video, Document)
+                    <Image size={14} className="text-[#104b50]" /> Upload File (Image, Video, Document)
                   </span>
                   <span className="text-xs sm:text-base lg:text-xs text-slate-500 font-normal">Browser File Picker</span>
                 </label>
@@ -1236,10 +1242,10 @@ export const WinWall = ({
                       accept="image/*,video/*,.pdf,.doc,.docx"
                       onChange={handleEditFileBrowserSelect}
                       disabled={uploadingEditFile}
-                      className="w-full text-xs sm:text-base lg:text-xs text-stone-600 file:mr-3 file:py-1.5 sm:file:py-2.5 file:px-3 sm:file:px-4 file:rounded-lg file:border-0 file:text-xs sm:file:text-base lg:file:text-xs file:font-bold file:bg-[#fde5d6] file:text-[#942008] hover:file:bg-[#fde5d6]/80 cursor-pointer bg-[#faf8f5] border border-stone-200 rounded-xl p-1 disabled:opacity-50"
+                      className="w-full text-xs sm:text-base lg:text-xs text-stone-600 file:mr-3 file:py-1.5 sm:file:py-2.5 file:px-3 sm:file:px-4 file:rounded-lg file:border-0 file:text-xs sm:file:text-base lg:file:text-xs file:font-bold file:bg-[#f8f7f2] file:text-[#104b50] hover:file:bg-[#f8f7f2]/80 cursor-pointer bg-[#f8f7f2] border border-stone-200 rounded-xl p-1 disabled:opacity-50"
                     />
                     {uploadingEditFile && (
-                      <span className="absolute inset-0 flex items-center justify-center bg-[#faf8f5]/80 rounded-xl text-xs sm:text-base lg:text-xs font-bold text-[#942008]">
+                      <span className="absolute inset-0 flex items-center justify-center bg-[#f8f7f2]/80 rounded-xl text-xs sm:text-base lg:text-xs font-bold text-[#104b50]">
                         ⏳ Uploading file...
                       </span>
                     )}
@@ -1251,14 +1257,14 @@ export const WinWall = ({
                     placeholder="Or paste external file / image URL..."
                     value={editForm.imageUrl}
                     onChange={(e) => setEditForm((prev) => ({ ...prev, imageUrl: e.target.value }))}
-                    className="flex h-9 sm:h-11 lg:h-9 w-full rounded-xl border border-stone-200 bg-[#faf8f5] px-3 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#c4431d] focus:outline-none"
+                    className="flex h-9 sm:h-11 lg:h-9 w-full rounded-xl border border-stone-200 bg-[#f8f7f2] px-3 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#155e63] focus:outline-none"
                   />
                   */}
                 </div>
 
                 {/* Preview — shows current media or newly uploaded media */}
                 {editForm.imageUrl && (
-                  <div className="mt-2 p-2 rounded-xl bg-[#faf8f5] border border-stone-200 relative">
+                  <div className="mt-2 p-2 rounded-xl bg-[#f8f7f2] border border-stone-200 relative">
                     <button
                       type="button"
                       onClick={() => setEditForm((prev) => ({ ...prev, imageUrl: '' }))}
@@ -1292,7 +1298,7 @@ export const WinWall = ({
                   placeholder="How did you achieve this? What did you learn?"
                   value={editForm.notes}
                   onChange={(e) => setEditForm((prev) => ({ ...prev, notes: e.target.value }))}
-                  className="flex w-full rounded-xl border border-stone-200 bg-[#faf8f5] p-3 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#c4431d] focus:outline-none resize-none"
+                  className="flex w-full rounded-xl border border-stone-200 bg-[#f8f7f2] p-3 text-xs sm:text-lg lg:text-sm text-stone-900 placeholder-slate-500 focus:border-[#155e63] focus:outline-none resize-none"
                 />
               </div>
 
@@ -1300,7 +1306,7 @@ export const WinWall = ({
                 <button
                   type="submit"
                   disabled={savingEdit || uploadingEditFile}
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs sm:text-base lg:text-xs h-10 sm:h-12 lg:h-10 rounded-xl shadow-md hover:scale-[1.02] transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold text-xs sm:text-base lg:text-xs h-10 sm:h-12 lg:h-10 rounded-xl shadow-md hover:scale-[1.02] transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {(savingEdit || uploadingEditFile) && <Loader2 size={14} className="animate-spin" />}
                   {savingEdit ? 'Saving Changes...' : 'Save Changes'}

@@ -75,7 +75,7 @@ function SubscribeRedirectContent() {
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 relative overflow-hidden font-sans">
       {/* Background Ambient Glow */}
-      <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-orange-500/10 rounded-full blur-[100px] animate-pulse" />
+      <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-teal-700/10 rounded-full blur-[100px] animate-pulse" />
       <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-amber-600/10 rounded-full blur-[100px] animate-pulse" />
 
       <div className="relative z-10 w-full max-w-md text-center">
@@ -87,7 +87,7 @@ function SubscribeRedirectContent() {
 
         {/* Card */}
         <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-xl">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-teal-700/10 border border-teal-700/30 flex items-center justify-center text-teal-600">
             <QrCode size={32} className="animate-pulse" />
           </div>
 
@@ -102,14 +102,14 @@ function SubscribeRedirectContent() {
 
           {/* Loading Indicator */}
           <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-6">
-            <div className="bg-gradient-to-r from-orange-500 to-amber-400 h-full w-2/3 rounded-full animate-[pulse_1.5s_ease-in-out_infinite]" />
+            <div className="bg-gradient-to-r from-teal-700 to-amber-400 h-full w-2/3 rounded-full animate-[pulse_1.5s_ease-in-out_infinite]" />
           </div>
 
           {/* Manual Fallback Links */}
           <div className="pt-4 border-t border-slate-800/80">
             <a
               href={isAuthed ? destinationPath : loginUrl}
-              className="inline-flex items-center justify-center gap-2 w-full bg-orange-500 hover:bg-orange-600 text-slate-950 font-black text-xs h-10 px-4 rounded-xl transition-all shadow-md cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 w-full bg-teal-700 hover:bg-teal-800 text-slate-950 font-black text-xs h-10 px-4 rounded-xl transition-all shadow-md cursor-pointer"
             >
               <span>Continue to {targetLabel}</span>
               <ArrowRight size={14} />

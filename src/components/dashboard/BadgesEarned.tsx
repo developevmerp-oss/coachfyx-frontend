@@ -16,13 +16,13 @@ export const BadgesEarned = ({ badges = [] }: BadgesEarnedProps) => {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.45 }}
-      className="bg-white/95 border border-[#ecdccb] p-6 sm:p-7 rounded-3xl h-full min-h-[300px] sm:min-h-[340px] shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex flex-col justify-between"
+      className="bg-white/95 border border-[#e5e9e5] p-6 sm:p-7 rounded-3xl h-full min-h-[300px] sm:min-h-[340px] shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] flex flex-col justify-between"
     >
       <div>
         {/* Header */}
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#fff2ea] flex items-center justify-center text-[#e86034] shrink-0 shadow-2xs">
+            <div className="w-8 h-8 rounded-xl bg-[#f8f7f2] flex items-center justify-center text-[#155e63] shrink-0 shadow-2xs">
               <Award size={18} />
             </div>
             <h2 className="text-base sm:text-lg font-bold text-stone-900">Badges Earned</h2>
@@ -36,7 +36,7 @@ export const BadgesEarned = ({ badges = [] }: BadgesEarnedProps) => {
         {displayedBadges.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-6 text-center">
             {/* Star Burst Icon matching Image 4 */}
-            <div className="w-16 h-16 flex items-center justify-center text-[#e86034] mb-2">
+            <div className="w-16 h-16 flex items-center justify-center text-[#155e63] mb-2">
               <svg width="48" height="48" viewBox="0 0 40 40" fill="none">
                 {/* Circular dashed/solid rings */}
                 <circle
@@ -71,9 +71,9 @@ export const BadgesEarned = ({ badges = [] }: BadgesEarnedProps) => {
             {displayedBadges.map((badge, i) => (
               <div
                 key={i}
-                className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-[#faf8f5] border border-[#ecdccb] shadow-xs"
+                className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] shadow-xs"
               >
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white shadow-xs border border-[#f5ded0] flex items-center justify-center text-3xl shrink-0">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white shadow-xs border border-[#e5e9e5] flex items-center justify-center text-3xl shrink-0">
                   {badge.icon || "🎨"}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -84,7 +84,7 @@ export const BadgesEarned = ({ badges = [] }: BadgesEarnedProps) => {
                     {badge.description || "Official milestone achievement"}
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#fde5d6] text-[#c4431d] text-xs sm:text-sm font-bold shrink-0">
+                <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#f8f7f2] text-[#155e63] text-xs sm:text-sm font-bold shrink-0">
                   ✓ Earned
                 </span>
               </div>
@@ -95,15 +95,15 @@ export const BadgesEarned = ({ badges = [] }: BadgesEarnedProps) => {
             {displayedBadges.slice(0, 4).map((badge, i) => (
               <div
                 key={i}
-                className="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-[#faf8f5] border border-[#ecdccb] text-center"
+                className="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] text-center"
               >
-                <div className="w-12 h-12 rounded-xl bg-white shadow-xs border border-[#f5ded0] flex items-center justify-center text-2xl mb-2">
+                <div className="w-12 h-12 rounded-xl bg-white shadow-xs border border-[#e5e9e5] flex items-center justify-center text-2xl mb-2">
                   {badge.icon || "🏅"}
                 </div>
                 <span className="text-xs sm:text-sm font-bold text-stone-900 line-clamp-1 w-full px-1">
                   {badge.name || "Achievement"}
                 </span>
-                <span className="text-xs text-[#c4431d] font-bold mt-1 bg-[#fde5d6]/70 px-2 py-0.5 rounded-full">
+                <span className="text-xs text-[#155e63] font-bold mt-1 bg-[#f8f7f2]/70 px-2 py-0.5 rounded-full">
                   ✓ Earned
                 </span>
               </div>

@@ -12,6 +12,7 @@ import {
   Search,
   Bell,
   Check,
+  Sparkles,
 } from "lucide-react";
 
 interface WelcomeHeaderProps {
@@ -28,6 +29,7 @@ interface WelcomeHeaderProps {
   notifications?: any[];
   onOpenProfile?: () => void;
   hideActivityCard?: boolean;
+  heroContent?: React.ReactNode;
 }
 
 export const ActivityDaysCard = ({
@@ -101,11 +103,11 @@ export const ActivityDaysCard = ({
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2 }}
-      className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-5 h-full min-h-[7rem] shadow-[0_8px_20px_-10px_rgba(90,55,20,0.06)] flex flex-col justify-between"
+      className="bg-white border border-stone-200/80 rounded-2xl p-4 sm:p-5 h-full min-h-[7rem] shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex flex-col justify-between"
     >
       <div className="flex items-center justify-between mb-2 sm:mb-2.5">
         <p className="text-xs text-stone-500 font-medium">Activity</p>
-        <span className="text-xs font-bold text-[#c4431d] bg-[#fff2ea] px-2 py-0.5 rounded-md border border-[#fbdcd0] font-mono">
+        <span className="text-xs font-bold text-[#9a6b08] bg-[#fef6d8] px-2 py-0.5 rounded-md border border-[#f5e6b3] font-mono">
           {formatMMDDYYYY(new Date())}
         </span>
       </div>
@@ -117,8 +119,8 @@ export const ActivityDaysCard = ({
             onClick={item.isToday ? handleToggleToday : undefined}
             className={`rounded-xl py-2 px-0.5 flex flex-col items-center justify-center gap-1.5 border transition-all min-w-0 ${
               item.isToday
-                ? "bg-[#fde5d6] border-[#f5c7ae] shadow-2xs cursor-pointer select-none group"
-                : "bg-white border-[#f2e6df] cursor-default"
+                ? "bg-[#f1f5f2] border-[#f6e9d6] shadow-2xs cursor-pointer select-none group"
+                : "bg-stone-50/60 border-stone-200/70 cursor-default"
             }`}
             title={
               item.isToday
@@ -128,7 +130,7 @@ export const ActivityDaysCard = ({
           >
             <span
               className={`text-xs font-bold text-center truncate ${
-                item.isToday ? "text-[#7c2d12]" : "text-stone-800"
+                item.isToday ? "text-[#142729]" : "text-stone-700"
               }`}
             >
               {item.day}
@@ -136,11 +138,11 @@ export const ActivityDaysCard = ({
             <div
               className={`w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full flex items-center justify-center transition-all ${
                 item.isCompleted
-                  ? "bg-[#e86034] text-white shadow-2xs"
+                  ? "bg-[#142729] text-[#d69b53] shadow-2xs"
                   : "border border-stone-300 bg-white"
               } ${
                 item.isToday
-                  ? "ring-2 ring-[#c4431d]/25 group-hover:scale-110 active:scale-95 cursor-pointer"
+                  ? "ring-2 ring-[#f6e9d6]/50 group-hover:scale-110 active:scale-95 cursor-pointer"
                   : "opacity-90"
               }`}
             >
@@ -159,10 +161,12 @@ export const WelcomeHeader = ({
   xp = 0,
   streak = 0,
   weekStatus = [],
+  nextGoal,
   currentTier,
   notifications = [],
   onOpenProfile,
   hideActivityCard = false,
+  heroContent,
 }: WelcomeHeaderProps) => {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
@@ -272,50 +276,65 @@ export const WelcomeHeader = ({
 
   const unreadCount = notifications.filter((n) => !n.isRead && !n.read).length;
 
+  const now = new Date();
+  const hour = now.getHours();
+  const timeGreeting =
+    hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  const formattedTodayHeader = now
+    .toLocaleDateString("en-GB", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    })
+    .toUpperCase();
+
   return (
     <div className="space-y-4 md:space-y-5">
-      {/* Top Bar: Welcome Greeting on Left, Search + Bell + Avatar on Right */}
+      {/* Top Bar: Date Eyebrow + Time-Based Greeting on Left, Ask Vraj AI Button on Right */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        {/* Left: Greeting & Subtitle */}
         <div>
-          {/*
-          <div className="flex items-center gap-1.5 text-xs text-stone-500 mb-1 font-medium">
-            <span>Student Hub</span>
-            <span className="text-stone-300">/</span>
-            <span className="text-stone-700 font-medium">Dashboard</span>
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-stone-400 mb-1">
+            <span className="w-2 h-2 rounded-full bg-[#689f20] shrink-0" />
+            <span>{formattedTodayHeader}</span>
           </div>
-          */}
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-stone-900 tracking-tight">
-            Welcome back, {displayName}
-            {/* <span className="text-xl sm:text-2xl animate-pulse">👋</span> */}
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-stone-900 tracking-tight">
+            {timeGreeting}, {displayName} 👋
           </h1>
-          {/*
-          <p className="text-stone-500 text-xs sm:text-sm mt-0.5">
-            Continue your resin art journey and create something amazing today.
+          <p className="text-stone-500 text-xs sm:text-sm mt-1">
+            You have <strong className="text-stone-700 font-bold">{(xp || 0).toLocaleString()} XP</strong>
+            {nextGoal ? ` · Next goal: ${nextGoal}` : ""}.{" "}
+            {streak > 0
+              ? `Keep your ${streak}-day streak alive!`
+              : "One small step now starts your streak."}
           </p>
-          */}
         </div>
 
-        {/* Right: Search + Bell + Avatar (Desktop & Tablet) - Searchbar removed per user request */}
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <Link
+            href="/student/assistant"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-stone-50 border border-stone-200/90 text-stone-900 text-xs sm:text-sm font-bold shadow-2xs transition-colors"
+          >
+            <Sparkles size={15} className="text-[#4b7c18]" />
+            <span>Ask Vraj</span>
+          </Link>
 
           {/*
           // Notifications Bell & Profile Avatar commented out from dashboard page per user request (already available in top bar)
           <Link
             href="/student/notifications"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white/95 border border-[#ecdccb] hover:border-[#c4431d]/40 text-stone-600 hover:text-stone-900 flex items-center justify-center relative shadow-[0_4px_12px_-4px_rgba(90,55,20,0.05)] transition-colors cursor-pointer shrink-0"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white/95 border border-[#e5e9e5] hover:border-[#155e63]/40 text-stone-600 hover:text-stone-900 flex items-center justify-center relative shadow-[0_4px_12px_-4px_rgba(20, 39, 41,0.05)] transition-colors cursor-pointer shrink-0"
             title="Notifications"
           >
             <Bell size={16} />
             {unreadCount > 0 && (
-              <span className="absolute top-2 right-2 w-2 h-2 bg-[#e86034] rounded-full ring-2 ring-white" />
+              <span className="absolute top-2 right-2 w-2 h-2 bg-[#155e63] rounded-full ring-2 ring-white" />
             )}
           </Link>
 
           <button
             type="button"
             onClick={onOpenProfile}
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#ecdccb] overflow-hidden bg-[#fde5d6] flex items-center justify-center text-xs font-bold text-[#942008] cursor-pointer shadow-[0_4px_12px_-4px_rgba(90,55,20,0.05)] hover:scale-105 transition-transform shrink-0"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#e5e9e5] overflow-hidden bg-[#f8f7f2] flex items-center justify-center text-xs font-bold text-[#104b50] cursor-pointer shadow-[0_4px_12px_-4px_rgba(20, 39, 41,0.05)] hover:scale-105 transition-transform shrink-0"
             title="My Profile"
           >
             {user?.avatarUrl ? (
@@ -332,6 +351,9 @@ export const WelcomeHeader = ({
         </div>
       </div>
 
+      {/* Hero Highlights Bento Grid (Special Offer + Live Class + Live Webinar) */}
+      {heroContent}
+
       {/* Row 1: 4 Cards (or 3 Cards when Activity card is shown beside the highlights slider) */}
       <div
         className={`grid grid-cols-1 sm:grid-cols-2 ${
@@ -343,9 +365,9 @@ export const WelcomeHeader = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.05 }}
-          className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-4.5 h-full min-h-[108px] sm:min-h-[114px] shadow-[0_8px_20px_-10px_rgba(90,55,20,0.06)] flex items-center gap-3.5"
+          className="bg-white border border-stone-200/80 rounded-2xl p-4 sm:p-4.5 h-full min-h-[108px] sm:min-h-[114px] shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex items-center gap-3.5"
         >
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#fff2ea] border border-[#fbdcd0] flex items-center justify-center text-[#c4431d] shrink-0 shadow-2xs">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#f6e9d6] border border-[#ebd2b0] flex items-center justify-center text-[#4b7c18] shrink-0">
             <Layers size={22} />
           </div>
           <div className="min-w-0">
@@ -361,10 +383,10 @@ export const WelcomeHeader = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-4.5 h-full min-h-[108px] sm:min-h-[114px] shadow-[0_8px_20px_-10px_rgba(90,55,20,0.06)] flex items-center gap-3.5"
+          className="bg-white border border-stone-200/80 rounded-2xl p-4 sm:p-4.5 h-full min-h-[108px] sm:min-h-[114px] shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex items-center gap-3.5"
         >
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#fff2ea] border border-[#fbdcd0] flex items-center justify-center text-[#c4431d] shrink-0 shadow-2xs">
-            <Star size={22} className="fill-[#c4431d]/20" />
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#fdebe6] border border-[#fad5ca] flex items-center justify-center text-[#d9583b] shrink-0">
+            <Star size={22} className="fill-[#d9583b]/20" />
           </div>
           <div className="min-w-0">
             <p className="text-xs text-stone-500 font-medium">Total XP</p>
@@ -379,15 +401,15 @@ export const WelcomeHeader = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-4.5 h-full min-h-[108px] sm:min-h-[114px] shadow-[0_8px_20px_-10px_rgba(90,55,20,0.06)] flex items-center gap-3.5"
+          className="bg-white border border-stone-200/80 rounded-2xl p-4 sm:p-4.5 h-full min-h-[108px] sm:min-h-[114px] shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex items-center gap-3.5"
         >
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#fff2ea] border border-[#fbdcd0] flex items-center justify-center text-[#c4431d] shrink-0 shadow-2xs">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#efeafd] border border-[#dfd5fa] flex items-center justify-center text-[#6d4ce6] shrink-0">
             <Flame size={22} />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between">
               <p className="text-xs text-stone-500 font-medium">Streak</p>
-              <span className="text-xs text-[#c4431d] font-bold bg-[#fff2ea] px-1.5 py-0.5 rounded border border-[#fbdcd0]">
+              <span className="text-xs text-[#6d4ce6] font-bold bg-[#efeafd] px-1.5 py-0.5 rounded border border-[#dfd5fa]">
                 Today
               </span>
             </div>

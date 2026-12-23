@@ -164,11 +164,9 @@ export default function AdminMilestones() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 font-sans transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 font-sans transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -188,9 +186,9 @@ export default function AdminMilestones() {
           {[
             { label: "Total Milestones", value: total, color: "text-stone-900" },
             { label: "Completed", value: done, color: "text-green-400" },
-            { label: "Pending", value: pending, color: "text-[#c4431d]" },
+            { label: "Pending", value: pending, color: "text-[#142729]" },
           ].map(stat => (
-            <div key={stat.label} className="bg-white/95 border border-[#ecdccb] rounded-3xl p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
+            <div key={stat.label} className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
               <p className="text-stone-500 text-sm mb-1 font-bold">{stat.label}</p>
               <p className={`text-3xl font-black ${stat.color}`}>{stat.value}</p>
             </div>
@@ -198,9 +196,9 @@ export default function AdminMilestones() {
         </div>
 
         {/* Add Milestone */}
-        <div className="bg-white/95 border border-[#ecdccb] rounded-3xl p-6 mb-8 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+        <div className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-6 mb-8 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
           <h2 className="text-lg font-bold text-stone-900 mb-4 flex items-center gap-2">
-            <Plus size={18} className="text-[#c4431d]" /> Add New Milestone
+            <Plus size={18} className="text-[#142729]" /> Add New Milestone
           </h2>
           <div className="flex gap-3 flex-wrap items-center">
             <select
@@ -209,7 +207,7 @@ export default function AdminMilestones() {
                 setSelectedStudentId(e.target.value);
                 if (e.target.value === "all") setApplyToAll(true);
               }}
-              className="bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors min-w-[200px]"
+              className="bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors min-w-[200px]"
             >
               <option value="all">-- All Students (Global) --</option>
               {students.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -220,21 +218,21 @@ export default function AdminMilestones() {
               value={newMilestone.name}
               onChange={e => setNewMilestone({ ...newMilestone, name: e.target.value })}
               onKeyDown={e => e.key === 'Enter' && addMilestone()}
-              className="flex-1 min-w-[240px] bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 placeholder:text-stone-400 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+              className="flex-1 min-w-[240px] bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 placeholder:text-stone-400 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
             />
             <label className="flex items-center gap-2 text-sm text-stone-600 px-3 cursor-pointer select-none font-medium">
               <input
                 type="checkbox"
                 checked={newMilestone.completed}
                 onChange={e => setNewMilestone({ ...newMilestone, completed: e.target.checked })}
-                className="accent-[#c4431d] w-4 h-4 rounded"
+                className="accent-[#142729] w-4 h-4 rounded"
               />
               Mark Completed
             </label>
             <button
               onClick={addMilestone}
               disabled={isAddingMilestone || !newMilestone.name.trim()}
-              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black disabled:opacity-40 disabled:cursor-not-allowed rounded-xl transition-all shadow-md shadow-[#c4431d]/25 cursor-pointer"
+              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black disabled:opacity-40 disabled:cursor-not-allowed rounded-xl transition-all shadow-md shadow-[#142729]/25 cursor-pointer"
             >
               {isAddingMilestone ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />} Save Milestone
             </button>
@@ -250,7 +248,7 @@ export default function AdminMilestones() {
                 key={f}
                 onClick={() => setFilterStatus(f)}
                 className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-colors capitalize cursor-pointer ${
-                  filterStatus === f ? 'bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-black shadow-xs' : 'bg-white border border-stone-200 text-stone-600 hover:text-stone-900 hover:bg-stone-50'
+                  filterStatus === f ? 'bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white font-black shadow-xs' : 'bg-white border border-stone-200 text-stone-600 hover:text-stone-900 hover:bg-stone-50'
                 }`}
               >
                 {f}
@@ -264,12 +262,12 @@ export default function AdminMilestones() {
               placeholder="Search milestone or student..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-900 placeholder:text-stone-400 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+              className="bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-900 placeholder:text-stone-400 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
             />
             <select
               value={selectedStudentId}
               onChange={e => setSelectedStudentId(e.target.value)}
-              className="bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+              className="bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
             >
               <option value="all">All Students ({students.length})</option>
               {students.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -278,8 +276,8 @@ export default function AdminMilestones() {
         </div>
 
         {/* Milestones List */}
-        <div className="bg-white/95 border border-[#ecdccb] rounded-3xl overflow-hidden shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
-          <div className="grid grid-cols-12 gap-4 px-6 py-3.5 bg-[#fcfaf7] border-b border-stone-200 text-xs font-bold text-stone-600 uppercase tracking-wider">
+        <div className="bg-white/95 border border-[#e5e9e5] rounded-3xl overflow-hidden shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
+          <div className="grid grid-cols-12 gap-4 px-6 py-3.5 bg-[#f1f5f2] border-b border-stone-200 text-xs font-bold text-stone-600 uppercase tracking-wider">
             <div className="col-span-1">Status</div>
             <div className="col-span-6">Milestone Title (Click Pencil to Edit)</div>
             <div className="col-span-3">Student</div>
@@ -295,7 +293,7 @@ export default function AdminMilestones() {
               {displayedMilestones.map(m => (
                 <div
                   key={m.id}
-                  className={`grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-[#fff5ee]/60 transition-colors ${
+                  className={`grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-[#f8f7f2]/60 transition-colors ${
                     m.completed ? 'bg-emerald-50/30' : ''
                   }`}
                 >
@@ -308,11 +306,11 @@ export default function AdminMilestones() {
                       className="cursor-pointer disabled:opacity-50"
                     >
                       {togglingMilestoneId === m.id ? (
-                        <Loader2 size={22} className="animate-spin text-[#c4431d]" />
+                        <Loader2 size={22} className="animate-spin text-[#142729]" />
                       ) : m.completed ? (
                         <CheckCircle2 size={22} className="text-emerald-400 hover:scale-110 transition-transform" />
                       ) : (
-                        <Circle size={22} className="text-stone-400 hover:text-[#c4431d] transition-colors" />
+                        <Circle size={22} className="text-stone-400 hover:text-[#142729] transition-colors" />
                       )}
                     </button>
                   </div>
@@ -330,7 +328,7 @@ export default function AdminMilestones() {
                             if (e.key === 'Escape') setEditingMilestoneId(null);
                           }}
                           autoFocus
-                          className="flex-1 bg-white border border-[#c4431d] rounded-xl px-3 py-1.5 text-sm text-stone-900 focus:outline-none"
+                          className="flex-1 bg-white border border-[#142729] rounded-xl px-3 py-1.5 text-sm text-stone-900 focus:outline-none"
                         />
                         <button
                           onClick={() => saveMilestoneName(m.id)}
@@ -355,7 +353,7 @@ export default function AdminMilestones() {
                         </p>
                         <button
                           onClick={() => startEditing(m)}
-                          className="text-stone-400 hover:text-[#c4431d] p-1 transition-colors cursor-pointer"
+                          className="text-stone-400 hover:text-[#142729] p-1 transition-colors cursor-pointer"
                           title="Edit Milestone Name"
                         >
                           <Edit2 size={13} />
@@ -372,7 +370,7 @@ export default function AdminMilestones() {
                   {/* Student Name */}
                   <div className="col-span-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#942008] via-[#c4431d] to-[#ea580c] flex items-center justify-center text-xs font-bold text-white shadow-xs">
+                      <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#155e63] via-[#142729] to-[#155e63] flex items-center justify-center text-xs font-bold text-white shadow-xs">
                         {m.studentName?.charAt(0).toUpperCase()}
                       </div>
                       <span className="text-stone-700 text-xs font-medium">{m.studentName}</span>
@@ -383,7 +381,7 @@ export default function AdminMilestones() {
                   <div className="col-span-2 flex items-center justify-end gap-2">
                     <button
                       onClick={() => startEditing(m)}
-                      className="text-stone-400 hover:text-[#c4431d] p-1.5 bg-stone-100 hover:bg-[#fff5ee] rounded-lg transition-colors cursor-pointer"
+                      className="text-stone-400 hover:text-[#142729] p-1.5 bg-stone-100 hover:bg-[#f8f7f2] rounded-lg transition-colors cursor-pointer"
                       title="Edit Milestone"
                     >
                       <Edit2 size={14} />

@@ -100,11 +100,9 @@ export default function AdminMentoring() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -135,9 +133,9 @@ export default function AdminMentoring() {
           <div className="mb-6 bg-red-500/20 border border-red-500/50 text-red-300 px-6 py-4 rounded-2xl font-semibold">{errorMsg}</div>
         )}
 
-        <div className="bg-white/95 border border-[#ecdccb] p-8 rounded-3xl min-h-[60vh] shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+        <div className="bg-white/95 border border-[#e5e9e5] p-8 rounded-3xl min-h-[60vh] shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
           <div className="flex items-center gap-3 mb-8">
-            <Star className="text-[#c4431d]" size={32} />
+            <Star className="text-[#142729]" size={32} />
             <h1 className="text-2xl md:text-3xl font-black text-stone-900 tracking-tight">Pending Reviews</h1>
           </div>
 
@@ -151,15 +149,15 @@ export default function AdminMentoring() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {portfolios.map(item => (
-                <div key={item.id} className="bg-[#fcfaf7] border border-stone-200 rounded-2xl overflow-hidden hover:border-[#c4431d]/50 transition-colors cursor-pointer shadow-xs" onClick={() => setSelectedItem(item)}>
+                <div key={item.id} className="bg-[#f1f5f2] border border-stone-200 rounded-2xl overflow-hidden hover:border-[#142729]/50 transition-colors cursor-pointer shadow-xs" onClick={() => setSelectedItem(item)}>
                   <div className="h-48 w-full bg-stone-100">
                     <img src={item.imageUrl} alt={item.title} className="w-full h-full object-cover opacity-90" />
                   </div>
                   <div className="p-4">
                     <h3 className="text-lg font-bold text-stone-900 truncate">{item.title}</h3>
-                    <p className="text-sm text-[#942008] font-bold mb-2">{item.technique}</p>
+                    <p className="text-sm text-[#155e63] font-bold mb-2">{item.technique}</p>
                     <div className="flex items-center gap-2 text-xs text-stone-500">
-                      <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#942008] via-[#c4431d] to-[#ea580c] overflow-hidden border border-[#f5ded0] flex items-center justify-center text-xs font-bold text-white shrink-0">
+                      <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#155e63] via-[#142729] to-[#155e63] overflow-hidden border border-[#e5e9e5] flex items-center justify-center text-xs font-bold text-white shrink-0">
                         {item.User?.avatarUrl ? (
                           <img src={item.User.avatarUrl} alt="User" className="w-full h-full object-cover" />
                         ) : (
@@ -179,7 +177,7 @@ export default function AdminMentoring() {
       {/* Grading Modal */}
       {selectedItem && (
         <div className="fixed inset-0 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-white border border-[#ecdccb] rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl text-stone-900">
+          <div className="bg-white border border-[#e5e9e5] rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl text-stone-900">
             
             <div className="flex justify-between items-center p-6 border-b border-stone-200 sticky top-0 bg-white/95 backdrop-blur-md z-10">
               <h2 className="text-2xl font-bold text-stone-900">Review: {selectedItem.title}</h2>
@@ -196,7 +194,7 @@ export default function AdminMentoring() {
                   <img src={selectedItem.imageUrl} alt={selectedItem.title} className="w-full h-full object-contain" />
                 </div>
                 
-                <div className="bg-[#fcfaf7] p-4 rounded-2xl border border-stone-200">
+                <div className="bg-[#f1f5f2] p-4 rounded-2xl border border-stone-200">
                   <h3 className="text-stone-500 text-xs mb-1 uppercase tracking-wider font-bold">Student Notes</h3>
                   <p className="text-stone-800">"I struggled a bit with getting the lacing exactly right, but I love how the cells turned out."</p>
                 </div>
@@ -207,18 +205,18 @@ export default function AdminMentoring() {
                 
                 <div>
                   <h3 className="text-lg font-bold text-stone-900 mb-4 flex items-center gap-2">
-                    <Star className="text-[#c4431d]" size={20} /> Skill Evaluation (1-100)
+                    <Star className="text-[#142729]" size={20} /> Skill Evaluation (1-100)
                   </h3>
                   
                   <div className="grid grid-cols-2 gap-4">
                     {Object.keys(scores).map(skill => (
-                      <div key={skill} className="bg-[#fcfaf7] p-3 rounded-xl border border-stone-200">
+                      <div key={skill} className="bg-[#f1f5f2] p-3 rounded-xl border border-stone-200">
                         <label className="block text-xs text-stone-600 mb-1 font-semibold">{skill}</label>
                         <input 
                           type="number" 
                           value={(scores as any)[skill]} 
                           onChange={(e) => handleScoreChange(skill, e.target.value)}
-                          className="w-full bg-white border border-stone-300 rounded-lg p-2 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                          className="w-full bg-white border border-stone-300 rounded-lg p-2 text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                           min="0" max="100"
                         />
                       </div>
@@ -234,7 +232,7 @@ export default function AdminMentoring() {
                     value={feedback}
                     onChange={(e) => setFeedback(e.target.value)}
                     placeholder="Provide constructive feedback for the student..."
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl p-4 text-stone-900 min-h-[120px] outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl p-4 text-stone-900 min-h-[120px] outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   ></textarea>
                 </div>
 
@@ -244,7 +242,7 @@ export default function AdminMentoring() {
                 <button 
                   onClick={handleSubmitReview}
                   disabled={isSubmitting}
-                  className="w-full bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl shadow-md shadow-[#c4431d]/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl shadow-md shadow-[#142729]/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {isSubmitting && <Loader2 size={20} className="animate-spin" />}
                   {isSubmitting ? 'Submitting Review...' : 'Approve & Award XP'}

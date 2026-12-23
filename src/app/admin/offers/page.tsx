@@ -122,6 +122,16 @@ export default function AdminOffersPage() {
     }
   }, [token]);
 
+  const toLocalDateTimeInput = (value?: string | Date | null) => {
+    if (!value) return "";
+    const d = value instanceof Date ? value : new Date(value);
+    if (Number.isNaN(d.getTime())) return "";
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  };
+
+  const minDateTime = toLocalDateTimeInput(new Date());
+
   const openCreateModal = () => {
     setEditingOffer(null);
     setFormData({
@@ -129,7 +139,7 @@ export default function AdminOffersPage() {
       levelCode: "L1",
       discountType: "percentage",
       discountValue: 20,
-      startDate: new Date().toISOString().slice(0, 16),
+      startDate: toLocalDateTimeInput(new Date()),
       endDate: "",
       isActive: true,
       bannerText: "",
@@ -145,8 +155,8 @@ export default function AdminOffersPage() {
       levelCode: offer.levelCode,
       discountType: (offer.discountType as any) || "percentage",
       discountValue: offer.discountValue || 0,
-      startDate: offer.startDate ? new Date(offer.startDate).toISOString().slice(0, 16) : "",
-      endDate: offer.endDate ? new Date(offer.endDate).toISOString().slice(0, 16) : "",
+      startDate: toLocalDateTimeInput(offer.startDate),
+      endDate: toLocalDateTimeInput(offer.endDate),
       isActive: offer.isActive,
       bannerText: offer.bannerText || "",
       imageUrl: offer.imageUrl || "",
@@ -180,6 +190,31 @@ export default function AdminOffersPage() {
       return;
     }
 
+    const nowMs = Date.now();
+    const startMs = formData.startDate ? new Date(formData.startDate).getTime() : null;
+    const endMs = formData.endDate ? new Date(formData.endDate).getTime() : null;
+
+    if (!editingOffer && startMs !== null && startMs < nowMs - 60_000) {
+      showError("Start date & time cannot be in the past.");
+      return;
+    }
+
+    if (endMs !== null && endMs < nowMs) {
+      showError("End date & time cannot be in the past.");
+      return;
+    }
+
+    if (startMs !== null && endMs !== null && endMs <= startMs) {
+      showError("End date & time must be after Start date & time.");
+      return;
+    }
+
+    const payload = {
+      ...formData,
+      startDate: formData.startDate ? new Date(formData.startDate).toISOString() : "",
+      endDate: formData.endDate ? new Date(formData.endDate).toISOString() : "",
+    };
+
     setIsSaving(true);
     try {
       const url = editingOffer ? `${API}/admin/offers/${editingOffer.id}` : `${API}/admin/offers`;
@@ -188,7 +223,7 @@ export default function AdminOffersPage() {
       const res = await fetch(url, {
         method,
         headers,
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
 
       if (!res.ok) throw new Error("Failed to save offer");
@@ -250,11 +285,9 @@ export default function AdminOffersPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 flex flex-col font-sans transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 flex flex-col font-sans transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -265,7 +298,7 @@ export default function AdminOffersPage() {
         <div className="flex flex-wrap items-center justify-start gap-4 mb-6">
           <button
             onClick={openCreateModal}
-            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs sm:text-sm md:text-base lg:text-sm px-6 py-3 rounded-full shadow-md shadow-[#c4431d]/25 transition-all hover:scale-[1.02] cursor-pointer self-start md:self-auto w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-bold text-xs sm:text-sm md:text-base lg:text-sm px-6 py-3 rounded-full shadow-md shadow-[#142729]/25 transition-all hover:scale-[1.02] cursor-pointer self-start md:self-auto w-full sm:w-auto"
           >
             <Plus size={18} /> Create New Offer Campaign
           </button>
@@ -284,9 +317,9 @@ export default function AdminOffersPage() {
         )}
 
         {/* Unified Stats Bar */}
-        <div className="bg-white/95 border border-[#ecdccb] rounded-3xl shadow-[0_6px_20px_-8px_rgba(90,55,20,0.08)] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ecdccb]/70 mb-6">
+        <div className="bg-white/95 border border-[#e5e9e5] rounded-3xl shadow-[0_6px_20px_-8px_rgba(20, 39, 41,0.08)] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#e5e9e5]/70 mb-6">
           <div className="p-5 sm:p-6 flex items-center gap-4">
-            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#142729] shrink-0">
               <Tag size={22} />
             </div>
             <div>
@@ -306,18 +339,18 @@ export default function AdminOffersPage() {
           </div>
 
           <div className="p-5 sm:p-6 flex items-center gap-4">
-            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#142729] shrink-0">
               <Layers size={22} />
             </div>
             <div>
               <p className="text-xs sm:text-sm md:text-base lg:text-sm font-medium text-stone-500">Target Levels</p>
-              <h3 className="text-2xl sm:text-3xl md:text-3xl lg:text-2xl font-black text-[#c4431d] leading-tight">L0 – L3</h3>
+              <h3 className="text-2xl sm:text-3xl md:text-3xl lg:text-2xl font-black text-[#142729] leading-tight">L0 – L3</h3>
             </div>
           </div>
         </div>
 
         {/* Controls & Filter Bar */}
-        <div className="bg-white/95 border border-[#ecdccb] rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 mb-6 md:mb-8 shadow-xs flex flex-col lg:flex-row gap-3.5 items-stretch lg:items-center justify-between">
+        <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 mb-6 md:mb-8 shadow-xs flex flex-col lg:flex-row gap-3.5 items-stretch lg:items-center justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs sm:text-sm md:text-base lg:text-sm font-bold text-stone-600 mr-1">Level:</span>
             {["All", "L0", "L1", "L2", "L3", "ALL"].map((lvl) => (
@@ -326,8 +359,8 @@ export default function AdminOffersPage() {
                 onClick={() => setSelectedLevelFilter(lvl)}
                 className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm md:text-base lg:text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                   selectedLevelFilter === lvl
-                    ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-sm"
-                    : "bg-white border border-[#e7ddd2] text-stone-700 hover:border-[#c4431d]/40 hover:text-[#942008]"
+                    ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-sm"
+                    : "bg-white border border-[#e7ddd2] text-stone-700 hover:border-[#142729]/40 hover:text-[#155e63]"
                 }`}
               >
                 {lvl === "All" ? (
@@ -351,7 +384,7 @@ export default function AdminOffersPage() {
                 placeholder="Search offer titles..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#fcfaf7] border border-[#e7ddd2] rounded-full pl-9 pr-4 py-2 text-xs sm:text-sm md:text-base lg:text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                className="w-full bg-[#f1f5f2] border border-[#e7ddd2] rounded-full pl-9 pr-4 py-2 text-xs sm:text-sm md:text-base lg:text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
               />
             </div>
           </div>
@@ -367,7 +400,7 @@ export default function AdminOffersPage() {
             <p className="text-sm md:text-base lg:text-sm text-stone-500 mb-4">Create your first level offer campaign to start promotions.</p>
             <button
               onClick={openCreateModal}
-              className="bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-bold text-xs md:text-sm lg:text-xs h-10 px-5 rounded-full cursor-pointer shadow-sm"
+              className="bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white font-bold text-xs md:text-sm lg:text-xs h-10 px-5 rounded-full cursor-pointer shadow-sm"
             >
               + Create Offer Campaign
             </button>
@@ -385,9 +418,9 @@ export default function AdminOffersPage() {
                   key={offer.id}
                   className={`relative overflow-hidden rounded-3xl border ${
                     isLive
-                      ? "border-[#ecdccb] bg-white shadow-[0_8px_24px_-10px_rgba(90,55,20,0.08)]"
-                      : "border-[#ecdccb]/80 bg-white/95 shadow-[0_6px_18px_-10px_rgba(90,55,20,0.06)]"
-                  } p-5 sm:p-6 flex flex-col justify-between transition-all hover:border-[#c4431d]/40`}
+                      ? "border-[#e5e9e5] bg-white shadow-[0_8px_24px_-10px_rgba(20, 39, 41,0.08)]"
+                      : "border-[#e5e9e5]/80 bg-white/95 shadow-[0_6px_18px_-10px_rgba(20, 39, 41,0.06)]"
+                  } p-5 sm:p-6 flex flex-col justify-between transition-all hover:border-[#142729]/40`}
                 >
                   {/* Top-Right Triangular Corner Accent */}
                   <div
@@ -397,7 +430,7 @@ export default function AdminOffersPage() {
                   />
                   <div className="relative z-10">
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-xs sm:text-sm md:text-base lg:text-xs font-bold px-3 py-1 rounded-full bg-[#fde5d6]/80 text-[#942008] border border-[#f5ded0]">
+                      <span className="text-xs sm:text-sm md:text-base lg:text-xs font-bold px-3 py-1 rounded-full bg-[#f8f7f2]/80 text-[#155e63] border border-[#e5e9e5]">
                         Target: {offer.levelCode}
                       </span>
 
@@ -439,9 +472,9 @@ export default function AdminOffersPage() {
                     {/* Discount Value Row */}
                     <div className="py-2.5 border-y border-stone-100 flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-2 text-xs sm:text-sm md:text-base lg:text-sm font-medium text-stone-600">
-                        <Tag size={15} className="text-[#c4431d] shrink-0" /> Campaign Discount
+                        <Tag size={15} className="text-[#142729] shrink-0" /> Campaign Discount
                       </span>
-                      <span className="text-sm sm:text-base md:text-lg lg:text-base font-black text-[#c4431d] font-mono bg-[#fff2e6] border border-[#f8dcc4] px-3 py-1 rounded-xl whitespace-nowrap">
+                      <span className="text-sm sm:text-base md:text-lg lg:text-base font-black text-[#142729] font-mono bg-[#fff2e6] border border-[#f8dcc4] px-3 py-1 rounded-xl whitespace-nowrap">
                         {offer.discountType === "percentage" ? `${offer.discountValue}% OFF` : `₹${offer.discountValue} OFF`}
                       </span>
                     </div>
@@ -449,11 +482,11 @@ export default function AdminOffersPage() {
                     {/* Timing Schedule */}
                     <div className="py-3.5 space-y-1.5 text-xs sm:text-sm md:text-base lg:text-xs text-stone-600">
                       <div className="flex items-center gap-2">
-                        <Calendar size={14} className="text-[#c4431d] shrink-0" />
+                        <Calendar size={14} className="text-[#142729] shrink-0" />
                         <span>Start: {offer.startDate ? new Date(offer.startDate).toLocaleString("en-IN") : "Immediate"}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Clock size={14} className="text-[#942008] shrink-0" />
+                        <Clock size={14} className="text-[#155e63] shrink-0" />
                         <span>End: {offer.endDate ? new Date(offer.endDate).toLocaleString("en-IN") : "No expiry"}</span>
                       </div>
                     </div>
@@ -469,7 +502,7 @@ export default function AdminOffersPage() {
                     <button
                       onClick={() => handleDeleteOffer(offer.id)}
                       disabled={deletingOfferId === offer.id}
-                      className="w-9 h-9 bg-white hover:bg-rose-50 text-rose-600 border border-[#f5ded0] hover:border-rose-300 rounded-xl flex items-center justify-center transition-colors cursor-pointer shrink-0 disabled:opacity-50"
+                      className="w-9 h-9 bg-white hover:bg-rose-50 text-rose-600 border border-[#e5e9e5] hover:border-rose-300 rounded-xl flex items-center justify-center transition-colors cursor-pointer shrink-0 disabled:opacity-50"
                       title="Delete Offer"
                     >
                       {deletingOfferId === offer.id ? (
@@ -489,7 +522,7 @@ export default function AdminOffersPage() {
       {/* Modal Form */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/50 backdrop-blur-sm">
-          <div className="relative w-full max-w-lg rounded-3xl border border-[#ecdccb] bg-white p-6 sm:p-8 shadow-2xl text-stone-900">
+          <div className="relative w-full max-w-lg rounded-3xl border border-[#e5e9e5] bg-white p-6 sm:p-8 shadow-2xl text-stone-900">
             <button
               onClick={() => setIsModalOpen(false)}
               className="absolute right-5 top-5 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 hover:text-stone-800 flex items-center justify-center cursor-pointer transition-colors"
@@ -498,7 +531,7 @@ export default function AdminOffersPage() {
             </button>
 
             <div className="flex items-center gap-3 mb-6 pr-8">
-              <div className="w-10 h-10 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#142729] shrink-0">
                 <Percent size={20} />
               </div>
               <div>
@@ -518,7 +551,7 @@ export default function AdminOffersPage() {
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="e.g. Diwali Festival Flash Sale 🔥"
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm md:text-base lg:text-sm text-stone-900 font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm md:text-base lg:text-sm text-stone-900 font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                 />
               </div>
 
@@ -528,7 +561,7 @@ export default function AdminOffersPage() {
                   <select
                     value={formData.levelCode}
                     onChange={(e) => setFormData({ ...formData, levelCode: e.target.value })}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm lg:text-xs text-stone-900 font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm lg:text-xs text-stone-900 font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   >
                     {(liveLevels.length > 0
                       ? [
@@ -549,7 +582,7 @@ export default function AdminOffersPage() {
                   <select
                     value={formData.discountType}
                     onChange={(e) => setFormData({ ...formData, discountType: e.target.value as any })}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm lg:text-xs text-stone-900 font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm lg:text-xs text-stone-900 font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   >
                     <option value="percentage">Percentage (%)</option>
                     <option value="flat">Flat Discount (₹)</option>
@@ -568,7 +601,7 @@ export default function AdminOffersPage() {
                   value={formData.discountValue}
                   onChange={(e) => setFormData({ ...formData, discountValue: parseFloat(e.target.value) || 0 })}
                   placeholder={formData.discountType === "percentage" ? "e.g. 20" : "e.g. 1000"}
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm md:text-base lg:text-sm text-[#942008] font-mono font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm md:text-base lg:text-sm text-[#155e63] font-mono font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                 />
               </div>
 
@@ -577,9 +610,17 @@ export default function AdminOffersPage() {
                   <label className="block text-xs sm:text-sm lg:text-xs font-bold text-stone-700 mb-1">Start Date &amp; Time</label>
                   <input
                     type="datetime-local"
+                    min={!editingOffer ? minDateTime : undefined}
                     value={formData.startDate}
-                    onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm lg:text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    onChange={(e) => {
+                      const nextStart = e.target.value;
+                      setFormData((prev) => ({
+                        ...prev,
+                        startDate: nextStart,
+                        endDate: prev.endDate && nextStart && prev.endDate <= nextStart ? "" : prev.endDate,
+                      }));
+                    }}
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm lg:text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   />
                 </div>
 
@@ -587,21 +628,22 @@ export default function AdminOffersPage() {
                   <label className="block text-xs sm:text-sm lg:text-xs font-bold text-stone-700 mb-1">End Date &amp; Time</label>
                   <input
                     type="datetime-local"
+                    min={formData.startDate && formData.startDate > minDateTime ? formData.startDate : minDateTime}
                     value={formData.endDate}
                     onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm lg:text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm lg:text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   />
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs sm:text-sm lg:text-xs font-bold text-stone-700 mb-1.5 flex items-center gap-1.5">
-                  <ImageIcon size={13} className="text-[#c4431d]" />
+                  <ImageIcon size={13} className="text-[#142729]" />
                   <span>Offer Banner Image (16:9 Ratio)</span>
                 </label>
 
                 {formData.imageUrl ? (
-                  <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-stone-200 bg-[#fcfaf7]">
+                  <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-stone-200 bg-[#f1f5f2]">
                     <img
                       src={getImageUrl(formData.imageUrl)}
                       alt="Offer banner preview"
@@ -620,15 +662,15 @@ export default function AdminOffersPage() {
                     </button>
                   </div>
                 ) : (
-                  <label className="relative aspect-video w-full rounded-2xl border border-dashed border-stone-300 bg-[#fcfaf7] hover:border-[#c4431d] flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-colors px-4 text-center">
+                  <label className="relative aspect-video w-full rounded-2xl border border-dashed border-stone-300 bg-[#f1f5f2] hover:border-[#142729] flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-colors px-4 text-center">
                     {uploadingImage ? (
-                      <div className="flex items-center gap-2 text-xs font-bold text-[#c4431d]">
+                      <div className="flex items-center gap-2 text-xs font-bold text-[#142729]">
                         <Loader2 size={16} className="animate-spin" />
                         <span>Uploading 16:9 image...</span>
                       </div>
                     ) : (
                       <>
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#942008]">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#155e63]">
                           <Upload size={15} />
                           <span>Upload 16:9 Offer Image</span>
                         </div>
@@ -648,7 +690,7 @@ export default function AdminOffersPage() {
                 )}
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-[#fcfaf7] border border-stone-200">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[#f1f5f2] border border-stone-200">
                 <span className="text-xs sm:text-sm lg:text-xs font-bold text-stone-900">Enable Campaign Immediately</span>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input
@@ -665,7 +707,7 @@ export default function AdminOffersPage() {
                 <button
                   type="submit"
                   disabled={isSaving || uploadingImage}
-                  className="flex-1 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 disabled:opacity-50 text-white font-black text-xs sm:text-sm lg:text-xs h-11 rounded-xl shadow-md shadow-[#c4431d]/25 hover:scale-[1.02] transition-all cursor-pointer flex items-center justify-center gap-2"
+                  className="flex-1 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 disabled:opacity-50 text-white font-black text-xs sm:text-sm lg:text-xs h-11 rounded-xl shadow-md shadow-[#142729]/25 hover:scale-[1.02] transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
                   {isSaving && <Loader2 size={14} className="animate-spin" />}
                   {editingOffer ? "Update Campaign Offer" : "Save & Activate Campaign"}

@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { TrendingUp } from "lucide-react";
-import { ResponsiveContainer, BarChart, Bar, Tooltip, XAxis } from "recharts";
+import { ResponsiveContainer, BarChart, Bar, Tooltip, XAxis, Cell } from "recharts";
 
 interface SalesRecord {
   id?: string;
@@ -69,47 +69,46 @@ export const SalesAndCommunity = ({ sales }: SalesAndCommunityProps) => {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.4 }}
-      className="bg-white/95 border border-[#ecdccb] p-6 sm:p-7 rounded-3xl h-full min-h-[300px] sm:min-h-[340px] shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex flex-col justify-between"
+      className="bg-white border border-stone-200/80 p-5 sm:p-6 rounded-3xl shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex flex-col justify-between"
     >
       {/* Header */}
-      <div className="flex items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#fff2ea] flex items-center justify-center text-[#e86034] shrink-0 shadow-2xs">
-            <TrendingUp size={18} />
-          </div>
-          <h2 className="text-base sm:text-lg font-bold text-stone-900">Sales & Income</h2>
+      <div className="flex items-start justify-between gap-2 mb-2">
+        <div>
+          <span className="block text-[10px] font-bold uppercase tracking-widest text-stone-400 leading-none">
+            THIS WEEK
+          </span>
+          <h2 className="text-base sm:text-lg font-extrabold text-stone-900 mt-0.5">
+            Sales &amp; Income
+          </h2>
         </div>
 
-        <div className="text-right shrink-0">
-          <span className="text-xs uppercase tracking-wider text-stone-400 font-bold block">
-            TOTAL REVENUE
-          </span>
-          <span className="text-base sm:text-xl font-black text-stone-900 leading-tight">
-            ₹{totalRevenue.toLocaleString("en-IN")}
-          </span>
-        </div>
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#f6e9d6] text-[#3d6b14] text-xs font-bold shrink-0">
+          <TrendingUp size={12} />
+          <span>Revenue</span>
+        </span>
       </div>
 
-      {/* Content: Empty state matching Portfolio Projects when no sales, dynamic bar chart when sales exist */}
-      <div className="flex-1 flex flex-col justify-center py-2 sm:py-3">
+      <div className="flex items-baseline gap-2 mb-3">
+        <span className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
+          ₹{totalRevenue.toLocaleString("en-IN")}
+        </span>
+        <span className="text-xs text-stone-500 font-medium">total earned</span>
+      </div>
+
+      {/* Content */}
+      <div className="flex-1 flex flex-col justify-center">
         {totalRevenue === 0 || chartData.length === 0 ? (
-          <div className="flex flex-col items-center justify-center text-center py-6">
-            <TrendingUp size={44} className="text-[#e86034] mb-2.5" />
-            <p className="text-stone-700 text-sm font-semibold">No sales recorded yet.</p>
-            <p className="text-stone-400 text-xs mt-1">
+          <div className="flex flex-col items-center justify-center text-center py-6 rounded-2xl bg-stone-50/70 border border-stone-100">
+            <TrendingUp size={34} className="text-[#4b7c18] mb-2" />
+            <p className="text-stone-700 text-xs sm:text-sm font-bold">No sales recorded yet.</p>
+            <p className="text-stone-400 text-[11px] mt-0.5 px-4">
               Complete your first sale to see your revenue chart!
             </p>
           </div>
         ) : (
-          <div className="h-44 sm:h-52 w-full pt-2">
+          <div className="h-36 sm:h-40 w-full pt-1">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} margin={{ top: 12, right: 8, left: 8, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="salesBarGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#e86034" />
-                    <stop offset="100%" stopColor="#c4431d" />
-                  </linearGradient>
-                </defs>
+              <BarChart data={chartData} margin={{ top: 8, right: 4, left: 4, bottom: 0 }}>
                 <XAxis
                   dataKey="month"
                   axisLine={false}
@@ -117,26 +116,32 @@ export const SalesAndCommunity = ({ sales }: SalesAndCommunityProps) => {
                   tick={{ fontSize: 11, fill: "#78716c", fontWeight: 600 }}
                 />
                 <Tooltip
-                  cursor={{ fill: "rgba(232, 96, 52, 0.06)", radius: 6 }}
+                  cursor={{ fill: "rgba(195, 245, 92, 0.15)", radius: 8 }}
                   contentStyle={{
                     backgroundColor: "#ffffff",
-                    borderColor: "#ecdccb",
+                    borderColor: "#e7e5e4",
                     borderRadius: "12px",
-                    boxShadow: "0 6px 18px -2px rgba(90, 55, 20, 0.1)",
+                    boxShadow: "0 6px 18px -2px rgba(0, 0, 0, 0.08)",
                     fontSize: "11px",
                     padding: "6px 10px",
                   }}
                   labelStyle={{ color: "#78716c", fontWeight: 600, marginBottom: "2px" }}
-                  itemStyle={{ color: "#c4431d", fontWeight: "bold" }}
+                  itemStyle={{ color: "#142729", fontWeight: "bold" }}
                   formatter={(value) => [`₹${Number(value || 0).toLocaleString("en-IN")}`, "Sales"]}
                 />
                 <Bar
                   dataKey="sales"
-                  fill="url(#salesBarGradient)"
-                  radius={[6, 6, 0, 0]}
-                  maxBarSize={32}
-                  minPointSize={4}
-                />
+                  radius={[8, 8, 8, 8]}
+                  maxBarSize={26}
+                  minPointSize={6}
+                >
+                  {chartData.map((entry, idx) => (
+                    <Cell
+                      key={`cell-${idx}`}
+                      fill={idx === chartData.length - 1 && entry.sales > 0 ? "#142729" : "#f6e9d6"}
+                    />
+                  ))}
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>

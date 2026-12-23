@@ -73,7 +73,7 @@ export const MyCourses = ({
   };
 
   const LEVEL_COLORS: Record<string, string> = {
-    L0: 'bg-[#ffedd5] text-[#c2410c]',
+    L0: 'bg-[#f6e9d6] text-[#c2410c]',
     L1: 'bg-[#fce7f3] text-[#be185d]',
     L2: 'bg-[#ede9fe] text-[#6d28d9]',
     L3: 'bg-[#e0f2fe] text-[#0284c7]',
@@ -122,7 +122,7 @@ export const MyCourses = ({
       'Fast Track: Resin FastStart Bundle',
       'Foundations, chemistry, and first creations',
       '₹499',
-      'bg-[#ffedd5] text-[#c2410c]',
+      'bg-[#f6e9d6] text-[#c2410c]',
       isTierEnrolled('L0', 0)
     ),
     resolveTier(
@@ -173,7 +173,7 @@ export const MyCourses = ({
           ? (String(tier.price).startsWith('₹') ? String(tier.price) : `₹${Number(tier.price).toLocaleString('en-IN')}`)
           : '₹499';
         const isEnrolled = isTierEnrolled(code, tier.order);
-        const levelColor = LEVEL_COLORS[code] || 'bg-amber-50 text-amber-800';
+        const levelColor = LEVEL_COLORS[code] || 'bg-[#f8f7f2] text-teal-900';
 
         return {
           id: tier.id || `${code.toLowerCase()}-card`,
@@ -202,56 +202,58 @@ export const MyCourses = ({
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.25 }}
-      className="bg-white/95 border border-[#ecdccb] p-5 sm:p-6 rounded-3xl h-full shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex flex-col justify-between"
+      className="bg-white border border-stone-200/80 p-5 sm:p-6 rounded-3xl shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex flex-col justify-between"
     >
       {/* Header */}
       <div>
         <div className="flex items-center justify-between gap-3 mb-1">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-[#fff2ea] flex items-center justify-center text-[#e86034] shrink-0">
-              <BookOpen size={16} />
-            </div>
-            <h2 className="text-base sm:text-lg font-bold text-stone-900">My Courses</h2>
+          <div>
+            <span className="block text-[10px] font-bold uppercase tracking-widest text-stone-400 leading-none">
+              PICK UP WHERE YOU LEFT OFF
+            </span>
+            <h2 className="text-base sm:text-lg font-extrabold text-stone-900 mt-0.5">
+              My Courses
+            </h2>
           </div>
 
           <Link
             href="/student/courses"
-            className="text-xs sm:text-sm font-bold text-[#c4431d] hover:text-[#942008] transition-colors flex items-center gap-1 cursor-pointer shrink-0"
+            className="text-xs sm:text-sm font-bold text-[#142729] hover:underline transition-colors flex items-center gap-1 cursor-pointer shrink-0"
           >
             <span>View All Courses</span>
             <ArrowRight size={14} />
           </Link>
         </div>
-        <p className="text-xs text-stone-500 mb-3 sm:mb-4">
+        <p className="text-xs text-stone-500 mb-4">
           Continue learning from your enrolled courses.
         </p>
       </div>
 
-      {/* Grid of Course Cards (Dynamic from Admin - exactly 3 cards for clean dashboard row) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 flex-1">
+      {/* Grid of Course Cards (Dynamic from Admin - 3 cards) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4 flex-1">
         {cardsToDisplay.map((course) => {
           return (
             <div
               key={course.id}
               onClick={() => handleCardClick(course)}
-              className="rounded-2xl border border-[#ecdccb] bg-[#faf8f5]/60 hover:bg-white p-3.5 transition-all flex flex-col justify-between group shadow-2xs hover:shadow-md cursor-pointer hover:border-[#c4431d]/40"
+              className="rounded-2xl border border-stone-200/80 bg-stone-50/50 hover:bg-white p-3.5 transition-all flex flex-col justify-between group shadow-2xs hover:shadow-md cursor-pointer hover:border-[#142729]/30"
               title={`Click to view ${course.title} and open next step`}
             >
               <div>
                 {/* Top Badges Row */}
-                <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="flex items-center justify-between gap-2 mb-2.5">
                   <span
-                    className={`text-xs font-extrabold px-2 py-0.5 rounded-md truncate max-w-[140px] ${course.levelColor}`}
+                    className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full truncate max-w-[140px] ${course.levelColor}`}
                   >
                     {course.tierName || getLevelTitle(course.levelTag)}
                   </span>
 
                   {course.isEnrolled ? (
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#dcfce7] text-[#15803d] flex items-center gap-1">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#f6e9d6] text-[#3d6b14] flex items-center gap-1 shrink-0">
                       <Check size={10} strokeWidth={3} /> Enrolled
                     </span>
                   ) : (
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-500 flex items-center gap-1 border border-stone-200">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-500 flex items-center gap-1 border border-stone-200 shrink-0">
                       <Lock size={10} /> Locked
                     </span>
                   )}
@@ -266,16 +268,16 @@ export const MyCourses = ({
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-stone-100 via-stone-200/60 to-amber-50/80 flex flex-col items-center justify-center gap-1 p-2 text-center">
-                      <BookOpen size={22} className="text-[#942008]/40" />
-                      <span className="text-xs font-bold text-stone-600 line-clamp-1">{course.title}</span>
+                    <div className="w-full h-full bg-gradient-to-br from-[#142729] via-[#155e63] to-[#0f1f21] flex flex-col items-center justify-center gap-1 p-2 text-center">
+                      <BookOpen size={22} className="text-[#d69b53]/70" />
+                      <span className="text-xs font-bold text-white line-clamp-1">{course.title}</span>
                     </div>
                   )}
                 </div>
 
                 {/* Course Details */}
                 <h3
-                  className="text-xs sm:text-sm font-bold text-stone-900 leading-snug line-clamp-1 group-hover:text-[#c4431d] transition-colors"
+                  className="text-xs sm:text-sm font-extrabold text-stone-900 leading-snug line-clamp-1 group-hover:text-[#142729] transition-colors"
                   title={course.title}
                 >
                   {course.title}
@@ -285,32 +287,29 @@ export const MyCourses = ({
                 </p>
               </div>
 
-              {/* Bottom Action Row (Percentage tracking removed per user request) */}
-              <div className="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between">
-                <span className="text-xs font-bold text-[#c4431d] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                  <span>{course.isEnrolled ? 'Open Next Step' : course.price || 'Unlock'}</span>
-                  <ArrowRight size={12} />
-                </span>
-
+              {/* Bottom Action Row */}
+              <div className="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     handleCardClick(course);
                   }}
-                  className={`w-7 h-7 rounded-full flex items-center justify-center transition-all hover:scale-110 shadow-xs cursor-pointer shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                     course.isEnrolled
-                      ? 'bg-[#e86034] hover:bg-[#c4431d] text-white'
-                      : 'bg-stone-100 hover:bg-[#fff2ea] border border-stone-200 hover:border-[#fbdcd0] text-stone-500 hover:text-[#c4431d]'
+                      ? 'bg-[#142729] hover:bg-[#155e63] text-white shadow-xs'
+                      : 'bg-white hover:bg-stone-100 border border-stone-200 text-stone-700'
                   }`}
-                  title={course.isEnrolled ? `Play ${course.title}` : `Unlock ${course.title}`}
                 >
                   {course.isEnrolled ? (
-                    <Play size={11} className="fill-white ml-0.5" />
+                    <Play size={10} className="fill-white" />
                   ) : (
-                    <Lock size={12} />
+                    <Lock size={10} />
                   )}
+                  <span>{course.isEnrolled ? 'Resume' : course.price || 'Unlock'}</span>
                 </button>
+
+                <ArrowRight size={14} className="text-stone-400 group-hover:text-[#142729] group-hover:translate-x-0.5 transition-all" />
               </div>
             </div>
           );

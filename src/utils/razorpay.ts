@@ -147,7 +147,7 @@ export const processRazorpayPayment = async ({
       key: orderData.keyId,
       amount: orderData.amount,
       currency: orderData.currency || "INR",
-      name: "Ravishing Art Hub",
+      name: "Coachfyx",
       description: `${tierName} (${tierCode}) Membership Enrollment`,
       image: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=200&auto=format&fit=crop&q=80",
       prefill: {
@@ -160,7 +160,7 @@ export const processRazorpayPayment = async ({
         tierName,
       },
       theme: {
-        color: "#f97316", // Brand Orange
+        color: "#155e63", // Coachfyx Teal
       },
       modal: {
         ondismiss: () => {

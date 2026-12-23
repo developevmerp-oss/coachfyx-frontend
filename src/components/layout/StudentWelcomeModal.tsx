@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { API_BASE_URL, getImageUrl } from '@/config/api';
+import { getComputedTierPricing, formatOfferExpiryDate } from '@/utils/tierPricing';
 import { useAuth } from '@/context/AuthContext';
 
 interface StudentWelcomeModalProps {
@@ -23,14 +24,17 @@ interface StudentWelcomeModalProps {
 }
 
 export const StudentWelcomeModal = ({
+  studentName,
   studentLevelCode,
 }: StudentWelcomeModalProps) => {
   const { token, user } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [offer, setOffer] = useState<any | null>(null);
-  const [webinar, setWebinar] = useState<any | null>(null);
-  const [liveClass, setLiveClass] = useState<any | null>(null);
-  const [activeSlide, setActiveSlide] = useState<number>(1);
+  const [liveTiers, setLiveTiers] = useState<any[]>([]);
+  const [scheduleItems, setScheduleItems] = useState<Array<{ kind: 'offer' | 'class' | 'webinar'; data: any }>>([]);
+  const [activeScheduleIdx, setActiveScheduleIdx] = useState<number>(0);
+  const [isSliderPaused, setIsSliderPaused] = useState<boolean>(false);
+  const [offerCountdown, setOfferCountdown] = useState<string>('');
 
   useEffect(() => {
     if (!token || !user?.id) return;
@@ -44,16 +48,18 @@ export const StudentWelcomeModal = ({
     const loadHighlights = async () => {
       try {
         const headers = { Authorization: `Bearer ${token}` };
-        const [offersRes, webinarRes, classesRes] = await Promise.all([
+        const [offersRes, levelsRes, webinarRes, classesRes] = await Promise.all([
           fetch(`${API_BASE_URL}/dashboard/offers`).catch(() => null),
+          fetch(`${API_BASE_URL}/dashboard/levels`, { cache: 'no-store' }).catch(() => null),
           fetch(`${API_BASE_URL}/webinar/events`, { headers }).catch(() => null),
           fetch(`${API_BASE_URL}/classes`, { headers }).catch(() => null),
         ]);
 
         const now = Date.now();
         let foundOffer: any = null;
-        let foundWebinar: any = null;
-        let foundClass: any = null;
+        let foundTiers: any[] = [];
+        let upcomingWebinars: any[] = [];
+        let upcomingClasses: any[] = [];
 
         if (offersRes && offersRes.ok) {
           const offersData = await offersRes.json().catch(() => []);
@@ -71,10 +77,15 @@ export const StudentWelcomeModal = ({
             }) || null;
         }
 
+        if (levelsRes && levelsRes.ok) {
+          const lData = await levelsRes.json().catch(() => []);
+          if (Array.isArray(lData)) foundTiers = lData;
+        }
+
         if (webinarRes && webinarRes.ok) {
           const wData = await webinarRes.json().catch(() => ({}));
           const list = Array.isArray(wData?.data) ? wData.data : [];
-          const upcoming = list
+          upcomingWebinars = list
             .filter((w: any) => {
               if (w.status === 'completed' || w.status === 'cancelled') return false;
               const startMs = new Date(w.scheduledAt).getTime();
@@ -85,13 +96,12 @@ export const StudentWelcomeModal = ({
               (a: any, b: any) =>
                 new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime()
             );
-          foundWebinar = upcoming[0] || null;
         }
 
         if (classesRes && classesRes.ok) {
           const cData = await classesRes.json().catch(() => ({}));
           const list = Array.isArray(cData?.data) ? cData.data : [];
-          const upcoming = list
+          upcomingClasses = list
             .filter((c: any) => {
               if (c.status === 'completed' || c.status === 'cancelled') return false;
               const startMs = new Date(c.scheduledAt).getTime();
@@ -102,15 +112,21 @@ export const StudentWelcomeModal = ({
               (a: any, b: any) =>
                 new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime()
             );
-          foundClass = upcoming[0] || null;
         }
 
         if (cancelled) return;
 
-        if (foundOffer || foundWebinar || foundClass) {
+        const combinedSchedule: Array<{ kind: 'offer' | 'class' | 'webinar'; data: any }> = [
+          ...(foundOffer ? [{ kind: 'offer' as const, data: foundOffer }] : []),
+          ...(upcomingClasses.length > 0 ? [{ kind: 'class' as const, data: upcomingClasses[0] }] : []),
+          ...(upcomingWebinars.length > 0 ? [{ kind: 'webinar' as const, data: upcomingWebinars[0] }] : []),
+        ];
+
+        if (foundOffer || combinedSchedule.length > 0) {
           setOffer(foundOffer);
-          setWebinar(foundWebinar);
-          setLiveClass(foundClass);
+          setLiveTiers(foundTiers);
+          setScheduleItems(combinedSchedule);
+          setActiveScheduleIdx(0);
           setIsOpen(true);
           sessionStorage.setItem(sessionKey, '1');
         }
@@ -125,444 +141,342 @@ export const StudentWelcomeModal = ({
     };
   }, [token, user?.id]);
 
+  useEffect(() => {
+    if (!isOpen || scheduleItems.length <= 1 || isSliderPaused) return;
+    const timer = setInterval(() => {
+      setActiveScheduleIdx((prev) => (prev + 1) % scheduleItems.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [isOpen, scheduleItems.length, isSliderPaused]);
+
+  useEffect(() => {
+    if (!offer?.endDate) {
+      setOfferCountdown('');
+      return;
+    }
+    const targetMs = new Date(offer.endDate).getTime();
+    if (isNaN(targetMs)) {
+      setOfferCountdown('');
+      return;
+    }
+    const update = () => {
+      const diff = Math.max(0, targetMs - Date.now());
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      const pad = (n: number) => String(n).padStart(2, '0');
+      setOfferCountdown(`${pad(hours)}:${pad(mins)}:${pad(secs)}`);
+    };
+    update();
+    const id = setInterval(update, 1000);
+    return () => clearInterval(id);
+  }, [offer]);
+
   if (!isOpen) return null;
 
   const isLiveClassAccessible = ['L1', 'L2', 'L3', 'L3+'].includes(studentLevelCode);
+  const firstName = (studentName || 'Student').trim().split(/\s+/)[0];
 
   const formatDateParts = (iso?: string) => {
-    if (!iso) return { dayNum: '--', monthShort: '', month: '', weekday: '', time: '', weekdayTime: '' };
+    if (!iso) return { dayNum: '--', monthShort: '', weekday: '', weekdayShort: '', time: '' };
     const d = new Date(iso);
-    if (isNaN(d.getTime())) return { dayNum: '--', monthShort: '', month: '', weekday: '', time: '', weekdayTime: '' };
+    if (isNaN(d.getTime())) return { dayNum: '--', monthShort: '', weekday: '', weekdayShort: '', time: '' };
     const dayNum = String(d.getDate()).padStart(2, '0');
-    const monthShort = d.toLocaleDateString('en-IN', { month: 'short' });
-    const month = d.toLocaleDateString('en-IN', { month: 'long' });
+    const monthShort = d.toLocaleDateString('en-IN', { month: 'short' }).toUpperCase();
     const weekday = d.toLocaleDateString('en-IN', { weekday: 'long' });
+    const weekdayShort = d.toLocaleDateString('en-IN', { weekday: 'short' });
     const time = d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
-    return {
-      dayNum,
-      monthShort,
-      month,
-      weekday,
-      time,
-      weekdayTime: `${weekday} · ${time}`,
-    };
+    return { dayNum, monthShort, weekday, weekdayShort, time };
   };
 
-  const webinarDate = formatDateParts(webinar?.scheduledAt);
-  const classDate = formatDateParts(liveClass?.scheduledAt);
+  const activeSchedule = scheduleItems[activeScheduleIdx] || null;
 
-  type CardKey = 'offer' | 'webinar' | 'class';
-  const availableCards: CardKey[] = [
-    ...(offer ? (['offer'] as CardKey[]) : []),
-    ...(webinar ? (['webinar'] as CardKey[]) : []),
-    ...(liveClass ? (['class'] as CardKey[]) : []),
-  ];
-  const cardCount = availableCards.length;
-  const safeActiveIdx = cardCount > 0 ? Math.min(activeSlide, cardCount - 1) : 0;
-
-  const handlePrevSlide = () => {
-    if (cardCount <= 1) return;
-    setActiveSlide((prev) => (prev - 1 + cardCount) % cardCount);
-  };
-
-  const handleNextSlide = () => {
-    if (cardCount <= 1) return;
-    setActiveSlide((prev) => (prev + 1) % cardCount);
-  };
-
-  const renderCard = (key: CardKey, isFocused: boolean, positionClass: string) => {
-    if (key === 'offer' && offer) {
-      return (
-        <div
-          key="offer"
-          onClick={() => setActiveSlide(availableCards.indexOf('offer'))}
-          className={`relative w-full max-w-[17rem] sm:max-w-[18rem] min-h-[21.5rem] sm:min-h-[23rem] rounded-3xl overflow-hidden bg-stone-900 border border-[#ecdccb] shadow-xl transition-all duration-300 cursor-pointer select-none flex flex-col justify-between ${positionClass} ${
-            isFocused ? 'z-20 md:scale-[1.03]' : 'z-10 opacity-95 hover:opacity-100'
-          }`}
-        >
-          {/* Offer Image as Full Background */}
-          <img
-            src={offer.imageUrl ? getImageUrl(offer.imageUrl) : '/images/journey/level-1.jpg'}
-            alt={offer.title || 'Special Offer'}
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.38) 52%, rgba(0,0,0,0.82) 100%)',
-            }}
-          />
-
-          <div className="relative z-10 flex-1 p-5 sm:p-6 flex flex-col justify-between text-white">
-            <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm border border-[#ecdccb] text-[#942008] text-xs font-bold shadow-xs">
-                <Sparkles size={12} className="text-[#c4431d]" />
-                <span>Special Offer</span>
-              </span>
-            </div>
-
-            <div>
-              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight text-white">
-                {offer.discountType === 'percentage'
-                  ? `Get ${offer.discountValue}% Off`
-                  : `Get ₹${offer.discountValue} Off`}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#F5E6D8]/90 mt-1.5 line-clamp-2 leading-relaxed">
-                {offer.bannerText && offer.bannerText !== offer.title
-                  ? offer.bannerText
-                  : offer.title || 'Unlock premium resin classes, workshops and creative resources.'}
-              </p>
-
-              <Link
-                href={
-                  offer.levelCode && offer.levelCode !== 'ALL'
-                    ? `/student/courses?level=${encodeURIComponent(offer.levelCode)}`
-                    : '/student/courses'
-                }
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsOpen(false);
-                }}
-                className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#D8662B] hover:bg-[#C4531A] text-white text-xs sm:text-sm font-bold shadow-md transition-colors"
-              >
-                <span>Discover Offer</span>
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      );
-    }
-
-    if (key === 'webinar' && webinar) {
-      return (
-        <div
-          key="webinar"
-          onClick={() => setActiveSlide(availableCards.indexOf('webinar'))}
-          className={`relative w-full max-w-[17rem] sm:max-w-[18.5rem] min-h-[22rem] sm:min-h-[23.5rem] rounded-3xl overflow-hidden bg-[#F7F6EE] border border-[#E3E2CE] shadow-2xl transition-all duration-300 cursor-pointer select-none ${positionClass} ${
-            isFocused ? 'z-30 md:scale-[1.04]' : 'z-10 opacity-95 hover:opacity-100'
-          }`}
-        >
-          {/* Organic sage clip-path wave top-right */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-2 -right-2 w-48 h-48 bg-[#C5C8A3]/55"
-            style={{
-              clipPath: 'polygon(35% 0%, 100% 0%, 100% 85%, 72% 72%, 56% 42%, 28% 22%)',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 right-0 w-44 h-44 bg-[#D8DAC0]/75"
-            style={{
-              clipPath: 'ellipse(68% 58% at 88% 14%)',
-            }}
-          />
-          {/* Organic sage clip-path wave bottom-left */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-2 -left-2 w-48 h-40 bg-[#D6D9BC]/65"
-            style={{
-              clipPath: 'ellipse(72% 55% at 18% 92%)',
-            }}
-          />
-          {/* Subtle gold accent curve */}
-          <svg
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 w-full h-full"
-            viewBox="0 0 280 360"
-            fill="none"
-          >
-            <path
-              d="M175 0 C 210 65, 235 120, 265 190 C 275 215, 265 250, 240 270"
-              stroke="#C8A951"
-              strokeWidth="1"
-              strokeOpacity="0.55"
-            />
-            <path
-              d="M0 295 C 45 270, 95 295, 130 360"
-              stroke="#C8A951"
-              strokeWidth="1"
-              strokeOpacity="0.45"
-            />
-          </svg>
-
-          <div className="relative z-10 h-full min-h-[22rem] sm:min-h-[23.5rem] p-5 sm:p-6 flex flex-col justify-between text-[#3B1F14]">
-            <div>
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#D8D7B9] border border-[#B0B589] text-[#4A5026] flex items-center justify-center shadow-2xs">
-                <Video size={20} />
-              </div>
-
-              <h3 className="mt-3.5 text-xl sm:text-2xl font-extrabold tracking-tight leading-tight text-[#3B1F14]">
-                Upcoming
-                <br />
-                Webinar
-              </h3>
-              <p className="mt-1 text-xs font-semibold text-[#6A5A4D] line-clamp-1">
-                {webinar.title}
-              </p>
-
-              <div className="mt-3 text-2xl sm:text-3xl font-black tracking-tight leading-none text-[#5D6430]">
-                {webinarDate.dayNum} {webinarDate.monthShort}
-              </div>
-
-              <div className="mt-2.5 flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#5A4638]">
-                <Calendar size={14} className="text-[#5D6430] shrink-0" />
-                <span className="truncate">
-                  {webinarDate.weekday} · {webinarDate.time}
-                </span>
-              </div>
-
-              <div className="mt-2.5 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#EFEFE2] border border-[#D4D6BA] text-[#4C5229] text-xs font-semibold">
-                <MonitorPlay size={13} className="shrink-0" />
-                <span>{webinar.durationMinutes || 90} min · Online</span>
-              </div>
-            </div>
-
-            <Link
-              href="/student/webinar"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsOpen(false);
-              }}
-              className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#5F6632] hover:bg-[#4E5427] text-white text-xs sm:text-sm font-bold shadow-md transition-colors"
-            >
-              <span>{webinar.isRegistered ? 'Join Webinar' : 'Reserve Spot'}</span>
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-        </div>
-      );
-    }
-
-    if (key === 'class' && liveClass) {
-      return (
-        <div
-          key="class"
-          onClick={() => setActiveSlide(availableCards.indexOf('class'))}
-          className={`relative w-full max-w-[17rem] sm:max-w-[18rem] min-h-[21.5rem] sm:min-h-[23rem] rounded-3xl overflow-hidden bg-[#FCEEE7] border border-[#F2D8CB] shadow-xl transition-all duration-300 cursor-pointer select-none ${positionClass} ${
-            isFocused ? 'z-20 md:scale-[1.03]' : 'z-10 opacity-95 hover:opacity-100'
-          }`}
-        >
-          {/* Top-right concentric terracotta arcs */}
-          <svg
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-2 -right-2 w-28 h-28 text-[#DF9A7E]"
-            viewBox="0 0 120 120"
-            fill="none"
-          >
-            <circle cx="110" cy="10" r="34" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.6" />
-            <circle cx="110" cy="10" r="52" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.5" />
-            <circle cx="110" cy="10" r="70" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.4" />
-            <circle cx="110" cy="10" r="88" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.28" />
-          </svg>
-
-          {/* Bottom-right peach/terracotta clip-path orb */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-10 -right-8 w-44 h-44 bg-[#E6B39B]/65"
-            style={{
-              clipPath: 'circle(50% at 50% 50%)',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-10 left-12 w-20 h-20 bg-[#F3CFC0]/55"
-            style={{
-              clipPath: 'circle(48% at 50% 50%)',
-            }}
-          />
-
-          <div className="relative z-10 h-full min-h-[21.5rem] sm:min-h-[23rem] p-5 sm:p-6 flex flex-col justify-between text-[#3B1F14]">
-            <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F9D8CB] text-[#9A3B23] text-xs font-bold">
-                <Radio size={13} />
-                <span>Live Class</span>
-              </span>
-
-              <h3 className="mt-4 text-lg sm:text-xl font-extrabold tracking-tight leading-snug text-[#3B1F14] line-clamp-2">
-                {liveClass.title}
-              </h3>
-
-              <div className="mt-4 space-y-2 text-xs sm:text-sm font-medium text-[#5A4638]">
-                <div className="flex items-center gap-2">
-                  <Calendar size={14} className="text-[#9A3B23] shrink-0" />
-                  <span className="truncate">
-                    {classDate.dayNum} {classDate.monthShort} · {classDate.weekday}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Clock size={14} className="text-[#9A3B23] shrink-0" />
-                  <span>
-                    {classDate.time} · {liveClass.durationMinutes || 60} min
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <Link
-              href={isLiveClassAccessible ? '/student/classes' : '/student/courses'}
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsOpen(false);
-              }}
-              className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#C8593D] hover:bg-[#B2472C] text-white text-xs sm:text-sm font-bold shadow-md transition-colors"
-            >
-              <span>{isLiveClassAccessible ? 'Join Class' : 'Unlock Live Classes'}</span>
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-        </div>
-      );
-    }
-
-    return null;
-  };
+  // Offer pricing & membership details
+  const isAllMemberships = !offer?.levelCode || offer.levelCode.toUpperCase() === 'ALL';
+  const targetOfferCode = isAllMemberships ? 'L1' : offer.levelCode.toUpperCase();
+  const offerPricing = offer ? getComputedTierPricing(targetOfferCode, liveTiers, [offer]) : null;
+  const offerMembershipLabel = isAllMemberships
+    ? 'All Memberships'
+    : `${offerPricing?.name || targetOfferCode} (${targetOfferCode})`;
+  const offerDiscountText = offer
+    ? offer.discountType === 'percentage'
+      ? `${offer.discountValue}%`
+      : `₹${Number(offer.discountValue || 0).toLocaleString('en-IN')}`
+    : '';
+  const offerFormattedEnd = offer?.endDate ? formatOfferExpiryDate(offer.endDate) : null;
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-6 bg-[#2A1810]/50 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[110] flex items-center justify-center p-2 sm:p-4 bg-[#142729]/35 backdrop-blur-md animate-in fade-in duration-200">
       <div
         role="dialog"
         aria-modal="true"
-        className="relative w-full max-w-4xl rounded-3xl border border-[#EADDD0] bg-[#FDF6EF] shadow-2xl overflow-hidden text-[#3B1F14] animate-in zoom-in-95 duration-200 max-h-[92vh] flex flex-col"
+        className="relative w-[92vw] sm:w-[82vw] lg:w-[75vw] max-w-none rounded-3xl border border-white/50 bg-[#f8f7f2]/75 backdrop-blur-xl shadow-2xl overflow-hidden text-[#142729] animate-in zoom-in-95 duration-200 max-h-[94vh] flex flex-col"
       >
-        {/* Decorative Organic Corner Clip-Path Accents */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-10 -right-10 w-60 h-44 bg-gradient-to-br from-[#E7D4C0]/70 via-[#F2E2D0]/55 to-transparent"
-          style={{
-            clipPath: 'polygon(18% 0%, 100% 0%, 100% 100%, 58% 72%, 34% 40%)',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-12 -left-10 w-64 h-40 bg-gradient-to-tr from-[#EBD8C5]/70 via-[#F5E8DA]/45 to-transparent"
-          style={{
-            clipPath: 'ellipse(68% 58% at 24% 88%)',
-          }}
-        />
-
         {/* Top-Right Close Button */}
         <button
           type="button"
           onClick={() => setIsOpen(false)}
           aria-label="Close"
-          className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-30 w-9 h-9 rounded-full bg-[#F2E7DC] hover:bg-[#E7D8C8] text-[#432818] flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-white hover:bg-[#d69b53] border border-[#e5e9e5] text-[#142729] flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
         >
           <X size={17} strokeWidth={2.2} />
         </button>
 
-        {/* Top Header */}
-        <div className="relative z-10 px-6 sm:px-10 pt-5 sm:pt-6 pb-2 sm:pb-3 text-center shrink-0">
-          <div className="inline-flex items-center justify-center gap-1.5 text-[#C68B59] mb-1">
-            <Sparkles size={16} />
-          </div>
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#3B1F14] tracking-tight leading-tight">
-            This week&apos;s creative picks
-          </h2>
-          <p className="text-xs sm:text-sm text-[#785D4E] mt-1">
-            Special offer, upcoming webinar &amp; a live class — curated for your creative growth.
-          </p>
-        </div>
-
-        {/* Center Fanned Cards Carousel */}
-        <div className="relative z-10 px-4 sm:px-8 py-3 sm:py-4 flex-1 overflow-y-auto flex flex-col items-center justify-center">
-          <div className="relative w-full flex items-center justify-center">
-            {cardCount > 1 && (
-              <button
-                type="button"
-                onClick={handlePrevSlide}
-                aria-label="Previous card"
-                className="flex absolute left-0 sm:left-1 z-30 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-white border border-[#E7D8C8] text-[#432818] shadow-sm items-center justify-center transition-all cursor-pointer"
-              >
-                <ChevronLeft size={18} />
-              </button>
-            )}
-
-            {/* Desktop & Tablet 3-card fanned layout */}
-            <div className="hidden md:flex items-center justify-center gap-3 lg:gap-5 py-3 px-10 w-full">
-              {availableCards.map((key, idx) => {
-                const isFocused = idx === safeActiveIdx;
-                let tiltClass = '';
-                if (cardCount === 3) {
-                  tiltClass =
-                    idx === 0
-                      ? '-rotate-3 translate-y-2'
-                      : idx === 2
-                        ? 'rotate-3 translate-y-2'
-                        : '';
-                } else if (cardCount === 2) {
-                  tiltClass = idx === 0 ? '-rotate-2 translate-y-1' : 'rotate-2 translate-y-1';
-                }
-                return renderCard(key, isFocused, tiltClass);
-              })}
-            </div>
-
-            {/* Mobile single-card carousel */}
-            <div className="flex md:hidden items-center justify-center w-full px-8 py-2">
-              {availableCards[safeActiveIdx] &&
-                renderCard(availableCards[safeActiveIdx], true, '')}
-            </div>
-
-            {cardCount > 1 && (
-              <button
-                type="button"
-                onClick={handleNextSlide}
-                aria-label="Next card"
-                className="flex absolute right-0 sm:right-1 z-30 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-white border border-[#E7D8C8] text-[#432818] shadow-sm items-center justify-center transition-all cursor-pointer"
-              >
-                <ChevronRight size={18} />
-              </button>
-            )}
+        <div className="overflow-y-auto p-5 sm:p-7 space-y-4">
+          {/* Top Header */}
+          <div className="pr-12">
+            <h2 className="text-xl sm:text-2xl font-black text-[#142729] tracking-tight leading-tight">
+              A little something for you, {firstName}.
+            </h2>
           </div>
 
-          {/* Pagination Dots */}
-          {cardCount > 1 && (
-            <div className="flex items-center justify-center gap-2 mt-3">
-              {availableCards.map((key, idx) => (
+          {/* Single Auto-Changing Smooth Slider (1 Offer, 1 Live Class & 1 Webinar) */}
+          {scheduleItems.length > 0 && (
+            <div
+              className="space-y-4"
+              onMouseEnter={() => setIsSliderPaused(true)}
+              onMouseLeave={() => setIsSliderPaused(false)}
+            >
+              {/* Smooth Horizontal Carousel Track */}
+              <div className="overflow-hidden rounded-2xl">
+                <div
+                  className="flex transition-transform duration-500 ease-out"
+                  style={{ transform: `translateX(-${activeScheduleIdx * 100}%)` }}
+                >
+                  {scheduleItems.map((entry, idx) => {
+                    const isOfferSlide = entry.kind === 'offer';
+                    const isClass = entry.kind === 'class';
+                    const item = entry.data;
+                    const dateParts = !isOfferSlide ? formatDateParts(item.scheduledAt) : null;
+
+                    return (
+                      <div key={`${entry.kind}-${item.id || idx}`} className="w-full shrink-0">
+                        {isOfferSlide ? (
+                          <div className="relative overflow-hidden rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-[#142729] via-[#155e63] to-[#0f1f21] border border-[#1d6b70] text-white shadow-md min-h-[260px] sm:min-h-[290px] flex items-center">
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute -top-6 -right-6 w-56 h-56 bg-[#d69b53]/[0.08]"
+                              style={{ clipPath: 'polygon(30% 0%, 100% 0%, 100% 85%, 65% 75%, 45% 40%)' }}
+                            />
+                            {item.imageUrl && (
+                              <>
+                                <img
+                                  src={getImageUrl(item.imageUrl)}
+                                  alt={item.title}
+                                  className="absolute inset-0 w-full h-full object-contain object-right"
+                                />
+                                <div
+                                  aria-hidden="true"
+                                  className="absolute inset-0"
+                                  style={{
+                                    background:
+                                      'linear-gradient(90deg, rgba(14,45,29,0.97) 0%, rgba(14,45,29,0.88) 52%, rgba(14,45,29,0.22) 100%)',
+                                  }}
+                                />
+                              </>
+                            )}
+
+                            <div className="relative z-10 max-w-xl space-y-2.5">
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f8f7f2] text-[#142729] text-[10px] font-extrabold uppercase tracking-wider">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#155e63]" />
+                                <span>
+                                  {isAllMemberships
+                                    ? 'SPECIAL OFFER · ALL MEMBERSHIPS'
+                                    : `SPECIAL OFFER · ${(offerPricing?.name || targetOfferCode).toUpperCase()}`}
+                                </span>
+                              </span>
+
+                              <div>
+                                <h4 className="text-xl sm:text-2xl font-black text-white leading-snug">
+                                  {item.title || 'Special Offer'}
+                                </h4>
+                                <p className="text-base sm:text-lg font-black text-[#d69b53]">
+                                  {offerDiscountText} OFF
+                                </p>
+                              </div>
+
+                              <p className="text-xs sm:text-sm text-emerald-100/85 line-clamp-2 leading-relaxed">
+                                {item.bannerText && item.bannerText !== item.title
+                                  ? `${item.bannerText} — Applicable on ${offerMembershipLabel}.`
+                                  : `Get ${offerDiscountText} off on ${offerMembershipLabel}.`}
+                              </p>
+
+                              <div className="flex flex-wrap items-center gap-3 pt-1">
+                                {!isAllMemberships && offerPricing?.hasOffer && (
+                                  <div className="flex items-baseline gap-1.5">
+                                    <span className="text-xs line-through text-emerald-200/50">
+                                      {offerPricing.originalPrice}
+                                    </span>
+                                    <span className="text-base font-black text-white">
+                                      {offerPricing.finalPrice}
+                                    </span>
+                                  </div>
+                                )}
+
+                                <Link
+                                  href={
+                                    !isAllMemberships
+                                      ? `/student/courses?level=${encodeURIComponent(targetOfferCode)}`
+                                      : '/student/courses'
+                                  }
+                                  onClick={() => setIsOpen(false)}
+                                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#d69b53] hover:bg-[#c28740] text-[#142729] text-xs sm:text-sm font-extrabold shadow-xs transition-colors"
+                                >
+                                  <span>Claim {offerDiscountText} off</span>
+                                  <ArrowRight size={14} />
+                                </Link>
+
+                                {offerCountdown ? (
+                                  <span className="text-xs font-medium text-emerald-100/85 inline-flex items-center gap-1">
+                                    <Clock size={12} />
+                                    <span>Ends in <strong className="font-mono text-[#d69b53]">{offerCountdown}</strong></span>
+                                  </span>
+                                ) : offerFormattedEnd ? (
+                                  <span className="text-xs text-emerald-100/75">Valid till {offerFormattedEnd}</span>
+                                ) : null}
+                              </div>
+                            </div>
+                          </div>
+                        ) : isClass && dateParts ? (
+                          <div className="relative overflow-hidden rounded-2xl p-6 sm:p-8 bg-white border border-[#f5c7ba] text-[#142729] shadow-xs min-h-[260px] sm:min-h-[290px] flex items-center">
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute -top-8 -right-8 w-44 h-44 rounded-full border-[20px] border-[#fdebe6]"
+                            />
+                            <div className="relative z-10 flex items-start gap-4 w-full">
+                              <div className="w-14 h-14 rounded-2xl bg-[#fdebe6] border border-[#f5c7ba] text-[#d9583b] flex flex-col items-center justify-center shrink-0">
+                                <span className="text-lg font-black leading-none">{dateParts.dayNum}</span>
+                                <span className="text-[10px] font-bold uppercase mt-0.5">{dateParts.monthShort}</span>
+                              </div>
+
+                              <div className="min-w-0 flex-1 space-y-2">
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-[#fdebe6] text-[#d9583b] text-[10px] font-extrabold uppercase tracking-wider">
+                                    <Radio size={10} />
+                                    <span>LIVE CLASS</span>
+                                  </span>
+                                  <span className="text-xs font-semibold text-stone-500 inline-flex items-center gap-1">
+                                    <Clock size={12} />
+                                    <span>{dateParts.weekdayShort} · {dateParts.time}</span>
+                                  </span>
+                                </div>
+
+                                <h4 className="text-xl sm:text-2xl font-black text-[#142729] leading-snug line-clamp-1">
+                                  {item.title}
+                                </h4>
+
+                                {item.instructor && (
+                                  <p className="text-xs sm:text-sm text-stone-600">With {item.instructor}</p>
+                                )}
+
+                                <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                                  <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-[#faf9f5] border border-stone-200 text-stone-600 text-xs font-semibold">
+                                    <Clock size={11} />
+                                    <span>{item.durationMinutes || 60} min</span>
+                                  </span>
+                                </div>
+
+                                <div className="pt-1">
+                                  <Link
+                                    href={isLiveClassAccessible ? '/student/classes' : '/student/courses'}
+                                    onClick={() => setIsOpen(false)}
+                                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#142729] hover:bg-[#155e63] text-white text-xs sm:text-sm font-extrabold shadow-xs transition-colors"
+                                  >
+                                    <Video size={14} />
+                                    <span>{isLiveClassAccessible ? 'Join live class' : 'Unlock Live Classes'}</span>
+                                  </Link>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        ) : dateParts ? (
+                          <div className="relative overflow-hidden rounded-2xl p-6 sm:p-8 bg-white border border-[#dfd5fa] text-[#142729] shadow-xs min-h-[260px] sm:min-h-[290px] flex items-center">
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute -top-8 -right-8 w-44 h-44 rounded-full border-[20px] border-[#efeafd]"
+                            />
+                            <div className="relative z-10 flex items-start gap-4 w-full">
+                              <div className="w-14 h-14 rounded-2xl bg-[#142729] text-white flex flex-col items-center justify-center shrink-0 shadow-xs">
+                                <span className="text-lg font-black leading-none">{dateParts.dayNum}</span>
+                                <span className="text-[10px] font-bold uppercase text-[#d69b53] mt-0.5">{dateParts.monthShort}</span>
+                              </div>
+
+                              <div className="min-w-0 flex-1 space-y-2">
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-[#efeafd] text-[#6d4ce6] text-[10px] font-extrabold uppercase tracking-wider">
+                                    <Video size={10} />
+                                    <span>WEBINAR</span>
+                                  </span>
+                                  <span className="text-xs font-semibold text-stone-500 inline-flex items-center gap-1">
+                                    <Clock size={12} />
+                                    <span>{dateParts.weekdayShort} · {dateParts.time}</span>
+                                  </span>
+                                </div>
+
+                                <h4 className="text-xl sm:text-2xl font-black text-[#142729] leading-snug line-clamp-1">
+                                  {item.title}
+                                </h4>
+
+                                {item.description && (
+                                  <p className="text-xs sm:text-sm text-stone-600 line-clamp-1">{item.description}</p>
+                                )}
+
+                                <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                                  <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-[#faf9f5] border border-stone-200 text-stone-600 text-xs font-semibold">
+                                    <MonitorPlay size={11} />
+                                    <span>{item.durationMinutes || 90} min</span>
+                                  </span>
+                                  {item.totalSeats && (
+                                    <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-[#faf9f5] border border-stone-200 text-stone-600 text-xs font-semibold">
+                                      <span>{item.totalSeats} seats</span>
+                                    </span>
+                                  )}
+                                </div>
+
+                                <div className="pt-1">
+                                  <Link
+                                    href="/student/webinar"
+                                    onClick={() => setIsOpen(false)}
+                                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#142729] hover:bg-[#155e63] text-white text-xs sm:text-sm font-extrabold shadow-xs transition-colors"
+                                  >
+                                    <Calendar size={14} />
+                                    <span>{item.isRegistered ? 'Join webinar' : 'Register free'}</span>
+                                  </Link>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Footer: Maybe later */}
+              <div className="flex items-center justify-end pt-1">
                 <button
-                  key={key}
                   type="button"
-                  onClick={() => setActiveSlide(idx)}
-                  aria-label={`Show card ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${
-                    idx === safeActiveIdx
-                      ? 'w-2.5 bg-[#5F6632]'
-                      : 'w-2 bg-[#D8C7B8] hover:bg-[#BCA795]'
-                  }`}
-                />
-              ))}
+                  onClick={() => setIsOpen(false)}
+                  className="px-4 py-2 rounded-full bg-white hover:bg-[#d69b53] border border-[#e5e9e5] text-[#142729] text-xs font-bold transition-colors cursor-pointer"
+                >
+                  Maybe later
+                </button>
+              </div>
             </div>
           )}
-        </div>
 
-        {/* Footer */}
-        <div className="relative z-10 px-5 sm:px-8 py-3.5 sm:py-4 border-t border-[#EADDD0] bg-[#FDF6EF]/95 flex flex-wrap items-center justify-between gap-3 shrink-0">
-          <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm italic text-[#785D4E] font-medium">
-            <Sparkles size={13} className="text-[#C68B59]" />
-            <span>Stay inspired. Keep creating.</span>
-          </span>
-
-          <div className="flex items-center gap-4 ml-auto">
-            <button
-              type="button"
-              onClick={() => setIsOpen(false)}
-              className="text-xs sm:text-sm font-semibold text-[#6E5546] hover:text-[#3B1F14] transition-colors cursor-pointer"
-            >
-              Maybe later
-            </button>
-
-            <Link
-              href="/student/dashboard"
-              onClick={() => setIsOpen(false)}
-              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#5F6632] hover:bg-[#4E5427] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer"
-            >
-              <span>Continue to dashboard</span>
-              <ArrowRight size={14} />
-            </Link>
-          </div>
+          {scheduleItems.length === 0 && (
+            <div className="flex justify-end pt-1">
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="px-4 py-2 rounded-full bg-[#142729] hover:bg-[#155e63] text-white text-xs font-bold transition-colors cursor-pointer"
+              >
+                Continue to dashboard
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

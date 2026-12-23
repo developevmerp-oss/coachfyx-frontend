@@ -54,30 +54,37 @@ export const TodayFocus = ({
     );
   };
 
+  const DOT_COLORS = ["bg-[#d9583b]", "bg-[#4b7c18]", "bg-[#6d4ce6]"];
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.3 }}
-      className="bg-white/95 border border-[#ecdccb] p-5 sm:p-6 rounded-3xl h-full shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex flex-col justify-between"
+      className="bg-white border border-stone-200/80 p-5 sm:p-6 rounded-3xl shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex flex-col justify-between"
     >
       {/* Top Header */}
       <div>
-        <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-[#fff2ea] flex items-center justify-center text-[#e86034] shrink-0">
-              <Calendar size={16} />
-            </div>
-            <h2 className="text-base sm:text-lg font-bold text-stone-900">Today&apos;s Focus</h2>
+        <div className="flex items-center justify-between gap-2 mb-3.5">
+          <div>
+            <span className="block text-[10px] font-bold uppercase tracking-widest text-stone-400 leading-none">
+              YOUR DAY
+            </span>
+            <h2 className="text-base sm:text-lg font-extrabold text-stone-900 mt-0.5">
+              Today&apos;s Focus
+            </h2>
           </div>
-          <span className="text-xs text-stone-400 font-medium shrink-0">
-            {completedTaskIds.length} of {defaultTasks.length} completed
-          </span>
+          <Link
+            href="/student/tasks"
+            className="text-xs font-bold text-stone-600 hover:text-stone-900 transition-colors shrink-0"
+          >
+            All Tasks
+          </Link>
         </div>
 
-        {/* Task List with Square Checkboxes & Balanced Card Styles */}
-        <div className="space-y-2.5 sm:space-y-3">
-          {defaultTasks.map((task) => {
+        {/* Task List */}
+        <div className="divide-y divide-stone-100">
+          {defaultTasks.map((task, idx) => {
             const isDone = completedTaskIds.includes(task.id);
 
             return (
@@ -90,73 +97,78 @@ export const TodayFocus = ({
                     toggleTask(task.id);
                   }
                 }}
-                className={`flex items-start gap-3 p-3 sm:p-3.5 rounded-2xl border transition-all cursor-pointer select-none group ${
-                  isDone
-                    ? "bg-[#faf8f5]/40 border-stone-200/60"
-                    : "bg-[#faf8f5]/80 hover:bg-white border-[#ecdccb]/80 hover:border-[#e86034]/40 shadow-2xs hover:shadow-xs"
-                }`}
+                className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-1 cursor-pointer select-none group"
               >
-                {/* Square checkbox */}
-                <div
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleTask(task.id);
-                  }}
-                  className={`w-5 h-5 rounded-md border-2 mt-0.5 flex items-center justify-center shrink-0 transition-colors ${
-                    isDone
-                      ? "bg-[#e86034] border-[#e86034] text-white"
-                      : "border-stone-300 bg-white group-hover:border-[#e86034]"
-                  }`}
-                >
-                  {isDone && <Check size={12} strokeWidth={3} />}
-                </div>
+                <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                  {/* Status dot / checkbox */}
+                  <div
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleTask(task.id);
+                    }}
+                    className={`w-4 h-4 rounded-md border mt-0.5 flex items-center justify-center shrink-0 transition-colors ${
+                      isDone
+                        ? "bg-[#142729] border-[#142729] text-[#d69b53]"
+                        : "border-stone-300 bg-white group-hover:border-[#142729]"
+                    }`}
+                  >
+                    {isDone ? (
+                      <Check size={10} strokeWidth={3} />
+                    ) : (
+                      <span className={`w-1.5 h-1.5 rounded-full ${DOT_COLORS[idx % DOT_COLORS.length]}`} />
+                    )}
+                  </div>
 
-                {/* Content */}
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
+                  {/* Content */}
+                  <div className="min-w-0 flex-1">
                     <h3
-                      className={`text-xs sm:text-sm font-bold leading-tight transition-colors ${
+                      className={`text-xs sm:text-[13px] font-bold leading-snug truncate transition-colors ${
                         isDone
                           ? "text-stone-400 line-through"
-                          : "text-stone-900 group-hover:text-[#c4431d]"
+                          : "text-stone-900 group-hover:text-[#142729]"
                       }`}
                     >
                       {task.title}
                     </h3>
-                    {task.id === 3 && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (onUploadPortfolio) onUploadPortfolio();
-                        }}
-                        className="px-2 py-0.5 rounded-md bg-[#fff2ea] hover:bg-[#fde5d6] text-[#c4431d] text-[11px] font-bold border border-[#f5ded0] transition-colors cursor-pointer shrink-0"
-                      >
-                        Upload
-                      </button>
-                    )}
+                    <p className="text-[11px] text-stone-500 mt-0.5 line-clamp-1">
+                      {task.description}
+                    </p>
                   </div>
-                  <p className="text-xs text-stone-500 mt-0.5 leading-snug">
-                    {task.description}
-                  </p>
                 </div>
+
+                {task.id === 3 ? (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (onUploadPortfolio) onUploadPortfolio();
+                    }}
+                    className="px-2.5 py-1 rounded-full bg-[#f6e9d6] hover:bg-[#e1f4ba] text-[#3d6b14] text-[11px] font-bold transition-colors cursor-pointer shrink-0"
+                  >
+                    Upload
+                  </button>
+                ) : (
+                  <span className="px-2.5 py-1 rounded-full bg-[#f6e9d6] text-[#3d6b14] text-[11px] font-bold shrink-0">
+                    {task.id === 1 ? `${progress}%` : "Goal"}
+                  </span>
+                )}
               </div>
             );
           })}
         </div>
       </div>
 
-      {/* Bottom Footer Action: fills vertical space and connects to tasks */}
-      <div className="mt-3.5 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
-        <span className="text-xs font-medium text-stone-400">
-          Synced with your daily course goals
+      {/* Bottom Footer */}
+      <div className="mt-3 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-400">
+        <span className="text-[11px] font-medium">
+          {completedTaskIds.length} of {defaultTasks.length} completed
         </span>
         <Link
           href="/student/tasks"
-          className="text-xs font-bold text-[#c4431d] hover:text-[#942008] transition-colors flex items-center gap-1 cursor-pointer"
+          className="text-[11px] font-bold text-[#142729] hover:underline flex items-center gap-1 cursor-pointer"
         >
-          <span>All Tasks</span>
-          <ArrowRight size={13} />
+          <span>View schedule</span>
+          <ArrowRight size={12} />
         </Link>
       </div>
     </motion.div>

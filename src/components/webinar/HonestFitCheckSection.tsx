@@ -144,11 +144,8 @@ export default function HonestFitCheckSection({
       id="honest-fit"
       className="relative w-full py-24 sm:py-28 lg:py-36 overflow-x-clip text-neutral-950"
       style={{
-        backgroundColor: "#ffffff",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
-        backgroundAttachment: "fixed",
-      }}
+        backgroundColor: "#f8f7f2",
+        }}
     >
       {/* ─── DYNAMIC SVG CLIP-PATHS FOR EXACT SMOOTH CIRCULAR SCALLOP BITES ─── */}
       <svg
@@ -171,9 +168,7 @@ export default function HonestFitCheckSection({
       <div
         className="absolute -top-[27px] sm:-top-[31px] left-0 right-0 w-full h-[28px] sm:h-[32px] pointer-events-none z-20"
         style={{
-          backgroundColor: "#ffffff",
-          backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-          backgroundSize: "24px 24px",
+          backgroundColor: "#f8f7f2",
           WebkitMaskImage: "radial-gradient(circle at 50% 100%, #000 32px, transparent 32.5px)",
           maskImage: "radial-gradient(circle at 50% 100%, #000 32px, transparent 32.5px)",
           WebkitMaskSize: "64px 32px",
@@ -191,9 +186,7 @@ export default function HonestFitCheckSection({
       <div
         className="absolute -bottom-[27px] sm:-bottom-[31px] left-0 right-0 w-full h-[28px] sm:h-[32px] pointer-events-none z-20"
         style={{
-          backgroundColor: "#ffffff",
-          backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-          backgroundSize: "24px 24px",
+          backgroundColor: "#f8f7f2",
           WebkitMaskImage: "radial-gradient(circle at 50% 0%, #000 32px, transparent 32.5px)",
           maskImage: "radial-gradient(circle at 50% 0%, #000 32px, transparent 32.5px)",
           WebkitMaskSize: "64px 32px",
@@ -213,12 +206,12 @@ export default function HonestFitCheckSection({
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
           {eyebrow && (
-            <span className="mb-4 inline-flex items-center text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#942008]">
+            <span className="mb-4 inline-flex items-center text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#104b50]">
               {eyebrow}
             </span>
           )}
           <h2 className="mb-4 text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight text-neutral-950">
-            Who should attend — and <span className="text-[#942008]">who should skip it</span>
+            Who should attend — and <span className="text-[#104b50]">who should skip it</span>
           </h2>
           {subheading && (
             <p className="mx-auto max-w-2xl text-sm sm:text-xl lg:text-lg text-neutral-600 leading-relaxed">
@@ -239,7 +232,7 @@ export default function HonestFitCheckSection({
                 WebkitClipPath: sharedWidth ? "url(#scallop-clip-left)" : undefined,
                 minHeight: isMobile ? 440 : 510,
               }}
-              className={`relative z-10 flex-1 flex flex-col justify-between h-full bg-[#C63616] py-8 sm:py-9 lg:py-10 px-7 sm:px-9 lg:px-11 shadow-[0_24px_50px_-15px_rgba(198,54,22,0.35)] hover:shadow-[0_30px_60px_-15px_rgba(198,54,22,0.48)] hover:-translate-y-1.5 transition-all duration-700 ease-out ${
+              className={`relative z-10 flex-1 flex flex-col justify-between h-full bg-[#155e63] py-8 sm:py-9 lg:py-10 px-7 sm:px-9 lg:px-11 shadow-[0_24px_50px_-15px_rgba(198,54,22,0.35)] hover:shadow-[0_30px_60px_-15px_rgba(198,54,22,0.48)] hover:-translate-y-1.5 transition-all duration-700 ease-out ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
             >
@@ -256,7 +249,7 @@ export default function HonestFitCheckSection({
                     <li key={idx} className="flex items-start gap-3.5 sm:gap-4">
                       {/* Circle Badge with Checkmark */}
                       <div className="w-6 h-6 sm:w-6.5 sm:h-6.5 rounded-full bg-[#FDF3E7] flex items-center justify-center shrink-0 mt-0.5 shadow-xs transition-transform duration-300 hover:scale-105">
-                        <Check className="w-3.5 h-3.5 text-[#C63616] stroke-[3]" />
+                        <Check className="w-3.5 h-3.5 text-[#155e63] stroke-[3]" />
                       </div>
                       {/* Item Text */}
                       <span className="text-white text-base sm:text-xl lg:text-base font-medium leading-relaxed">
@@ -278,7 +271,7 @@ export default function HonestFitCheckSection({
                 WebkitClipPath: sharedWidth ? "url(#scallop-clip-right)" : undefined,
                 minHeight: isMobile ? 440 : 510,
               }}
-              className={`relative z-10 flex-1 flex flex-col justify-between h-full bg-[#8B230E] py-8 sm:py-9 lg:py-10 px-7 sm:px-9 lg:px-11 shadow-[0_24px_50px_-15px_rgba(139,35,14,0.35)] hover:shadow-[0_30px_60px_-15px_rgba(139,35,14,0.48)] hover:-translate-y-1.5 transition-all duration-700 delay-150 ease-out ${
+              className={`relative z-10 flex-1 flex flex-col justify-between h-full bg-[#142729] py-8 sm:py-9 lg:py-10 px-7 sm:px-9 lg:px-11 shadow-[0_24px_50px_-15px_rgba(139,35,14,0.35)] hover:shadow-[0_30px_60px_-15px_rgba(139,35,14,0.48)] hover:-translate-y-1.5 transition-all duration-700 delay-150 ease-out ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
             >
@@ -295,7 +288,7 @@ export default function HonestFitCheckSection({
                     <li key={idx} className="flex items-start gap-3.5 sm:gap-4">
                       {/* Circle Badge with Cross */}
                       <div className="w-6 h-6 sm:w-6.5 sm:h-6.5 rounded-full bg-[#FDF3E7] flex items-center justify-center shrink-0 mt-0.5 shadow-xs transition-transform duration-300 hover:scale-105">
-                        <X className="w-3.5 h-3.5 text-[#8B230E] stroke-[3]" />
+                        <X className="w-3.5 h-3.5 text-[#142729] stroke-[3]" />
                       </div>
                       {/* Item Text */}
                       <span className="text-white text-base sm:text-xl lg:text-base font-medium leading-relaxed">

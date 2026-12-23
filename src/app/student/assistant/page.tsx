@@ -205,7 +205,7 @@ export default function StudentAssistantPage() {
       }
       if (part.startsWith("`") && part.endsWith("`")) {
         return (
-          <code key={i} className="px-1.5 py-0.5 rounded bg-stone-100 text-[#942008] text-[11px] font-mono">
+          <code key={i} className="px-1.5 py-0.5 rounded bg-stone-100 text-[#104b50] text-[11px] font-mono">
             {part.slice(1, -1)}
           </code>
         );
@@ -222,8 +222,8 @@ export default function StudentAssistantPage() {
       // Headings (###)
       if (line.startsWith("### ")) {
         return (
-          <h3 key={idx} className="text-sm sm:text-base font-extrabold text-[#942008] mt-3 mb-1.5 flex items-center gap-1.5">
-            <Sparkles size={14} className="text-[#c4431d]" />
+          <h3 key={idx} className="text-sm sm:text-base font-extrabold text-[#104b50] mt-3 mb-1.5 flex items-center gap-1.5">
+            <Sparkles size={14} className="text-[#155e63]" />
             {line.replace("### ", "")}
           </h3>
         );
@@ -274,11 +274,9 @@ export default function StudentAssistantPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64 flex flex-col font-sans selection:bg-[#c4431d] selection:text-white"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64 flex flex-col font-sans selection:bg-[#155e63] selection:text-white"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -292,10 +290,10 @@ export default function StudentAssistantPage() {
 
       <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col gap-4">
         {/* 1. TOP STUDENT STATUS & COACHING RIBBON */}
-        <section className="bg-white border border-[#ecdccb] rounded-3xl p-4 sm:p-5 shadow-[0_4px_20px_-8px_rgba(90,55,20,0.06)] shrink-0">
+        <section className="bg-white border border-[#e5e9e5] rounded-3xl p-4 sm:p-5 shadow-[0_4px_20px_-8px_rgba(20, 39, 41,0.06)] shrink-0">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-stone-100">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#942008] via-[#c4431d] to-[#ea580c] flex items-center justify-center text-white shadow-sm shadow-[#c4431d]/20 shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#104b50] via-[#155e63] to-[#104b50] flex items-center justify-center text-white shadow-sm shadow-[#155e63]/20 shrink-0">
                 <Sparkles size={20} />
               </div>
               <div>
@@ -303,7 +301,7 @@ export default function StudentAssistantPage() {
                   <h1 className="text-base sm:text-lg font-bold text-stone-900 leading-tight">
                     Ask Vraj — AI Art Tutor &amp; Mentor
                   </h1>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#f8f7f2] text-teal-900 border border-[#e5e9e5]">
                     <HeartHandshake size={10} /> 24/7 Personal Mentor
                   </span>
                   <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -339,8 +337,8 @@ export default function StudentAssistantPage() {
 
           {/* Student Status Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-3">
-            <div className="bg-[#fbf8f4] border border-[#f0e4d7] rounded-2xl p-3 flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-orange-100 text-[#c4431d] flex items-center justify-center font-bold text-sm shrink-0">
+            <div className="bg-[#f8f7f2] border border-[#e5e9e5] rounded-2xl p-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-teal-100 text-[#155e63] flex items-center justify-center font-bold text-sm shrink-0">
                 {studentName.charAt(0).toUpperCase()}
               </div>
               <div className="truncate">
@@ -351,8 +349,8 @@ export default function StudentAssistantPage() {
               </div>
             </div>
 
-            <div className="bg-[#fbf8f4] border border-[#f0e4d7] rounded-2xl p-3 flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+            <div className="bg-[#f8f7f2] border border-[#e5e9e5] rounded-2xl p-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#f1f5f2] text-teal-900 flex items-center justify-center shrink-0">
                 <Award size={18} />
               </div>
               <div>
@@ -363,9 +361,9 @@ export default function StudentAssistantPage() {
               </div>
             </div>
 
-            <div className="bg-[#fbf8f4] border border-[#f0e4d7] rounded-2xl p-3 flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-rose-100 text-[#c4431d] flex items-center justify-center shrink-0">
-                <Flame size={18} className="text-[#c4431d]" />
+            <div className="bg-[#f8f7f2] border border-[#e5e9e5] rounded-2xl p-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-rose-100 text-[#155e63] flex items-center justify-center shrink-0">
+                <Flame size={18} className="text-[#155e63]" />
               </div>
               <div>
                 <p className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider">Practice Streak</p>
@@ -375,7 +373,7 @@ export default function StudentAssistantPage() {
               </div>
             </div>
 
-            <div className="bg-[#fbf8f4] border border-[#f0e4d7] rounded-2xl p-3 flex items-center gap-3">
+            <div className="bg-[#f8f7f2] border border-[#e5e9e5] rounded-2xl p-3 flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
                 <ClipboardList size={18} />
               </div>
@@ -392,13 +390,13 @@ export default function StudentAssistantPage() {
           <div className="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto min-w-0">
               <span className="text-xs font-bold text-stone-500 uppercase tracking-wider flex items-center gap-1.5 shrink-0">
-                <Compass size={14} className="text-[#c4431d]" />
+                <Compass size={14} className="text-[#155e63]" />
                 Course Context:
               </span>
               <select
                 value={selectedCourseId}
                 onChange={(e) => setSelectedCourseId(e.target.value)}
-                className="w-full sm:w-auto max-w-full bg-[#fbf8f4] border border-[#ecdccb] rounded-xl px-3 py-1.5 text-xs font-semibold text-stone-800 focus:outline-hidden focus:border-[#c4431d] cursor-pointer"
+                className="w-full sm:w-auto max-w-full bg-[#f8f7f2] border border-[#e5e9e5] rounded-xl px-3 py-1.5 text-xs font-semibold text-stone-800 focus:outline-hidden focus:border-[#155e63] cursor-pointer"
               >
                 <option value="all">✨ All My Enrolled Courses &amp; General Resin Art</option>
                 {enrolledCourses.map((c) => (
@@ -416,13 +414,13 @@ export default function StudentAssistantPage() {
         </section>
 
         {/* 2. CHAT STREAM CONTAINER */}
-        <section className="bg-white border border-[#ecdccb] rounded-3xl shadow-[0_4px_24px_-8px_rgba(90,55,20,0.06)] flex-1 flex flex-col overflow-hidden min-h-[420px] sm:min-h-[520px]">
+        <section className="bg-white border border-[#e5e9e5] rounded-3xl shadow-[0_4px_24px_-8px_rgba(20, 39, 41,0.06)] flex-1 flex flex-col overflow-hidden min-h-[420px] sm:min-h-[520px]">
           {/* Messages Scroll Area */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 custom-scrollbar">
             {/* Initial Welcome Screen if no messages */}
             {messages.length === 0 && (
               <div className="max-w-2xl mx-auto my-6 text-center flex flex-col items-center">
-                <div className="w-14 h-14 rounded-3xl bg-gradient-to-br from-[#942008] via-[#c4431d] to-[#ea580c] text-white flex items-center justify-center shadow-md shadow-[#c4431d]/25 mb-4 animate-bounce">
+                <div className="w-14 h-14 rounded-3xl bg-gradient-to-br from-[#104b50] via-[#155e63] to-[#104b50] text-white flex items-center justify-center shadow-md shadow-[#155e63]/25 mb-4 animate-bounce">
                   <Bot size={28} />
                 </div>
                 <h2 className="text-lg sm:text-xl font-bold text-stone-900">
@@ -442,10 +440,10 @@ export default function StudentAssistantPage() {
                       <button
                         key={idx}
                         onClick={() => handleSendMessage(prompt)}
-                        className="px-3.5 py-2 rounded-xl bg-[#fbf8f4] hover:bg-[#fff4ed] border border-[#f0e4d7] hover:border-[#f8dfd0] text-xs font-semibold text-stone-800 hover:text-[#9b2c16] transition-all cursor-pointer shadow-2xs hover:scale-[1.01] active:scale-95 flex items-center gap-1.5"
+                        className="px-3.5 py-2 rounded-xl bg-[#f8f7f2] hover:bg-[#f8f7f2] border border-[#e5e9e5] hover:border-[#e5e9e5] text-xs font-semibold text-stone-800 hover:text-[#155e63] transition-all cursor-pointer shadow-2xs hover:scale-[1.01] active:scale-95 flex items-center gap-1.5"
                       >
                         <span>{prompt}</span>
-                        <ArrowRight size={12} className="text-[#c4431d]" />
+                        <ArrowRight size={12} className="text-[#155e63]" />
                       </button>
                     ))}
                   </div>
@@ -467,7 +465,7 @@ export default function StudentAssistantPage() {
                     className={`w-9 h-9 rounded-2xl flex items-center justify-center text-white shrink-0 shadow-xs ${
                       isUser
                         ? "bg-stone-800 text-stone-100"
-                        : "bg-gradient-to-br from-[#942008] to-[#c4431d]"
+                        : "bg-gradient-to-br from-[#104b50] to-[#155e63]"
                     }`}
                   >
                     {isUser ? <UserIcon size={18} /> : <Bot size={18} />}
@@ -477,8 +475,8 @@ export default function StudentAssistantPage() {
                   <div
                     className={`max-w-[85%] sm:max-w-2xl rounded-2xl p-4 sm:p-5 transition-all shadow-xs ${
                       isUser
-                        ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white rounded-tr-none shadow-sm shadow-[#c4431d]/20"
-                        : "bg-[#fffaf6] border border-[#f5e5d5] text-stone-900 rounded-tl-none"
+                        ? "bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] text-white rounded-tr-none shadow-sm shadow-[#155e63]/20"
+                        : "bg-[#f8f7f2] border border-[#e5e9e5] text-stone-900 rounded-tl-none"
                     }`}
                   >
                     {/* Timestamp & Copy Header */}
@@ -527,7 +525,7 @@ export default function StudentAssistantPage() {
 
                     {/* Suggested Follow-Ups Pills */}
                     {!isUser && msg.suggestedFollowUps && msg.suggestedFollowUps.length > 0 && (
-                      <div className="mt-4 pt-3 border-t border-[#f0e4d7]">
+                      <div className="mt-4 pt-3 border-t border-[#e5e9e5]">
                         <p className="text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-2">
                           Related Follow-up Questions:
                         </p>
@@ -536,10 +534,10 @@ export default function StudentAssistantPage() {
                             <button
                               key={idx}
                               onClick={() => handleSendMessage(fu)}
-                              className="px-2.5 py-1 rounded-lg bg-white hover:bg-[#fff4ed] border border-[#f0e4d7] hover:border-[#c4431d]/30 text-[11px] font-medium text-stone-700 hover:text-[#9b2c16] transition-all cursor-pointer flex items-center gap-1 shadow-2xs"
+                              className="px-2.5 py-1 rounded-lg bg-white hover:bg-[#f8f7f2] border border-[#e5e9e5] hover:border-[#155e63]/30 text-[11px] font-medium text-stone-700 hover:text-[#155e63] transition-all cursor-pointer flex items-center gap-1 shadow-2xs"
                             >
                               <span>{fu}</span>
-                              <ArrowRight size={10} className="text-[#c4431d]" />
+                              <ArrowRight size={10} className="text-[#155e63]" />
                             </button>
                           ))}
                         </div>
@@ -553,11 +551,11 @@ export default function StudentAssistantPage() {
             {/* Loading Indicator */}
             {isLoading && (
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#942008] to-[#c4431d] flex items-center justify-center text-white shrink-0 shadow-xs">
+                <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#104b50] to-[#155e63] flex items-center justify-center text-white shrink-0 shadow-xs">
                   <Bot size={18} />
                 </div>
-                <div className="bg-[#fffaf6] border border-[#f5e5d5] rounded-2xl rounded-tl-none p-4 max-w-sm flex items-center gap-3">
-                  <Loader2 size={18} className="animate-spin text-[#c4431d]" />
+                <div className="bg-[#f8f7f2] border border-[#e5e9e5] rounded-2xl rounded-tl-none p-4 max-w-sm flex items-center gap-3">
+                  <Loader2 size={18} className="animate-spin text-[#155e63]" />
                   <p className="text-xs text-stone-600 font-medium">
                     Thinking through resin chemistry &amp; course lessons...
                   </p>
@@ -577,8 +575,8 @@ export default function StudentAssistantPage() {
           </div>
 
           {/* 3. INPUT BAR */}
-          <div className="border-t border-[#ecdccb] p-3 sm:p-4 bg-[#fdfbf9]">
-            <div className="relative flex items-end gap-2 bg-white border border-[#e2d5c8] focus-within:border-[#c4431d] rounded-2xl p-2 shadow-inner transition-all">
+          <div className="border-t border-[#e5e9e5] p-3 sm:p-4 bg-[#fdfbf9]">
+            <div className="relative flex items-end gap-2 bg-white border border-[#e2d5c8] focus-within:border-[#155e63] rounded-2xl p-2 shadow-inner transition-all">
               <textarea
                 ref={inputRef}
                 value={inputQuery}
@@ -595,7 +593,7 @@ export default function StudentAssistantPage() {
                 disabled={!inputQuery.trim() || isLoading}
                 className={`p-2.5 rounded-xl font-bold transition-all shrink-0 cursor-pointer ${
                   inputQuery.trim() && !isLoading
-                    ? "bg-gradient-to-r from-[#942008] to-[#c4431d] text-white hover:opacity-95 shadow-sm shadow-[#c4431d]/30"
+                    ? "bg-gradient-to-r from-[#104b50] to-[#155e63] text-white hover:opacity-95 shadow-sm shadow-[#155e63]/30"
                     : "bg-stone-100 text-stone-400 cursor-not-allowed"
                 }`}
                 aria-label="Send question"

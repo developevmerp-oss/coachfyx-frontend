@@ -86,7 +86,7 @@ export default function StudentRewards() {
         setRewards([
           { id: "1", title: "30 min 1-on-1 Mentoring Call", description: "Private 1-on-1 strategy & portfolio review session with Vrajangna Patel (Prior booking required).", pointCost: 1500 },
           { id: "2", title: "Custom Artistry Journal with Pen", description: "Premium hardcover resin artist planner & goal tracking journal with signature metallic gel pen.", pointCost: 2000 },
-          { id: "3", title: "Ravishing Art Physical Merch Kit", description: "Complete 9-Piece Merch Bundle: Badge/Fridge Magnet, Goal Card, Lanyard Keychain, A5 Customized Notebook (80 pgs), Corrugated Box, Logo Pen, 8x4 Voucher, Appreciation Card & Silicone Wrist Band.", pointCost: 3000 },
+          { id: "3", title: "Coachfyx Physical Merch Kit", description: "Complete 9-Piece Merch Bundle: Badge/Fridge Magnet, Goal Card, Lanyard Keychain, A5 Customized Notebook (80 pgs), Corrugated Box, Logo Pen, 8x4 Voucher, Appreciation Card & Silicone Wrist Band.", pointCost: 3000 },
           { id: "4", title: "15% Off Discount Voucher", description: "Redeem 15% discount on any advanced masterclass course or live offline workshop ticket.", pointCost: 5000 },
           { id: "5", title: "50% OFF Live Ticket + Physical Renaissance Certificate", description: "50% discount on live event ticket + physical printed Renaissance Master Certification awarded live on stage.", pointCost: 10000 },
         ]);
@@ -215,11 +215,9 @@ export default function StudentRewards() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 flex flex-col transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 flex flex-col transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -289,7 +287,7 @@ export default function StudentRewards() {
           </div>
         ) : isGeneral ? (
           <div className="py-12 px-4 max-w-2xl mx-auto text-center space-y-6">
-            <div className="w-16 h-16 rounded-3xl bg-[#fde5d6] border-2 border-[#f5ded0] flex items-center justify-center text-[#942008] mx-auto shadow-2xl">
+            <div className="w-16 h-16 rounded-3xl bg-[#f8f7f2] border-2 border-[#e5e9e5] flex items-center justify-center text-[#104b50] mx-auto shadow-2xl">
               <Lock size={32} />
             </div>
             <div className="space-y-1">
@@ -310,7 +308,7 @@ export default function StudentRewards() {
                 setSelectedUpgradeTier("L0");
                 setShowUpgradeModal(true);
               }}
-              className="px-8 py-3.5 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-black rounded-xl text-xs sm:text-sm shadow-xl flex items-center gap-2 mx-auto hover:scale-105 transition-all cursor-pointer"
+              className="px-8 py-3.5 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] text-white font-black rounded-xl text-xs sm:text-sm shadow-xl flex items-center gap-2 mx-auto hover:scale-105 transition-all cursor-pointer"
             >
               <Zap size={16} />
               Unlock Fast Track (₹499)
@@ -350,7 +348,7 @@ export default function StudentRewards() {
                 <div className="w-full sm:flex-1 min-w-[160px] sm:px-4 lg:px-6">
                   <div className="w-full h-3 sm:h-3.5 bg-stone-100 rounded-full overflow-hidden p-0.5 border border-stone-200/80">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#d97706] transition-all duration-500"
+                      className="h-full rounded-full bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#155e63] transition-all duration-500"
                       style={{ width: `${progressPercent}%` }}
                     />
                   </div>
@@ -374,13 +372,13 @@ export default function StudentRewards() {
 
             {/* L3 Diamond Club Exclusive Redemption Notice */}
             {!isL3 && (
-              <div className="mb-6 sm:mb-8 p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-[#fde5d6]/70 border border-[#f5ded0] text-stone-900 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
+              <div className="mb-6 sm:mb-8 p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-[#f8f7f2]/70 border border-[#e5e9e5] text-stone-900 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#155e63] shrink-0">
                     <Crown size={20} />
                   </div>
                   <div>
-                    <h4 className="text-xs sm:text-sm font-black text-[#942008]">
+                    <h4 className="text-xs sm:text-sm font-black text-[#104b50]">
                       💎 Merch Store Redemption is Exclusive to Level 3 (Diamond Club)
                     </h4>
                     <p className="text-[0.6875rem] sm:text-xs text-stone-600 mt-0.5">
@@ -393,7 +391,7 @@ export default function StudentRewards() {
                     setSelectedUpgradeTier("L3");
                     setShowUpgradeModal(true);
                   }}
-                  className="px-4 py-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold rounded-xl text-xs shadow-md flex items-center gap-1.5 shrink-0 transition-all cursor-pointer whitespace-nowrap"
+                  className="px-4 py-2 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold rounded-xl text-xs shadow-md flex items-center gap-1.5 shrink-0 transition-all cursor-pointer whitespace-nowrap"
                 >
                   <Sparkles size={14} /> Upgrade to L3
                 </button>
@@ -471,14 +469,14 @@ export default function StudentRewards() {
                       onClick={() => setSelectedReward(reward)}
                       className={`group relative rounded-3xl p-3 sm:p-4 lg:p-3 xl:p-4 flex flex-col justify-between transition-all duration-300 cursor-pointer ${
                         isCurrent
-                          ? "bg-[#fef0e2] border-2 border-[#fbc29d] shadow-[0_10px_28px_-8px_rgba(209,103,62,0.14)] hover:scale-[1.02]"
+                          ? "bg-[#f8f7f2] border-2 border-[#e5e9e5] shadow-[0_10px_28px_-8px_rgba(209,103,62,0.14)] hover:scale-[1.02]"
                           : "bg-white border border-stone-200/80 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] hover:border-stone-300 hover:shadow-md hover:scale-[1.01]"
                       }`}
                     >
                       {/* Top Header Row in Card: Current Reward Pill & Info Icon */}
                       <div className="w-full flex items-center justify-between min-h-[1.75rem] mb-1">
                         {isCurrent ? (
-                          <span className="bg-[#d1673e] text-white text-[0.6875rem] sm:text-xs font-bold px-3 sm:px-3.5 py-1 rounded-full shadow-xs">
+                          <span className="bg-[#155e63] text-white text-[0.6875rem] sm:text-xs font-bold px-3 sm:px-3.5 py-1 rounded-full shadow-xs">
                             Current Reward
                           </span>
                         ) : (
@@ -553,7 +551,7 @@ export default function StudentRewards() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-white rounded-3xl border border-[#ecdccb] shadow-2xl max-w-lg w-full overflow-hidden max-h-[92vh] flex flex-col"
+                className="bg-white rounded-3xl border border-[#e5e9e5] shadow-2xl max-w-lg w-full overflow-hidden max-h-[92vh] flex flex-col"
               >
                 {/* Modal Header Image */}
                 <div className="relative h-44 sm:h-52 bg-stone-100 overflow-hidden shrink-0">
@@ -579,8 +577,8 @@ export default function StudentRewards() {
                       {selectedReward.pointCost.toLocaleString()} XP
                     </span>
                     {isSelectedCurrent ? (
-                      <span className="inline-flex items-center gap-1 bg-[#FFEADB] text-[#C4431D] border border-[#FDD7BD] px-2.5 py-1 rounded-full text-xs font-bold shadow-sm">
-                        <Crown size={12} className="fill-[#C4431D]" /> Current Reward
+                      <span className="inline-flex items-center gap-1 bg-[#FFEADB] text-[#155e63] border border-[#FDD7BD] px-2.5 py-1 rounded-full text-xs font-bold shadow-sm">
+                        <Crown size={12} className="fill-[#155e63]" /> Current Reward
                       </span>
                     ) : isSelectedUnlocked ? (
                       <span className="inline-flex items-center gap-1 bg-[#EAF7EE] text-[#22863A] border border-[#D1F0D9] px-2.5 py-1 rounded-full text-xs font-bold shadow-sm">
@@ -608,23 +606,23 @@ export default function StudentRewards() {
 
                   {/* Status & Balance Detail Cards */}
                   <div className="grid grid-cols-2 gap-2.5">
-                    <div className="p-3 rounded-2xl bg-[#faf8f5] border border-stone-200">
+                    <div className="p-3 rounded-2xl bg-[#f8f7f2] border border-stone-200">
                       <p className="text-[0.6875rem] sm:text-xs text-stone-500 font-semibold">XP Required</p>
                       <p className="text-sm sm:text-base font-black text-stone-900 mt-0.5">
                         {selectedReward.pointCost.toLocaleString()} XP
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-[#faf8f5] border border-stone-200">
+                    <div className="p-3 rounded-2xl bg-[#f8f7f2] border border-stone-200">
                       <p className="text-[0.6875rem] sm:text-xs text-stone-500 font-semibold">Your Balance</p>
-                      <p className="text-sm sm:text-base font-black text-[#c4431d] mt-0.5">
+                      <p className="text-sm sm:text-base font-black text-[#155e63] mt-0.5">
                         {userPoints.toLocaleString()} XP
                       </p>
                     </div>
                   </div>
 
                   {/* Progress towards this specific reward */}
-                  <div className="p-3.5 rounded-2xl bg-[#faf8f5] border border-stone-200 space-y-2">
+                  <div className="p-3.5 rounded-2xl bg-[#f8f7f2] border border-stone-200 space-y-2">
                     <div className="flex items-center justify-between text-xs sm:text-sm font-semibold text-stone-700">
                       <span>Reward Progress</span>
                       <span className="font-bold text-stone-900 font-mono">
@@ -633,7 +631,7 @@ export default function StudentRewards() {
                     </div>
                     <div className="h-2.5 sm:h-3 bg-stone-100 rounded-full overflow-hidden p-0.5 border border-stone-200">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] transition-all duration-500"
+                        className="h-full rounded-full bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] transition-all duration-500"
                         style={{ width: `${modalProgressPercent}%` }}
                       />
                     </div>
@@ -643,16 +641,16 @@ export default function StudentRewards() {
                       </p>
                     ) : (
                       <p className="text-[0.6875rem] sm:text-xs font-semibold text-stone-500 mt-1">
-                        You need <span className="font-bold text-[#c4431d]">{modalRemainingXP.toLocaleString()} more XP</span> to unlock this reward.
+                        You need <span className="font-bold text-[#155e63]">{modalRemainingXP.toLocaleString()} more XP</span> to unlock this reward.
                       </p>
                     )}
                   </div>
 
                   {/* Level 3 Diamond Requirement Notice if not L3 */}
                   {!isL3 && (
-                    <div className="p-3 sm:p-3.5 rounded-2xl bg-[#fde5d6]/70 border border-[#f5ded0] text-stone-900 space-y-1">
-                      <div className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#942008]">
-                        <Crown size={14} className="text-[#c4431d]" /> L3 Diamond Club Exclusive
+                    <div className="p-3 sm:p-3.5 rounded-2xl bg-[#f8f7f2]/70 border border-[#e5e9e5] text-stone-900 space-y-1">
+                      <div className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#104b50]">
+                        <Crown size={14} className="text-[#155e63]" /> L3 Diamond Club Exclusive
                       </div>
                       <p className="text-[0.6875rem] sm:text-xs text-stone-600 leading-relaxed">
                         Redeeming physical merch and 1-on-1 mentoring sessions is unlocked exclusively for Diamond Club (Level 3) members.
@@ -669,7 +667,7 @@ export default function StudentRewards() {
                         disabled={userPoints < selectedReward.pointCost || isRedeeming === selectedReward.id}
                         className={`w-full py-3.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer ${
                           userPoints >= selectedReward.pointCost
-                            ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white shadow-md shadow-[#c4431d]/20"
+                            ? "bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white shadow-md shadow-[#155e63]/20"
                             : "bg-stone-100 text-stone-400 cursor-not-allowed"
                         }`}
                       >
@@ -692,7 +690,7 @@ export default function StudentRewards() {
                           setSelectedUpgradeTier("L3");
                           setShowUpgradeModal(true);
                         }}
-                        className="w-full py-3.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white shadow-md shadow-[#c4431d]/20 cursor-pointer"
+                        className="w-full py-3.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white shadow-md shadow-[#155e63]/20 cursor-pointer"
                       >
                         <Crown size={16} /> Upgrade to L3 Diamond to Redeem
                       </button>

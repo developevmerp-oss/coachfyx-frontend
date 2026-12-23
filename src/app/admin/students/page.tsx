@@ -716,7 +716,7 @@ export default function AdminStudents() {
     if (diffHours < 1) return { text: "Active just now", color: "text-emerald-400", dot: "bg-emerald-400 animate-pulse", isInactive: false };
     if (diffHours < 24) return { text: `Active ${diffHours}h ago`, color: "text-emerald-400", dot: "bg-emerald-400", isInactive: false };
     if (diffDays < 7) return { text: `Active ${diffDays}d ago`, color: "text-teal-400", dot: "bg-teal-400", isInactive: false };
-    return { text: `Inactive ${diffDays}d ago`, color: "text-amber-400", dot: "bg-amber-400", isInactive: true };
+    return { text: `Inactive ${diffDays}d ago`, color: "text-teal-600", dot: "bg-teal-600", isInactive: true };
   };
 
   const handleSendReengagement = async (studentId: string, studentName: string) => {
@@ -726,7 +726,7 @@ export default function AdminStudents() {
         method: "POST",
         headers,
         body: JSON.stringify({
-          title: "🔥 We miss you at Ravishing Art Hub!",
+          title: "🔥 We miss you at Coachfyx!",
           message: `Hello ${studentName}, your resin journey awaits! New masterclasses and community challenges are live in your portal. Jump back in today!`
         }),
       });
@@ -791,11 +791,9 @@ export default function AdminStudents() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -805,7 +803,7 @@ export default function AdminStudents() {
         <div className="flex flex-col lg:flex-row gap-4 md:gap-6 min-h-[600px] lg:h-[calc(100vh-140px)]">
           
           {/* Student List */}
-          <div className="w-full lg:w-80 xl:w-[22.5rem] lg:shrink-0 bg-white border border-[#ecdccb] rounded-3xl flex flex-col relative shadow-[0_12px_32px_-12px_rgba(90,55,20,0.1)] max-h-[28rem] lg:max-h-none">
+          <div className="w-full lg:w-80 xl:w-[22.5rem] lg:shrink-0 bg-white border border-[#e5e9e5] rounded-3xl flex flex-col relative shadow-[0_12px_32px_-12px_rgba(20, 39, 41,0.1)] max-h-[28rem] lg:max-h-none">
             <div className="px-4 pt-4 pb-3.5 border-b border-stone-100 space-y-3 shrink-0 rounded-t-3xl bg-white">
               <div className="flex items-center justify-between gap-2 px-0.5 relative" ref={filterPopoverRef}>
                 <h2 className="text-base sm:text-lg font-black text-stone-900 tracking-tight shrink-0">
@@ -821,8 +819,8 @@ export default function AdminStudents() {
                       aria-expanded={isFilterOpen}
                       className={`w-9 h-9 sm:w-9.5 sm:h-9.5 rounded-xl border flex items-center justify-center transition-all cursor-pointer relative ${
                         isFilterOpen || hasActiveFilters
-                          ? 'bg-[#fdeee2] border-[#c4431d]/40 text-[#942008] shadow-xs'
-                          : 'bg-[#fff5ee] border-[#f5ded0] text-[#c4431d] hover:bg-[#fdeee2] hover:border-[#c4431d]/40'
+                          ? 'bg-[#fdeee2] border-[#142729]/40 text-[#155e63] shadow-xs'
+                          : 'bg-[#f8f7f2] border-[#e5e9e5] text-[#142729] hover:bg-[#fdeee2] hover:border-[#142729]/40'
                       }`}
                       title="Filter students"
                     >
@@ -830,7 +828,7 @@ export default function AdminStudents() {
                       {hasActiveFilters && (
                         <span
                           aria-hidden="true"
-                          className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#c4431d] ring-2 ring-white"
+                          className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#142729] ring-2 ring-white"
                         />
                       )}
                     </button>
@@ -839,11 +837,11 @@ export default function AdminStudents() {
                       <div
                         role="dialog"
                         aria-label="Filter Students"
-                        className="absolute left-0 right-0 sm:left-auto sm:right-0 top-full mt-2.5 z-50 sm:w-72 bg-white border border-[#ecdccb] rounded-2xl p-4 shadow-[0_18px_40px_-12px_rgba(90,55,20,0.22)]"
+                        className="absolute left-0 right-0 sm:left-auto sm:right-0 top-full mt-2.5 z-50 sm:w-72 bg-white border border-[#e5e9e5] rounded-2xl p-4 shadow-[0_18px_40px_-12px_rgba(20, 39, 41,0.22)]"
                       >
                       <div
                         aria-hidden="true"
-                        className="hidden sm:block absolute -top-1.5 right-[7.35rem] w-3 h-3 rotate-45 bg-white border-l border-t border-[#ecdccb]"
+                        className="hidden sm:block absolute -top-1.5 right-[7.35rem] w-3 h-3 rotate-45 bg-white border-l border-t border-[#e5e9e5]"
                       />
 
                       <div className="flex items-center justify-between gap-2 mb-3.5 relative z-10">
@@ -851,7 +849,7 @@ export default function AdminStudents() {
                         <button
                           type="button"
                           onClick={handleClearFilters}
-                          className="text-xs font-bold text-[#c4431d] hover:text-[#942008] transition-colors cursor-pointer"
+                          className="text-xs font-bold text-[#142729] hover:text-[#155e63] transition-colors cursor-pointer"
                         >
                           Clear
                         </button>
@@ -866,7 +864,7 @@ export default function AdminStudents() {
                             <select
                               value={draftLevelFilter}
                               onChange={e => setDraftLevelFilter(e.target.value)}
-                              className="w-full appearance-none bg-[#fcfaf7] border border-stone-200 rounded-xl pl-3 pr-8 py-2 text-xs sm:text-sm font-semibold text-stone-800 outline-none focus:bg-white focus:border-[#c4431d] focus:ring-2 focus:ring-[#c4431d]/15 transition-all cursor-pointer"
+                              className="w-full appearance-none bg-[#f1f5f2] border border-stone-200 rounded-xl pl-3 pr-8 py-2 text-xs sm:text-sm font-semibold text-stone-800 outline-none focus:bg-white focus:border-[#142729] focus:ring-2 focus:ring-[#142729]/15 transition-all cursor-pointer"
                             >
                               <option value="all">All Levels</option>
                               <option value="GENERAL">GENERAL - General Member</option>
@@ -888,7 +886,7 @@ export default function AdminStudents() {
                             <select
                               value={draftStatusFilter}
                               onChange={e => setDraftStatusFilter(e.target.value as 'all' | 'active' | 'inactive')}
-                              className="w-full appearance-none bg-[#fcfaf7] border border-stone-200 rounded-xl pl-3 pr-8 py-2 text-xs sm:text-sm font-semibold text-stone-800 outline-none focus:bg-white focus:border-[#c4431d] focus:ring-2 focus:ring-[#c4431d]/15 transition-all cursor-pointer"
+                              className="w-full appearance-none bg-[#f1f5f2] border border-stone-200 rounded-xl pl-3 pr-8 py-2 text-xs sm:text-sm font-semibold text-stone-800 outline-none focus:bg-white focus:border-[#142729] focus:ring-2 focus:ring-[#142729]/15 transition-all cursor-pointer"
                             >
                               <option value="all">All Status</option>
                               <option value="active">Active</option>
@@ -906,7 +904,7 @@ export default function AdminStudents() {
                             <select
                               value={draftLastActivityFilter}
                               onChange={e => setDraftLastActivityFilter(e.target.value as 'any' | '24h' | '7d' | '30d' | '30d_plus' | 'never')}
-                              className="w-full appearance-none bg-[#fcfaf7] border border-stone-200 rounded-xl pl-3 pr-8 py-2 text-xs sm:text-sm font-semibold text-stone-800 outline-none focus:bg-white focus:border-[#c4431d] focus:ring-2 focus:ring-[#c4431d]/15 transition-all cursor-pointer"
+                              className="w-full appearance-none bg-[#f1f5f2] border border-stone-200 rounded-xl pl-3 pr-8 py-2 text-xs sm:text-sm font-semibold text-stone-800 outline-none focus:bg-white focus:border-[#142729] focus:ring-2 focus:ring-[#142729]/15 transition-all cursor-pointer"
                             >
                               <option value="any">Any Time</option>
                               <option value="24h">Last 24 Hours</option>
@@ -923,7 +921,7 @@ export default function AdminStudents() {
                       <button
                         type="button"
                         onClick={handleApplyFilters}
-                        className="w-full mt-4 py-2.5 px-4 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white rounded-xl text-sm font-bold shadow-md shadow-[#c4431d]/25 transition-all cursor-pointer relative z-10"
+                        className="w-full mt-4 py-2.5 px-4 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white rounded-xl text-sm font-bold shadow-md shadow-[#142729]/25 transition-all cursor-pointer relative z-10"
                       >
                         Apply Filters
                       </button>
@@ -939,7 +937,7 @@ export default function AdminStudents() {
                     setAddError('');
                     resetAddForm({ name: '', city: '', email: '', phone: '', password: '' });
                   }}
-                  className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 rounded-xl font-bold text-white text-xs transition-all shadow-sm shadow-[#c4431d]/20 shrink-0 cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 rounded-xl font-bold text-white text-xs transition-all shadow-sm shadow-[#142729]/20 shrink-0 cursor-pointer"
                   title="Add new student"
                 >
                   <UserPlus size={14} />
@@ -955,7 +953,7 @@ export default function AdminStudents() {
                   placeholder="Search students..."
                   value={searchQuery}
                   onChange={e => handleSearchChange(e.target.value)}
-                  className="w-full bg-[#fcfaf7] border border-stone-200 rounded-full pl-10 pr-4 py-2 text-stone-900 placeholder:text-stone-400 text-sm outline-none focus:bg-white focus:border-[#c4431d] focus:ring-2 focus:ring-[#c4431d]/15 transition-all"
+                  className="w-full bg-[#f1f5f2] border border-stone-200 rounded-full pl-10 pr-4 py-2 text-stone-900 placeholder:text-stone-400 text-sm outline-none focus:bg-white focus:border-[#142729] focus:ring-2 focus:ring-[#142729]/15 transition-all"
                 />
               </div>
 
@@ -966,8 +964,8 @@ export default function AdminStudents() {
                   onClick={() => setStatusFilter('all')}
                   className={`px-3.5 py-1.5 rounded-full border transition-all cursor-pointer whitespace-nowrap ${
                     statusFilter === 'all'
-                      ? 'bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white border-transparent shadow-sm shadow-[#c4431d]/25'
-                      : 'bg-[#fcfaf7] border-stone-200 text-stone-600 hover:bg-[#fff5ee] hover:border-[#f5ded0] hover:text-[#942008]'
+                      ? 'bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white border-transparent shadow-sm shadow-[#142729]/25'
+                      : 'bg-[#f1f5f2] border-stone-200 text-stone-600 hover:bg-[#f8f7f2] hover:border-[#e5e9e5] hover:text-[#155e63]'
                   }`}
                 >
                   All ({total})
@@ -977,8 +975,8 @@ export default function AdminStudents() {
                   onClick={() => setStatusFilter('active')}
                   className={`px-3.5 py-1.5 rounded-full border transition-all cursor-pointer whitespace-nowrap ${
                     statusFilter === 'active'
-                      ? 'bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white border-transparent shadow-sm shadow-[#c4431d]/25'
-                      : 'bg-[#fcfaf7] border-stone-200 text-stone-600 hover:bg-[#fff5ee] hover:border-[#f5ded0] hover:text-[#942008]'
+                      ? 'bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white border-transparent shadow-sm shadow-[#142729]/25'
+                      : 'bg-[#f1f5f2] border-stone-200 text-stone-600 hover:bg-[#f8f7f2] hover:border-[#e5e9e5] hover:text-[#155e63]'
                   }`}
                 >
                   Active
@@ -988,8 +986,8 @@ export default function AdminStudents() {
                   onClick={() => setStatusFilter('inactive')}
                   className={`px-3.5 py-1.5 rounded-full border transition-all cursor-pointer whitespace-nowrap ${
                     statusFilter === 'inactive'
-                      ? 'bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white border-transparent shadow-sm shadow-[#c4431d]/25'
-                      : 'bg-[#fcfaf7] border-stone-200 text-stone-600 hover:bg-[#fff5ee] hover:border-[#f5ded0] hover:text-[#942008]'
+                      ? 'bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white border-transparent shadow-sm shadow-[#142729]/25'
+                      : 'bg-[#f1f5f2] border-stone-200 text-stone-600 hover:bg-[#f8f7f2] hover:border-[#e5e9e5] hover:text-[#155e63]'
                   }`}
                 >
                   Inactive
@@ -1026,16 +1024,16 @@ export default function AdminStudents() {
                       type="button"
                       onClick={() => openStudent(student)}
                       className={`relative w-full text-left px-4 py-3 flex items-center gap-3 transition-colors group cursor-pointer ${
-                        isSelected ? 'bg-[#fff5ee]' : 'bg-white hover:bg-[#fcfaf7]'
+                        isSelected ? 'bg-[#f8f7f2]' : 'bg-white hover:bg-[#f1f5f2]'
                       }`}
                     >
                       {isSelected && (
                         <span
                           aria-hidden="true"
-                          className="absolute left-0 top-1 bottom-1 w-1 rounded-r-full bg-[#c4431d]"
+                          className="absolute left-0 top-1 bottom-1 w-1 rounded-r-full bg-[#142729]"
                         />
                       )}
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#942008] via-[#c4431d] to-[#ea580c] flex items-center justify-center font-bold text-sm text-white shrink-0 shadow-xs">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#155e63] via-[#142729] to-[#155e63] flex items-center justify-center font-bold text-sm text-white shrink-0 shadow-xs">
                         {student.name?.charAt(0).toUpperCase()}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -1046,13 +1044,13 @@ export default function AdminStudents() {
                         </p>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="text-xs font-bold uppercase tracking-wide text-[#942008] bg-[#fdeee2] border border-[#f5ded0]/80 px-2 py-0.5 rounded-md">
+                        <span className="text-xs font-bold uppercase tracking-wide text-[#155e63] bg-[#fdeee2] border border-[#e5e9e5]/80 px-2 py-0.5 rounded-md">
                           {student.membershipLevel || 'L0'}
                         </span>
                         <ChevronRight
                           size={16}
                           className={`shrink-0 transition-colors ${
-                            isSelected ? 'text-[#c4431d]' : 'text-stone-400 group-hover:text-[#c4431d]'
+                            isSelected ? 'text-[#142729]' : 'text-stone-400 group-hover:text-[#142729]'
                           }`}
                         />
                       </div>
@@ -1064,7 +1062,7 @@ export default function AdminStudents() {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="p-3 border-t border-stone-100 bg-[#fcfaf7]/80 rounded-b-3xl">
+              <div className="p-3 border-t border-stone-100 bg-[#f1f5f2]/80 rounded-b-3xl">
                 <Pagination
                   page={page}
                   totalPages={totalPages}
@@ -1078,7 +1076,7 @@ export default function AdminStudents() {
           </div>
 
           {/* Main Content Area */}
-          <div className="flex-1 bg-white/95 border border-[#ecdccb] rounded-3xl flex flex-col overflow-hidden shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] min-h-[500px]">
+          <div className="flex-1 bg-white/95 border border-[#e5e9e5] rounded-3xl flex flex-col overflow-hidden shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] min-h-[500px]">
             {!selectedStudent ? (
               <div className="flex-1 flex flex-col items-center justify-center text-center p-8">
                 <Users size={48} className="text-stone-300 mb-4" />
@@ -1090,7 +1088,7 @@ export default function AdminStudents() {
                 {/* Student Header */}
                 <div className="p-5 sm:p-6 border-b border-stone-200/80 flex items-center justify-between flex-wrap gap-4">
                   <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#942008] via-[#c4431d] to-[#ea580c] flex items-center justify-center font-black text-lg sm:text-xl text-white shadow-md shrink-0">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#155e63] via-[#142729] to-[#155e63] flex items-center justify-center font-black text-lg sm:text-xl text-white shadow-md shrink-0">
                       {selectedStudent.name?.charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
@@ -1101,7 +1099,7 @@ export default function AdminStudents() {
                           return (
                             <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 ${
                               logInfo.isInactive
-                                ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
+                                ? 'bg-[#f8f7f2] text-teal-800 border border-[#e5e9e5]/80'
                                 : 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'
                             }`}>
                               <span className={`w-1.5 h-1.5 rounded-full ${logInfo.dot}`} />
@@ -1140,7 +1138,7 @@ export default function AdminStudents() {
                       type="button"
                       onClick={() => handleSendReengagement(selectedStudent.id, selectedStudent.name)}
                       disabled={reEngageSending}
-                      className="px-3.5 py-2 bg-[#fff5ee] hover:bg-[#fde5d6] text-[#942008] border border-[#f5ded0] rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs disabled:opacity-50"
+                      className="px-3.5 py-2 bg-[#f8f7f2] hover:bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5] rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs disabled:opacity-50"
                       title="Send re-engagement push notification"
                     >
                       {reEngageSending ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} />}
@@ -1158,7 +1156,7 @@ export default function AdminStudents() {
                     </button>
 
                     <div className="text-right pl-1">
-                      <p className="text-[#c4431d] font-black text-base sm:text-lg font-mono">{(selectedStudent.points || 0).toLocaleString()} XP</p>
+                      <p className="text-[#142729] font-black text-base sm:text-lg font-mono">{(selectedStudent.points || 0).toLocaleString()} XP</p>
                       <p className="text-stone-500 text-xs font-semibold">🔥 {selectedStudent.streak || 0} day streak</p>
                     </div>
                   </div>
@@ -1172,7 +1170,7 @@ export default function AdminStudents() {
                       onClick={() => setActiveTab(tab.key as any)}
                       className={`px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 transition-all -mb-px ${
                         activeTab === tab.key
-                          ? 'text-[#c4431d] border-[#c4431d] bg-[#fff5ee]'
+                          ? 'text-[#142729] border-[#142729] bg-[#f8f7f2]'
                           : 'text-stone-600 border-transparent hover:text-stone-900 hover:bg-stone-50'
                       }`}
                     >
@@ -1208,7 +1206,7 @@ export default function AdminStudents() {
                                   setEditProfile({ ...editProfile, [field.key]: val });
                                 }
                               }}
-                              className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                              className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                             />
                           </div>
                         ))}
@@ -1217,7 +1215,7 @@ export default function AdminStudents() {
                           <select
                             value={editProfile.membershipLevel || 'GENERAL'}
                             onChange={e => setEditProfile({ ...editProfile, membershipLevel: e.target.value })}
-                            className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                            className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                           >
                             <option value="GENERAL">GENERAL - General Member (Preview / Free)</option>
                             {availableLevelTiers.map((lt) => (
@@ -1232,7 +1230,7 @@ export default function AdminStudents() {
                         <button
                           onClick={saveProfile}
                           disabled={isSaving}
-                          className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 disabled:opacity-50 text-white rounded-xl font-bold transition-all shadow-md shadow-[#c4431d]/25 cursor-pointer"
+                          className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 disabled:opacity-50 text-white rounded-xl font-bold transition-all shadow-md shadow-[#142729]/25 cursor-pointer"
                         >
                           {isSaving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                           <span>{isSaving ? 'Saving...' : 'Save Profile'}</span>
@@ -1269,14 +1267,14 @@ export default function AdminStudents() {
                                 addMilestone();
                               }
                             }}
-                            className={`flex-1 bg-[#fcfaf7] border ${milestoneError ? 'border-red-400 focus:border-red-500' : 'border-stone-300 focus:border-[#c4431d]'} rounded-xl px-4 py-3 text-stone-900 placeholder:text-stone-400 outline-none focus:ring-1 focus:ring-[#c4431d]/30 transition-colors`}
+                            className={`flex-1 bg-[#f1f5f2] border ${milestoneError ? 'border-red-400 focus:border-red-500' : 'border-stone-300 focus:border-[#142729]'} rounded-xl px-4 py-3 text-stone-900 placeholder:text-stone-400 outline-none focus:ring-1 focus:ring-[#142729]/30 transition-colors`}
                           />
                           <label className="flex items-center gap-2 text-sm text-stone-600 px-3 cursor-pointer">
                             <input
                               type="checkbox"
                               checked={newMilestone.completed}
                               onChange={e => setNewMilestone({ ...newMilestone, completed: e.target.checked })}
-                              className="accent-[#c4431d]"
+                              className="accent-[#142729]"
                             />
                             Done
                           </label>
@@ -1284,7 +1282,7 @@ export default function AdminStudents() {
                             type="button"
                             onClick={addMilestone}
                             disabled={isAddingMilestone}
-                            className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 disabled:opacity-50 text-white rounded-xl font-bold transition-all shadow-md shadow-[#c4431d]/25 shrink-0 cursor-pointer"
+                            className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 disabled:opacity-50 text-white rounded-xl font-bold transition-all shadow-md shadow-[#142729]/25 shrink-0 cursor-pointer"
                           >
                             {isAddingMilestone ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
                             <span>{isAddingMilestone ? 'Adding...' : 'Add'}</span>
@@ -1300,14 +1298,14 @@ export default function AdminStudents() {
                       ) : (
                         <div className="space-y-2">
                           {(selectedStudent.milestones || []).map((m: any) => (
-                            <div key={m.id} className={`flex items-center gap-3 p-3.5 rounded-2xl border transition-colors ${m.completed ? 'bg-emerald-50/60 border-emerald-200' : 'bg-[#fcfaf7] border-stone-200'}`}>
+                            <div key={m.id} className={`flex items-center gap-3 p-3.5 rounded-2xl border transition-colors ${m.completed ? 'bg-emerald-50/60 border-emerald-200' : 'bg-[#f1f5f2] border-stone-200'}`}>
                               <button onClick={() => toggleMilestone(m.id, m.completed)} disabled={togglingMilestoneId === m.id} className="shrink-0 cursor-pointer disabled:opacity-50" title={m.completed ? "Mark incomplete" : "Mark complete"}>
                                 {togglingMilestoneId === m.id ? (
-                                  <Loader2 size={22} className="animate-spin text-[#c4431d]" />
+                                  <Loader2 size={22} className="animate-spin text-[#142729]" />
                                 ) : m.completed ? (
                                   <CheckCircle2 size={22} className="text-emerald-400" />
                                 ) : (
-                                  <Circle size={22} className="text-stone-400 hover:text-[#c4431d] transition-colors" />
+                                  <Circle size={22} className="text-stone-400 hover:text-[#142729] transition-colors" />
                                 )}
                               </button>
 
@@ -1322,7 +1320,7 @@ export default function AdminStudents() {
                                       if (e.key === 'Escape') setEditingMilestoneId(null);
                                     }}
                                     autoFocus
-                                    className="flex-1 bg-white border border-[#c4431d] rounded-xl px-3 py-1.5 text-sm text-stone-900 focus:outline-none"
+                                    className="flex-1 bg-white border border-[#142729] rounded-xl px-3 py-1.5 text-sm text-stone-900 focus:outline-none"
                                   />
                                   <button onClick={() => updateMilestoneName(m.id)} className="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
                                     Save
@@ -1340,7 +1338,7 @@ export default function AdminStudents() {
                                         setEditingMilestoneId(m.id);
                                         setEditingMilestoneName(m.name);
                                       }}
-                                      className="text-stone-400 hover:text-[#c4431d] p-1 transition-colors text-xs"
+                                      className="text-stone-400 hover:text-[#142729] p-1 transition-colors text-xs"
                                       title="Edit Name"
                                     >
                                       ✎
@@ -1369,15 +1367,15 @@ export default function AdminStudents() {
                     <div className="space-y-4">
                       <div className="flex gap-3 flex-wrap">
                         <input type="text" placeholder="Product name" value={newSale.productName} onChange={e => setNewSale({ ...newSale, productName: e.target.value })}
-                          className="flex-1 min-w-[150px] bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 placeholder:text-stone-400 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors" />
+                          className="flex-1 min-w-[150px] bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 placeholder:text-stone-400 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors" />
                         <input type="number" placeholder="Amount (₹)" value={newSale.amount} onChange={e => setNewSale({ ...newSale, amount: e.target.value })}
-                          className="w-36 bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 placeholder:text-stone-400 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors" />
+                          className="w-36 bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 placeholder:text-stone-400 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors" />
                         <input type="date" value={newSale.date} onChange={e => setNewSale({ ...newSale, date: e.target.value })}
-                          className="bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 placeholder:text-stone-400 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors" />
+                          className="bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 placeholder:text-stone-400 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors" />
                         <button
                           onClick={addSaleRecord}
                           disabled={isAddingSale}
-                          className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 disabled:opacity-50 text-white rounded-xl font-bold transition-all shadow-md shadow-[#c4431d]/25 shrink-0 cursor-pointer"
+                          className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 disabled:opacity-50 text-white rounded-xl font-bold transition-all shadow-md shadow-[#142729]/25 shrink-0 cursor-pointer"
                         >
                           {isAddingSale ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
                           <span>{isAddingSale ? 'Adding...' : 'Add Sale'}</span>
@@ -1395,7 +1393,7 @@ export default function AdminStudents() {
                           <div className="p-8 text-center text-stone-400 font-medium">No sales records yet.</div>
                         ) : (
                           (selectedStudent.salesRecords || []).map((s: any) => (
-                            <div key={s.id} className="grid grid-cols-4 gap-4 px-4 py-4 items-center border-b border-stone-100 last:border-0 hover:bg-[#fff5ee]/60 transition-colors">
+                            <div key={s.id} className="grid grid-cols-4 gap-4 px-4 py-4 items-center border-b border-stone-100 last:border-0 hover:bg-[#f8f7f2]/60 transition-colors">
                               <div className="font-bold text-stone-900">{s.productName}</div>
                               <div className="text-right font-bold text-emerald-700 font-mono">₹{s.amount?.toLocaleString('en-IN')}</div>
                               <div className="text-stone-500 text-sm">{s.date ? new Date(s.date).toLocaleDateString('en-IN') : '-'}</div>
@@ -1430,15 +1428,15 @@ export default function AdminStudents() {
                             type="range" min={0} max={100}
                             value={skillsForm[key] || 0}
                             onChange={e => setSkillsForm({ ...skillsForm, [key]: parseInt(e.target.value) })}
-                            className="flex-1 accent-[#c4431d]"
+                            className="flex-1 accent-[#142729]"
                           />
-                          <span className="w-10 text-right font-black text-[#c4431d] font-mono">{skillsForm[key] || 0}</span>
+                          <span className="w-10 text-right font-black text-[#142729] font-mono">{skillsForm[key] || 0}</span>
                         </div>
                       ))}
                       <button
                         onClick={saveSkills}
                         disabled={isSaving}
-                        className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 disabled:opacity-50 text-white rounded-xl font-bold transition-all shadow-md shadow-[#c4431d]/25 cursor-pointer"
+                        className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 disabled:opacity-50 text-white rounded-xl font-bold transition-all shadow-md shadow-[#142729]/25 cursor-pointer"
                       >
                         {isSaving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                         <span>{isSaving ? 'Saving...' : 'Save Skills'}</span>
@@ -1455,18 +1453,18 @@ export default function AdminStudents() {
                       ) : (
                         <div className="space-y-2">
                           {(selectedStudent.courses || []).map((c: any) => (
-                            <div key={c.id} className="flex items-center gap-4 p-4 bg-[#fcfaf7] border border-stone-200 rounded-2xl shadow-xs">
-                              <BookOpen size={18} className="text-[#c4431d] shrink-0" />
+                            <div key={c.id} className="flex items-center gap-4 p-4 bg-[#f1f5f2] border border-stone-200 rounded-2xl shadow-xs">
+                              <BookOpen size={18} className="text-[#142729] shrink-0" />
                               <div className="flex-1">
                                 <p className="font-bold text-stone-900">{c.title}</p>
                                 <div className="flex items-center gap-2 mt-1">
                                   <div className="flex-1 bg-stone-200 rounded-full h-1.5">
-                                    <div className="bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] h-1.5 rounded-full" style={{ width: `${c.UserCourse?.progress || 0}%` }} />
+                                    <div className="bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] h-1.5 rounded-full" style={{ width: `${c.UserCourse?.progress || 0}%` }} />
                                   </div>
                                   <span className="text-xs text-stone-500 font-medium">{c.UserCourse?.progress || 0}%</span>
                                   <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                                     c.UserCourse?.status === 'completed' ? 'bg-green-500/10 text-green-400' :
-                                    c.UserCourse?.status === 'enrolled' ? 'bg-[#fde5d6] text-[#942008] border border-[#f5ded0]' :
+                                    c.UserCourse?.status === 'enrolled' ? 'bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5]' :
                                     'bg-stone-100 text-stone-600'
                                   }`}>{c.UserCourse?.status}</span>
                                 </div>
@@ -1485,14 +1483,14 @@ export default function AdminStudents() {
                               key={course.id}
                               onClick={() => enrollCourse(course.id)}
                               disabled={enrollingCourseId === course.id}
-                              className="flex items-center gap-3 p-4 bg-[#fcfaf7] border border-stone-200 hover:border-[#c4431d]/40 hover:bg-[#fff5ee]/60 rounded-2xl text-left transition-all group disabled:opacity-50 cursor-pointer"
+                              className="flex items-center gap-3 p-4 bg-[#f1f5f2] border border-stone-200 hover:border-[#142729]/40 hover:bg-[#f8f7f2]/60 rounded-2xl text-left transition-all group disabled:opacity-50 cursor-pointer"
                             >
                               {enrollingCourseId === course.id ? (
-                                <Loader2 size={16} className="animate-spin text-[#c4431d] shrink-0" />
+                                <Loader2 size={16} className="animate-spin text-[#142729] shrink-0" />
                               ) : (
-                                <Plus size={16} className="text-stone-400 group-hover:text-[#c4431d] transition-colors shrink-0" />
+                                <Plus size={16} className="text-stone-400 group-hover:text-[#142729] transition-colors shrink-0" />
                               )}
-                              <span className="font-bold text-stone-800 group-hover:text-[#942008] transition-colors text-sm">{course.title}</span>
+                              <span className="font-bold text-stone-800 group-hover:text-[#155e63] transition-colors text-sm">{course.title}</span>
                             </button>
                           ))
                         }
@@ -1510,12 +1508,12 @@ export default function AdminStudents() {
                       <div>
                         <h3 className="text-stone-900 font-bold text-base mb-3 flex items-center gap-2">
                           🎖️ Badges Earned
-                          <span className="ml-1 text-xs font-bold bg-[#fde5d6] text-[#942008] border border-[#f5ded0] px-2.5 py-0.5 rounded-full">
+                          <span className="ml-1 text-xs font-bold bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5] px-2.5 py-0.5 rounded-full">
                             {(selectedStudent.badges || []).length} badge{(selectedStudent.badges || []).length !== 1 ? 's' : ''}
                           </span>
                         </h3>
                         {(selectedStudent.badges || []).length === 0 ? (
-                          <div className="p-6 bg-[#fcfaf7] border border-stone-200 rounded-2xl text-center">
+                          <div className="p-6 bg-[#f1f5f2] border border-stone-200 rounded-2xl text-center">
                             <p className="text-stone-500 text-sm font-medium">No badges awarded yet.</p>
                             <p className="text-stone-400 text-xs mt-1 font-medium">Award badges from the list below.</p>
                           </div>
@@ -1524,7 +1522,7 @@ export default function AdminStudents() {
                             {(selectedStudent.badges || []).map((badge: any) => (
                               <div
                                 key={badge.id}
-                                className="flex flex-col items-center p-4 bg-[#fff5ee] border border-[#f5ded0] rounded-2xl text-center relative group shadow-xs"
+                                className="flex flex-col items-center p-4 bg-[#f8f7f2] border border-[#e5e9e5] rounded-2xl text-center relative group shadow-xs"
                               >
                                 <span className="text-3xl mb-2">{badge.icon || '🏅'}</span>
                                 <p className="text-stone-900 text-xs font-bold leading-tight">{badge.name}</p>
@@ -1552,7 +1550,7 @@ export default function AdminStudents() {
                           </h3>
                           <Link
                             href="/admin/badges"
-                            className="text-xs font-bold text-[#c4431d] hover:text-[#942008] flex items-center gap-1"
+                            className="text-xs font-bold text-[#142729] hover:text-[#155e63] flex items-center gap-1"
                           >
                             ⚙️ Add / Edit Master Badges →
                           </Link>
@@ -1565,17 +1563,17 @@ export default function AdminStudents() {
                                 key={badge.id}
                                 onClick={() => awardBadgeToStudent(badge.id)}
                                 disabled={awardingBadgeId === badge.id}
-                                className="flex flex-col items-center p-4 bg-[#fcfaf7] border border-stone-200 hover:border-[#c4431d]/40 hover:bg-[#fff5ee]/60 rounded-2xl text-center transition-all group shadow-xs disabled:opacity-50 cursor-pointer"
+                                className="flex flex-col items-center p-4 bg-[#f1f5f2] border border-stone-200 hover:border-[#142729]/40 hover:bg-[#f8f7f2]/60 rounded-2xl text-center transition-all group shadow-xs disabled:opacity-50 cursor-pointer"
                               >
                                 <span className="text-3xl mb-2 group-hover:scale-110 transition-transform">{badge.icon || '🏅'}</span>
-                                <p className="text-stone-800 text-xs font-bold leading-tight group-hover:text-[#942008] transition-colors">{badge.name}</p>
+                                <p className="text-stone-800 text-xs font-bold leading-tight group-hover:text-[#155e63] transition-colors">{badge.name}</p>
                                 {badge.description && (
                                   <p className="text-stone-500 text-xs mt-1 leading-snug">{badge.description}</p>
                                 )}
-                                <span className="mt-2 text-xs px-2.5 py-0.5 bg-[#fde5d6] text-[#942008] border border-[#f5ded0] rounded-full opacity-0 group-hover:opacity-100 transition-opacity font-bold flex items-center gap-1">
+                                <span className="mt-2 text-xs px-2.5 py-0.5 bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5] rounded-full opacity-0 group-hover:opacity-100 transition-opacity font-bold flex items-center gap-1">
                                   {awardingBadgeId === badge.id ? (
                                     <>
-                                      <Loader2 size={11} className="animate-spin text-[#942008]" />
+                                      <Loader2 size={11} className="animate-spin text-[#155e63]" />
                                       <span>Awarding...</span>
                                     </>
                                   ) : (
@@ -1598,20 +1596,20 @@ export default function AdminStudents() {
                       <div className="flex items-center justify-between mb-3">
                         <h3 className="text-stone-900 font-bold text-base flex items-center gap-2">
                           🎨 Student Portfolio Artworks
-                          <span className="ml-1 text-xs font-bold bg-[#fde5d6] text-[#942008] border border-[#f5ded0] px-2.5 py-0.5 rounded-full">
+                          <span className="ml-1 text-xs font-bold bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5] px-2.5 py-0.5 rounded-full">
                             {(selectedStudent.portfolios || []).length} project{(selectedStudent.portfolios || []).length !== 1 ? 's' : ''}
                           </span>
                         </h3>
                         <Link
                           href="/admin/mentoring"
-                          className="text-xs font-bold text-[#c4431d] hover:text-[#942008] flex items-center gap-1"
+                          className="text-xs font-bold text-[#142729] hover:text-[#155e63] flex items-center gap-1"
                         >
                           Go to Mentoring Review Center →
                         </Link>
                       </div>
 
                       {(selectedStudent.portfolios || []).length === 0 ? (
-                        <div className="p-8 bg-[#fcfaf7] border border-stone-200 rounded-2xl text-center">
+                        <div className="p-8 bg-[#f1f5f2] border border-stone-200 rounded-2xl text-center">
                           <p className="text-stone-500 text-sm font-medium">No portfolio artworks uploaded by this student yet.</p>
                           <p className="text-stone-400 text-xs mt-1 font-medium">Artworks submitted by the student will show up here and in the Mentoring Center.</p>
                         </div>
@@ -1620,7 +1618,7 @@ export default function AdminStudents() {
                           {(selectedStudent.portfolios || []).map((item: any) => (
                             <div
                               key={item.id}
-                              className="bg-[#fcfaf7] border border-stone-200/90 rounded-2xl overflow-hidden shadow-xs hover:border-[#c4431d]/40 transition-all flex flex-col"
+                              className="bg-[#f1f5f2] border border-stone-200/90 rounded-2xl overflow-hidden shadow-xs hover:border-[#142729]/40 transition-all flex flex-col"
                             >
                               <div className="h-44 w-full bg-stone-100 relative overflow-hidden flex items-center justify-center">
                                 {item.imageUrl?.toLowerCase().includes('.mp4') || item.imageUrl?.toLowerCase().includes('/video/') ? (
@@ -1632,7 +1630,7 @@ export default function AdminStudents() {
                                     className="w-full h-full object-cover"
                                   />
                                 )}
-                                <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-white/90 backdrop-blur-xs text-[#942008] shadow-2xs">
+                                <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-white/90 backdrop-blur-xs text-[#155e63] shadow-2xs">
                                   {item.technique || "Resin Artwork"}
                                 </span>
                               </div>
@@ -1643,15 +1641,15 @@ export default function AdminStudents() {
                                     Submitted {item.createdAt ? new Date(item.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'recently'}
                                   </p>
                                   {item.feedback && (
-                                    <div className="mt-2.5 p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-900">
-                                      <span className="font-bold block text-[11px] text-amber-800 uppercase tracking-wide">Mentor Feedback:</span>
+                                    <div className="mt-2.5 p-2.5 rounded-xl bg-[#f8f7f2]/80 border border-[#e5e9e5]/70 text-xs text-teal-950">
+                                      <span className="font-bold block text-[11px] text-teal-900 uppercase tracking-wide">Mentor Feedback:</span>
                                       <p className="mt-0.5">{item.feedback}</p>
                                     </div>
                                   )}
                                 </div>
                                 <div className="mt-3 pt-3 border-t border-stone-200/70 flex items-center justify-between">
                                   <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${
-                                    item.feedback ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'
+                                    item.feedback ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-[#f8f7f2] text-teal-800 border border-[#e5e9e5]'
                                   }`}>
                                     {item.feedback ? '✓ Reviewed' : '⏳ Pending Review'}
                                   </span>
@@ -1659,7 +1657,7 @@ export default function AdminStudents() {
                                     href={item.imageUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-xs font-bold text-[#c4431d] hover:text-[#942008] flex items-center gap-1 cursor-pointer"
+                                    className="text-xs font-bold text-[#142729] hover:text-[#155e63] flex items-center gap-1 cursor-pointer"
                                   >
                                     <span>View Media</span>
                                     <ExternalLink size={12} />
@@ -1683,10 +1681,10 @@ export default function AdminStudents() {
       {/* Add Student Modal */}
       {showAddModal && (
         <div className="fixed inset-0 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white border border-[#ecdccb] rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl text-stone-900 max-h-[92vh] overflow-y-auto">
+          <div className="bg-white border border-[#e5e9e5] rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl text-stone-900 max-h-[92vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-xl sm:text-2xl font-black text-stone-900 flex items-center gap-3">
-                <UserPlus className="text-[#c4431d]" /> Add New Student
+                <UserPlus className="text-[#142729]" /> Add New Student
               </h2>
               <button
                 type="button"
@@ -1717,7 +1715,7 @@ export default function AdminStudents() {
                       {...registerAddField("name")}
                       onKeyDown={handleAddNameKeyDown}
                       onChange={handleAddNameChange}
-                      className={`w-full bg-[#fcfaf7] border rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors text-sm ${
+                      className={`w-full bg-[#f1f5f2] border rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors text-sm ${
                         addErrors.name ? "border-rose-500 ring-1 ring-rose-400/40" : "border-stone-300"
                       }`}
                     />
@@ -1736,7 +1734,7 @@ export default function AdminStudents() {
                       type="text"
                       placeholder="e.g. Mumbai"
                       {...registerAddField("city")}
-                      className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors text-sm"
+                      className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors text-sm"
                     />
                   </div>
                 </div>
@@ -1750,7 +1748,7 @@ export default function AdminStudents() {
                       type="email"
                       placeholder="student@example.com"
                       {...registerAddField("email")}
-                      className={`w-full bg-[#fcfaf7] border rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors text-sm ${
+                      className={`w-full bg-[#f1f5f2] border rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors text-sm ${
                         addErrors.email ? "border-rose-500 ring-1 ring-rose-400/40" : "border-stone-300"
                       }`}
                     />
@@ -1773,7 +1771,7 @@ export default function AdminStudents() {
                       {...registerAddField("phone")}
                       onKeyDown={handleAddPhoneKeyDown}
                       onChange={handleAddPhoneChange}
-                      className={`w-full bg-[#fcfaf7] border rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors text-sm ${
+                      className={`w-full bg-[#f1f5f2] border rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors text-sm ${
                         addErrors.phone ? "border-rose-500 ring-1 ring-rose-400/40" : "border-stone-300"
                       }`}
                     />
@@ -1795,7 +1793,7 @@ export default function AdminStudents() {
                       type={showAddPwd ? 'text' : 'password'}
                       placeholder="Min. 6 characters"
                       {...registerAddField("password")}
-                      className={`w-full bg-[#fcfaf7] border rounded-xl px-4 py-3 pr-12 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors text-sm ${
+                      className={`w-full bg-[#f1f5f2] border rounded-xl px-4 py-3 pr-12 text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors text-sm ${
                         addErrors.password ? "border-rose-500 ring-1 ring-rose-400/40" : "border-stone-300"
                       }`}
                     />
@@ -1827,7 +1825,7 @@ export default function AdminStudents() {
                 <button
                   type="submit"
                   disabled={isAdding}
-                  className="flex-1 py-3 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 disabled:opacity-50 text-white rounded-xl font-bold transition-all shadow-md shadow-[#c4431d]/25 flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 py-3 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 disabled:opacity-50 text-white rounded-xl font-bold transition-all shadow-md shadow-[#142729]/25 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {isAdding ? <><Loader2 size={16} className="animate-spin" /> Creating...</> : <><UserPlus size={16} /> Create Student</>}
                 </button>
@@ -1847,7 +1845,7 @@ export default function AdminStudents() {
             <div className="text-center space-y-2">
               <h3 className="text-xl font-black text-stone-900">Delete Student Account?</h3>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Are you sure you want to soft delete <strong className="text-stone-900">{selectedStudent.name}</strong> (<span className="text-[#c4431d] font-mono font-bold">{selectedStudent.email}</span>)?
+                Are you sure you want to soft delete <strong className="text-stone-900">{selectedStudent.name}</strong> (<span className="text-[#142729] font-mono font-bold">{selectedStudent.email}</span>)?
               </p>
               <p className="text-xs text-rose-400/90 bg-rose-500/10 border border-rose-500/20 p-2.5 rounded-xl text-left">
                 ⚠️ Soft-deleting will remove this student from active student lists, leaderboards, feeds, attendance, and all software modules while preserving safe data audit history.

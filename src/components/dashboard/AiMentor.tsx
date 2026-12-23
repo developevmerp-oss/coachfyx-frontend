@@ -36,16 +36,16 @@ export const AiMentor = ({ skills }: AiMentorProps) => {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.55 }}
-      className="bg-white/95 border border-[#ecdccb] p-5 sm:p-6 rounded-3xl relative overflow-hidden shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-6"
+      className="bg-white/95 border border-[#e5e9e5] p-5 sm:p-6 rounded-3xl relative overflow-hidden shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-6"
     >
       {/* Subtle background star decoration */}
-      <div className="absolute -right-4 -bottom-4 text-[#c4431d]/5 rotate-12 pointer-events-none select-none">
+      <div className="absolute -right-4 -bottom-4 text-[#155e63]/5 rotate-12 pointer-events-none select-none">
         <Sparkles size={110} />
       </div>
 
       <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-3.5 sm:gap-4 flex-1">
         {/* Rounded square icon */}
-        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#942008] via-[#c4431d] to-[#ea580c] flex items-center justify-center shrink-0 shadow-md shadow-[#c4431d]/20 text-white">
+        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#104b50] via-[#155e63] to-[#104b50] flex items-center justify-center shrink-0 shadow-md shadow-[#155e63]/20 text-white">
           <Sparkles size={22} />
         </div>
 
@@ -72,7 +72,7 @@ export const AiMentor = ({ skills }: AiMentorProps) => {
       <div className="relative z-10 w-full md:w-auto shrink-0 flex items-center gap-2">
         <Link
           href="/student/assistant"
-          className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-md shadow-[#c4431d]/25 flex items-center justify-center gap-1.5 transition-all hover:scale-[1.02] cursor-pointer"
+          className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-md shadow-[#155e63]/25 flex items-center justify-center gap-1.5 transition-all hover:scale-[1.02] cursor-pointer"
         >
           <Sparkles size={14} />
           <span>Ask AI Mentor</span>

@@ -134,15 +134,15 @@ export const CourseQrCodeModal: React.FC<CourseQrCodeModalProps> = ({
     ctx.fillRect(0, 0, 900, 1250);
 
     // Decorative Accent Border
-    ctx.strokeStyle = "#c4431d";
+    ctx.strokeStyle = "#142729";
     ctx.lineWidth = 4;
     ctx.strokeRect(30, 30, 840, 1190);
 
     // Header Badge: Brand Name
-    ctx.fillStyle = "#c4431d";
+    ctx.fillStyle = "#142729";
     ctx.font = "bold 26px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("RAVISHING ART HUB", 450, 95);
+    ctx.fillText("Coachfyx", 450, 95);
 
     ctx.fillStyle = "#94a3b8";
     ctx.font = "bold 15px sans-serif";
@@ -163,7 +163,7 @@ export const CourseQrCodeModal: React.FC<CourseQrCodeModalProps> = ({
     ctx.fillText(truncatedTitle, 450, 215);
 
     // Price & Validity Badges
-    ctx.fillStyle = "#f59e0b";
+    ctx.fillStyle = "#1b7478";
     ctx.font = "bold 26px sans-serif";
     ctx.fillText(`Price: ${displayPrice}`, 450, 260);
 
@@ -213,7 +213,7 @@ export const CourseQrCodeModal: React.FC<CourseQrCodeModalProps> = ({
       ctx.stroke();
 
       // Website URL
-      ctx.fillStyle = "#c4431d";
+      ctx.fillStyle = "#142729";
       ctx.font = "bold 22px sans-serif";
       ctx.fillText("www.ravishingarthub.com", 450, 1080);
 
@@ -236,21 +236,21 @@ export const CourseQrCodeModal: React.FC<CourseQrCodeModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white border border-[#ecdccb] rounded-2xl sm:rounded-3xl max-w-lg w-full p-4 sm:p-6 md:p-8 shadow-2xl relative max-h-[calc(100dvh-1.5rem)] sm:max-h-[90vh] lg:max-h-none overflow-y-auto lg:overflow-hidden my-auto animate-scale-up text-stone-900">
+      <div className="bg-white border border-[#e5e9e5] rounded-2xl sm:rounded-3xl max-w-lg w-full p-4 sm:p-6 md:p-8 shadow-2xl relative max-h-[calc(100dvh-1.5rem)] sm:max-h-[90vh] lg:max-h-none overflow-y-auto lg:overflow-hidden my-auto animate-scale-up text-stone-900">
         {/* Glow Effects */}
         <div className="absolute inset-0 overflow-hidden rounded-2xl sm:rounded-3xl pointer-events-none">
-          <div className="absolute top-0 right-0 w-48 h-48 bg-[#c4431d]/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#ea580c]/5 rounded-full blur-3xl" />
+          <div className="absolute top-0 right-0 w-48 h-48 bg-[#142729]/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#155e63]/5 rounded-full blur-3xl" />
         </div>
 
         {/* Modal Header */}
         <div className="flex items-start sm:items-center justify-between gap-2.5 sm:gap-3 pb-3.5 sm:pb-4 border-b border-stone-200 relative z-10">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#942008] shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#155e63] shrink-0">
               <QrIcon size={20} />
             </div>
             <div className="min-w-0">
-              <h3 className="text-base sm:text-xl lg:text-lg font-black text-[#942008] flex items-center gap-2">
+              <h3 className="text-base sm:text-xl lg:text-lg font-black text-[#155e63] flex items-center gap-2">
                 Course QR Code
               </h3>
               <p className="text-xs sm:text-sm lg:text-xs text-stone-500 leading-snug">
@@ -268,7 +268,7 @@ export const CourseQrCodeModal: React.FC<CourseQrCodeModalProps> = ({
         </div>
 
         {/* Course Overview Pill */}
-        <div className="my-4 sm:my-5 p-3 sm:p-3.5 rounded-2xl bg-[#faf8f5] border border-[#ecdccb] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 relative z-10">
+        <div className="my-4 sm:my-5 p-3 sm:p-3.5 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 relative z-10">
           <div className="flex items-center gap-3 min-w-0">
             {(course.flyerImage || course.image) ? (
               <img
@@ -277,12 +277,12 @@ export const CourseQrCodeModal: React.FC<CourseQrCodeModalProps> = ({
                 className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover border border-stone-200 shrink-0"
               />
             ) : (
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#942008] shrink-0">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#155e63] shrink-0">
                 <BookOpen size={20} />
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <div className="text-xs sm:text-base lg:text-sm font-black uppercase text-[#942008] tracking-wider">
+              <div className="text-xs sm:text-base lg:text-sm font-black uppercase text-[#155e63] tracking-wider">
                 {isStandalone ? "✨ Individual Course" : `${course.levelCode} Module`}
               </div>
               <div className="text-sm sm:text-base lg:text-sm font-black text-stone-900 truncate sm:max-w-[210px]">
@@ -294,9 +294,9 @@ export const CourseQrCodeModal: React.FC<CourseQrCodeModalProps> = ({
               </div>
             </div>
           </div>
-          <div className="flex items-center justify-between sm:block sm:text-right pt-2 sm:pt-0 border-t border-[#ecdccb]/70 sm:border-t-0 shrink-0">
+          <div className="flex items-center justify-between sm:block sm:text-right pt-2 sm:pt-0 border-t border-[#e5e9e5]/70 sm:border-t-0 shrink-0">
             <div className="text-xs sm:text-sm lg:text-xs font-bold text-stone-500">Price</div>
-            <div className="text-sm sm:text-base lg:text-sm font-black text-[#942008] font-mono">
+            <div className="text-sm sm:text-base lg:text-sm font-black text-[#155e63] font-mono">
               {displayPrice}
             </div>
           </div>
@@ -304,10 +304,10 @@ export const CourseQrCodeModal: React.FC<CourseQrCodeModalProps> = ({
 
         {/* QR Code Display Container */}
         <div className="flex flex-col items-center justify-center my-4 relative z-10">
-          <div className="p-3 sm:p-4 bg-white rounded-2xl sm:rounded-3xl shadow-xl border-4 border-[#ecdccb] relative group">
+          <div className="p-3 sm:p-4 bg-white rounded-2xl sm:rounded-3xl shadow-xl border-4 border-[#e5e9e5] relative group">
             {isGenerating || !qrDataUrl ? (
               <div className="w-44 h-44 sm:w-52 sm:h-52 flex flex-col items-center justify-center text-stone-400 text-xs sm:text-sm lg:text-xs">
-                <Smartphone className="animate-bounce mb-2 text-[#c4431d]" size={32} />
+                <Smartphone className="animate-bounce mb-2 text-[#142729]" size={32} />
                 Generating high-res QR...
               </div>
             ) : (
@@ -319,7 +319,7 @@ export const CourseQrCodeModal: React.FC<CourseQrCodeModalProps> = ({
             )}
           </div>
           <div className="text-center mt-3 px-1">
-            <span className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 sm:py-1 rounded-full bg-[#fde5d6] border border-[#f5ded0] text-[#942008] text-xs sm:text-sm lg:text-xs font-bold">
+            <span className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 sm:py-1 rounded-full bg-[#f8f7f2] border border-[#e5e9e5] text-[#155e63] text-xs sm:text-sm lg:text-xs font-bold">
               <Smartphone size={13} className="shrink-0" />
               <span>Scan with Camera or Google Lens to Purchase</span>
             </span>
@@ -339,7 +339,7 @@ export const CourseQrCodeModal: React.FC<CourseQrCodeModalProps> = ({
             </span>
           </div>
           <div className="flex items-start gap-1.5 text-stone-600">
-            <span className="text-amber-400 shrink-0">✓</span>
+            <span className="text-teal-600 shrink-0">✓</span>
             <span>
               <strong className="text-stone-900">Not Logged In:</strong> Student is guided through login/register first, then seamlessly landed right into this course checkout.
             </span>
@@ -349,7 +349,7 @@ export const CourseQrCodeModal: React.FC<CourseQrCodeModalProps> = ({
         {/* Direct Link & Copy */}
         <div className="space-y-1.5 mb-4 sm:mb-5 relative z-10">
           <label className="text-sm sm:text-base lg:text-sm font-bold text-stone-600">Direct Link:</label>
-          <div className="flex items-center gap-1.5 sm:gap-2 bg-[#faf8f5] border border-stone-200 rounded-xl p-2 text-xs">
+          <div className="flex items-center gap-1.5 sm:gap-2 bg-[#f8f7f2] border border-stone-200 rounded-xl p-2 text-xs">
             <input
               type="text"
               readOnly
@@ -388,7 +388,7 @@ export const CourseQrCodeModal: React.FC<CourseQrCodeModalProps> = ({
           <button
             onClick={handleDownloadBrandedFlyer}
             disabled={!qrDataUrl || isGenerating}
-            className="flex items-center justify-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-sm sm:text-sm lg:text-xs h-11 px-4 rounded-xl shadow-lg transition-all cursor-pointer disabled:opacity-50"
+            className="flex items-center justify-center gap-2 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-sm sm:text-sm lg:text-xs h-11 px-4 rounded-xl shadow-lg transition-all cursor-pointer disabled:opacity-50"
           >
             <Download size={15} className="shrink-0" />
             <span>Download Poster / Flyer</span>

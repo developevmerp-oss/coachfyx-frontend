@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { AdminNav } from "@/components/layout/AdminNav";
-import { Users, BookOpen, Bell, Trophy, TrendingUp, Heart, Send, Trash2, Plus, IndianRupee, Layers, ArrowRight, Search, ArrowUpDown, User, Eye, MoreHorizontal, X, Loader2, Sparkles } from "lucide-react";
+import { Users, BookOpen, Bell, Trophy, TrendingUp, Heart, Send, Trash2, Plus, IndianRupee, Layers, ArrowRight, Search, ArrowUpDown, User, Eye, MoreHorizontal, X, Loader2, Sparkles, ChevronLeft, ChevronRight, Calendar, CalendarOff, Video, Play, Clock } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { StatCardSkeleton, AdminTableSkeleton, CardGridSkeleton } from "@/components/ui/SkeletonLoader";
 
@@ -32,6 +32,9 @@ export default function AdminDashboard() {
   const [wins, setWins] = useState<any[]>([]);
   const [notifications, setNotifications] = useState<any[]>([]);
   const [selectedStudent, setSelectedStudent] = useState<string>("");
+  const [calendarDate, setCalendarDate] = useState<Date>(() => new Date());
+  const [scheduledEvents, setScheduledEvents] = useState<Array<{ id: string; title: string; scheduledAt: string; kind: 'class' | 'webinar' }>>([]);
+  const [selectedCalDateKey, setSelectedCalDateKey] = useState<string | null>(null);
   const [notifTitle, setNotifTitle] = useState("");
   const [notifMessage, setNotifMessage] = useState("");
   const [winName, setWinName] = useState("Patel Vrajangna (Admin)");
@@ -105,8 +108,10 @@ export default function AdminDashboard() {
       fetch(`${API}/admin/revenue-by-tier`, { headers }).then(r => r.json()).catch(() => ({})),
       fetch(`${API}/admin/levels`, { headers }).then(r => r.json()).catch(() => []),
       fetch(`${API}/courses`, { headers }).then(r => r.json()).catch(() => []),
+      fetch(`${API}/classes`, { headers }).then(r => r.json()).catch(() => ({})),
+      fetch(`${API}/webinar/events`, { headers }).then(r => r.json()).catch(() => ({})),
     ])
-      .then(([statsData, studentsData, winsData, notifsData, revData, levelsData, coursesData]) => {
+      .then(([statsData, studentsData, winsData, notifsData, revData, levelsData, coursesData, classesData, webinarsData]) => {
         if (statsData && !statsData.message) setStats(statsData);
         // summary returns plain array
         if (Array.isArray(studentsData)) setStudents(studentsData);
@@ -118,6 +123,14 @@ export default function AdminDashboard() {
         if (revData && revData.tiers) setRevenueData(revData);
         if (Array.isArray(levelsData) && levelsData.length > 0) setLevels(levelsData);
         if (Array.isArray(coursesData) && coursesData.length > 0) setCourses(coursesData);
+
+        const classItems = (Array.isArray(classesData?.data) ? classesData.data : Array.isArray(classesData) ? classesData : [])
+          .filter((c: any) => c.scheduledAt && c.status !== 'cancelled')
+          .map((c: any) => ({ id: c.id, title: c.title || 'Live Class', scheduledAt: c.scheduledAt, kind: 'class' as const }));
+        const webinarItems = (Array.isArray(webinarsData?.data) ? webinarsData.data : Array.isArray(webinarsData) ? webinarsData : [])
+          .filter((w: any) => w.scheduledAt && w.status !== 'cancelled')
+          .map((w: any) => ({ id: w.id, title: w.title || 'Live Webinar', scheduledAt: w.scheduledAt, kind: 'webinar' as const }));
+        setScheduledEvents([...classItems, ...webinarItems]);
       })
       .catch(err => console.error('Admin dashboard fetch error:', err))
       .finally(() => setIsLoading(false));
@@ -331,8 +344,8 @@ export default function AdminDashboard() {
   const statCards = [
     { label: 'Total Students', value: stats.totalStudents, icon: <Users className="text-sky-600" size={22} />, color: 'text-sky-600', bg: 'bg-sky-50', border: 'border-sky-100' },
     { label: 'Active Courses', value: stats.activeCourses, icon: <BookOpen className="text-emerald-600" size={22} />, color: 'text-emerald-600', bg: 'bg-emerald-50', border: 'border-emerald-100' },
-    { label: 'Pending Assignments', value: stats.pendingAssignments, icon: <Trophy className="text-amber-600" size={22} />, color: 'text-amber-600', bg: 'bg-amber-50', border: 'border-amber-100' },
-    { label: 'Notifications Sent', value: notifications.length, icon: <Bell className="text-[#c4431d]" size={22} />, color: 'text-[#c4431d]', bg: 'bg-[#fff5ee]', border: 'border-[#f5ded0]' },
+    { label: 'Pending Assignments', value: stats.pendingAssignments, icon: <Trophy className="text-teal-800" size={22} />, color: 'text-teal-800', bg: 'bg-[#f8f7f2]', border: 'border-[#f1f5f2]' },
+    { label: 'Notifications Sent', value: notifications.length, icon: <Bell className="text-[#142729]" size={22} />, color: 'text-[#142729]', bg: 'bg-[#f8f7f2]', border: 'border-[#e5e9e5]' },
   ];
 
   const maxRevenue = React.useMemo(() => {
@@ -406,7 +419,7 @@ export default function AdminDashboard() {
     if (!cx || !cy || !payload) return null;
     const isZero = (payload.revenue || 0) <= 0;
     if (isZero) {
-      return <circle cx={cx} cy={cy} r={3.5} fill="#ea580c" stroke="#ffffff" strokeWidth={1.5} />;
+      return <circle cx={cx} cy={cy} r={3.5} fill="#155e63" stroke="#ffffff" strokeWidth={1.5} />;
     }
 
     const labelText = `₹${(payload.revenue || 0).toLocaleString('en-IN')}`;
@@ -414,7 +427,7 @@ export default function AdminDashboard() {
 
     return (
       <g key={`dot-${payload.code}`}>
-        <circle cx={cx} cy={cy} r={5.5} fill="#c4431d" stroke="#ffffff" strokeWidth={2} />
+        <circle cx={cx} cy={cy} r={5.5} fill="#142729" stroke="#ffffff" strokeWidth={2} />
         <g transform={`translate(${cx}, ${cy - 12})`}>
           <rect
             x={-badgeWidth / 2}
@@ -422,7 +435,7 @@ export default function AdminDashboard() {
             width={badgeWidth}
             height={18}
             rx={9}
-            fill="#942008"
+            fill="#155e63"
             stroke="#ffffff"
             strokeWidth={1.5}
           />
@@ -483,17 +496,15 @@ export default function AdminDashboard() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
       <AdminNav user={user} logout={logout} />
 
-      <main className="w-full px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 max-w-[1920px] mx-auto">
+      <main className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
         {/*
         <header className="flex flex-wrap justify-between items-start gap-4 mb-6">
           <div>
@@ -513,14 +524,14 @@ export default function AdminDashboard() {
         */}
 
         {/* Tabs */}
-        <div className="inline-flex items-center gap-1.5 mb-6 bg-white/95 border border-[#ecdccb] p-1.5 rounded-full max-w-full overflow-x-auto scrollbar-none shadow-[0_4px_16px_-4px_rgba(90,55,20,0.06)] backdrop-blur-md">
+        <div className="inline-flex items-center gap-1.5 mb-6 bg-white/95 border border-[#e5e9e5] p-1.5 rounded-full max-w-full overflow-x-auto scrollbar-none shadow-[0_4px_16px_-4px_rgba(20, 39, 41,0.06)] backdrop-blur-md">
           {(['overview', 'notifications', 'wins'] as const).map(tab => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold capitalize transition-all whitespace-nowrap cursor-pointer ${activeTab === tab
-                ? 'bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-md shadow-[#c4431d]/25'
-                : 'text-stone-600 hover:text-[#c4431d] hover:bg-[#fff5ee]/70'
+                ? 'bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-md shadow-[#142729]/25'
+                : 'text-stone-600 hover:text-[#142729] hover:bg-[#f8f7f2]/70'
                 }`}
             >
               {tab === 'overview' ? <TrendingUp size={15} /> : tab === 'notifications' ? <Bell size={15} /> : <Trophy size={15} />}
@@ -543,57 +554,72 @@ export default function AdminDashboard() {
             </div>
           ) : (
             <div className="space-y-6">
-              {/* Stats Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {statCards.map((c, i) => (
-                  <div
-                    key={i}
-                    className="bg-white/95 border border-[#ecdccb] rounded-2xl p-4 sm:p-5 shadow-[0_6px_20px_-6px_rgba(90,55,20,0.06)] hover:shadow-[0_10px_28px_-8px_rgba(196,67,29,0.12)] hover:border-[#e4c7ae] transition-all flex items-center gap-4"
-                  >
-                    <div className={`w-12 h-12 rounded-2xl ${c.bg} ${c.border} border flex items-center justify-center shrink-0`}>
-                      {c.icon}
-                    </div>
-                    <div className="min-w-0">
-                      <span className="text-stone-500 text-xs sm:text-sm font-semibold block truncate">{c.label}</span>
-                      <p className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight mt-0.5">{c.value}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              {/* Top Bento Row (Reference Image 1): Left 2x2 Stat Cards, Right Revenue Chart */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                {/* Left: 2x2 Stat Cards */}
+                <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {statCards.map((c, i) => {
+                    const SPARK_COLORS = ["#2563eb", "#7c3aed", "#d97706", "#142729"];
+                    const sparkColor = SPARK_COLORS[i % SPARK_COLORS.length];
+                    const isBars = i === 1 || i === 2;
 
-              {/* AI Admin Assistant Launcher Banner */}
-              <div className="bg-gradient-to-r from-[#fff7f2] via-[#fff1e7] to-[#fdede2] border border-[#f5ded0] rounded-2xl p-4 sm:p-5 shadow-[0_4px_20px_-8px_rgba(196,67,29,0.1)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#942008] to-[#c4431d] flex items-center justify-center text-white shadow-sm shadow-[#c4431d]/25 shrink-0">
-                    <Sparkles size={22} />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-sm sm:text-base font-bold text-stone-900">
-                        AI Admin Assistant
-                      </h3>
-                      <span className="text-[10px] uppercase font-extrabold tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                        Live Database Intelligence
-                      </span>
-                    </div>
-                    <p className="text-xs text-stone-600 mt-0.5">
-                      Ask questions in normal language about student registrations, monthly revenue, pending homework, or course enrollments.
-                    </p>
-                  </div>
+                    return (
+                      <div
+                        key={i}
+                        className="relative overflow-hidden bg-white border border-stone-200/80 rounded-2xl p-4 sm:p-5 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] hover:shadow-md transition-all flex flex-col justify-between min-h-[145px]"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <div className={`w-9 h-9 rounded-xl ${c.bg} ${c.border} border flex items-center justify-center shrink-0`}>
+                            {c.icon}
+                          </div>
+                          <span className="text-stone-700 text-xs sm:text-sm font-bold truncate">
+                            {c.label}
+                          </span>
+                        </div>
+
+                        <div className="flex items-end justify-between gap-2 mt-4">
+                          <div>
+                            <p className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight leading-none">
+                              {c.value}
+                            </p>
+                            <span className="text-[11px] font-medium text-stone-400 mt-1.5 block">
+                              Live platform count
+                            </span>
+                          </div>
+
+                          {/* Mini Decorative Chart Graphic matching Reference Image 1 */}
+                          {isBars ? (
+                            <div className="flex items-end gap-1 h-10 shrink-0 opacity-85" aria-hidden="true">
+                              <span className="w-2 h-5 rounded-t-sm" style={{ backgroundColor: sparkColor }} />
+                              <span className="w-2 h-3.5 rounded-t-sm" style={{ backgroundColor: sparkColor }} />
+                              <span className="w-2 h-8 rounded-t-sm" style={{ backgroundColor: sparkColor }} />
+                              <span className="w-2 h-10 rounded-t-sm" style={{ backgroundColor: sparkColor }} />
+                              <span className="w-2 h-6 rounded-t-sm" style={{ backgroundColor: sparkColor }} />
+                            </div>
+                          ) : (
+                            <svg
+                              aria-hidden="true"
+                              viewBox="0 0 80 36"
+                              className="w-20 h-9 shrink-0"
+                              fill="none"
+                            >
+                              <path
+                                d="M2 28 L14 22 L24 25 L36 16 L46 20 L58 10 L68 14 L78 4"
+                                stroke={sparkColor}
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-                <Link
-                  href="/admin/assistant"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-[#c4431d]/25 transition-all hover:scale-[1.02] active:scale-95 shrink-0 cursor-pointer"
-                >
-                  <span>Launch Assistant</span>
-                  <ArrowRight size={14} />
-                </Link>
-              </div>
 
-              {/* Middle Bento Row: Revenue Chart + Level-Wise Breakdown */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
-                {/* Left Card: Revenue Overview + Area Chart */}
-                <div className="lg:col-span-6 bg-white/95 border border-[#ecdccb] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex flex-col justify-between">
+                {/* Right: Course & Level-Wise Revenue Breakdown Chart */}
+                <div className="lg:col-span-6 bg-white border border-stone-200/80 rounded-3xl p-4 sm:p-6 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex flex-col justify-between">
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
                     <div className="flex items-start gap-2.5 sm:gap-3">
                       <div className="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-emerald-600 shrink-0">
@@ -604,7 +630,7 @@ export default function AdminDashboard() {
                           <h2 className="text-base sm:text-lg font-black text-stone-900">
                             Course &amp; Level-Wise Revenue Breakdown
                           </h2>
-                          <span className="text-[11px] sm:text-xs font-bold text-[#942008] bg-[#fde5d6] border border-[#f5ded0] px-2.5 py-0.5 rounded-full">
+                          <span className="text-[11px] sm:text-xs font-bold text-[#155e63] bg-[#f6e9d6] border border-[#ebd2b0] px-2.5 py-0.5 rounded-full">
                             Real-time
                           </span>
                         </div>
@@ -619,19 +645,19 @@ export default function AdminDashboard() {
                     </div>
                   </div>
 
-                  <div className="flex-1 flex flex-col justify-center my-auto w-full py-2">
+                  <div className="w-full py-1">
                     {tierChartData.length === 0 ? (
-                      <div className="h-[260px] sm:h-[300px] flex items-center justify-center text-stone-400 text-sm font-medium bg-[#fcfaf7] rounded-2xl border border-stone-100">
+                      <div className="h-[240px] sm:h-[260px] flex items-center justify-center text-stone-400 text-sm font-medium bg-[#f8f7f2] rounded-2xl border border-stone-100">
                         No revenue data available yet
                       </div>
                     ) : (
-                      <div className="h-[280px] sm:h-[320px] w-full">
-                        <ResponsiveContainer width="100%" height="100%">
+                      <div className="h-[240px] sm:h-[260px] w-full">
+                        <ResponsiveContainer width="100%" height={250}>
                           <AreaChart data={tierChartData} margin={{ top: 22, right: 14, left: -10, bottom: 0 }}>
                             <defs>
                               <linearGradient id="adminTierRevenueGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="#c4431d" stopOpacity={0.32} />
-                                <stop offset="95%" stopColor="#ea580c" stopOpacity={0.02} />
+                                <stop offset="5%" stopColor="#142729" stopOpacity={0.32} />
+                                <stop offset="95%" stopColor="#155e63" stopOpacity={0.02} />
                               </linearGradient>
                             </defs>
                             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0e6db" />
@@ -659,10 +685,10 @@ export default function AdminDashboard() {
                                 if (!active || !payload || !payload.length) return null;
                                 const item = payload[0].payload;
                                 return (
-                                  <div className="bg-white/95 backdrop-blur-sm border border-[#ecdccb] rounded-2xl p-3 sm:p-3.5 shadow-xl text-xs min-w-[210px]">
+                                  <div className="bg-white/95 backdrop-blur-sm border border-[#e5e9e5] rounded-2xl p-3 sm:p-3.5 shadow-xl text-xs min-w-[210px]">
                                     <div className="flex items-center justify-between gap-2 border-b border-stone-100 pb-1.5 mb-1.5">
                                       <span className="font-black text-stone-900 text-base">{item.code}</span>
-                                      <span className="text-lg font-semibold text-amber-800 font-mono">
+                                      <span className="text-lg font-semibold text-teal-900 font-mono">
                                         Price: {item.price}
                                       </span>
                                     </div>
@@ -670,7 +696,7 @@ export default function AdminDashboard() {
                                     <div className="grid grid-cols-2 gap-2 pt-1 border-t border-stone-100/80">
                                       <div>
                                         <span className="text-sm uppercase font-bold text-stone-400 block">Revenue</span>
-                                        <span className="font-mono font-black text-sm text-[#c4431d]">
+                                        <span className="font-mono font-black text-sm text-[#142729]">
                                           ₹{Number(item.revenue).toLocaleString("en-IN")}
                                         </span>
                                       </div>
@@ -688,12 +714,12 @@ export default function AdminDashboard() {
                             <Area
                               type="monotone"
                               dataKey="displayRevenue"
-                              stroke="#c4431d"
+                              stroke="#142729"
                               strokeWidth={2.5}
                               fillOpacity={1}
                               fill="url(#adminTierRevenueGrad)"
                               dot={renderRevenueDot}
-                              activeDot={{ r: 6.5, fill: "#942008", stroke: "#ffffff", strokeWidth: 2 }}
+                              activeDot={{ r: 6.5, fill: "#155e63", stroke: "#ffffff", strokeWidth: 2 }}
                             />
                           </AreaChart>
                         </ResponsiveContainer>
@@ -701,192 +727,581 @@ export default function AdminDashboard() {
                     )}
                   </div>
                 </div>
-
-                {/* Right Card: Tier-Wise Breakdown Rows */}
-                <div className="lg:col-span-6 bg-white/95 border border-[#ecdccb] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-start justify-between gap-3 mb-5">
-                      <div className="flex items-center gap-2.5 sm:gap-3">
-                        <div className="w-10 h-10 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
-                          <Layers size={19} />
-                        </div>
-                        <div>
-                          <h2 className="text-base sm:text-lg font-black text-stone-900">
-                            Tier Market Share
-                          </h2>
-                        </div>
-                      </div>
-                      <span className="text-xs font-bold text-[#942008] bg-[#fde5d6] border border-[#f5ded0] px-2.5 py-1 rounded-full shrink-0">
-                        {revenueData.totalStudents} Students
-                      </span>
-                    </div>
-
-                    <div className="space-y-2.5">
-                      {revenueData.tiers.map((t) => {
-                        const hasRevenue = Number(t.estimatedRevenue || 0) > 0;
-                        const formattedPrice = t.price
-                          ? (String(t.price).trim().startsWith('₹') ? String(t.price).trim() : `₹${String(t.price).trim()}`)
-                          : '₹0';
-
-                        return (
-                          <div
-                            key={t.id}
-                            className="flex items-center justify-between gap-2.5 sm:gap-4 bg-[#fcfaf7] border border-[#ecdccb]/80 hover:border-[#c4431d]/40 hover:bg-[#fff5ee]/40 rounded-2xl px-3.5 sm:px-4 py-3 transition-all"
-                          >
-                            {/* Tier Badge + Name & Price */}
-                            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
-                              <span
-                                className={`w-9 sm:w-10 h-8 sm:h-9 rounded-xl font-black text-xs flex items-center justify-center shrink-0 ${hasRevenue
-                                  ? 'bg-gradient-to-br from-[#942008] to-[#c4431d] text-white shadow-xs'
-                                  : 'bg-[#fde5d6] text-[#942008] border border-[#f5ded0]'
-                                  }`}
-                              >
-                                {t.code}
-                              </span>
-                              <div className="min-w-0">
-                                <p className="text-xs sm:text-xl lg:text-base font-semibold text-stone-900 truncate flex items-center gap-1.5">
-                                  <span>{t.icon}</span>
-                                  <span className="truncate">{t.name}</span>
-                                </p>
-                                <p className="text-xs sm:text-lg lg:text-sm font-mono font-semibold text-amber-700">{formattedPrice}</p>
-                              </div>
-                            </div>
-
-                            {/* Revenue & Students */}
-                            <div className="flex items-center gap-3 sm:gap-6 shrink-0 text-right sm:text-left">
-                              <div className="min-w-[68px] sm:min-w-[84px]">
-                                <p className="text-xs sm:text-lg lg:text-sm font-black text-emerald-700 font-mono">
-                                  ₹{Number(t.estimatedRevenue || 0).toLocaleString("en-IN")}
-                                </p>
-                                <p className="text-xs sm:text-lg lg:text-sm text-stone-400 font-semibold uppercase tracking-wider">Revenue</p>
-                              </div>
-                              <div className="min-w-[48px] sm:min-w-[56px]">
-                                <p className="text-xs sm:text-xl lg:text-sm font-semibold text-stone-800">{t.enrolledCount || 0}</p>
-                                <p className="text-[10px] sm:text-lg lg:text-sm text-stone-400 font-semibold uppercase tracking-wider">Students</p>
-                              </div>
-                            </div>
-                          </div>
-                        );
-                      })}
-                      {revenueData.tiers.length === 0 && (
-                        <p className="text-stone-400 text-center py-8 text-sm font-medium">No tiers configured yet</p>
-                      )}
-                    </div>
-                  </div>
-                </div>
               </div>
 
-              {/* Bottom Bento Row: All Students Table + Sent Notifications Feed */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-                {/* All Students Table */}
-                <div className="lg:col-span-8 bg-white/95 border border-[#ecdccb] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <h2 className="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
-                      <Users size={19} className="text-[#c4431d]" /> All Students
-                    </h2>
-                    <Link
-                      href="/admin/students"
-                      className="text-xs font-bold text-[#c4431d] hover:text-[#942008] inline-flex items-center gap-1 transition-colors"
-                    >
-                      View All <ArrowRight size={13} />
-                    </Link>
+              {/* AI Admin Assistant Launcher Banner (kept as current) */}
+              <div className="bg-gradient-to-r from-[#f8f7f2] via-[#f8f7f2] to-[#f8f7f2] border border-[#e5e9e5] rounded-2xl p-4 sm:p-5 shadow-[0_4px_20px_-8px_rgba(21, 94, 99,0.1)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#155e63] to-[#142729] flex items-center justify-center text-white shadow-sm shadow-[#142729]/25 shrink-0">
+                    <Sparkles size={22} />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-sm sm:text-base font-bold text-stone-900">
+                        AI Admin Assistant
+                      </h3>
+                      <span className="text-[10px] uppercase font-extrabold tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                        Live Database Intelligence
+                      </span>
+                    </div>
+                    <p className="text-xs text-stone-600 mt-0.5">
+                      Ask questions in normal language about student registrations, monthly revenue, pending homework, or course enrollments.
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href="/admin/assistant"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-[#142729]/25 transition-all hover:scale-[1.02] active:scale-95 shrink-0 cursor-pointer"
+                >
+                  <span>Launch Assistant</span>
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
+
+              {/* Middle & Bottom Bento Grid: Left (Tier Market Share + All Students) | Right (Calendar + Sent Notifications) */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+                {/* Left Column: Tier Market Share + All Students */}
+                <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-6 lg:min-h-0">
+                  {/* Tier Market Share */}
+                  <div className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-start justify-between gap-3 mb-5">
+                        <div className="flex items-center gap-2.5 sm:gap-3">
+                          <div className="w-10 h-10 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#142729] shrink-0">
+                            <Layers size={19} />
+                          </div>
+                          <div>
+                            <h2 className="text-base sm:text-lg font-black text-stone-900">
+                              Tier Market Share
+                            </h2>
+                          </div>
+                        </div>
+                        <span className="text-xs font-bold text-[#155e63] bg-[#f8f7f2] border border-[#e5e9e5] px-2.5 py-1 rounded-full shrink-0">
+                          {revenueData.totalStudents} Students
+                        </span>
+                      </div>
+
+                      <div className="space-y-2.5">
+                        {revenueData.tiers.map((t) => {
+                          const hasRevenue = Number(t.estimatedRevenue || 0) > 0;
+                          const formattedPrice = t.price
+                            ? (String(t.price).trim().startsWith('₹') ? String(t.price).trim() : `₹${String(t.price).trim()}`)
+                            : '₹0';
+
+                          return (
+                            <div
+                              key={t.id}
+                              className="flex items-center justify-between gap-2.5 sm:gap-4 bg-[#f1f5f2] border border-[#e5e9e5]/80 hover:border-[#142729]/40 hover:bg-[#f8f7f2]/40 rounded-2xl px-3.5 sm:px-4 py-3 transition-all"
+                            >
+                              {/* Tier Badge + Name & Price */}
+                              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                                <span
+                                  className={`w-9 sm:w-10 h-8 sm:h-9 rounded-xl font-black text-xs flex items-center justify-center shrink-0 ${hasRevenue
+                                    ? 'bg-gradient-to-br from-[#155e63] to-[#142729] text-white shadow-xs'
+                                    : 'bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5]'
+                                    }`}
+                                >
+                                  {t.code}
+                                </span>
+                                <div className="min-w-0">
+                                  <p className="text-xs sm:text-xl lg:text-base font-semibold text-stone-900 truncate flex items-center gap-1.5">
+                                    <span>{t.icon}</span>
+                                    <span className="truncate">{t.name}</span>
+                                  </p>
+                                  <p className="text-xs sm:text-lg lg:text-sm font-mono font-semibold text-teal-800">{formattedPrice}</p>
+                                </div>
+                              </div>
+
+                              {/* Revenue & Students */}
+                              <div className="flex items-center gap-3 sm:gap-6 shrink-0 text-right sm:text-left">
+                                <div className="min-w-[68px] sm:min-w-[84px]">
+                                  <p className="text-xs sm:text-lg lg:text-sm font-black text-emerald-700 font-mono">
+                                    ₹{Number(t.estimatedRevenue || 0).toLocaleString("en-IN")}
+                                  </p>
+                                  <p className="text-xs sm:text-lg lg:text-sm text-stone-400 font-semibold uppercase tracking-wider">Revenue</p>
+                                </div>
+                                <div className="min-w-[48px] sm:min-w-[56px]">
+                                  <p className="text-xs sm:text-xl lg:text-sm font-semibold text-stone-800">{t.enrolledCount || 0}</p>
+                                  <p className="text-[10px] sm:text-lg lg:text-sm text-stone-400 font-semibold uppercase tracking-wider">Students</p>
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                        {revenueData.tiers.length === 0 && (
+                          <p className="text-stone-400 text-center py-8 text-sm font-medium">No tiers configured yet</p>
+                        )}
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="overflow-x-auto max-h-[420px] overflow-y-auto custom-scrollbar">
-                    <table className="w-full text-sm min-w-[620px]">
-                      <thead className="sticky top-0 bg-white/95 z-10">
-                        <tr className="border-b border-[#ecdccb]/80 text-stone-500">
-                          <th className="text-left pb-3 font-bold text-xs  uppercase tracking-wider text-stone-500">Student</th>
-                          <th className="text-left pb-3 font-bold text-xs uppercase tracking-wider text-stone-500">Level</th>
-                          <th className="text-left pb-3 font-bold text-xs uppercase tracking-wider text-stone-500">XP</th>
-                          <th className="text-left pb-3 font-bold text-xs uppercase tracking-wider text-stone-500">Streak</th>
-                          <th className="text-left pb-3 font-bold text-xs uppercase tracking-wider text-stone-500">Courses</th>
-                          <th className="text-left pb-3 font-bold text-xs uppercase tracking-wider text-stone-500">Milestones</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {students.map((s, i) => (
-                          <tr key={s.id || i} className="border-b border-stone-100 last:border-b-0 hover:bg-[#fff5ee]/60 transition-colors">
-                            <td className="py-3 pr-3">
-                              <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-full bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-xs font-black text-[#942008] shrink-0">
-                                  {s.name?.charAt(0)?.toUpperCase() || 'S'}
-                                </div>
-                                <div className="min-w-0">
-                                  <p className="text-stone-900 font-bold text-base sm:text-lg lg:text-xl truncate">{s.name}</p>
-                                  <p className="text-stone-500 text-sm sm:text-lg lg:text-sm truncate">{s.email}</p>
-                                </div>
-                              </div>
-                            </td>
-                            <td className="py-3 pr-3">
-                              <span className="text-[#942008] font-bold text-base sm:text-lg lg:text-sm bg-[#fde5d6] border border-[#f5ded0] px-2.5 py-1 rounded-lg whitespace-nowrap">
-                                {s.membershipLevel || 'L0'}
-                              </span>
-                            </td>
-                            <td className="py-3 pr-3 text-amber-700 font-bold font-mono whitespace-nowrap text-base sm:text-lg lg:text-base">{(s.points || 0).toLocaleString()}</td>
-                            <td className="py-3 pr-3 text-[#ea580c] font-bold whitespace-nowrap text-base sm:text-lg lg:text-base">🔥 {s.streak || 0}d</td>
-                            <td className="py-3 pr-3 text-stone-700 font-semibold text-base sm:text-lg lg:text-base">{s.courses?.length || 0}</td>
-                            <td className="py-3 whitespace-nowrap">
-                              <div className="flex items-center gap-1 font-medium">
-                                <span className="text-emerald-700 font-bold text-xs sm:text-base lg:text-xs">{s.milestones?.filter((m: any) => m.completed).length || 0} done</span>
-                                <span className="text-stone-400 text-xs sm:text-base lg:text-xs">/ {s.milestones?.length || 0}</span>
-                              </div>
-                            </td>
+                  {/* All Students Table (exact below Tier Market Share, aligned to bottom of right column) */}
+                  <div className="lg:relative lg:flex-1 lg:min-h-[420px]">
+                    <div className="lg:absolute lg:inset-0 flex flex-col bg-white/95 border border-[#e5e9e5] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
+                      <div className="flex items-center justify-between gap-3 mb-4 shrink-0">
+                        <h2 className="text-base sm:text-lg font-black text-stone-900 flex items-center gap-2">
+                          <Users size={19} className="text-[#142729]" /> All Students
+                        </h2>
+                        <Link
+                          href="/admin/students"
+                          className="text-xs font-bold text-[#142729] hover:text-[#155e63] inline-flex items-center gap-1 transition-colors"
+                        >
+                          View All <ArrowRight size={13} />
+                        </Link>
+                      </div>
+
+                      <div className="overflow-x-auto flex-1 max-h-[420px] lg:max-h-none min-h-0 overflow-y-auto custom-scrollbar">
+                      <table className="w-full text-sm min-w-[620px]">
+                        <thead className="sticky top-0 bg-white/95 z-10">
+                          <tr className="border-b border-[#e5e9e5]/80 text-stone-500">
+                            <th className="text-left pb-3 font-bold text-xs  uppercase tracking-wider text-stone-500">Student</th>
+                            <th className="text-left pb-3 font-bold text-xs uppercase tracking-wider text-stone-500">Level</th>
+                            <th className="text-left pb-3 font-bold text-xs uppercase tracking-wider text-stone-500">XP</th>
+                            <th className="text-left pb-3 font-bold text-xs uppercase tracking-wider text-stone-500">Streak</th>
+                            <th className="text-left pb-3 font-bold text-xs uppercase tracking-wider text-stone-500">Courses</th>
+                            <th className="text-left pb-3 font-bold text-xs uppercase tracking-wider text-stone-500">Milestones</th>
                           </tr>
-                        ))}
-                        {students.length === 0 && (
-                          <tr><td colSpan={6} className="py-8 text-center text-stone-400 font-medium">No students found</td></tr>
-                        )}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody>
+                          {students.map((s, i) => (
+                            <tr key={s.id || i} className="border-b border-stone-100 last:border-b-0 hover:bg-[#f8f7f2]/60 transition-colors">
+                              <td className="py-3 pr-3">
+                                <div className="flex items-center gap-3">
+                                  <div className="w-9 h-9 rounded-full bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-xs font-black text-[#155e63] shrink-0">
+                                    {s.name?.charAt(0)?.toUpperCase() || 'S'}
+                                  </div>
+                                  <div className="min-w-0">
+                                    <p className="text-stone-900 font-bold text-base sm:text-lg lg:text-xl truncate">{s.name}</p>
+                                    <p className="text-stone-500 text-sm sm:text-lg lg:text-sm truncate">{s.email}</p>
+                                  </div>
+                                </div>
+                              </td>
+                              <td className="py-3 pr-3">
+                                <span className="text-[#155e63] font-bold text-base sm:text-lg lg:text-sm bg-[#f8f7f2] border border-[#e5e9e5] px-2.5 py-1 rounded-lg whitespace-nowrap">
+                                  {s.membershipLevel || 'L0'}
+                                </span>
+                              </td>
+                              <td className="py-3 pr-3 text-teal-800 font-bold font-mono whitespace-nowrap text-base sm:text-lg lg:text-base">{(s.points || 0).toLocaleString()}</td>
+                              <td className="py-3 pr-3 text-[#155e63] font-bold whitespace-nowrap text-base sm:text-lg lg:text-base">🔥 {s.streak || 0}d</td>
+                              <td className="py-3 pr-3 text-stone-700 font-semibold text-base sm:text-lg lg:text-base">{s.courses?.length || 0}</td>
+                              <td className="py-3 whitespace-nowrap">
+                                <div className="flex items-center gap-1 font-medium">
+                                  <span className="text-emerald-700 font-bold text-base sm:text-lg lg:text-base">{s.milestones?.filter((m: any) => m.completed).length || 0} done</span>
+                                  <span className="text-stone-400 text-base sm:text-lg lg:text-base">/ {s.milestones?.length || 0}</span>
+                                </div>
+                              </td>
+                            </tr>
+                          ))}
+                          {students.length === 0 && (
+                            <tr><td colSpan={6} className="py-8 text-center text-stone-400 font-medium">No students found</td></tr>
+                          )}
+                        </tbody>
+                      </table>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                {/* Sent Notifications Card */}
-                <div className="lg:col-span-4 bg-white/95 border border-[#ecdccb] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex flex-col">
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <h2 className="text-base sm:text-xl lg:text-lg font-black text-stone-900 flex items-center gap-2">
-                      <Bell size={19} className="text-[#c4431d]" /> Sent Notifications
-                    </h2>
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('notifications')}
-                      className="text-xs sm:text-sm lg:text-xs font-bold text-[#c4431d] hover:text-[#942008] inline-flex items-center gap-1 transition-colors cursor-pointer"
-                    >
-                      View All <ArrowRight size={13} />
-                    </button>
+                {/* Right Column: Interactive Calendar + Sent Notifications */}
+                <div className="lg:col-span-5 flex flex-col gap-5 sm:gap-6">
+                  {/* Interactive Calendar Widget */}
+                  <div className="bg-white border border-stone-200/80 rounded-3xl p-5 sm:p-6 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+                    {(() => {
+                      const year = calendarDate.getFullYear();
+                      const month = calendarDate.getMonth();
+                      const firstDay = new Date(year, month, 1).getDay();
+                      const daysInMonth = new Date(year, month + 1, 0).getDate();
+                      const today = new Date();
+                      const isCurrentMonth =
+                        today.getFullYear() === year && today.getMonth() === month;
+                      const monthLabel = calendarDate.toLocaleDateString("en-US", {
+                        month: "long",
+                        year: "numeric",
+                      });
+
+                      const pad = (n: number) => String(n).padStart(2, "0");
+                      const toDateKey = (d: Date) =>
+                        `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+                      const eventsByDate: Record<string, typeof scheduledEvents> = {};
+                      scheduledEvents.forEach((ev) => {
+                        const d = new Date(ev.scheduledAt);
+                        if (!isNaN(d.getTime())) {
+                          const key = toDateKey(d);
+                          if (!eventsByDate[key]) eventsByDate[key] = [];
+                          eventsByDate[key].push(ev);
+                        }
+                      });
+
+                      const cells: (number | null)[] = [
+                        ...Array.from({ length: firstDay }, () => null),
+                        ...Array.from({ length: daysInMonth }, (_, idx) => idx + 1),
+                      ];
+
+                      const activeDateKey = selectedCalDateKey || toDateKey(today);
+                      const activeDayEvents = selectedCalDateKey ? eventsByDate[selectedCalDateKey] || [] : [];
+                      const nowMs = Date.now();
+                      const startOfTodayMs = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+                      const selectedDayStartMs = selectedCalDateKey
+                        ? (() => {
+                            const [sy, sm, sd] = selectedCalDateKey.split("-").map(Number);
+                            return new Date(sy, sm - 1, sd).getTime();
+                          })()
+                        : startOfTodayMs;
+                      const isSelectedPastDate = Boolean(selectedCalDateKey) && selectedDayStartMs < startOfTodayMs;
+                      const isFallbackToUpcoming =
+                        Boolean(selectedCalDateKey) && activeDayEvents.length === 0 && !isSelectedPastDate;
+
+                      const upcomingFromSelectedSorted = scheduledEvents
+                        .filter((ev) => new Date(ev.scheduledAt).getTime() >= Math.max(nowMs, selectedDayStartMs))
+                        .slice()
+                        .sort((a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime());
+                      const firstSelectedUpcomingKey =
+                        upcomingFromSelectedSorted.length > 0
+                          ? toDateKey(new Date(upcomingFromSelectedSorted[0].scheduledAt))
+                          : null;
+                      const upcomingFromSelected = firstSelectedUpcomingKey
+                        ? upcomingFromSelectedSorted.filter(
+                            (ev) => toDateKey(new Date(ev.scheduledAt)) === firstSelectedUpcomingKey
+                          )
+                        : [];
+
+                      const upcomingEventsSorted = scheduledEvents
+                        .filter((ev) => new Date(ev.scheduledAt).getTime() >= nowMs)
+                        .slice()
+                        .sort((a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime());
+                      const firstUpcomingKey =
+                        upcomingEventsSorted.length > 0
+                          ? toDateKey(new Date(upcomingEventsSorted[0].scheduledAt))
+                          : null;
+                      const upcomingEventsList = firstUpcomingKey
+                        ? upcomingEventsSorted.filter(
+                            (ev) => toDateKey(new Date(ev.scheduledAt)) === firstUpcomingKey
+                          )
+                        : [];
+
+                      const displayedEvents = selectedCalDateKey
+                        ? activeDayEvents.length > 0
+                          ? activeDayEvents
+                          : isSelectedPastDate
+                          ? []
+                          : upcomingFromSelected
+                        : upcomingEventsList;
+
+                      const allDisplayedArePast =
+                        displayedEvents.length > 0 &&
+                        displayedEvents.every((ev) => new Date(ev.scheduledAt).getTime() < nowMs);
+
+                      return (
+                        <div className="flex flex-col justify-between h-full gap-5">
+                          <div>
+                            {/* Header matching Reference Image 1 with Coachfyx colors */}
+                            <div className="flex items-center justify-between gap-3 mb-6">
+                              <div className="flex items-center gap-3">
+                                <div className="w-11 h-11 rounded-2xl bg-[#f6e9d6] border border-[#ebd2b0] text-[#142729] flex items-center justify-center shrink-0">
+                                  <Calendar size={22} />
+                                </div>
+                                <span className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+                                  {monthLabel}
+                                </span>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setCalendarDate(new Date(year, month - 1, 1));
+                                    setSelectedCalDateKey(null);
+                                  }}
+                                  className="w-10 h-10 rounded-full bg-[#faf9f5] border border-stone-200/90 hover:bg-[#f6e9d6] hover:border-[#ebd2b0] text-stone-700 flex items-center justify-center transition-colors cursor-pointer"
+                                  aria-label="Previous month"
+                                >
+                                  <ChevronLeft size={18} />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setCalendarDate(new Date(year, month + 1, 1));
+                                    setSelectedCalDateKey(null);
+                                  }}
+                                  className="w-10 h-10 rounded-full bg-[#faf9f5] border border-stone-200/90 hover:bg-[#f6e9d6] hover:border-[#ebd2b0] text-stone-700 flex items-center justify-center transition-colors cursor-pointer"
+                                  aria-label="Next month"
+                                >
+                                  <ChevronRight size={18} />
+                                </button>
+                              </div>
+                            </div>
+
+                            {/* Weekday Labels */}
+                            <div className="grid grid-cols-7 gap-1 text-center text-sm sm:text-base font-bold text-stone-500 mb-3">
+                              {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d) => (
+                                <div key={d} className="py-1">{d}</div>
+                              ))}
+                            </div>
+
+                            {/* Calendar Days Grid */}
+                            <div className="grid grid-cols-7 gap-2 text-center">
+                              {cells.map((day, idx) => {
+                                if (day === null) {
+                                  return <div key={`empty-${idx}`} className="h-16 sm:h-20" />;
+                                }
+                                const dateKey = `${year}-${pad(month + 1)}-${pad(day)}`;
+                                const dayEvents = eventsByDate[dateKey] || [];
+                                const hasClass = dayEvents.some((e) => e.kind === "class");
+                                const hasWebinar = dayEvents.some((e) => e.kind === "webinar");
+                                const hasAnyEvent = dayEvents.length > 0;
+                                const isToday = isCurrentMonth && day === today.getDate();
+                                const isActiveTile = dateKey === activeDateKey;
+
+                                let cellStyle =
+                                  "bg-white border border-stone-200/70 text-stone-800 hover:bg-stone-50";
+                                if (isActiveTile) {
+                                  cellStyle =
+                                    "bg-gradient-to-b from-[#1b7478] to-[#142729] border border-[#142729] text-white font-black shadow-md shadow-[#142729]/20 scale-[1.03]";
+                                } else if (hasClass && hasWebinar) {
+                                  cellStyle =
+                                    "bg-gradient-to-br from-[#fdebe6] to-[#efeafd] border border-[#dfd5fa] text-[#142729] font-extrabold";
+                                } else if (hasClass) {
+                                  cellStyle =
+                                    "bg-[#fdebe6] border border-[#f5c7ba] text-[#d9583b] font-extrabold";
+                                } else if (hasWebinar) {
+                                  cellStyle =
+                                    "bg-[#efeafd] border border-[#dfd5fa] text-[#6d4ce6] font-extrabold";
+                                }
+
+                                return (
+                                  <div key={day} className="flex items-center justify-center">
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setSelectedCalDateKey((prev) =>
+                                          prev === dateKey ? null : dateKey
+                                        )
+                                      }
+                                      title={
+                                        hasAnyEvent
+                                          ? dayEvents
+                                              .map((e) => `${e.kind === "class" ? "Live Class" : "Webinar"}: ${e.title}`)
+                                              .join(" | ")
+                                          : undefined
+                                      }
+                                      className={`relative w-full h-16 sm:h-20 rounded-2xl flex flex-col items-center justify-center text-lg sm:text-xl font-bold transition-all duration-300 ease-out cursor-pointer hover:scale-[1.03] ${
+                                        isToday && !isActiveTile ? "ring-2 ring-[#142729]/35 ring-offset-1" : ""
+                                      } ${cellStyle}`}
+                                    >
+                                      {/* Reference Image 2: Binder-ring tabs move smoothly onto the active/selected date */}
+                                      {isActiveTile && (
+                                        <>
+                                          <span className="absolute -top-1.5 left-1/4 w-2 h-3 rounded-full bg-[#f6e9d6] shadow-xs transition-all duration-300" />
+                                          <span className="absolute -top-1.5 right-1/4 w-2 h-3 rounded-full bg-[#f6e9d6] shadow-xs transition-all duration-300" />
+                                        </>
+                                      )}
+                                      <span className={`leading-none ${hasAnyEvent ? "-mt-1" : ""}`}>{day}</span>
+                                      {hasAnyEvent && (
+                                        <span className="mt-1.5 flex items-center gap-1">
+                                          {hasClass && (
+                                            <span className="w-2 h-2 rounded-full bg-[#d9583b]" />
+                                          )}
+                                          {hasWebinar && (
+                                            <span className="w-2 h-2 rounded-full bg-[#6d4ce6]" />
+                                          )}
+                                        </span>
+                                      )}
+                                    </button>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+
+                          {/* Bottom: Upcoming / Past Events + Empty State when future/today has no events */}
+                          <div className="pt-4 border-t border-stone-100 space-y-3">
+                            {(displayedEvents.length > 0 || isFallbackToUpcoming) && (
+                              <>
+                                <div className="flex items-center justify-between gap-2">
+                                  <div className="flex items-center gap-2">
+                                    <span className="w-1 h-5 rounded-full bg-[#142729]" />
+                                    <h3 className="text-base sm:text-lg font-black text-stone-900">
+                                      {selectedCalDateKey
+                                        ? activeDayEvents.length > 0
+                                          ? allDisplayedArePast
+                                            ? "Past Events"
+                                            : "Scheduled Events"
+                                          : "Nearest Upcoming Event"
+                                        : "Upcoming Events"}
+                                    </h3>
+                                  </div>
+                                  <div className="flex items-center gap-2">
+                                    {selectedCalDateKey && (
+                                      <button
+                                        type="button"
+                                        onClick={() => setSelectedCalDateKey(null)}
+                                        className="text-xs sm:text-sm font-bold text-stone-500 hover:text-stone-800 px-2.5 py-1 rounded-full bg-stone-100 cursor-pointer"
+                                      >
+                                        Reset
+                                      </button>
+                                    )}
+                                    <Link
+                                      href="/admin/classes"
+                                      className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#f6e9d6] hover:bg-[#edd9bc] text-[#142729] text-xs sm:text-sm font-bold transition-colors"
+                                    >
+                                      <span>View All</span>
+                                      <ArrowRight size={13} />
+                                    </Link>
+                                  </div>
+                                </div>
+
+                                {displayedEvents.length > 0 ? (
+                                  <div className="space-y-2.5">
+                                    {displayedEvents.map((ev) => {
+                                    const isClass = ev.kind === "class";
+                                    const dObj = new Date(ev.scheduledAt);
+                                    const isPast = dObj.getTime() < nowMs;
+                                    const timeLabel = dObj.toLocaleTimeString("en-IN", {
+                                      hour: "2-digit",
+                                      minute: "2-digit",
+                                    });
+                                    const dateLabel = dObj.toLocaleDateString("en-IN", {
+                                      day: "numeric",
+                                      month: "short",
+                                    });
+
+                                    return (
+                                      <Link
+                                        key={ev.id}
+                                        href={isClass ? "/admin/classes" : "/admin/webinar"}
+                                        className={`flex items-center justify-between gap-3 p-3 sm:p-3.5 rounded-2xl border transition-all ${
+                                          isPast
+                                            ? "bg-stone-50/90 border-stone-200/70 hover:bg-stone-100/70 opacity-85"
+                                            : "bg-[#faf9f5] border-stone-200/70 hover:border-[#142729]/30 hover:bg-[#f1f5f2]"
+                                        }`}
+                                      >
+                                        <div className="flex items-center gap-3 min-w-0">
+                                          <div
+                                            className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                                              isPast
+                                                ? "bg-stone-200/70 text-stone-500"
+                                                : isClass
+                                                ? "bg-[#fdebe6] text-[#d9583b]"
+                                                : "bg-[#efeafd] text-[#6d4ce6]"
+                                            }`}
+                                          >
+                                            {isClass ? <Video size={19} /> : <Play size={18} />}
+                                          </div>
+                                          <div className="min-w-0">
+                                            <p className="text-sm sm:text-base font-bold text-stone-900 truncate">
+                                              {ev.title}
+                                            </p>
+                                            <p className="text-xs sm:text-sm font-medium text-stone-500 flex items-center gap-1 mt-0.5">
+                                              <Clock size={12} className="shrink-0" />
+                                              <span>{dateLabel} · {timeLabel}</span>
+                                            </p>
+                                          </div>
+                                        </div>
+                                        <span
+                                          className={`shrink-0 px-3 py-1 rounded-full text-xs font-bold ${
+                                            isPast
+                                              ? "bg-stone-200/80 text-stone-600"
+                                              : isClass
+                                              ? "bg-[#fdebe6] text-[#d9583b]"
+                                              : "bg-[#efeafd] text-[#6d4ce6]"
+                                          }`}
+                                        >
+                                          {isPast
+                                            ? isClass
+                                              ? "Past Live Class"
+                                              : "Past Webinar"
+                                            : isClass
+                                            ? "Live Class"
+                                            : "Webinar"}
+                                        </span>
+                                      </Link>
+                                    );
+                                  })}
+                                  </div>
+                                ) : (
+                                  <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#faf9f5] border border-stone-200/70">
+                                    <div className="w-10 h-10 rounded-xl bg-stone-100 border border-stone-200/80 text-stone-500 flex items-center justify-center shrink-0">
+                                      <CalendarOff size={18} />
+                                    </div>
+                                    <div className="min-w-0">
+                                      <p className="text-sm sm:text-base font-bold text-stone-800">
+                                        Oops! No scheduled or upcoming events
+                                      </p>
+                                      <p className="text-xs sm:text-sm font-medium text-stone-500">
+                                        Nothing is scheduled for or after this date.
+                                      </p>
+                                    </div>
+                                  </div>
+                                )}
+                              </>
+                            )}
+
+                            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-semibold text-stone-500 pt-1">
+                              <span className="inline-flex items-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#142729]" />
+                                <span>Today</span>
+                              </span>
+                              <span className="inline-flex items-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#d9583b]" />
+                                <span>Live Class</span>
+                              </span>
+                              <span className="inline-flex items-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#6d4ce6]" />
+                                <span>Webinar</span>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })()}
                   </div>
 
-                  <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1 custom-scrollbar flex-1">
-                    {notifications.length === 0 && (
-                      <p className="text-stone-400 text-center py-12 font-medium text-sm sm:text-base lg:text-lg">No notifications sent yet</p>
-                    )}
-                    {notifications.map((n, i) => (
-                      <div
-                        key={n.id || i}
-                        className="flex items-start gap-3 bg-[#fcfaf7] border border-stone-200/80 hover:border-[#ecdccb] rounded-2xl p-3.5 transition-colors"
+                  {/* Sent Notifications Card */}
+                  <div className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] flex flex-col">
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <h2 className="text-base sm:text-xl lg:text-lg font-black text-stone-900 flex items-center gap-2">
+                        <Bell size={19} className="text-[#142729]" /> Sent Notifications
+                      </h2>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('notifications')}
+                        className="text-xs sm:text-sm lg:text-xs font-bold text-[#142729] hover:text-[#155e63] inline-flex items-center gap-1 transition-colors cursor-pointer"
                       >
-                        <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 border ${n.isRead
-                          ? 'bg-stone-100 border-stone-200 text-stone-500'
-                          : 'bg-[#fff5ee] border-[#f5ded0] text-[#c4431d]'
-                          }`}>
-                          <Bell size={15} />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex justify-between items-start gap-2">
-                            <h4 className="font-bold text-stone-900 text-base smLtext-xl lg:text-lg truncate">{n.title}</h4>
-                            <span className={`text-xs text-base lg:text-sm px-2 py-0.5 rounded-full font-bold shrink-0 ${n.isRead
-                              ? 'bg-stone-100 text-stone-500'
-                              : 'bg-emerald-100 text-emerald-700 border border-emerald-200'
-                              }`}>
-                              {n.isRead ? 'Read' : 'Unread'}
-                            </span>
+                        View All <ArrowRight size={13} />
+                      </button>
+                    </div>
+
+                    <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1 custom-scrollbar flex-1">
+                      {notifications.length === 0 && (
+                        <p className="text-stone-400 text-center py-12 font-medium text-sm sm:text-base lg:text-lg">No notifications sent yet</p>
+                      )}
+                      {notifications.map((n, i) => (
+                        <div
+                          key={n.id || i}
+                          className="flex items-start gap-3 bg-[#f1f5f2] border border-stone-200/80 hover:border-[#e5e9e5] rounded-2xl p-3.5 transition-colors"
+                        >
+                          <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 border ${n.isRead
+                            ? 'bg-stone-100 border-stone-200 text-stone-500'
+                            : 'bg-[#f8f7f2] border-[#e5e9e5] text-[#142729]'
+                            }`}>
+                            <Bell size={15} />
                           </div>
-                          <p className="text-sm sm:text-lg lg:text-base text-stone-600 mt-0.5 line-clamp-2 leading-relaxed">{n.message}</p>
-                          <p className="text-xs sm:text-base lg:text=sm text-stone-400 font-medium mt-1">To: {n.user?.name || 'Student'}</p>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex justify-between items-start gap-2">
+                              <h4 className="font-bold text-stone-900 text-base smLtext-xl lg:text-lg truncate">{n.title}</h4>
+                              <span className={`text-xs text-base lg:text-sm px-2 py-0.5 rounded-full font-bold shrink-0 ${n.isRead
+                                ? 'bg-stone-100 text-stone-500'
+                                : 'bg-emerald-100 text-emerald-700 border border-emerald-200'
+                                }`}>
+                                {n.isRead ? 'Read' : 'Unread'}
+                              </span>
+                            </div>
+                            <p className="text-sm sm:text-lg lg:text-base text-stone-600 mt-0.5 line-clamp-2 leading-relaxed">{n.message}</p>
+                            <p className="text-xs sm:text-base lg:text=sm text-stone-400 font-medium mt-1">To: {n.user?.name || 'Student'}</p>
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -898,9 +1313,9 @@ export default function AdminDashboard() {
         {activeTab === 'notifications' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
             {/* Send notification form */}
-            <div className="lg:col-span-4 bg-white/95 border border-[#ecdccb] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+            <div className="lg:col-span-4 bg-white/95 border border-[#e5e9e5] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
               <h2 className="text-lg sm:text-xl font-black text-stone-900 mb-5 sm:mb-6 flex items-center gap-2">
-                <Send size={19} className="text-[#c4431d]" /> Send Notification
+                <Send size={19} className="text-[#142729]" /> Send Notification
               </h2>
 
               <div className="space-y-4">
@@ -909,7 +1324,7 @@ export default function AdminDashboard() {
                   <select
                     value={selectedStudent}
                     onChange={e => setSelectedStudent(e.target.value)}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 text-stone-900 rounded-xl p-3 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 font-medium transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 text-stone-900 rounded-xl p-3 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 font-medium transition-colors"
                   >
                     <option value="">-- Choose target audience --</option>
 
@@ -951,7 +1366,7 @@ export default function AdminDashboard() {
                     value={notifTitle}
                     onChange={e => setNotifTitle(e.target.value)}
                     placeholder="e.g. Congratulations!"
-                    className="w-full bg-[#fcfaf7] border border-stone-300 text-stone-900 placeholder:text-stone-400 rounded-xl p-3 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 text-stone-900 placeholder:text-stone-400 rounded-xl p-3 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   />
                 </div>
                 <div>
@@ -961,13 +1376,13 @@ export default function AdminDashboard() {
                     onChange={e => setNotifMessage(e.target.value)}
                     placeholder="e.g. You earned the Diamond Badge!"
                     rows={3}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 text-stone-900 placeholder:text-stone-400 rounded-xl p-3 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 resize-none transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 text-stone-900 placeholder:text-stone-400 rounded-xl p-3 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 resize-none transition-colors"
                   />
                 </div>
                 <button
                   onClick={handleSendNotification}
                   disabled={sending || !selectedStudent || !notifTitle || !notifMessage}
-                  className="w-full bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl transition-all shadow-md shadow-[#c4431d]/25 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl transition-all shadow-md shadow-[#142729]/25 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {sending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
                   {sending ? 'Sending...' : getSendButtonLabel()}
@@ -976,11 +1391,11 @@ export default function AdminDashboard() {
             </div>
 
             {/* Notification history table (matching reference design) */}
-            <div className="lg:col-span-8 bg-white/95 border border-[#ecdccb] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+            <div className="lg:col-span-8 bg-white/95 border border-[#e5e9e5] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
               {/* Top Header + Search */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#142729] shrink-0">
                     <Bell size={20} />
                   </div>
                   <div>
@@ -995,7 +1410,7 @@ export default function AdminDashboard() {
                     value={notifSearch}
                     onChange={(e) => setNotifSearch(e.target.value)}
                     placeholder="Search by title or message..."
-                    className="w-full bg-[#fcfaf7] border border-[#ecdccb] text-stone-900 placeholder:text-stone-400 rounded-xl pl-9 pr-3.5 py-2 text-xs font-medium focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-[#e5e9e5] text-stone-900 placeholder:text-stone-400 rounded-xl pl-9 pr-3.5 py-2 text-xs font-medium focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   />
                 </div>
               </div>
@@ -1004,12 +1419,12 @@ export default function AdminDashboard() {
               <div className="overflow-x-auto max-h-[520px] overflow-y-auto custom-scrollbar">
                 <table className="w-full text-left border-collapse min-w-[680px]">
                   <thead className="sticky top-0 z-10">
-                    <tr className="bg-[#fff5ee] border-y border-[#f5ded0]/80 text-stone-700 text-xs sm:text-lg lg:text-sm font-bold">
+                    <tr className="bg-[#f8f7f2] border-y border-[#e5e9e5]/80 text-stone-700 text-xs sm:text-lg lg:text-sm font-bold">
                       <th className="py-3 pl-4 pr-3 rounded-l-xl">
                         <button
                           type="button"
                           onClick={() => toggleNotifSort('title')}
-                          className="inline-flex items-center gap-1.5 hover:text-[#c4431d] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 hover:text-[#142729] transition-colors cursor-pointer"
                         >
                           <span>Title</span>
                           <ArrowUpDown size={12} className="text-stone-400" />
@@ -1020,7 +1435,7 @@ export default function AdminDashboard() {
                         <button
                           type="button"
                           onClick={() => toggleNotifSort('recipient')}
-                          className="inline-flex items-center gap-1.5 hover:text-[#c4431d] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 hover:text-[#142729] transition-colors cursor-pointer"
                         >
                           <span>Recipients</span>
                           <ArrowUpDown size={12} className="text-stone-400" />
@@ -1030,7 +1445,7 @@ export default function AdminDashboard() {
                         <button
                           type="button"
                           onClick={() => toggleNotifSort('status')}
-                          className="inline-flex items-center gap-1.5 hover:text-[#c4431d] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 hover:text-[#142729] transition-colors cursor-pointer"
                         >
                           <span>Status</span>
                           <ArrowUpDown size={12} className="text-stone-400" />
@@ -1040,7 +1455,7 @@ export default function AdminDashboard() {
                         <button
                           type="button"
                           onClick={() => toggleNotifSort('createdAt')}
-                          className="inline-flex items-center gap-1.5 hover:text-[#c4431d] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 hover:text-[#142729] transition-colors cursor-pointer"
                         >
                           <span>Sent On</span>
                           <ArrowUpDown size={12} className="text-stone-400" />
@@ -1051,7 +1466,7 @@ export default function AdminDashboard() {
                   </thead>
                   <tbody className="divide-y divide-stone-100">
                     {filteredNotifications.map((n, i) => (
-                      <tr key={n.id || i} className="hover:bg-[#fff5ee]/40 transition-colors">
+                      <tr key={n.id || i} className="hover:bg-[#f8f7f2]/40 transition-colors">
                         <td className="py-3.5 pl-4 pr-1.7 align-middle ">
                           <p className="font-bold text-stone-900 text-xs sm:text-lg lg:text-[0.9rem] leading-snug line-clamp-2">
                             {n.title}
@@ -1097,7 +1512,7 @@ export default function AdminDashboard() {
                             <button
                               type="button"
                               onClick={() => setViewingNotification(n)}
-                              className="p-2 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 hover:text-[#942008] transition-colors cursor-pointer shadow-2xs"
+                              className="p-2 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 hover:text-[#155e63] transition-colors cursor-pointer shadow-2xs"
                               title="View Notification Details"
                               aria-label="View"
                             >
@@ -1109,7 +1524,7 @@ export default function AdminDashboard() {
                                 setNotifTitle(n.title || '');
                                 setNotifMessage(n.message || '');
                               }}
-                              className="p-2 rounded-xl bg-white hover:bg-[#fff5ee] border border-[#f5ded0] text-[#c4431d] transition-colors cursor-pointer shadow-2xs"
+                              className="p-2 rounded-xl bg-white hover:bg-[#f8f7f2] border border-[#e5e9e5] text-[#142729] transition-colors cursor-pointer shadow-2xs"
                               title="Resend Notification"
                               aria-label="Resend"
                             >
@@ -1140,12 +1555,12 @@ export default function AdminDashboard() {
             onClick={() => setViewingNotification(null)}
           >
             <div
-              className="w-full max-w-lg bg-white border border-[#ecdccb] rounded-3xl p-6 shadow-2xl space-y-4"
+              className="w-full max-w-lg bg-white border border-[#e5e9e5] rounded-3xl p-6 shadow-2xl space-y-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#142729] shrink-0">
                     <Bell size={18} />
                   </div>
                   <div>
@@ -1167,7 +1582,7 @@ export default function AdminDashboard() {
                 </button>
               </div>
 
-              <div className="bg-[#fcfaf7] border border-[#ecdccb]/80 rounded-2xl p-4 text-sm text-stone-700 leading-relaxed whitespace-pre-wrap">
+              <div className="bg-[#f1f5f2] border border-[#e5e9e5]/80 rounded-2xl p-4 text-sm text-stone-700 leading-relaxed whitespace-pre-wrap">
                 {viewingNotification.message}
               </div>
 
@@ -1188,7 +1603,7 @@ export default function AdminDashboard() {
                       setNotifMessage(viewingNotification.message || '');
                       setViewingNotification(null);
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white text-xs font-bold shadow-sm cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white text-xs font-bold shadow-sm cursor-pointer"
                   >
                     <Send size={13} /> Resend in Composer
                   </button>
@@ -1202,9 +1617,9 @@ export default function AdminDashboard() {
         {activeTab === 'wins' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
             {/* Post a Win form */}
-            <div className="bg-white/95 border border-[#ecdccb] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+            <div className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
               <h2 className="text-lg sm:text-xl font-black text-stone-900 mb-5 sm:mb-6 flex items-center gap-2">
-                <Plus size={19} className="text-[#c4431d]" /> Post a Community Win
+                <Plus size={19} className="text-[#142729]" /> Post a Community Win
               </h2>
 
               <div className="space-y-4">
@@ -1216,7 +1631,7 @@ export default function AdminDashboard() {
                       placeholder="e.g. 4500"
                       value={winSalesAmount}
                       onChange={e => setWinSalesAmount(e.target.value)}
-                      className="w-full bg-[#fcfaf7] border border-stone-300 text-stone-900 placeholder:text-stone-400 rounded-xl p-2.5 text-xs lg:text-sm sm:text-lg  focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                      className="w-full bg-[#f1f5f2] border border-stone-300 text-stone-900 placeholder:text-stone-400 rounded-xl p-2.5 text-xs lg:text-sm sm:text-lg  focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                     />
                   </div>
 
@@ -1227,7 +1642,7 @@ export default function AdminDashboard() {
                       placeholder="e.g. Ocean Wave Lacing"
                       value={winTechnique}
                       onChange={e => setWinTechnique(e.target.value)}
-                      className="w-full bg-[#fcfaf7] border border-stone-300 text-stone-900 placeholder:text-stone-400 rounded-xl p-2.5 text-xs sm:text-lg lg:text-sm focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                      className="w-full bg-[#f1f5f2] border border-stone-300 text-stone-900 placeholder:text-stone-400 rounded-xl p-2.5 text-xs sm:text-lg lg:text-sm focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                     />
                   </div>
                 </div>
@@ -1239,7 +1654,7 @@ export default function AdminDashboard() {
                     onChange={e => setWinAchievement(e.target.value)}
                     placeholder="e.g. Got her first corporate order for 50 custom clocks!"
                     rows={3}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 text-stone-900 placeholder:text-stone-400 rounded-xl p-3 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 resize-none text-xs sm:text-lg lg:text-sm transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 text-stone-900 placeholder:text-stone-400 rounded-xl p-3 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 resize-none text-xs sm:text-lg lg:text-sm transition-colors"
                   />
                 </div>
 
@@ -1252,10 +1667,10 @@ export default function AdminDashboard() {
                       accept="image/*,video/*,.pdf,.doc,.docx"
                       onChange={handleAdminFileSelect}
                       disabled={uploadingWinFile}
-                      className="w-full text-xs sm:text-lg lg:text-sm text-stone-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#fde5d6] file:text-[#942008] hover:file:bg-[#f8d4bf] cursor-pointer bg-[#fcfaf7] border border-stone-300 rounded-xl p-1 disabled:opacity-50"
+                      className="w-full text-xs sm:text-lg lg:text-sm text-stone-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#f8f7f2] file:text-[#155e63] hover:file:bg-[#f8d4bf] cursor-pointer bg-[#f1f5f2] border border-stone-300 rounded-xl p-1 disabled:opacity-50"
                     />
                     {uploadingWinFile && (
-                      <span className="absolute inset-0 flex items-center justify-center bg-white/80 rounded-xl text-xs font-bold text-[#c4431d]">
+                      <span className="absolute inset-0 flex items-center justify-center bg-white/80 rounded-xl text-xs font-bold text-[#142729]">
                         ⏳ Uploading file... please wait
                       </span>
                     )}
@@ -1267,7 +1682,7 @@ export default function AdminDashboard() {
                     placeholder="Or paste external file / image URL..."
                     value={winImage}
                     onChange={e => setWinImage(e.target.value)}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 text-stone-900 placeholder:text-stone-400 rounded-xl p-2 text-xs focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 mt-1 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 text-stone-900 placeholder:text-stone-400 rounded-xl p-2 text-xs focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 mt-1 transition-colors"
                   />
                   */}
 
@@ -1315,7 +1730,7 @@ export default function AdminDashboard() {
                         const isDoc = !isVideo && (mediaUrl.startsWith('data:application') || /\.(pdf|doc|docx)$/i.test(mediaUrl));
                         if (isDoc) {
                           return (
-                            <div className="p-3 text-xs sm:text-lg lg:text-sm font-bold text-[#942008] flex items-center gap-2 mt-2 bg-[#fde5d6]/50 border border-[#f5ded0] rounded-xl">
+                            <div className="p-3 text-xs sm:text-lg lg:text-sm font-bold text-[#155e63] flex items-center gap-2 mt-2 bg-[#f8f7f2]/50 border border-[#e5e9e5] rounded-xl">
                               📄 Attached Document / File Ready!
                             </div>
                           );
@@ -1341,7 +1756,7 @@ export default function AdminDashboard() {
                 <button
                   onClick={handlePostWin}
                   disabled={postingWin || uploadingWinFile || !winAchievement}
-                  className="w-full bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl transition-all shadow-md shadow-[#c4431d]/25 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl transition-all shadow-md shadow-[#142729]/25 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {postingWin || uploadingWinFile ? (
                     <Loader2 size={16} className="animate-spin" />
@@ -1354,15 +1769,15 @@ export default function AdminDashboard() {
             </div>
 
             {/* Win history */}
-            <div className="bg-white/95 border border-[#ecdccb] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+            <div className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-4 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
               <h2 className="text-lg sm:text-xl font-black text-stone-900 mb-5 sm:mb-6 flex items-center gap-2">
-                <Trophy size={19} className="text-[#c4431d]" /> Community Win Wall
+                <Trophy size={19} className="text-[#142729]" /> Community Win Wall
               </h2>
               <div className="space-y-3 max-h-[500px] overflow-y-auto pr-2">
                 {wins.length === 0 && <p className="text-stone-400 text-center py-8 font-medium">No wins posted yet</p>}
                 {wins.map((w, i) => (
-                  <div key={w.id || i} className="bg-[#fcfaf7] border border-stone-200 rounded-2xl p-4 flex gap-4 shadow-xs">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#942008] via-[#c4431d] to-[#ea580c] flex items-center justify-center text-white font-bold shrink-0 shadow-xs">
+                  <div key={w.id || i} className="bg-[#f1f5f2] border border-stone-200 rounded-2xl p-4 flex gap-4 shadow-xs">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#155e63] via-[#142729] to-[#155e63] flex items-center justify-center text-white font-bold shrink-0 shadow-xs">
                       {w.studentName?.charAt(0)}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -1371,7 +1786,7 @@ export default function AdminDashboard() {
                           <h4 className="font-bold text-stone-900 text-sm sm:text-xl lg:text-lg flex items-center gap-2">
                             {w.studentName}
                             {w.studentName?.includes('Admin') && (
-                              <span className="text-xs font-bold text-[#942008] bg-[#fde5d6] border border-[#f5ded0] px-2 py-0.5 rounded-md">Admin</span>
+                              <span className="text-xs font-bold text-[#155e63] bg-[#f8f7f2] border border-[#e5e9e5] px-2 py-0.5 rounded-md">Admin</span>
                             )}
                           </h4>
                           <p className="text-xs sm:text-lg lg:text-base text-stone-600 mt-1 leading-relaxed">{w.achievement}</p>
@@ -1435,7 +1850,7 @@ export default function AdminDashboard() {
                           return (
                             <div className="mt-2 p-3 rounded-2xl bg-white border border-stone-200 flex items-center justify-between gap-3 shadow-xs">
                               <div className="flex items-center gap-2.5 overflow-hidden min-w-0">
-                                <div className="w-8 h-8 rounded-xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#942008] font-bold shrink-0 text-sm">
+                                <div className="w-8 h-8 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#155e63] font-bold shrink-0 text-sm">
                                   📄
                                 </div>
                                 <div className="truncate min-w-0">
@@ -1448,7 +1863,7 @@ export default function AdminDashboard() {
                                 download="community-file"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="px-3 py-1 rounded-xl bg-[#fde5d6] hover:bg-[#f8d4bf] border border-[#f5ded0] text-[#942008] text-xs font-bold transition-all shrink-0"
+                                className="px-3 py-1 rounded-xl bg-[#f8f7f2] hover:bg-[#f8d4bf] border border-[#e5e9e5] text-[#155e63] text-xs font-bold transition-all shrink-0"
                               >
                                 Download File
                               </a>
@@ -1491,7 +1906,7 @@ export default function AdminDashboard() {
                       })()}
 
                       <div className="flex items-center gap-2 mt-2">
-                        <span className="text-xs font-bold text-[#c4431d]">❤️ {w.likes}</span>
+                        <span className="text-xs font-bold text-[#142729]">❤️ {w.likes}</span>
                         <span className="text-xs text-stone-400 font-medium">· {w.timeAgo}</span>
                       </div>
                     </div>

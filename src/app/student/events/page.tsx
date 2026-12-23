@@ -147,11 +147,9 @@ export default function StudentEventsPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 font-sans transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 font-sans transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -166,12 +164,12 @@ export default function StudentEventsPage() {
       <main className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
         {/* Tabs Bar - Left Aligned */}
         <div className="flex flex-wrap items-center justify-start gap-4 mb-6">
-          <div className="flex items-center gap-2 bg-white/95 border border-[#ecdccb] shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] p-1.5 rounded-2xl">
+          <div className="flex items-center gap-2 bg-white/95 border border-[#e5e9e5] shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] p-1.5 rounded-2xl">
             <button
               onClick={() => setActiveTab("upcoming")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "upcoming"
-                  ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-black shadow-md shadow-[#c4431d]/20"
+                  ? "bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] text-white font-black shadow-md shadow-[#155e63]/20"
                   : "text-stone-500 hover:text-stone-900"
               }`}
             >
@@ -181,7 +179,7 @@ export default function StudentEventsPage() {
               onClick={() => setActiveTab("past")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "past"
-                  ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-black shadow-md shadow-[#c4431d]/20"
+                  ? "bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] text-white font-black shadow-md shadow-[#155e63]/20"
                   : "text-stone-500 hover:text-stone-900"
               }`}
             >
@@ -201,11 +199,11 @@ export default function StudentEventsPage() {
         {loading ? (
           <CardGridSkeleton count={6} />
         ) : !isAccessible ? (
-          <div className="rounded-3xl border border-[#ecdccb] bg-white/95 p-8 md:p-12 text-center max-w-2xl mx-auto shadow-2xl">
-            <div className="w-16 h-16 rounded-3xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#942008] mx-auto mb-4">
+          <div className="rounded-3xl border border-[#e5e9e5] bg-white/95 p-8 md:p-12 text-center max-w-2xl mx-auto shadow-2xl">
+            <div className="w-16 h-16 rounded-3xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#104b50] mx-auto mb-4">
               <Lock size={32} />
             </div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#942008] block mb-1">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#104b50] block mb-1">
               Level 1 (Silver Member) or Higher Required
             </span>
             <h2 className="text-2xl font-black text-stone-900 mb-3">
@@ -214,15 +212,15 @@ export default function StudentEventsPage() {
             <p className="text-sm text-stone-600 leading-relaxed mb-6">
               Live interactive masterclasses, weekly Q&amp;A calls, and live portfolio reviews unlock when your account is upgraded to <strong>Level 1 ({levelTiers.find((t: any) => (t.code || "").toUpperCase() === "L1")?.price || "₹4,999"})</strong>, <strong>Level 2 ({levelTiers.find((t: any) => (t.code || "").toUpperCase() === "L2")?.price || "₹19,999"})</strong>, or <strong>Level 3 ({levelTiers.find((t: any) => (t.code || "").toUpperCase() === "L3")?.price || "₹59,999"})</strong>.
             </p>
-            <div className="rounded-2xl border border-stone-200 bg-[#faf8f5] p-4 mb-6 text-left">
+            <div className="rounded-2xl border border-stone-200 bg-[#f8f7f2] p-4 mb-6 text-left">
               <div className="flex justify-between text-xs font-bold text-stone-600">
                 <span>Your Current Membership:</span>
-                <span className="text-[#942008] font-bold">{stats?.membershipLevel || "Fast Track (L0)"}</span>
+                <span className="text-[#104b50] font-bold">{stats?.membershipLevel || "Fast Track (L0)"}</span>
               </div>
             </div>
             <button
               onClick={() => setPurchaseModal({ isOpen: true, tierCode: "L1" })}
-              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-sm h-11 px-8 rounded-xl shadow-md shadow-[#c4431d]/20 hover:scale-105 transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold text-sm h-11 px-8 rounded-xl shadow-md shadow-[#155e63]/20 hover:scale-105 transition-all cursor-pointer"
             >
               <Zap size={16} /> Upgrade to Silver &amp; Unlock Live Classes
             </button>
@@ -239,14 +237,14 @@ export default function StudentEventsPage() {
               {upcomingEvents.map((ev) => (
                 <div
                   key={ev.id}
-                  className="rounded-3xl border border-stone-200 bg-white/95 p-6 flex flex-col justify-between hover:border-[#ecdccb] transition-all shadow-xl"
+                  className="rounded-3xl border border-stone-200 bg-white/95 p-6 flex flex-col justify-between hover:border-[#e5e9e5] transition-all shadow-xl"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <span className={`rounded-md px-2.5 py-0.5 text-xs font-black uppercase tracking-wider ${
                         ev.status === "live"
                           ? "bg-red-500/20 text-red-400 border border-red-500/30 animate-pulse"
-                          : "bg-[#fde5d6] text-[#942008] border border-[#f5ded0]"
+                          : "bg-[#f8f7f2] text-[#104b50] border border-[#e5e9e5]"
                       }`}>
                         {ev.status === "live" ? "🔴 Live Now" : "Upcoming Live"}
                       </span>
@@ -267,9 +265,9 @@ export default function StudentEventsPage() {
                       {ev.description || "Live resin coaching and interactive techniques with Vrajangna Patel."}
                     </p>
 
-                    <div className="rounded-2xl bg-[#faf8f5] border border-stone-200/80 p-3.5 mb-4 space-y-1.5 text-xs">
+                    <div className="rounded-2xl bg-[#f8f7f2] border border-stone-200/80 p-3.5 mb-4 space-y-1.5 text-xs">
                       <p className="font-semibold text-stone-900 flex items-center gap-2">
-                        <Calendar size={13} className="text-[#942008]" />{" "}
+                        <Calendar size={13} className="text-[#104b50]" />{" "}
                         {new Date(ev.scheduledAt).toLocaleDateString("en-IN", {
                           weekday: "short",
                           day: "numeric",
@@ -279,7 +277,7 @@ export default function StudentEventsPage() {
                         })}
                       </p>
                       <p className="text-stone-500 flex items-center gap-2">
-                        <Clock size={13} className="text-amber-500" /> Duration: {ev.durationMinutes || 60} Minutes
+                        <Clock size={13} className="text-teal-700" /> Duration: {ev.durationMinutes || 60} Minutes
                       </p>
                       <p className="text-stone-500 flex items-center gap-2">
                         <Users size={13} className="text-stone-500" /> Mentor: {ev.instructor || "Vrajangna Patel"}
@@ -291,7 +289,7 @@ export default function StudentEventsPage() {
                     <button
                       onClick={() => handleJoinClass(ev.id, ev.meetingUrl)}
                       disabled={joiningClassId === ev.id}
-                      className="self-start inline-flex items-center gap-1.5 bg-gradient-to-r from-[#b53310] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs py-2 px-3.5 sm:px-4 rounded-xl shadow-sm hover:scale-[1.02] transition-all cursor-pointer disabled:opacity-50"
+                      className="self-start inline-flex items-center gap-1.5 bg-gradient-to-r from-[#155e63] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold text-xs py-2 px-3.5 sm:px-4 rounded-xl shadow-sm hover:scale-[1.02] transition-all cursor-pointer disabled:opacity-50"
                     >
                       {joiningClassId === ev.id ? (
                         <Loader2 size={14} className="animate-spin" />
@@ -307,10 +305,10 @@ export default function StudentEventsPage() {
                       </span>
                     </button>
                   ) : (
-                    <div className="w-full flex items-center justify-between gap-2 p-3 rounded-xl bg-[#faf8f5] border border-stone-200">
+                    <div className="w-full flex items-center justify-between gap-2 p-3 rounded-xl bg-[#f8f7f2] border border-stone-200">
                       <div className="text-left">
                         <span className="text-xs font-bold text-stone-600 flex items-center gap-1.5">
-                          <Lock size={13} className="text-[#942008]" />
+                          <Lock size={13} className="text-[#104b50]" />
                           Locked for Your Tier
                         </span>
                         <span className="text-xs text-stone-500 block">
@@ -319,7 +317,7 @@ export default function StudentEventsPage() {
                       </div>
                       <button
                         onClick={() => setPurchaseModal({ isOpen: true, tierCode: ev.targetLevel.split(",")[0].trim() })}
-                        className="px-3.5 py-2 bg-gradient-to-r from-[#b53310] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs rounded-xl shadow-sm hover:scale-105 transition-all cursor-pointer whitespace-nowrap"
+                        className="px-3.5 py-2 bg-gradient-to-r from-[#155e63] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold text-xs rounded-xl shadow-sm hover:scale-105 transition-all cursor-pointer whitespace-nowrap"
                       >
                         Upgrade Tier
                       </button>
@@ -367,9 +365,9 @@ export default function StudentEventsPage() {
                       href={ev.recordingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="self-start inline-flex items-center gap-1.5 bg-white hover:bg-[#fff9f5] text-stone-900 font-bold text-xs py-2 px-3.5 rounded-xl border border-[#c4431d] shadow-2xs hover:scale-[1.02] transition-all"
+                      className="self-start inline-flex items-center gap-1.5 bg-white hover:bg-[#f8f7f2] text-stone-900 font-bold text-xs py-2 px-3.5 rounded-xl border border-[#155e63] shadow-2xs hover:scale-[1.02] transition-all"
                     >
-                      <PlayCircle size={14} className="text-[#c4431d]" />
+                      <PlayCircle size={14} className="text-[#155e63]" />
                       <span>Watch Class Replay</span>
                     </a>
                   ) : (
@@ -377,7 +375,7 @@ export default function StudentEventsPage() {
                       {ev.meetingUrl && (
                         <button
                           onClick={() => handleJoinClass(ev.id, ev.meetingUrl)}
-                          className="self-start inline-flex items-center gap-1.5 bg-gradient-to-r from-[#b53310] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs py-2 px-3.5 rounded-xl shadow-sm transition-all cursor-pointer"
+                          className="self-start inline-flex items-center gap-1.5 bg-gradient-to-r from-[#155e63] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold text-xs py-2 px-3.5 rounded-xl shadow-sm transition-all cursor-pointer"
                         >
                           <Video size={14} /> Join Live Meeting Room
                         </button>

@@ -461,7 +461,7 @@ export default function AdminCertificates() {
 
       img.onload = async () => {
         try {
-          // 1. Draw base certificate template (navy patterned frame, gold corners & double border, Ravishing Art butterfly logo, appreciation headings, signature)
+          // 1. Draw base certificate template (navy patterned frame, gold corners & double border, Coachfyx butterfly logo, appreciation headings, signature)
           ctx.drawImage(img, 0, 0, 1024, 768);
 
           // 2. Preload fonts if available
@@ -715,11 +715,9 @@ export default function AdminCertificates() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -735,7 +733,7 @@ export default function AdminCertificates() {
           )}
           <button
             onClick={handleOpenModal}
-            className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold transition-all shadow-md shadow-[#c4431d]/25 cursor-pointer ml-auto"
+            className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-bold transition-all shadow-md shadow-[#142729]/25 cursor-pointer ml-auto"
           >
             <Plus size={18} /> Award Certificate
           </button>
@@ -769,7 +767,7 @@ export default function AdminCertificates() {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="bg-white/95 border border-[#ecdccb] rounded-2xl p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]"
+                  className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]"
                 >
                   <p className="text-stone-500 text-xs sm:text-sm mb-1 font-bold">{stat.label}</p>
                   <p className={`text-2xl sm:text-3xl lg:text-4xl font-black ${stat.color}`}>{stat.value}</p>
@@ -778,8 +776,8 @@ export default function AdminCertificates() {
             </div>
 
             {/* Certificates Table */}
-            <div className="bg-white/95 border border-[#ecdccb] rounded-3xl overflow-hidden shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
-              <div className="grid grid-cols-12 gap-4 px-6 py-3 bg-[#fcfaf7] border-b border-stone-200 text-xs font-bold text-stone-600 uppercase tracking-wider">
+            <div className="bg-white/95 border border-[#e5e9e5] rounded-3xl overflow-hidden shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
+              <div className="grid grid-cols-12 gap-4 px-6 py-3 bg-[#f1f5f2] border-b border-stone-200 text-xs font-bold text-stone-600 uppercase tracking-wider">
                 <div className="col-span-4 sm:col-span-3">Student</div>
                 <div className="col-span-4 sm:col-span-4">Course</div>
                 <div className="col-span-2 sm:col-span-2">Issued</div>
@@ -797,10 +795,10 @@ export default function AdminCertificates() {
                   {certificates.map((cert) => (
                     <div
                       key={cert.id}
-                      className="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-[#fff5ee]/60 transition-colors"
+                      className="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-[#f8f7f2]/60 transition-colors"
                     >
                       <div className="col-span-4 sm:col-span-3 flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#942008] via-[#c4431d] to-[#ea580c] flex items-center justify-center font-bold text-white text-sm shrink-0 shadow-xs">
+                        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#155e63] via-[#142729] to-[#155e63] flex items-center justify-center font-bold text-white text-sm shrink-0 shadow-xs">
                           {(cert.student?.name || cert.User?.name || "?").charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
@@ -813,7 +811,7 @@ export default function AdminCertificates() {
                           {cleanCourseTitle(cert.course?.title || cert.Course?.title || (cert.title ? cert.title.replace(/ Completion Certificate$/i, "") : "Course"))}
                         </p>
                         {cert.levelCode && (
-                          <span className="inline-block mt-0.5 text-[10px] font-bold text-[#942008] bg-[#fde5d6] px-1.5 py-0.5 rounded">
+                          <span className="inline-block mt-0.5 text-[10px] font-bold text-[#155e63] bg-[#f8f7f2] px-1.5 py-0.5 rounded">
                             {cert.levelCode} Membership
                           </span>
                         )}
@@ -848,10 +846,10 @@ export default function AdminCertificates() {
                         <button
                           type="button"
                           onClick={() => handleOpenEditModal(cert)}
-                          className="flex items-center gap-1 text-stone-700 hover:text-[#942008] text-xs sm:text-sm font-bold transition-colors bg-stone-100 hover:bg-[#fff5ee] hover:border-[#f5ded0] px-2.5 sm:px-3 py-1.5 rounded-lg border border-stone-200 cursor-pointer shadow-2xs whitespace-nowrap"
+                          className="flex items-center gap-1 text-stone-700 hover:text-[#155e63] text-xs sm:text-sm font-bold transition-colors bg-stone-100 hover:bg-[#f8f7f2] hover:border-[#e5e9e5] px-2.5 sm:px-3 py-1.5 rounded-lg border border-stone-200 cursor-pointer shadow-2xs whitespace-nowrap"
                           title="Edit Student Name & Course Name"
                         >
-                          <Edit2 size={13} className="text-[#c4431d]" /> Edit
+                          <Edit2 size={13} className="text-[#142729]" /> Edit
                         </button>
                       </div>
                     </div>
@@ -866,11 +864,11 @@ export default function AdminCertificates() {
       {/* Award Certificate Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
-          <div className="bg-[#fcfaf7] border border-[#ecdccb] rounded-2xl sm:rounded-3xl p-4 sm:p-6 max-w-xl w-full shadow-[0_24px_60px_-15px_rgba(90,55,20,0.28)] text-stone-900 max-h-[92vh] overflow-y-auto">
+          <div className="bg-[#f1f5f2] border border-[#e5e9e5] rounded-2xl sm:rounded-3xl p-4 sm:p-6 max-w-xl w-full shadow-[0_24px_60px_-15px_rgba(20, 39, 41,0.28)] text-stone-900 max-h-[92vh] overflow-y-auto">
             {/* Header */}
             <div className="flex justify-between items-start gap-3 mb-4 sm:mb-5">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#fff5ee] to-[#f8dfd0] border border-[#ecdccb] flex items-center justify-center text-[#942008] shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#f8f7f2] to-[#e5e9e5] border border-[#e5e9e5] flex items-center justify-center text-[#155e63] shrink-0">
                   <Award size={20} />
                 </div>
                 <div>
@@ -885,7 +883,7 @@ export default function AdminCertificates() {
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="p-1.5 hover:bg-[#f5ebe0] rounded-full text-stone-400 hover:text-[#942008] transition-colors cursor-pointer"
+                className="p-1.5 hover:bg-[#f5ebe0] rounded-full text-stone-400 hover:text-[#155e63] transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -906,10 +904,10 @@ export default function AdminCertificates() {
                 <button
                   type="button"
                   onClick={() => setIsStudentDropdownOpen((prev) => !prev)}
-                  className="w-full rounded-2xl border border-[#ecdccb] hover:border-[#d46534]/60 bg-white px-4 py-3 flex items-center justify-between gap-3 text-left transition-all cursor-pointer"
+                  className="w-full rounded-2xl border border-[#e5e9e5] hover:border-[#d46534]/60 bg-white px-4 py-3 flex items-center justify-between gap-3 text-left transition-all cursor-pointer"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#155e63] via-[#142729] to-[#155e63] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
                       {(selectedStudent?.name || "S")
                         .split(" ")
                         .map((p: string) => p.charAt(0))
@@ -943,7 +941,7 @@ export default function AdminCertificates() {
                 {isStudentDropdownOpen && (
                   <div className="absolute top-full left-0 right-0 mt-1.5 z-50 bg-white border border-stone-200 rounded-2xl shadow-xl p-2 max-h-64 overflow-y-auto">
                     <div className="pb-2">
-                      <div className="flex items-center gap-2 bg-[#faf8f5] border border-stone-200 rounded-xl px-3 py-1.5">
+                      <div className="flex items-center gap-2 bg-[#f8f7f2] border border-stone-200 rounded-xl px-3 py-1.5">
                         <Search size={13} className="text-stone-400 shrink-0" />
                         <input
                           type="text"
@@ -972,7 +970,7 @@ export default function AdminCertificates() {
                                 setStudentId(s.id);
                                 setIsStudentDropdownOpen(false);
                               }}
-                              className={`w-full px-3 py-2 rounded-xl text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${isCurrent ? "bg-[#fff5ee]" : "hover:bg-stone-50"
+                              className={`w-full px-3 py-2 rounded-xl text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${isCurrent ? "bg-[#f8f7f2]" : "hover:bg-stone-50"
                                 }`}
                             >
                               <div className="min-w-0">
@@ -1002,12 +1000,12 @@ export default function AdminCertificates() {
                 </p>
 
                 {/* Segmented Tabs */}
-                <div className="grid grid-cols-2 p-1 rounded-2xl bg-[#f5ebe0]/70 border border-[#ecdccb] mb-3">
+                <div className="grid grid-cols-2 p-1 rounded-2xl bg-[#f5ebe0]/70 border border-[#e5e9e5] mb-3">
                   <button
                     type="button"
                     onClick={() => setCertifyTab("memberships")}
                     className={`py-2 px-2 sm:px-3 rounded-xl text-[11px] sm:text-xs transition-all cursor-pointer truncate ${certifyTab === "memberships"
-                        ? "bg-white text-[#942008] font-bold shadow-2xs"
+                        ? "bg-white text-[#155e63] font-bold shadow-2xs"
                         : "text-stone-600 hover:text-stone-900 font-medium"
                       }`}
                   >
@@ -1017,7 +1015,7 @@ export default function AdminCertificates() {
                     type="button"
                     onClick={() => setCertifyTab("standalone")}
                     className={`py-2 px-2 sm:px-3 rounded-xl text-[11px] sm:text-xs transition-all cursor-pointer truncate ${certifyTab === "standalone"
-                        ? "bg-white text-[#942008] font-bold shadow-2xs"
+                        ? "bg-white text-[#155e63] font-bold shadow-2xs"
                         : "text-stone-600 hover:text-stone-900 font-medium"
                       }`}
                   >
@@ -1031,7 +1029,7 @@ export default function AdminCertificates() {
                 {/* Radio Cards List */}
                 {loadingStudentDetails ? (
                   <div className="py-8 flex items-center justify-center gap-2 text-xs text-stone-400">
-                    <Loader2 size={15} className="animate-spin text-[#c4431d]" />
+                    <Loader2 size={15} className="animate-spin text-[#142729]" />
                     <span>Checking student purchases...</span>
                   </div>
                 ) : certifyTab === "memberships" ? (
@@ -1047,14 +1045,14 @@ export default function AdminCertificates() {
                             setSelectedTarget({ type: "level", code: tier.code, name: tier.name })
                           }
                           className={`w-full p-3 sm:p-3.5 rounded-2xl border text-left flex items-center justify-between gap-2.5 sm:gap-3 transition-all cursor-pointer ${isSelected
-                              ? "border-[#d46534] bg-[#fff5ee]/70"
+                              ? "border-[#d46534] bg-[#f8f7f2]/70"
                               : "border-stone-200/90 bg-white hover:border-stone-300"
                             }`}
                         >
                           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                             <span
                               className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${isSelected
-                                  ? "bg-[#f8dfd0] text-[#942008]"
+                                  ? "bg-[#e5e9e5] text-[#155e63]"
                                   : "bg-[#f5f3ef] text-stone-700"
                                 }`}
                             >
@@ -1068,7 +1066,7 @@ export default function AdminCertificates() {
                             </div>
                           </div>
                           {isSelected ? (
-                            <CheckCircle2 size={20} className="text-[#c4431d] shrink-0" />
+                            <CheckCircle2 size={20} className="text-[#142729] shrink-0" />
                           ) : (
                             <span className="w-5 h-5 rounded-full bg-stone-300/80 shrink-0" />
                           )}
@@ -1092,14 +1090,14 @@ export default function AdminCertificates() {
                               })
                             }
                             className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${isSelected
-                                ? "border-[#d46534] bg-[#fff5ee]/70"
+                                ? "border-[#d46534] bg-[#f8f7f2]/70"
                                 : "border-dashed border-stone-200 bg-white hover:border-stone-300"
                               }`}
                           >
                             <div className="flex items-center gap-3 min-w-0">
                               <span
                                 className={`w-10 h-10 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${isSelected
-                                    ? "bg-[#f8dfd0] text-[#942008]"
+                                    ? "bg-[#e5e9e5] text-[#155e63]"
                                     : "bg-stone-100 text-stone-600"
                                   }`}
                               >
@@ -1113,7 +1111,7 @@ export default function AdminCertificates() {
                               </div>
                             </div>
                             {isSelected ? (
-                              <CheckCircle2 size={20} className="text-[#c4431d] shrink-0" />
+                              <CheckCircle2 size={20} className="text-[#142729] shrink-0" />
                             ) : (
                               <span className="w-5 h-5 rounded-full bg-stone-300/80 shrink-0" />
                             )}
@@ -1122,7 +1120,7 @@ export default function AdminCertificates() {
                       })}
 
                     {purchasedTiersList.length === 0 && !showAllCourses && (
-                      <div className="py-6 px-4 text-center rounded-2xl border border-dashed border-stone-200 bg-[#faf8f5]">
+                      <div className="py-6 px-4 text-center rounded-2xl border border-dashed border-stone-200 bg-[#f8f7f2]">
                         <p className="text-xs font-bold text-stone-700">No Purchased Memberships</p>
                         <p className="text-[11px] text-stone-400 mt-0.5">
                           This student has not purchased a membership tier yet.
@@ -1130,7 +1128,7 @@ export default function AdminCertificates() {
                         <button
                           type="button"
                           onClick={() => setShowAllCourses(true)}
-                          className="mt-2 text-xs text-[#c4431d] font-bold hover:underline cursor-pointer"
+                          className="mt-2 text-xs text-[#142729] font-bold hover:underline cursor-pointer"
                         >
                           Browse all memberships (Admin Override) →
                         </button>
@@ -1150,14 +1148,14 @@ export default function AdminCertificates() {
                             setSelectedTarget({ type: "course", id: c.id, title: c.title })
                           }
                           className={`w-full p-3 sm:p-3.5 rounded-2xl border text-left flex items-center justify-between gap-2.5 sm:gap-3 transition-all cursor-pointer ${isSelected
-                              ? "border-[#d46534] bg-[#fff5ee]/70"
+                              ? "border-[#d46534] bg-[#f8f7f2]/70"
                               : "border-stone-200/90 bg-white hover:border-stone-300"
                             }`}
                         >
                           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                             <span
                               className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${isSelected
-                                  ? "bg-[#f8dfd0] text-[#942008]"
+                                  ? "bg-[#e5e9e5] text-[#155e63]"
                                   : "bg-[#f5f3ef] text-stone-700"
                                 }`}
                             >
@@ -1171,7 +1169,7 @@ export default function AdminCertificates() {
                             </div>
                           </div>
                           {isSelected ? (
-                            <CheckCircle2 size={20} className="text-[#c4431d] shrink-0" />
+                            <CheckCircle2 size={20} className="text-[#142729] shrink-0" />
                           ) : (
                             <span className="w-5 h-5 rounded-full bg-stone-300/80 shrink-0" />
                           )}
@@ -1191,14 +1189,14 @@ export default function AdminCertificates() {
                               setSelectedTarget({ type: "course", id: c.id, title: c.title })
                             }
                             className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${isSelected
-                                ? "border-[#d46534] bg-[#fff5ee]/70"
+                                ? "border-[#d46534] bg-[#f8f7f2]/70"
                                 : "border-dashed border-stone-200 bg-white hover:border-stone-300"
                               }`}
                           >
                             <div className="flex items-center gap-3 min-w-0">
                               <span
                                 className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isSelected
-                                    ? "bg-[#f8dfd0] text-[#942008]"
+                                    ? "bg-[#e5e9e5] text-[#155e63]"
                                     : "bg-stone-100 text-stone-600"
                                   }`}
                               >
@@ -1212,7 +1210,7 @@ export default function AdminCertificates() {
                               </div>
                             </div>
                             {isSelected ? (
-                              <CheckCircle2 size={20} className="text-[#c4431d] shrink-0" />
+                              <CheckCircle2 size={20} className="text-[#142729] shrink-0" />
                             ) : (
                               <span className="w-5 h-5 rounded-full bg-stone-300/80 shrink-0" />
                             )}
@@ -1221,7 +1219,7 @@ export default function AdminCertificates() {
                       })}
 
                     {purchasedStandaloneCourses.length === 0 && !showAllCourses && (
-                      <div className="py-6 px-4 text-center rounded-2xl border border-dashed border-stone-200 bg-[#faf8f5]">
+                      <div className="py-6 px-4 text-center rounded-2xl border border-dashed border-stone-200 bg-[#f8f7f2]">
                         <p className="text-xs font-bold text-stone-700">
                           No Purchased Standalone Courses
                         </p>
@@ -1231,7 +1229,7 @@ export default function AdminCertificates() {
                         <button
                           type="button"
                           onClick={() => setShowAllCourses(true)}
-                          className="mt-2 text-xs text-[#c4431d] font-bold hover:underline cursor-pointer"
+                          className="mt-2 text-xs text-[#142729] font-bold hover:underline cursor-pointer"
                         >
                           Browse all standalone courses (Admin Override) →
                         </button>
@@ -1246,7 +1244,7 @@ export default function AdminCertificates() {
                     <button
                       type="button"
                       onClick={() => setShowAllCourses((prev) => !prev)}
-                      className="text-[11px] text-stone-400 hover:text-[#c4431d] font-semibold transition-colors cursor-pointer"
+                      className="text-[11px] text-stone-400 hover:text-[#142729] font-semibold transition-colors cursor-pointer"
                     >
                       {showAllCourses
                         ? "Hide unpurchased items"
@@ -1260,7 +1258,7 @@ export default function AdminCertificates() {
               {/* 3. Certificate Summary Box (commented out per request)
               {selectedTarget && (
                 <div className="rounded-2xl bg-[#faf7f4] border border-stone-200/80 px-4 py-3 flex items-center gap-3">
-                  <FileText size={18} className="text-[#942008] shrink-0" />
+                  <FileText size={18} className="text-[#155e63] shrink-0" />
                   <div className="min-w-0">
                     <p className="text-xs text-stone-500">Certificate will be issued for</p>
                     <p className="text-sm font-bold text-stone-900 truncate">
@@ -1278,14 +1276,14 @@ export default function AdminCertificates() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-5 py-2.5 rounded-full bg-white hover:bg-[#fff5ee] text-stone-700 font-bold transition-colors border border-[#ecdccb] cursor-pointer text-xs sm:text-sm"
+                  className="px-5 py-2.5 rounded-full bg-white hover:bg-[#f8f7f2] text-stone-700 font-bold transition-colors border border-[#e5e9e5] cursor-pointer text-xs sm:text-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting || !studentId || !selectedTarget}
-                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white disabled:opacity-50 font-bold transition-all shadow-md shadow-[#c4431d]/25 cursor-pointer inline-flex items-center justify-center gap-2 text-xs sm:text-sm"
+                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white disabled:opacity-50 font-bold transition-all shadow-md shadow-[#142729]/25 cursor-pointer inline-flex items-center justify-center gap-2 text-xs sm:text-sm"
                 >
                   {isSubmitting ? (
                     <Loader2 size={15} className="animate-spin" />
@@ -1303,10 +1301,10 @@ export default function AdminCertificates() {
       {/* Edit Certificate Modal */}
       {editCert && (
         <div className="fixed inset-0 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white border border-[#ecdccb] rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl text-stone-900 animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white border border-[#e5e9e5] rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl text-stone-900 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex justify-between items-center mb-5 pb-3 border-b border-stone-100">
               <h2 className="text-xl sm:text-2xl font-black text-stone-900 flex items-center gap-2">
-                <Edit2 className="text-[#c4431d]" size={22} /> Edit Certificate
+                <Edit2 className="text-[#142729]" size={22} /> Edit Certificate
               </h2>
               <button
                 type="button"
@@ -1327,7 +1325,7 @@ export default function AdminCertificates() {
               {/* Student Name */}
               <div>
                 <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                  <User size={14} className="text-[#c4431d]" /> Student Name
+                  <User size={14} className="text-[#142729]" /> Student Name
                 </label>
                 <input
                   type="text"
@@ -1335,14 +1333,14 @@ export default function AdminCertificates() {
                   value={editStudentName}
                   onChange={(e) => setEditStudentName(e.target.value)}
                   placeholder="e.g. Shreya Shah"
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-2 focus:ring-[#c4431d]/20 transition-all font-medium text-xs sm:text-sm"
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#142729] focus:ring-2 focus:ring-[#142729]/20 transition-all font-medium text-xs sm:text-sm"
                 />
               </div>
 
               {/* Course Name (No course number) */}
               <div>
                 <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                  <BookOpen size={14} className="text-[#c4431d]" /> Course Name (without course number)
+                  <BookOpen size={14} className="text-[#142729]" /> Course Name (without course number)
                 </label>
                 <input
                   type="text"
@@ -1350,7 +1348,7 @@ export default function AdminCertificates() {
                   value={editCourseName}
                   onChange={(e) => setEditCourseName(e.target.value)}
                   placeholder="e.g. Resin Fundamentals"
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-2 focus:ring-[#c4431d]/20 transition-all font-medium text-xs sm:text-sm"
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#142729] focus:ring-2 focus:ring-[#142729]/20 transition-all font-medium text-xs sm:text-sm"
                 />
                 <p className="text-[11px] text-stone-400 mt-1">
                   Leading numbers (e.g. &quot;1.&quot;, &quot;2.&quot;) will automatically be stripped from the certificate.
@@ -1358,11 +1356,11 @@ export default function AdminCertificates() {
               </div>
 
               {/* Automatic Today's Date info box */}
-              <div className="p-3.5 rounded-xl bg-[#fff8f3] border border-[#f5ded0] flex items-center gap-3">
-                <Calendar size={18} className="text-[#c4431d] shrink-0" />
+              <div className="p-3.5 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center gap-3">
+                <Calendar size={18} className="text-[#142729] shrink-0" />
                 <div className="text-xs">
                   <span className="font-bold text-stone-900">Certificate Issue Date: </span>
-                  <span className="font-black text-[#942008] bg-white px-2 py-0.5 rounded border border-[#f5ded0]">
+                  <span className="font-black text-[#155e63] bg-white px-2 py-0.5 rounded border border-[#e5e9e5]">
                     {getFormattedTodayDate()}
                   </span>
                   <p className="text-stone-500 text-[11px] mt-0.5">
@@ -1383,7 +1381,7 @@ export default function AdminCertificates() {
                 <button
                   type="submit"
                   disabled={isSavingEdit || !editStudentName.trim() || !editCourseName.trim()}
-                  className="flex-1 py-3 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white disabled:opacity-50 rounded-xl font-bold transition-all shadow-md shadow-[#c4431d]/25 cursor-pointer flex items-center justify-center gap-2 text-xs sm:text-sm"
+                  className="flex-1 py-3 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white disabled:opacity-50 rounded-xl font-bold transition-all shadow-md shadow-[#142729]/25 cursor-pointer flex items-center justify-center gap-2 text-xs sm:text-sm"
                 >
                   {isSavingEdit && <Loader2 size={16} className="animate-spin" />}
                   <span>{isSavingEdit ? "Updating & Regenerating..." : "Save & Update Certificate"}</span>
@@ -1409,7 +1407,7 @@ export default function AdminCertificates() {
                   download={`${previewCert.studentName}_${previewCert.title}_Certificate.png`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3.5 py-2 bg-[#fff5ee] text-[#942008] border border-[#f5ded0] rounded-xl text-xs font-bold hover:bg-[#fde5d6] transition-colors cursor-pointer shadow-2xs"
+                  className="flex items-center gap-1.5 px-3.5 py-2 bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5] rounded-xl text-xs font-bold hover:bg-[#f8f7f2] transition-colors cursor-pointer shadow-2xs"
                 >
                   <Download size={14} /> Download / Open
                 </a>

@@ -116,11 +116,9 @@ export default function AdminSalesRecords() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -136,8 +134,8 @@ export default function AdminSalesRecords() {
         )}
 
         {/* Info Note: Student Self-Reporting */}
-        <div className="mb-6 p-4 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] text-[#942008] text-xs md:text-sm font-semibold flex items-center gap-3">
-          <Info size={18} className="text-[#c4431d] shrink-0" />
+        <div className="mb-6 p-4 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] text-[#155e63] text-xs md:text-sm font-semibold flex items-center gap-3">
+          <Info size={18} className="text-[#142729] shrink-0" />
           <span>
             <strong>Student Self-Reported Sales:</strong> Revenue records are entered directly by students through the <strong>Northstar Tracking System (/student/northstar)</strong> and the <strong>Win Wall</strong>. Admin has read-only oversight with moderation controls.
           </span>
@@ -148,10 +146,10 @@ export default function AdminSalesRecords() {
           {[
             { label: "Total Platform Revenue", value: `₹${totalAll.toLocaleString('en-IN')}`, color: "text-green-400", icon: <TrendingUp size={20} /> },
             { label: "Filtered Revenue", value: `₹${totalRevenue.toLocaleString('en-IN')}`, color: "text-stone-900", icon: <IndianRupee size={20} /> },
-            { label: "Total Transactions", value: displayedSales.length, color: "text-[#c4431d]", icon: <BarChart2 size={20} /> },
+            { label: "Total Transactions", value: displayedSales.length, color: "text-[#142729]", icon: <BarChart2 size={20} /> },
             { label: "Avg Sale Value", value: `₹${Math.round(avgSale).toLocaleString('en-IN')}`, color: "text-blue-400", icon: <IndianRupee size={20} /> },
           ].map(stat => (
-            <div key={stat.label} className="bg-white/95 border border-[#ecdccb] rounded-2xl p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
+            <div key={stat.label} className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
               <div className="flex items-center gap-2 text-stone-500 text-sm mb-2 font-semibold">
                 {stat.icon} {stat.label}
               </div>
@@ -165,7 +163,7 @@ export default function AdminSalesRecords() {
           <div className="flex items-center gap-3">
             <span className="text-stone-600 text-sm font-bold">Filter by student:</span>
             <select value={selectedStudentId} onChange={e => setSelectedStudentId(e.target.value)}
-              className="bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-2 text-stone-900 text-sm outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors">
+              className="bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-2 text-stone-900 text-sm outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors">
               <option value="all">All Students ({allSales.length} total entries)</option>
               {students.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>
@@ -186,7 +184,7 @@ export default function AdminSalesRecords() {
                 onClick={() => setStatusFilter(tab.key)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                   statusFilter === tab.key
-                    ? "bg-[#c4431d] text-white shadow-xs"
+                    ? "bg-[#142729] text-white shadow-xs"
                     : "bg-white border border-stone-200 hover:bg-stone-50 text-stone-600"
                 }`}
               >
@@ -197,8 +195,8 @@ export default function AdminSalesRecords() {
         </div>
 
         {/* Sales Table */}
-        <div className="bg-white/95 border border-[#ecdccb] rounded-3xl overflow-hidden shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
-          <div className="grid grid-cols-12 gap-4 px-6 py-3 bg-[#fcfaf7] border-b border-stone-200 text-xs font-bold text-stone-600 uppercase tracking-wider">
+        <div className="bg-white/95 border border-[#e5e9e5] rounded-3xl overflow-hidden shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
+          <div className="grid grid-cols-12 gap-4 px-6 py-3 bg-[#f1f5f2] border-b border-stone-200 text-xs font-bold text-stone-600 uppercase tracking-wider">
             <div className="col-span-3">Product / Commission</div>
             <div className="col-span-2">Student</div>
             <div className="col-span-2 text-right">Amount</div>
@@ -214,7 +212,7 @@ export default function AdminSalesRecords() {
           ) : (
             <div className="divide-y divide-stone-100">
               {displayedSales.map(s => (
-                <div key={s.id} className="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-[#fff5ee]/60 transition-colors">
+                <div key={s.id} className="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-[#f8f7f2]/60 transition-colors">
                   <div className="col-span-3 font-semibold text-stone-900 flex items-center gap-3 min-w-0">
                     {s.imageUrl && (
                       <button
@@ -233,7 +231,7 @@ export default function AdminSalesRecords() {
                     <span className="truncate">{s.productName}</span>
                   </div>
                   <div className="col-span-2 flex items-center gap-2 min-w-0">
-                    <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#942008] via-[#c4431d] to-[#ea580c] flex items-center justify-center text-xs font-bold text-white shadow-xs shrink-0">
+                    <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#155e63] via-[#142729] to-[#155e63] flex items-center justify-center text-xs font-bold text-white shadow-xs shrink-0">
                       {s.studentName?.charAt(0).toUpperCase()}
                     </div>
                     <span className="text-stone-700 text-sm font-semibold truncate">{s.studentName}</span>
@@ -248,7 +246,7 @@ export default function AdminSalesRecords() {
                         Rejected
                       </span>
                     ) : s.status === 'pending' ? (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#f8f7f2] text-teal-800 border border-[#e5e9e5]">
                         Pending
                       </span>
                     ) : (
@@ -300,7 +298,7 @@ export default function AdminSalesRecords() {
           )}
 
           {displayedSales.length > 0 && (
-            <div className="px-6 py-4 bg-[#fcfaf7] border-t border-stone-200 flex justify-between items-center">
+            <div className="px-6 py-4 bg-[#f1f5f2] border-t border-stone-200 flex justify-between items-center">
               <span className="text-stone-500 font-bold">{displayedSales.length} transactions</span>
               <span className="font-black text-stone-900 text-lg">Total: ₹{totalRevenue.toLocaleString('en-IN')}</span>
             </div>

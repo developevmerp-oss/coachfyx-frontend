@@ -67,7 +67,7 @@ export const ThemeSelector = () => {
   };
 
   const accents = [
-    { id: 'orange', name: 'Orange', color: '#f97316' },
+    { id: 'orange', name: 'Orange', color: '#155e63' },
     { id: 'blue', name: 'Blue', color: '#3b82f6' },
     { id: 'green', name: 'Green', color: '#10b981' },
     { id: 'yellow', name: 'Yellow', color: '#eab308' }

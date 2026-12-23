@@ -132,7 +132,7 @@ export const ForgotPasswordModal = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/50 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md p-6 sm:p-8 bg-white border border-[#ecdccb] rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] text-stone-900">
+      <div className="relative w-full max-w-md p-6 sm:p-8 bg-white border border-[#e5e9e5] rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] text-stone-900">
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -145,7 +145,7 @@ export const ForgotPasswordModal = ({
         {/* STEP 1: Request Email */}
         {step === "request" && (
           <div>
-            <div className="w-12 h-12 rounded-2xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#942008] mb-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#104b50] mb-4">
               <KeyRound size={22} />
             </div>
 
@@ -173,7 +173,7 @@ export const ForgotPasswordModal = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl pl-10 pr-4 py-3 text-stone-900 placeholder:text-stone-400 text-sm focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl pl-10 pr-4 py-3 text-stone-900 placeholder:text-stone-400 text-sm focus:outline-none focus:border-[#155e63] focus:ring-1 focus:ring-[#155e63]/30 transition-colors"
                   />
                   <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
                 </div>
@@ -182,7 +182,7 @@ export const ForgotPasswordModal = ({
               <button
                 type="submit"
                 disabled={loading || !email.trim()}
-                className="w-full bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black py-3 px-4 rounded-xl text-sm transition-all hover:scale-[1.01] shadow-md shadow-[#c4431d]/25 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-black py-3 px-4 rounded-xl text-sm transition-all hover:scale-[1.01] shadow-md shadow-[#155e63]/25 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {loading ? (
                   <>
@@ -201,13 +201,13 @@ export const ForgotPasswordModal = ({
         {/* STEP 2: Verify Code & Set New Password */}
         {step === "verify" && (
           <div>
-            <div className="w-12 h-12 rounded-2xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#942008] mb-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#104b50] mb-4">
               <Mail size={22} />
             </div>
 
             <h3 className="text-xl font-black text-stone-900">Enter Verification Code</h3>
             <p className="text-xs text-stone-500 mt-1.5 leading-relaxed">
-              We sent a 6-digit code to <strong className="text-[#942008]">{email}</strong>. Enter it below with your new password.
+              We sent a 6-digit code to <strong className="text-[#104b50]">{email}</strong>. Enter it below with your new password.
             </p>
 
             {/* Demo Mode Badge if SMTP isn't configured yet */}
@@ -247,7 +247,7 @@ export const ForgotPasswordModal = ({
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                   placeholder="123456"
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-center text-stone-900 placeholder:text-stone-400 text-lg font-mono tracking-[8px] font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-center text-stone-900 placeholder:text-stone-400 text-lg font-mono tracking-[8px] font-bold focus:outline-none focus:border-[#155e63] focus:ring-1 focus:ring-[#155e63]/30 transition-colors"
                 />
               </div>
 
@@ -264,7 +264,7 @@ export const ForgotPasswordModal = ({
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="••••••••••••"
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl pl-10 pr-10 py-2.5 text-stone-900 placeholder:text-stone-400 text-sm focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl pl-10 pr-10 py-2.5 text-stone-900 placeholder:text-stone-400 text-sm focus:outline-none focus:border-[#155e63] focus:ring-1 focus:ring-[#155e63]/30 transition-colors"
                   />
                   <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
                   <button
@@ -290,7 +290,7 @@ export const ForgotPasswordModal = ({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••••••"
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl pl-10 pr-4 py-2.5 text-stone-900 placeholder:text-stone-400 text-sm focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl pl-10 pr-4 py-2.5 text-stone-900 placeholder:text-stone-400 text-sm focus:outline-none focus:border-[#155e63] focus:ring-1 focus:ring-[#155e63]/30 transition-colors"
                   />
                   <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
                 </div>
@@ -299,7 +299,7 @@ export const ForgotPasswordModal = ({
               <button
                 type="submit"
                 disabled={loading || otp.length < 6 || !newPassword || !confirmPassword}
-                className="w-full mt-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black py-3 px-4 rounded-xl text-sm transition-all hover:scale-[1.01] shadow-md shadow-[#c4431d]/25 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full mt-2 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-black py-3 px-4 rounded-xl text-sm transition-all hover:scale-[1.01] shadow-md shadow-[#155e63]/25 disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {loading ? (
                   <>
@@ -326,7 +326,7 @@ export const ForgotPasswordModal = ({
                   type="button"
                   disabled={resendCooldown > 0 || loading}
                   onClick={handleRequestOtp}
-                  className="text-[#c4431d] hover:text-[#942008] font-semibold disabled:opacity-50 cursor-pointer"
+                  className="text-[#155e63] hover:text-[#104b50] font-semibold disabled:opacity-50 cursor-pointer"
                 >
                   {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : "Resend code"}
                 </button>

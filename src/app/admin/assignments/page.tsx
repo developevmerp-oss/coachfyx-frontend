@@ -102,11 +102,9 @@ export default function AdminAssignments() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -121,7 +119,7 @@ export default function AdminAssignments() {
           )}
           <button
             onClick={() => setShowCreateModal(true)}
-            className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold transition-all shadow-md shadow-[#c4431d]/25 cursor-pointer"
+            className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-bold transition-all shadow-md shadow-[#142729]/25 cursor-pointer"
           >
             <Plus size={18} /> Create Assignment
           </button>
@@ -147,7 +145,7 @@ export default function AdminAssignments() {
             { label: "Approved", value: submissions.filter(s => s.status === "approved").length, color: "text-green-400" },
             { label: "Rejected", value: submissions.filter(s => s.status === "rejected").length, color: "text-red-400" },
           ].map(stat => (
-            <div key={stat.label} className="bg-white/95 border border-[#ecdccb] rounded-2xl p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
+            <div key={stat.label} className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-5 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
               <p className="text-stone-500 text-xs sm:text-sm mb-1 font-bold">{stat.label}</p>
               <p className={`text-2xl sm:text-3xl lg:text-4xl font-black ${stat.color}`}>{stat.value}</p>
             </div>
@@ -155,15 +153,15 @@ export default function AdminAssignments() {
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-2 mb-6 bg-white border border-[#ecdccb] p-1.5 rounded-2xl w-fit shadow-xs">
+        <div className="flex gap-2 mb-6 bg-white border border-[#e5e9e5] p-1.5 rounded-2xl w-fit shadow-xs">
           {([['pending', '⏳ Needs Review'], ['assignments', '📋 All Assignments']] as const).map(([tab, label]) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === tab ? 'bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-xs' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'}`}
+              className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === tab ? 'bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-xs' : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'}`}
             >
               {label} {tab === 'pending' && pending.length > 0 && (
-                <span className="ml-1 bg-[#fde5d6] text-[#942008] border border-[#f5ded0] text-xs font-black px-1.5 py-0.5 rounded-full">{pending.length}</span>
+                <span className="ml-1 bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5] text-xs font-black px-1.5 py-0.5 rounded-full">{pending.length}</span>
               )}
             </button>
           ))}
@@ -173,14 +171,14 @@ export default function AdminAssignments() {
         {activeTab === 'pending' && (
           <div className="space-y-4">
             {pending.length === 0 ? (
-              <div className="bg-white/95 border border-[#ecdccb] rounded-3xl p-16 flex flex-col items-center justify-center text-center shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+              <div className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-16 flex flex-col items-center justify-center text-center shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
                 <CheckCircle2 size={48} className="text-green-500/30 mb-4" />
                 <p className="text-stone-700 font-bold">All caught up!</p>
                 <p className="text-stone-400 text-sm mt-1">No pending submissions to review.</p>
               </div>
             ) : (
               pending.map(sub => (
-                <div key={sub.id} className="bg-white/95 border border-[#ecdccb] rounded-2xl p-6 flex items-start md:items-center gap-6 justify-between flex-wrap shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
+                <div key={sub.id} className="bg-white/95 border border-[#e5e9e5] rounded-2xl p-6 flex items-start md:items-center gap-6 justify-between flex-wrap shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-full bg-purple-500/10 border border-purple-500/30 flex items-center justify-center font-bold text-purple-400 text-lg shrink-0">
                       {(sub.student?.name || "?").charAt(0).toUpperCase()}
@@ -223,9 +221,9 @@ export default function AdminAssignments() {
                 <h3 className="text-stone-500 font-bold text-sm uppercase tracking-wider mb-4">Recently Reviewed</h3>
                 <div className="space-y-2">
                   {reviewed.slice(0, 5).map(sub => (
-                    <div key={sub.id} className="bg-[#fcfaf7] border border-stone-200 rounded-xl px-5 py-3 flex items-center justify-between">
+                    <div key={sub.id} className="bg-[#f1f5f2] border border-stone-200 rounded-xl px-5 py-3 flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#942008] via-[#c4431d] to-[#ea580c] flex items-center justify-center text-xs font-bold text-white shadow-xs">
+                        <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#155e63] via-[#142729] to-[#155e63] flex items-center justify-center text-xs font-bold text-white shadow-xs">
                           {(sub.student?.name || "?").charAt(0).toUpperCase()}
                         </div>
                         <span className="text-stone-800 text-sm font-semibold">{sub.student?.name}</span>
@@ -246,13 +244,13 @@ export default function AdminAssignments() {
         {activeTab === 'assignments' && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {assignments.length === 0 ? (
-              <div className="col-span-3 bg-white/95 border border-[#ecdccb] rounded-3xl p-16 flex flex-col items-center justify-center text-center shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+              <div className="col-span-3 bg-white/95 border border-[#e5e9e5] rounded-3xl p-16 flex flex-col items-center justify-center text-center shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
                 <ClipboardList size={48} className="text-stone-300 mb-4" />
                 <p className="text-stone-700 font-bold">No assignments yet</p>
                 <p className="text-stone-400 text-sm mt-1">Create your first assignment above</p>
               </div>
             ) : assignments.map(assn => (
-              <div key={assn.id} className="bg-white/95 border border-[#ecdccb] rounded-3xl p-6 flex flex-col shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] hover:border-[#c4431d]/40 transition-all">
+              <div key={assn.id} className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-6 flex flex-col shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] hover:border-[#142729]/40 transition-all">
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="text-lg font-bold text-stone-900">{assn.title}</h3>
                   <span className="text-xs font-bold text-purple-400 bg-purple-400/10 px-2.5 py-1 rounded-full border border-purple-400/20">{assn.points} pts</span>
@@ -275,7 +273,7 @@ export default function AdminAssignments() {
       {/* Create Assignment Modal */}
       {showCreateModal && (
         <div className="fixed inset-0 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white border border-[#ecdccb] rounded-3xl p-8 max-w-lg w-full shadow-2xl text-stone-900">
+          <div className="bg-white border border-[#e5e9e5] rounded-3xl p-8 max-w-lg w-full shadow-2xl text-stone-900">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold text-stone-900 flex items-center gap-2">
                 <ClipboardList className="text-purple-400" /> Create Assignment
@@ -289,38 +287,38 @@ export default function AdminAssignments() {
               <div>
                 <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Title</label>
                 <input type="text" required value={title} onChange={e => setTitle(e.target.value)}
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   placeholder="e.g. Create a Resin Clock" />
               </div>
               <div>
                 <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Description</label>
                 <textarea required rows={3} value={description} onChange={e => setDescription(e.target.value)}
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors resize-none"
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors resize-none"
                   placeholder="What should the student do?" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Points</label>
                   <input type="number" required value={points} onChange={e => setPoints(Number(e.target.value))}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors" min={1} />
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors" min={1} />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Due Date</label>
                   <input type="date" required value={dueDate} onChange={e => setDueDate(e.target.value)}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors" />
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors" />
                 </div>
               </div>
               <div>
                 <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Course</label>
                 <select required value={courseId} onChange={e => setCourseId(e.target.value)}
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors">
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-stone-900 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors">
                   <option value="" disabled>Select a course</option>
                   {courses.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}
                 </select>
               </div>
               <div className="flex gap-4 pt-2">
                 <button type="button" onClick={() => setShowCreateModal(false)} className="flex-1 py-3 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl transition-colors font-bold border border-stone-300 cursor-pointer">Cancel</button>
-                <button type="submit" disabled={isSubmitting} className="flex-1 py-3 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 disabled:opacity-50 text-white rounded-xl font-bold transition-all shadow-md shadow-[#c4431d]/25 flex items-center justify-center gap-2 cursor-pointer">
+                <button type="submit" disabled={isSubmitting} className="flex-1 py-3 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 disabled:opacity-50 text-white rounded-xl font-bold transition-all shadow-md shadow-[#142729]/25 flex items-center justify-center gap-2 cursor-pointer">
                   {isSubmitting && <Loader2 size={16} className="animate-spin" />}
                   {isSubmitting ? "Creating..." : "Create Assignment"}
                 </button>

@@ -14,6 +14,7 @@ import { MyCourses } from "@/components/dashboard/MyCourses";
 import { TodayFocus } from "@/components/dashboard/TodayFocus";
 import { PortfolioGallery } from "@/components/dashboard/PortfolioGallery";
 import { SalesAndCommunity } from "@/components/dashboard/SalesAndCommunity";
+import { DashboardLeaderboard } from "@/components/dashboard/DashboardLeaderboard";
 import { BadgesEarned } from "@/components/dashboard/BadgesEarned";
 import { RewardsStore } from "@/components/dashboard/RewardsStore";
 import { AiMentor } from "@/components/dashboard/AiMentor";
@@ -192,11 +193,9 @@ export default function StudentDashboard() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -247,14 +246,14 @@ export default function StudentDashboard() {
                     key={plan.id}
                     className={`p-4 md:p-5 rounded-3xl border transition-all shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4 ${isOverdue
                         ? "bg-red-500/10 border-red-500/40 text-red-200"
-                        : "bg-white/95 border border-[#ecdccb] text-stone-900 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]"
+                        : "bg-white/95 border border-[#e5e9e5] text-stone-900 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]"
                       }`}
                   >
                     <div className="flex items-start md:items-center gap-3.5">
                       <div
                         className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 ${isOverdue
                             ? "bg-red-500/20 text-red-400 border border-red-500/40"
-                            : "bg-[#fde5d6] text-[#942008] border border-[#f5ded0]"
+                            : "bg-[#f8f7f2] text-[#104b50] border border-[#e5e9e5]"
                           }`}
                       >
                         {isOverdue ? <AlertCircle size={24} /> : <CreditCard size={24} />}
@@ -264,7 +263,7 @@ export default function StudentDashboard() {
                           <span
                             className={`text-[0.65rem] font-black uppercase px-2 py-0.5 rounded-full ${isOverdue
                                 ? "bg-red-500/20 text-red-300 border border-red-500/40"
-                                : "bg-[#fde5d6] text-[#942008] border border-[#f5ded0]"
+                                : "bg-[#f8f7f2] text-[#104b50] border border-[#e5e9e5]"
                               }`}
                           >
                             {isOverdue ? "⚠️ Overdue Installment" : "🔔 Next Installment Scheduled"}
@@ -280,10 +279,10 @@ export default function StudentDashboard() {
                         <p className="text-xs text-stone-500 flex items-center gap-1.5 mt-1">
                           <Calendar
                             size={13}
-                            className={isOverdue ? "text-red-400" : "text-amber-400"}
+                            className={isOverdue ? "text-red-400" : "text-teal-600"}
                           />
                           Due Date:{" "}
-                          <strong className={isOverdue ? "text-red-300" : "text-amber-300"}>
+                          <strong className={isOverdue ? "text-red-300" : "text-[#d69b53]"}>
                             {dueDateStr}
                           </strong>
                           <span className="text-slate-500 mx-1">•</span>
@@ -299,7 +298,7 @@ export default function StudentDashboard() {
                         type="button"
                         onClick={() => handlePayNextInstallment(plan)}
                         disabled={payingPlanId === plan.id}
-                        className="w-full md:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-xs md:text-sm shadow-md shadow-[#c4431d]/25 flex items-center justify-center gap-2 transition-all hover:scale-105 cursor-pointer"
+                        className="w-full md:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-black text-xs md:text-sm shadow-md shadow-[#155e63]/25 flex items-center justify-center gap-2 transition-all hover:scale-105 cursor-pointer"
                       >
                         <CreditCard size={15} />
                         {payingPlanId === plan.id
@@ -313,7 +312,7 @@ export default function StudentDashboard() {
                 );
               })}
 
-            {/* Top Area: Welcome Greeting, Search, Bell, Avatar & 4 Stat Cards */}
+            {/* Top Area: Welcome Greeting, Hero Bento Grid (Special Offer + Live Class + Live Webinar) & 4 Stat Cards */}
             <WelcomeHeader
               user={user}
               level={getLevelName()}
@@ -327,46 +326,24 @@ export default function StudentDashboard() {
               salesRecords={stats.salesRecords}
               notifications={stats.notifications}
               onOpenProfile={() => setIsProfileModalOpen(true)}
-              hideActivityCard={hasHighlights}
-            />
-
-            <div className={hasHighlights ? "grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 items-stretch" : "hidden"}>
-              <div className="lg:col-span-8 min-w-0">
+              heroContent={
                 <DashboardHighlightsSlider
                   token={token}
                   campaignOffers={campaignOffers}
                   liveTiers={liveTiers}
                   studentLevelCode={studentLevelCode}
-                  onSlidesCountChange={(count) => setHasHighlights(count > 0)}
+                  layout="grid"
                 />
-              </div>
-              {hasHighlights && (
-                <div className="lg:col-span-4 min-w-0">
-                  <ActivityDaysCard
-                    weekStatus={stats.weekStatus}
-                    streak={stats.streak}
-                  />
-                </div>
-              )}
-            </div>
+              }
+            />
 
-            {/* Row 2: 2 Cards (6-Point Skill Mastery, Daily Habit Streak) - Learning Progress removed per user request */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-5 items-stretch">
-              {/* <LearningProgress
-                courses={stats.courses}
-                nextGoal={stats.nextGoal}
-                progress={dynamicProgress}
-              /> */}
-              <SkillMastery skills={stats.skills} />
-              <DailyRoutineChecklist
-                streak={stats.streak}
-                onCompleteRoutine={fetchStats}
-              />
-            </div>
-
-            {/* Row 3: 2 Columns (My Courses on Left [span 8], Today's Focus on Right [span 4]) */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 items-stretch">
-              <div className="lg:col-span-8 flex flex-col">
+            {/* Main Reference Layout: Left (Daily Habit Streak + My Courses + Skill Mastery & Badges), Right (Today's Focus + Sales & Income + Leaderboard) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 items-start">
+              <div className="lg:col-span-8 space-y-4 md:space-y-5 min-w-0">
+                <DailyRoutineChecklist
+                  streak={stats.streak}
+                  onCompleteRoutine={fetchStats}
+                />
                 <MyCourses
                   courses={stats.courses}
                   allCourses={stats.allCourses}
@@ -378,33 +355,31 @@ export default function StudentDashboard() {
                     setShowUpgradeModal(true);
                   }}
                 />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 items-stretch">
+                  <SkillMastery skills={stats.skills} />
+                  <BadgesEarned badges={stats.badges} />
+                </div>
               </div>
-              <div className="lg:col-span-4 flex flex-col">
+
+              <div className="lg:col-span-4 space-y-4 md:space-y-5 min-w-0">
                 <TodayFocus
                   enrolledCourse={enrolledCourse}
                   nextGoal={stats.nextGoal}
                   progress={dynamicProgress}
                   onUploadPortfolio={() => setShowUploadPortfolioModal(true)}
                 />
+                <SalesAndCommunity
+                  sales={stats.salesRecords}
+                  communityWins={stats.communityWins}
+                  onInteract={fetchStats}
+                />
+                <DashboardLeaderboard
+                  token={token}
+                  currentUserId={user?.id}
+                  currentUserName={user?.name}
+                  currentUserPoints={stats.points || 0}
+                />
               </div>
-            </div>
-
-            {/* Row 4: 4 Cards (Portfolio Projects, Sales & Income, Badges Earned, Rewards Store) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 md:gap-5 items-stretch">
-              <PortfolioGallery
-                portfolios={stats.portfolios}
-                onUploadPortfolio={() => setShowUploadPortfolioModal(true)}
-              />
-              <SalesAndCommunity
-                sales={stats.salesRecords}
-                communityWins={stats.communityWins}
-                onInteract={fetchStats}
-              />
-              <BadgesEarned badges={stats.badges} />
-              <RewardsStore
-                currentPoints={stats.points}
-                onRedeem={fetchStats}
-              />
             </div>
 
             {/* Row 5: AI Recommended Mission */}

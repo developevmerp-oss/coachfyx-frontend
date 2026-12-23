@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useState, useMemo } from "react";
 import { useAuth } from "@/context/AuthContext";
@@ -76,8 +76,8 @@ const BronzeTableMedal = () => (
   >
     <path d="M8 15L6 26L10 24L13 27L11 16" fill="#9A3412" opacity="0.85" />
     <path d="M16 15L18 26L14 24L11 27L13 16" fill="#7C2D12" opacity="0.85" />
-    <circle cx="12" cy="11" r="9" fill="#FED7AA" stroke="#EA580C" strokeWidth="1.2" />
-    <circle cx="12" cy="11" r="7" stroke="#FDBA74" strokeWidth="0.8" fill="#FFEDD5" />
+    <circle cx="12" cy="11" r="9" fill="#f8f7f2" stroke="#155e63" strokeWidth="1.2" />
+    <circle cx="12" cy="11" r="7" stroke="#FDBA74" strokeWidth="0.8" fill="#f6e9d6" />
     <text x="12" y="14" textAnchor="middle" fill="#7C2D12" fontSize="8" fontWeight="900" fontFamily="sans-serif">3</text>
   </svg>
 );
@@ -155,13 +155,13 @@ export default function AdminLeaderboard() {
       const colorMap: Record<string, string> = {
         purple: "text-purple-700 border-purple-200 bg-purple-50",
         cyan: "text-cyan-700 border-cyan-200 bg-cyan-50",
-        yellow: "text-amber-800 border-amber-200 bg-amber-50",
-        amber: "text-amber-800 border-amber-200 bg-amber-50",
+        yellow: "text-teal-900 border-[#e5e9e5] bg-[#f8f7f2]",
+        amber: "text-teal-900 border-[#e5e9e5] bg-[#f8f7f2]",
         slate: "text-stone-700 border-stone-200 bg-stone-50",
         emerald: "text-emerald-700 border-emerald-200 bg-emerald-50",
-        orange: "text-[#942008] border-[#f5ded0] bg-[#fde5d6]",
+        orange: "text-[#155e63] border-[#e5e9e5] bg-[#f8f7f2]",
       };
-      const color = colorMap[dbTier.badgeColor] || "text-[#942008] border-[#f5ded0] bg-[#fde5d6]";
+      const color = colorMap[dbTier.badgeColor] || "text-[#155e63] border-[#e5e9e5] bg-[#f8f7f2]";
       return {
         label: dbTier.name || candidate || "General Member",
         color,
@@ -175,13 +175,13 @@ export default function AdminLeaderboard() {
       return { label: student.rank || "Diamond Club", color: "text-cyan-700 border-cyan-200 bg-cyan-50" };
     }
     if (code === "L2") {
-      return { label: student.rank || "Gold Member", color: "text-amber-800 border-amber-200 bg-amber-50" };
+      return { label: student.rank || "Gold Member", color: "text-teal-900 border-[#e5e9e5] bg-[#f8f7f2]" };
     }
     if (code === "L1") {
       return { label: student.rank || "Fast Start", color: "text-stone-700 border-stone-200 bg-stone-50" };
     }
     if (code === "L0") {
-      return { label: student.rank || "Fast Start", color: "text-[#942008] border-[#f5ded0] bg-[#fde5d6]" };
+      return { label: student.rank || "Fast Start", color: "text-[#155e63] border-[#e5e9e5] bg-[#f8f7f2]" };
     }
     return { label: candidate || "General", color: "text-stone-600 border-stone-200 bg-stone-100" };
   };
@@ -333,11 +333,9 @@ export default function AdminLeaderboard() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 font-sans transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 font-sans transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -356,7 +354,7 @@ export default function AdminLeaderboard() {
             Platform Leaderboard
           </h1>
           <p className="text-stone-500 text-xs sm:text-sm mt-0.5">
-            Monitor top performing students across the Ravishing Art Hub ecosystem.
+            Monitor top performing students across the Coachfyx ecosystem.
           </p>
         </header>
         */}
@@ -364,8 +362,8 @@ export default function AdminLeaderboard() {
         {/* 3 Overview Stat Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-5 sm:mb-6">
           {/* Card 1: Total Students */}
-          <div className="bg-white/95 border border-[#ecdccb] p-3.5 sm:p-4 rounded-2xl flex items-center gap-3.5 shadow-2xs">
-            <div className="w-10 h-10 rounded-xl bg-[#fff5ee] text-[#c4431d] border border-[#f5ded0] flex items-center justify-center shrink-0">
+          <div className="bg-white/95 border border-[#e5e9e5] p-3.5 sm:p-4 rounded-2xl flex items-center gap-3.5 shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-[#f8f7f2] text-[#142729] border border-[#e5e9e5] flex items-center justify-center shrink-0">
               <Users size={19} />
             </div>
             <div>
@@ -379,8 +377,8 @@ export default function AdminLeaderboard() {
           </div>
 
           {/* Card 2: Top Performer */}
-          <div className="bg-white/95 border border-[#ecdccb] p-3.5 sm:p-4 rounded-2xl flex items-center gap-3.5 shadow-2xs">
-            <div className="w-10 h-10 rounded-xl bg-[#fff5ee] text-[#c4431d] border border-[#f5ded0] flex items-center justify-center shrink-0">
+          <div className="bg-white/95 border border-[#e5e9e5] p-3.5 sm:p-4 rounded-2xl flex items-center gap-3.5 shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-[#f8f7f2] text-[#142729] border border-[#e5e9e5] flex items-center justify-center shrink-0">
               <Crown size={19} />
             </div>
             <div className="min-w-0">
@@ -394,8 +392,8 @@ export default function AdminLeaderboard() {
           </div>
 
           {/* Card 3: Total XP Awarded */}
-          <div className="bg-white/95 border border-[#ecdccb] p-3.5 sm:p-4 rounded-2xl flex items-center gap-3.5 shadow-2xs">
-            <div className="w-10 h-10 rounded-xl bg-[#fff5ee] text-[#c4431d] border border-[#f5ded0] flex items-center justify-center shrink-0">
+          <div className="bg-white/95 border border-[#e5e9e5] p-3.5 sm:p-4 rounded-2xl flex items-center gap-3.5 shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-[#f8f7f2] text-[#142729] border border-[#e5e9e5] flex items-center justify-center shrink-0">
               <Layers size={19} />
             </div>
             <div>
@@ -410,7 +408,7 @@ export default function AdminLeaderboard() {
         </div>
 
         {/* Main White Card Container */}
-        <div className="bg-white/95 border border-[#ecdccb] rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] space-y-4 sm:space-y-6">
+        <div className="bg-white/95 border border-[#e5e9e5] rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] space-y-4 sm:space-y-6">
           {/* Section Heading */}
           <h2 className="text-lg sm:text-xl font-black text-stone-900 tracking-tight">
             Student Rankings
@@ -428,7 +426,7 @@ export default function AdminLeaderboard() {
                 placeholder="Search by student name or email"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#fcfaf7] border border-stone-200 rounded-xl pl-10 pr-4 py-2 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors shadow-2xs"
+                className="w-full bg-[#f1f5f2] border border-stone-200 rounded-xl pl-10 pr-4 py-2 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors shadow-2xs"
               />
             </div>
 
@@ -445,7 +443,7 @@ export default function AdminLeaderboard() {
                     onClick={() => setRankingPeriod("weekly")}
                     className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                       rankingPeriod === "weekly"
-                        ? "bg-[#c4431d] text-white shadow-2xs"
+                        ? "bg-[#142729] text-white shadow-2xs"
                         : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"
                     }`}
                   >
@@ -456,7 +454,7 @@ export default function AdminLeaderboard() {
                     onClick={() => setRankingPeriod("monthly")}
                     className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                       rankingPeriod === "monthly"
-                        ? "bg-[#c4431d] text-white shadow-2xs"
+                        ? "bg-[#142729] text-white shadow-2xs"
                         : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"
                     }`}
                   >
@@ -467,7 +465,7 @@ export default function AdminLeaderboard() {
                     onClick={() => setRankingPeriod("all")}
                     className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                       rankingPeriod === "all"
-                        ? "bg-[#c4431d] text-white shadow-2xs"
+                        ? "bg-[#142729] text-white shadow-2xs"
                         : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"
                     }`}
                   >
@@ -487,7 +485,7 @@ export default function AdminLeaderboard() {
                     onClick={() => setSelectedLevel("all")}
                     className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       selectedLevel === "all"
-                        ? "border border-[#c4431d] text-[#c4431d] bg-[#fff5ee]"
+                        ? "border border-[#142729] text-[#142729] bg-[#f8f7f2]"
                         : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"
                     }`}
                   >
@@ -498,7 +496,7 @@ export default function AdminLeaderboard() {
                     onClick={() => setSelectedLevel("diamond")}
                     className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       selectedLevel === "diamond"
-                        ? "border border-[#c4431d] text-[#c4431d] bg-[#fff5ee]"
+                        ? "border border-[#142729] text-[#142729] bg-[#f8f7f2]"
                         : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"
                     }`}
                   >
@@ -509,7 +507,7 @@ export default function AdminLeaderboard() {
                     onClick={() => setSelectedLevel("fast")}
                     className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       selectedLevel === "fast"
-                        ? "border border-[#c4431d] text-[#c4431d] bg-[#fff5ee]"
+                        ? "border border-[#142729] text-[#142729] bg-[#f8f7f2]"
                         : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"
                     }`}
                   >
@@ -520,7 +518,7 @@ export default function AdminLeaderboard() {
                     onClick={() => setSelectedLevel("general")}
                     className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       selectedLevel === "general"
-                        ? "border border-[#c4431d] text-[#c4431d] bg-[#fff5ee]"
+                        ? "border border-[#142729] text-[#142729] bg-[#f8f7f2]"
                         : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"
                     }`}
                   >
@@ -533,7 +531,7 @@ export default function AdminLeaderboard() {
               <button
                 type="button"
                 onClick={handleExport}
-                className="w-full sm:w-auto border border-[#c4431d] text-[#c4431d] hover:bg-[#fff5ee] rounded-xl px-3.5 py-1.5 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 ml-auto"
+                className="w-full sm:w-auto border border-[#142729] text-[#142729] hover:bg-[#f8f7f2] rounded-xl px-3.5 py-1.5 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 ml-auto"
               >
                 <Download size={14} />
                 <span>Export Leaderboard</span>
@@ -546,11 +544,11 @@ export default function AdminLeaderboard() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
               {/* Podium #1 */}
               {top1 && (
-                <div className="bg-[#fff8f3] border border-[#f5ded0] rounded-2xl p-3 sm:p-3.5 shadow-2xs relative overflow-hidden flex flex-col justify-between">
+                <div className="bg-[#f8f7f2] border border-[#e5e9e5] rounded-2xl p-3 sm:p-3.5 shadow-2xs relative overflow-hidden flex flex-col justify-between">
                   <div className="flex items-center justify-between gap-2.5 sm:gap-3">
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       <GoldPodiumBadge />
-                      <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 border bg-[#fde5d6] border-[#f5ded0] text-[#942008]">
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 border bg-[#f8f7f2] border-[#e5e9e5] text-[#155e63]">
                         {top1.name?.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -558,7 +556,7 @@ export default function AdminLeaderboard() {
                           {top1.name}
                         </div>
                         <div className="text-xs text-stone-500 truncate mt-0.5">
-                          {top1.city || "Ravishing Artist"}
+                          {top1.city || "Coachfyxist"}
                         </div>
                       </div>
                     </div>
@@ -575,7 +573,7 @@ export default function AdminLeaderboard() {
                   </div>
 
                   {/* Level Badge on clean dedicated row for all screen sizes */}
-                  <div className="mt-2.5 pt-2 border-t border-[#f5ded0]/70 flex items-center min-w-0">
+                  <div className="mt-2.5 pt-2 border-t border-[#e5e9e5]/70 flex items-center min-w-0">
                     <span
                       className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border truncate max-w-full ${
                         getStudentLevelBadge(top1).color
@@ -590,7 +588,7 @@ export default function AdminLeaderboard() {
 
               {/* Podium #2 */}
               {top2 && (
-                <div className="bg-white border border-[#ecdccb] rounded-2xl p-3 sm:p-3.5 shadow-2xs relative overflow-hidden flex flex-col justify-between">
+                <div className="bg-white border border-[#e5e9e5] rounded-2xl p-3 sm:p-3.5 shadow-2xs relative overflow-hidden flex flex-col justify-between">
                   <div className="flex items-center justify-between gap-2.5 sm:gap-3">
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       <SilverPodiumBadge />
@@ -602,7 +600,7 @@ export default function AdminLeaderboard() {
                           {top2.name}
                         </div>
                         <div className="text-xs text-stone-500 truncate mt-0.5">
-                          {top2.city || "Ravishing Artist"}
+                          {top2.city || "Coachfyxist"}
                         </div>
                       </div>
                     </div>
@@ -634,7 +632,7 @@ export default function AdminLeaderboard() {
 
               {/* Podium #3 */}
               {top3 && (
-                <div className="bg-white border border-[#ecdccb] rounded-2xl p-3 sm:p-3.5 shadow-2xs relative overflow-hidden flex flex-col justify-between">
+                <div className="bg-white border border-[#e5e9e5] rounded-2xl p-3 sm:p-3.5 shadow-2xs relative overflow-hidden flex flex-col justify-between">
                   <div className="flex items-center justify-between gap-2.5 sm:gap-3">
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       <BronzePodiumBadge />
@@ -646,7 +644,7 @@ export default function AdminLeaderboard() {
                           {top3.name}
                         </div>
                         <div className="text-xs text-stone-500 truncate mt-0.5">
-                          {top3.city || "Ravishing Artist"}
+                          {top3.city || "Coachfyxist"}
                         </div>
                       </div>
                     </div>
@@ -708,14 +706,14 @@ export default function AdminLeaderboard() {
                         <React.Fragment key={student.id || index}>
                           {/* Tablet & Desktop Row (>= 640px) */}
                           <div
-                            className={`hidden sm:grid grid-cols-12 gap-3 px-4 sm:px-6 py-3.5 items-center transition-colors hover:bg-[#faf8f5]/80 ${
-                              isTop1 ? "bg-[#fff5ee]/70 border-l-4 border-[#c4431d]" : ""
+                            className={`hidden sm:grid grid-cols-12 gap-3 px-4 sm:px-6 py-3.5 items-center transition-colors hover:bg-[#f8f7f2]/80 ${
+                              isTop1 ? "bg-[#f8f7f2]/70 border-l-4 border-[#142729]" : ""
                             }`}
                           >
                             {/* Rank */}
                             <div className="col-span-1 flex items-center justify-center">
                               {index === 0 && (
-                                <Crown size={22} className="text-amber-500 fill-amber-400" aria-label="1st Place" />
+                                <Crown size={22} className="text-teal-700 fill-teal-600" aria-label="1st Place" />
                               )}
                               {index === 1 && <SilverTableMedal />}
                               {index === 2 && <BronzeTableMedal />}
@@ -731,7 +729,7 @@ export default function AdminLeaderboard() {
                               <div
                                 className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shrink-0 border ${
                                   index === 0
-                                    ? "bg-[#fde5d6] border-[#f5ded0] text-[#942008]"
+                                    ? "bg-[#f8f7f2] border-[#e5e9e5] text-[#155e63]"
                                     : "bg-stone-100 border-stone-200 text-stone-700"
                                 }`}
                               >
@@ -742,7 +740,7 @@ export default function AdminLeaderboard() {
                                   {student.name}
                                 </p>
                                 <p className="text-xs text-stone-500 truncate">
-                                  {student.city || "Ravishing Artist"}
+                                  {student.city || "Coachfyxist"}
                                 </p>
                               </div>
                             </div>
@@ -758,8 +756,8 @@ export default function AdminLeaderboard() {
                             </div>
 
                             {/* Streak */}
-                            <div className="col-span-2 text-center font-semibold text-[#c4431d] text-xs sm:text-sm flex items-center justify-center gap-1">
-                              <Flame size={15} className="text-[#c4431d]" />
+                            <div className="col-span-2 text-center font-semibold text-[#142729] text-xs sm:text-sm flex items-center justify-center gap-1">
+                              <Flame size={15} className="text-[#142729]" />
                               <span>{student.streak || 0} days</span>
                             </div>
 
@@ -776,8 +774,8 @@ export default function AdminLeaderboard() {
 
                           {/* Mobile-Optimized Row (< 640px) */}
                           <div
-                            className={`sm:hidden p-3.5 flex flex-col gap-2 transition-colors hover:bg-[#faf8f5]/80 ${
-                              isTop1 ? "bg-[#fff5ee]/70 border-l-4 border-[#c4431d]" : ""
+                            className={`sm:hidden p-3.5 flex flex-col gap-2 transition-colors hover:bg-[#f8f7f2]/80 ${
+                              isTop1 ? "bg-[#f8f7f2]/70 border-l-4 border-[#142729]" : ""
                             }`}
                           >
                             {/* Top line: Rank, Avatar, Artist Name, Points */}
@@ -786,7 +784,7 @@ export default function AdminLeaderboard() {
                                 {/* Rank */}
                                 <div className="w-6 flex items-center justify-center shrink-0">
                                   {index === 0 && (
-                                    <Crown size={20} className="text-amber-500 fill-amber-400" />
+                                    <Crown size={20} className="text-teal-700 fill-teal-600" />
                                   )}
                                   {index === 1 && <SilverTableMedal />}
                                   {index === 2 && <BronzeTableMedal />}
@@ -801,7 +799,7 @@ export default function AdminLeaderboard() {
                                 <div
                                   className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shrink-0 border ${
                                     index === 0
-                                      ? "bg-[#fde5d6] border-[#f5ded0] text-[#942008]"
+                                      ? "bg-[#f8f7f2] border-[#e5e9e5] text-[#155e63]"
                                       : "bg-stone-100 border-stone-200 text-stone-700"
                                   }`}
                                 >
@@ -814,7 +812,7 @@ export default function AdminLeaderboard() {
                                     {student.name}
                                   </p>
                                   <p className="text-xs text-stone-500">
-                                    {student.city || "Ravishing Artist"}
+                                    {student.city || "Coachfyxist"}
                                   </p>
                                 </div>
                               </div>
@@ -838,8 +836,8 @@ export default function AdminLeaderboard() {
                                 <Star size={11} className="shrink-0" />
                                 <span>{levelInfo.label}</span>
                               </span>
-                              <div className="font-semibold text-[#c4431d] text-xs flex items-center gap-1 shrink-0">
-                                <Flame size={13} className="text-[#c4431d]" />
+                              <div className="font-semibold text-[#142729] text-xs flex items-center gap-1 shrink-0">
+                                <Flame size={13} className="text-[#142729]" />
                                 <span>{student.streak || 0} days</span>
                               </div>
                             </div>

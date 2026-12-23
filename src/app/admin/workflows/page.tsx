@@ -225,11 +225,9 @@ export default function AdminWorkflowsPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -240,7 +238,7 @@ export default function AdminWorkflowsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-4 sm:p-6 rounded-2xl border border-stone-200 shadow-sm">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="p-2 bg-[#c4431d]/10 text-[#c4431d] rounded-xl shrink-0">
+              <span className="p-2 bg-[#142729]/10 text-[#142729] rounded-xl shrink-0">
                 <Zap size={22} />
               </span>
               <h2 className="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight">Automation Workflows Engine</h2>
@@ -260,7 +258,7 @@ export default function AdminWorkflowsPage() {
             </button>
             <button
               onClick={() => setShowModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#c4431d] hover:bg-[#a83514] text-white font-medium rounded-xl shadow-sm transition"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#142729] hover:bg-[#a83514] text-white font-medium rounded-xl shadow-sm transition"
             >
               <Plus size={18} />
               <span>Create Workflow</span>
@@ -272,13 +270,13 @@ export default function AdminWorkflowsPage() {
         <div className="flex border-b border-stone-200">
           <button
             onClick={() => setActiveTab("workflows")}
-            className={`px-6 py-3 font-semibold text-sm border-b-2 transition ${activeTab === "workflows" ? "border-[#c4431d] text-[#c4431d]" : "border-transparent text-stone-500 hover:text-stone-700"}`}
+            className={`px-6 py-3 font-semibold text-sm border-b-2 transition ${activeTab === "workflows" ? "border-[#142729] text-[#142729]" : "border-transparent text-stone-500 hover:text-stone-700"}`}
           >
             Configured Workflows ({workflows.length})
           </button>
           <button
             onClick={() => setActiveTab("logs")}
-            className={`px-6 py-3 font-semibold text-sm border-b-2 transition ${activeTab === "logs" ? "border-[#c4431d] text-[#c4431d]" : "border-transparent text-stone-500 hover:text-stone-700"}`}
+            className={`px-6 py-3 font-semibold text-sm border-b-2 transition ${activeTab === "logs" ? "border-[#142729] text-[#142729]" : "border-transparent text-stone-500 hover:text-stone-700"}`}
           >
             Live Execution Logs ({logs.length})
           </button>
@@ -313,7 +311,7 @@ export default function AdminWorkflowsPage() {
                       <div className="text-xs font-semibold text-stone-500 uppercase">Actions:</div>
                       {wf.actions?.map((act, i) => (
                         <div key={i} className="flex items-center gap-2 text-xs text-stone-700 bg-stone-50 p-2 rounded-lg">
-                          <MessageSquare size={14} className="text-[#c4431d]" />
+                          <MessageSquare size={14} className="text-[#142729]" />
                           <span>{act.type} ({act.templateName || "default"})</span>
                         </div>
                       ))}
@@ -501,7 +499,7 @@ export default function AdminWorkflowsPage() {
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 bg-[#c4431d] hover:bg-[#a83514] text-white font-medium text-sm rounded-xl shadow-sm"
+                    className="px-5 py-2 bg-[#142729] hover:bg-[#a83514] text-white font-medium text-sm rounded-xl shadow-sm"
                   >
                     Save & Activate
                   </button>

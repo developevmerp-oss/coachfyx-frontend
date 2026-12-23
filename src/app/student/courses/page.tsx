@@ -89,7 +89,7 @@ export function getCourseOffer(course: any, basePriceStr: string) {
 export const LEVEL_TIER_CONFIG: Record<string, { name: string; price: string; color: string; bg: string; border: string }> = {
   L0: { name: "Fast Track", price: "₹499", color: "text-emerald-700", bg: "bg-emerald-50", border: "border-emerald-300" },
   L1: { name: "Explore Membership", price: "₹4,999", color: "text-blue-700", bg: "bg-blue-50", border: "border-blue-300" },
-  L2: { name: "Master Membership", price: "₹19,999", color: "text-amber-700", bg: "bg-amber-50", border: "border-amber-300" },
+  L2: { name: "Master Membership", price: "₹19,999", color: "text-teal-800", bg: "bg-[#f8f7f2]", border: "border-[#f6e9d6]" },
   L3: { name: "Renaissance Certification", price: "₹59,999", color: "text-cyan-700", bg: "bg-cyan-50", border: "border-cyan-300" },
   "L3+": { name: "Masters Club", price: "Exclusive", color: "text-purple-700", bg: "bg-purple-50", border: "border-purple-300" },
 };
@@ -141,7 +141,7 @@ const TIER_CARD_UI: Record<string, {
   L2: {
     levelTag: "LEVEL 2",
     levelIcon: Trophy,
-    tagColor: "text-amber-600",
+    tagColor: "text-teal-800",
     validityText: "GENERAL • LIFETIME ACCESS",
     defaultModules: [
       "Geode Art",
@@ -227,25 +227,18 @@ export default function StudentCourses() {
 
   const handleOpenLevelModal = (lvl: string) => {
     setExpandedLevel(lvl);
+    setSelectedCourse(null);
+    setActiveVideoLesson(null);
     setMobileCourseView("detail");
-    const lvlCourses = courses.filter(
-      (c) =>
-        c.levelCode &&
-        c.levelCode.toUpperCase() !== "NONE" &&
-        c.levelCode.toUpperCase() !== "STANDALONE" &&
-        c.levelCode.toUpperCase() === lvl.toUpperCase()
-    );
-    if (lvlCourses.length > 0) {
-      const firstUnlocked = lvlCourses.find(c => isCourseUnlocked(c)) || lvlCourses[0];
-      handleOpenCourse(firstUnlocked);
-    } else {
-      setSelectedCourse(null);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
   const handleCloseUnifiedModal = () => {
     setExpandedLevel(null);
     setSelectedCourse(null);
+    setActiveVideoLesson(null);
     setMobileCourseView("detail");
   };
 
@@ -498,7 +491,7 @@ export default function StudentCourses() {
             cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
             cardEl.classList.add(
               "ring-4",
-              "ring-[#c4431d]",
+              "ring-[#155e63]",
               "ring-offset-4",
               "shadow-2xl",
               "scale-[1.02]",
@@ -508,7 +501,7 @@ export default function StudentCourses() {
             setTimeout(() => {
               cardEl.classList.remove(
                 "ring-4",
-                "ring-[#c4431d]",
+                "ring-[#155e63]",
                 "ring-offset-4",
                 "shadow-2xl",
                 "scale-[1.02]"
@@ -550,7 +543,7 @@ export default function StudentCourses() {
           standaloneEl.scrollIntoView({ behavior: "smooth", block: "center" });
           standaloneEl.classList.add(
             "ring-4",
-            "ring-[#c4431d]",
+            "ring-[#155e63]",
             "ring-offset-4",
             "shadow-2xl",
             "scale-[1.02]",
@@ -560,7 +553,7 @@ export default function StudentCourses() {
           setTimeout(() => {
             standaloneEl.classList.remove(
               "ring-4",
-              "ring-[#c4431d]",
+              "ring-[#155e63]",
               "ring-offset-4",
               "shadow-2xl",
               "scale-[1.02]"
@@ -691,11 +684,9 @@ export default function StudentCourses() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 flex flex-col font-sans transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 flex flex-col font-sans transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -708,25 +699,6 @@ export default function StudentCourses() {
       />
 
       <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-        {(() => {
-          if (!isMounted) return null;
-          const nextLockedTier = [...levelTiers]
-            .filter((t: any) => t.isPublished !== false && t.code && !isLevelUnlocked(t.code))
-            .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0))[0];
-
-          if (!nextLockedTier) return null;
-          return (
-            <div className="mb-6 flex flex-wrap items-center justify-end gap-4">
-              <button
-                onClick={() => setPurchaseModal({ isOpen: true, tierCode: nextLockedTier.code })}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs transition-all hover:scale-105 shadow-md shadow-[#c4431d]/25 cursor-pointer self-start md:self-auto"
-              >
-                <Zap size={16} /> Upgrade Membership Level
-              </button>
-            </div>
-          );
-        })()}
-
         {purchaseSuccessMsg && (
           <div className="mb-6 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-bold flex items-center gap-2 animate-fadeIn">
             <CheckCircle2 size={18} /> {purchaseSuccessMsg}
@@ -751,22 +723,22 @@ export default function StudentCourses() {
             </div>
             <button
               onClick={() => setPurchaseModal({ isOpen: true, tierCode: studentLevelCode })}
-              className="px-5 py-2.5 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold rounded-xl text-xs shadow-md shadow-[#c4431d]/20 transition-all hover:scale-105 cursor-pointer whitespace-nowrap"
+              className="px-5 py-2.5 bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] hover:opacity-95 text-white font-bold rounded-xl text-xs shadow-md shadow-[#155e63]/20 transition-all hover:scale-105 cursor-pointer whitespace-nowrap"
             >
               Renew Access Now →
             </button>
           </div>
         ) : stats.daysRemaining !== null && stats.daysRemaining !== undefined && stats.daysRemaining <= 30 ? (
-          <div className="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3 text-xs text-amber-300">
+          <div className="mb-6 p-4 rounded-2xl bg-teal-700/10 border border-teal-700/30 flex items-center justify-between gap-3 text-xs text-[#d69b53]">
             <div className="flex items-center gap-2">
-              <Clock size={16} className="text-amber-400 animate-spin-slow" />
+              <Clock size={16} className="text-teal-600 animate-spin-slow" />
               <span>
                 <strong>Single Validity Active:</strong> {stats.daysRemaining} Days Remaining (Valid until {stats.membershipExpiresAt ? new Date(stats.membershipExpiresAt).toLocaleDateString("en-IN") : ""})
               </span>
             </div>
             <button
               onClick={() => setPurchaseModal({ isOpen: true, tierCode: studentLevelCode })}
-              className="font-bold underline hover:text-amber-200 cursor-pointer"
+              className="font-bold underline hover:text-[#e5e9e5] cursor-pointer"
             >
               Upgrade to Lifetime Validity
             </button>
@@ -779,7 +751,7 @@ export default function StudentCourses() {
               <div className="h-12 w-full rounded-2xl shimmer-box" />
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-col-4 gap-6">
                 {Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} className="rounded-3xl border border-[#ecdccb] bg-white/95 p-6 space-y-4 shadow-sm">
+                  <div key={i} className="rounded-3xl border border-[#e5e9e5] bg-white/95 p-6 space-y-4 shadow-sm">
                     <div className="w-12 h-12 rounded-2xl shimmer-box" />
                     <div className="w-3/4 h-6 rounded-lg shimmer-box" />
                     <div className="w-full h-16 rounded-xl shimmer-box" />
@@ -792,7 +764,7 @@ export default function StudentCourses() {
               <div className="w-64 h-7 rounded-xl shimmer-box" />
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-col-4 gap-6">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="rounded-3xl border border-[#ecdccb] bg-white/95 p-5 space-y-4 shadow-sm">
+                  <div key={i} className="rounded-3xl border border-[#e5e9e5] bg-white/95 p-5 space-y-4 shadow-sm">
                     <div className="w-full aspect-video rounded-2xl shimmer-box" />
                     <div className="w-3/4 h-5 rounded-lg shimmer-box" />
                     <div className="w-1/2 h-4 rounded-lg shimmer-box" />
@@ -804,16 +776,47 @@ export default function StudentCourses() {
           </div>
         ) : (
           <>
-            {/* Primary 4 Membership Level Cards Section */}
-            <div className="space-y-6 mb-12">
-              {/* <div className="p-4 rounded-2xl bg-white/95 border border-[#ecdccb] shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex items-center gap-3 text-xs text-stone-600">
-            <Sparkles size={18} className="text-[#942008] shrink-0" />
-            <span>
-              <strong>Membership Level Purchase Flow:</strong> Students purchase complete <strong>Membership Levels</strong> (L0, L1, L2, L3) — purchasing a level unlocks all masterclasses, tools, and community perks included in that level! Click on any Level Card to inspect its included courses.
-            </span>
-          </div> */}
+            {!(expandedLevel || selectedCourse) && (
+            <>
+            {/* Membership Cards Top Bar: Active Count on Left, Upgrade Membership Level on Right */}
+            <div className="space-y-6 mb-10">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                {(() => {
+                  const publishedTiers = levelTiers.filter((t: any) => {
+                    const code = (t.code || t.levelCode || "").toUpperCase();
+                    return t.isPublished !== false || isLevelUnlocked(code);
+                  });
+                  const activeCount = publishedTiers.filter((t: any) =>
+                    isLevelUnlocked((t.code || t.levelCode || "L0").toUpperCase())
+                  ).length;
+                  return (
+                    <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#142729] text-white text-[11px] font-extrabold uppercase tracking-wider shrink-0">
+                      <span className="w-2 h-2 rounded-full bg-[#f6e9d6]" />
+                      <span>{activeCount} OF {publishedTiers.length} ACTIVE</span>
+                    </span>
+                  );
+                })()}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
+                {(() => {
+                  if (!isMounted) return null;
+                  const nextLockedTier = [...levelTiers]
+                    .filter((t: any) => t.isPublished !== false && t.code && !isLevelUnlocked(t.code))
+                    .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0))[0];
+
+                  if (!nextLockedTier) return null;
+                  return (
+                    <button
+                      onClick={() => setPurchaseModal({ isOpen: true, tierCode: nextLockedTier.code })}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#142729] hover:bg-[#155e63] text-white font-bold text-xs transition-all shadow-sm cursor-pointer"
+                    >
+                      <Zap size={15} className="text-[#d69b53]" />
+                      <span>Upgrade Membership Level</span>
+                    </button>
+                  );
+                })()}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                 {(() => {
                   const displayTiers = levelTiers
                     .filter((t: any) => {
@@ -824,14 +827,22 @@ export default function StudentCourses() {
                     })
                     .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0));
 
+                  const FALLBACK_CARD_GRADIENTS: Record<string, string> = {
+                    L0: "from-[#142729] via-[#133b27] to-[#0f1f21]",
+                    L1: "from-[#f26d52] via-[#eb5b3f] to-[#d94a2f]",
+                    L2: "from-[#5446e5] via-[#4a3bd6] to-[#3c2ec0]",
+                    L3: "from-[#0f4c5c] via-[#135d70] to-[#0a3642]",
+                    "L3+": "from-[#581c87] via-[#6b21a8] to-[#4c1d95]",
+                  };
+
                   return displayTiers.map((tier: any) => {
                     const lvl = (tier.code || tier.levelCode || "L0").toUpperCase();
                     const cfg = LEVEL_TIER_CONFIG[lvl] || {
                       name: tier.name || lvl,
                       price: tier.price || "₹499",
-                      color: "text-amber-700",
-                      bg: "bg-amber-50",
-                      border: "border-amber-300",
+                      color: "text-teal-800",
+                      bg: "bg-[#f8f7f2]",
+                      border: "border-[#f6e9d6]",
                     };
                     const tierPricing = getComputedTierPricing(lvl, levelTiers, campaignOffers);
                     const isUnlocked = isLevelUnlocked(lvl);
@@ -856,99 +867,88 @@ export default function StudentCourses() {
 
                     const liveThumb = liveLevel?.thumbnail || liveLevel?.image || liveLevel?.bannerImage;
                     const cardImage = liveThumb ? getImageUrl(liveThumb) : null;
-
                     const moduleCount = courseCount;
-
-                    const topBadgeStyle: Record<string, string> = {
-                      L0: "bg-[#c4431d] text-white",
-                      L1: "bg-[#0284c7] text-white",
-                      L2: "bg-[#d97706] text-white",
-                      L3: "bg-[#0284c7] text-white",
-                    };
-
-                    const bodyBadgeStyle: Record<string, string> = {
-                      L0: "bg-[#fde5d6] text-[#942008] border-[#f5ded0]",
-                      L1: "bg-[#e0f2fe] text-[#0284c7] border-[#bae6fd]",
-                      L2: "bg-[#fef3c7] text-[#d97706] border-[#fde68a]",
-                      L3: "bg-[#e0f2fe] text-[#0284c7] border-[#bae6fd]",
-                    };
+                    const cardGradient = FALLBACK_CARD_GRADIENTS[lvl] || "from-[#142729] via-[#133b27] to-[#0f1f21]";
 
                     return (
                       <div
                         key={lvl}
                         id={`level-card-${lvl}`}
-                        className={`rounded-3xl bg-white flex flex-col justify-between border transition-all overflow-hidden shadow-sm hover:shadow-md scroll-mt-24 ${isCurrent
-                          ? "border-2 border-[#c4431d]"
-                          : "border-stone-200/90 hover:border-stone-300"
-                          }`}
+                        className={`rounded-3xl bg-white p-4 sm:p-5 flex flex-col justify-between border transition-all shadow-[0_2px_12px_-3px_rgba(0,0,0,0.05)] hover:shadow-md scroll-mt-24 ${
+                          isCurrent || isUnlocked
+                            ? "border-2 border-[#f6e9d6]"
+                            : "border-stone-200/90 hover:border-stone-300"
+                        }`}
                       >
-                        {/* Level Banner Image Thumbnail */}
-                        <div className="relative w-full aspect-video bg-[#faf8f5] overflow-hidden border-b border-stone-200/80 group/thumb">
+                        {/* Top Visual Card (Image if uploaded, otherwise Image 1 stylized Membership Card) */}
+                        <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden mb-4 group/thumb">
                           {cardImage ? (
-                            <img
-                              src={cardImage}
-                              alt={levelDisplayName}
-                              className="w-full h-full object-cover transition-transform duration-500 group-hover/thumb:scale-105"
-                            />
+                            <>
+                              <img
+                                src={cardImage}
+                                alt={levelDisplayName}
+                                className="w-full h-full object-cover transition-transform duration-500 group-hover/thumb:scale-105"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-stone-900/40 via-transparent to-transparent pointer-events-none" />
+                            </>
                           ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-stone-100 via-stone-200 to-amber-50 flex flex-col items-center justify-center gap-1.5 p-4 text-center">
-                              <BookOpen size={36} className="text-[#942008]/40" />
-                              <span className="text-xs font-bold text-stone-600">{levelDisplayName}</span>
+                            <div className={`w-full h-full bg-gradient-to-br ${cardGradient} p-4 sm:p-5 flex flex-col justify-between text-white relative overflow-hidden`}>
+                              {/* Concentric Circle Decoration */}
+                              <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute -right-10 -top-6 w-40 h-40 rounded-full border-[18px] border-white/10"
+                              />
+                              <div className="relative z-10 flex items-center justify-between gap-2">
+                                <span className="text-xs font-black tracking-tight text-white/95">
+                                  Coachfyx
+                                </span>
+                                <span className="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-xs text-[10px] font-extrabold uppercase tracking-wider text-white">
+                                  {isCurrent ? "ACTIVE" : lvl}
+                                </span>
+                              </div>
+                              <div className="relative z-10 my-auto">
+                                <span className="block text-[9px] font-bold uppercase tracking-widest text-white/70 mb-0.5">
+                                  MEMBERSHIP CARD
+                                </span>
+                                <h4 className="text-base sm:text-lg font-black leading-tight text-white line-clamp-1">
+                                  {levelDisplayName}
+                                </h4>
+                              </div>
+                              <div className="relative z-10 pt-2 border-t border-dashed border-white/20 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-white/80">
+                                <span className="truncate">{user?.name || "Student"}</span>
+                                <span>{lvl}</span>
+                              </div>
                             </div>
                           )}
-                          <div className="absolute inset-0 bg-gradient-to-t from-stone-900/30 via-transparent to-transparent pointer-events-none" />
-                          {/* Top-left membership badge commented out per user request
-                          <div className="absolute top-3 left-3">
-                            <span className={`px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider shadow-sm ${topBadgeStyle[lvl] || "bg-[#c4431d] text-white"}`}>
-                              {levelDisplayName}
-                            </span>
-                          </div>
-                          */}
-                          {/* Active Tier badge commented out per user request
-                          {isCurrent && (
-                            <div className="absolute top-3 right-3">
-                              <span className="px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#942008] text-white shadow-sm flex items-center gap-1">
-                                <Check size={11} className="stroke-[3]" /> Active Tier
-                              </span>
-                            </div>
-                          )}
-                          */}
+
                           {!isUnlocked && tierPricing.hasOffer && (
                             <div className="absolute top-3 right-3 z-10">
-                              <span className="bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-black text-xs px-2.5 py-1 rounded-lg shadow-md shadow-[#c4431d]/25 uppercase tracking-wider">
+                              <span className="bg-[#d69b53] text-[#142729] font-black text-[11px] px-2.5 py-1 rounded-full shadow-sm uppercase tracking-wider">
                                 {tierPricing.discountLabel}
                               </span>
                             </div>
                           )}
                         </div>
 
-                        <div className="p-5 flex-1 flex flex-col justify-between">
+                        <div className="flex-1 flex flex-col justify-between">
                           <div>
-                            <div className="flex items-center justify-end gap-2 mb-2">
-                              {/* Body membership badge commented out per user request
-                              <span className={`px-3 py-0.5 rounded-full text-xs font-black uppercase tracking-wider border truncate max-w-[60%] ${bodyBadgeStyle[lvl] || cfg.bg + " " + cfg.color + " " + cfg.border}`}>
+                            <div className="flex items-start justify-between gap-2 mb-1.5">
+                              <h3 className="text-base sm:text-lg font-black text-stone-900 leading-snug">
                                 {levelDisplayName}
-                              </span>
-                              */}
-                              <div className="flex flex-col items-end">
-                                {isUnlocked ? (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                    <Check size={11} className="stroke-[3]" /> Unlocked
-                                  </span>
-                                ) : tierPricing.hasOffer ? (
-                                  <div className="flex items-center gap-1.5">
-                                    <span className="text-xs text-stone-400 line-through font-mono">{tierPricing.originalPrice}</span>
-                                    <span className="text-base font-black text-stone-900 font-mono">{tierPricing.finalPrice}</span>
-                                  </div>
-                                ) : (
-                                  <span className="text-base font-black text-stone-900 font-mono">{tierPricing.finalPrice}</span>
-                                )}
-                              </div>
+                              </h3>
+                              {isUnlocked ? (
+                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#f6e9d6] text-[#3d6b14] border border-[#ebd2b0] shrink-0">
+                                  <Check size={10} strokeWidth={3} /> ACTIVE
+                                </span>
+                              ) : (
+                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#142729] text-white uppercase tracking-wider shrink-0">
+                                  {moduleCount} COURSES
+                                </span>
+                              )}
                             </div>
 
-                            {/* Dynamic Category & Validity Tag */}
                             {(liveLevel?.category || (liveLevel?.validityDays !== undefined && liveLevel?.validityDays !== null)) && (
-                              <div className="flex items-center gap-1.5 text-[0.6875rem] font-bold text-stone-400 uppercase tracking-wider mb-1">
+                              <div className="flex items-center gap-1.5 text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-1.5">
                                 {liveLevel?.category && <span>{liveLevel.category}</span>}
                                 {liveLevel?.category && (liveLevel?.validityDays !== undefined && liveLevel?.validityDays !== null) && <span>•</span>}
                                 {liveLevel?.validityDays !== undefined && liveLevel?.validityDays !== null && (
@@ -963,28 +963,40 @@ export default function StudentCourses() {
                               </div>
                             )}
 
-                            <h3 className="text-lg font-black text-stone-900 mt-1 mb-1">{levelDisplayName}</h3>
                             <p className="text-xs text-stone-500 mb-3 leading-relaxed line-clamp-2 min-h-[34px]">
                               {levelDisplayDesc}
                             </p>
 
-                            {/* Dynamic EMI Tag */}
+                            {/* Price Row */}
+                            {!isUnlocked && (
+                              <div className="flex items-baseline gap-2 mb-3">
+                                <span className="text-2xl font-black text-stone-900 tracking-tight">
+                                  {tierPricing.finalPrice}
+                                </span>
+                                {tierPricing.hasOffer && (
+                                  <span className="text-xs text-stone-400 line-through">
+                                    {tierPricing.originalPrice}
+                                  </span>
+                                )}
+                              </div>
+                            )}
+
                             {liveLevel?.installmentsEnabled && (
-                              <div className="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                              <div className="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#f6e9d6] border border-[#ebd2b0] text-[#3d6b14] text-xs font-semibold">
                                 <span>💳</span>
                                 <span>EMI Available ({liveLevel.totalInstallments || 3} parts)</span>
                               </div>
                             )}
 
-                            {/* Dynamic Feature Highlights */}
-                            <div className="space-y-2 mb-5 text-xs text-stone-700">
+                            {/* Feature Highlights */}
+                            <div className="space-y-1.5 mb-5 text-xs text-stone-600">
                               <div
                                 onClick={() => handleOpenLevelModal(lvl)}
                                 className="flex items-center gap-2 cursor-pointer group/mod"
                                 title="Click to view course modules"
                               >
-                                <CheckCircle2 size={14} className="text-[#c4431d] shrink-0" />
-                                <span className="group-hover/mod:text-[#c4431d] transition-colors font-semibold">
+                                <CheckCircle2 size={14} className="text-[#4b7c18] shrink-0" />
+                                <span className="group-hover/mod:text-[#142729] transition-colors font-semibold">
                                   Includes {moduleCount} Masterclass Modules
                                 </span>
                               </div>
@@ -1002,7 +1014,7 @@ export default function StudentCourses() {
 
                                 return parsedPoints.slice(0, 3).map((pt: string, pIdx: number) => (
                                   <div key={pIdx} className="flex items-center gap-2">
-                                    <CheckCircle2 size={14} className="text-[#c4431d] shrink-0" />
+                                    <CheckCircle2 size={14} className="text-[#4b7c18] shrink-0" />
                                     <span className="line-clamp-1">{pt}</span>
                                   </div>
                                 ));
@@ -1011,29 +1023,23 @@ export default function StudentCourses() {
                           </div>
 
                           <div>
-                            {isCurrent ? (
+                            {isUnlocked ? (
                               <button
                                 type="button"
                                 onClick={() => handleOpenLevelModal(lvl)}
-                                className="w-full py-3 bg-gradient-to-r from-[#b53310] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black rounded-2xl text-xs text-center flex items-center justify-center gap-1.5 shadow-md shadow-orange-950/15 transition-all cursor-pointer hover:scale-[1.01]"
+                                className="w-full py-2.5 px-4 bg-white hover:bg-stone-50 text-stone-900 border border-stone-200 rounded-full text-xs font-bold text-center flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                               >
-                                <span>View Included Courses ({moduleCount}) →</span>
-                              </button>
-                            ) : isUnlocked ? (
-                              <button
-                                type="button"
-                                onClick={() => handleOpenLevelModal(lvl)}
-                                className="w-full py-3 bg-[#fde5d6] hover:bg-[#fbdcd0] text-[#942008] border border-[#f0c2a4] rounded-2xl text-xs font-black text-center flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer hover:scale-[1.01]"
-                              >
-                                <span>View Included Courses ({moduleCount}) →</span>
+                                <BookOpen size={14} className="text-[#4b7c18]" />
+                                <span>View Included Courses ({moduleCount})</span>
                               </button>
                             ) : (
                               <button
                                 type="button"
                                 onClick={() => setPurchaseModal({ isOpen: true, tierCode: lvl })}
-                                className="w-full py-3 bg-gradient-to-r from-[#b53310] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold rounded-2xl text-xs text-center flex items-center justify-center gap-1.5 transition-all shadow-md shadow-orange-950/10 hover:scale-[1.01] cursor-pointer"
+                                className="w-full py-2.5 px-4 bg-[#142729] hover:bg-[#155e63] text-white font-bold rounded-full text-xs text-center flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
                               >
-                                <span>Unlock {levelDisplayName} ({tierPricing.hasOffer ? `Offer: ${tierPricing.finalPrice}` : tierPricing.finalPrice}) →</span>
+                                <Lock size={13} />
+                                <span>Unlock {levelDisplayName} · {tierPricing.finalPrice}</span>
                               </button>
                             )}
                           </div>
@@ -1044,6 +1050,8 @@ export default function StudentCourses() {
                 })()}
               </div>
             </div>
+            </>
+            )}
 
             {/* Unified Single Course & Tier Modal (Image 3 UI) */}
             {(expandedLevel || selectedCourse) && (() => {
@@ -1090,577 +1098,610 @@ export default function StudentCourses() {
               const cleanCourseTitle = activeCourse?.title ? activeCourse.title.replace(/^\d+[\.\:\s\-]+/, "").trim() : "";
 
               return (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-[#faf8f5]/85 backdrop-blur-md">
-                  <motion.div
-                    initial={{ scale: 0.96, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.96, opacity: 0 }}
-                    className="bg-white border border-[#ecdccb] shadow-[0_20px_50px_-12px_rgba(90,55,20,0.12)] rounded-3xl w-full max-w-6xl max-h-[92vh] sm:max-h-[88vh] flex flex-col shadow-2xl relative overflow-hidden"
-                  >
-                    {/* Top Close Button */}
-                    <button
-                      onClick={handleCloseUnifiedModal}
-                      className="absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-stone-100/90 hover:bg-stone-200 text-stone-500 hover:text-stone-900 flex items-center justify-center transition-all cursor-pointer shadow-sm"
-                      aria-label="Close modal"
-                    >
-                      <X size={18} />
-                    </button>
+                <div className="space-y-6 mb-10">
+                  {!selectedCourse ? (
+                    /* ── VIEW 2: COURSES GRID INSIDE MEMBERSHIP CARD (Image 2 UI) ── */
+                    <div className="space-y-6">
+                      {/* Top Navigation Bar: Membership Name on Left, Back & Unlock Buttons on Right */}
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                          <h2 className="text-lg sm:text-xl font-black text-stone-900 leading-tight">
+                            {tierName}
+                          </h2>
+                        </div>
 
-                    {/* Modal Content Grid */}
-                    <div className="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-6 p-4 sm:p-6">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          {!isLevelUnlocked(currentLvl) && (
+                            <button
+                              type="button"
+                              onClick={() => setPurchaseModal({ isOpen: true, tierCode: currentLvl })}
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#142729] hover:bg-[#155e63] text-white text-xs font-bold shadow-sm transition-colors cursor-pointer"
+                            >
+                              <Lock size={13} />
+                              <span>Unlock {tierName} · {tierPricing.finalPrice}</span>
+                            </button>
+                          )}
 
-                      {/* ── LEFT COLUMN: Course Navigation List (Tier Mode) or Chapter/Lesson List (Standalone Mode) ── */}
-                      <div className={`lg:col-span-4 lg:border-r lg:border-stone-200/80 lg:pr-6 space-y-3 ${mobileCourseView === "detail" ? "hidden lg:block" : "block"
-                        }`}>
-                        {isStandaloneCourse ? (
-                          <>
-                            <div className="flex items-center justify-between gap-2 mb-3">
-                              <div>
-                                <h3 className="font-serif text-base sm:text-lg font-black text-stone-900">
-                                  Course Lessons ({activeCourse?.chapters?.length || 0})
-                                </h3>
-                                <p className="text-[0.6875rem] text-stone-500 line-clamp-1">
-                                  {cleanCourseTitle || activeCourse?.title}
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="space-y-2.5 overflow-y-auto max-h-[70vh] pr-1">
-                              {(!activeCourse?.chapters || activeCourse.chapters.length === 0) ? (
-                                <div className="p-8 text-center bg-stone-50/70 rounded-2xl border border-dashed border-stone-200">
-                                  <PlayCircle className="w-8 h-8 mx-auto text-stone-300 mb-2" />
-                                  <p className="text-xs font-bold text-stone-700">No Video Lessons Yet</p>
-                                  <p className="text-[0.6875rem] text-stone-400 mt-1">Lessons for this standalone course will appear once published by admin.</p>
-                                </div>
-                              ) : (
-                                activeCourse.chapters.map((chapter: any, idx: number) => {
-                                  const isSelected = activeVideoLesson?.title === chapter.title;
-                                  return (
-                                    <div
-                                      key={chapter.id || idx}
-                                      onClick={() => {
-                                        if (isUnlocked && chapter.videoUrl) {
-                                          setActiveVideoLesson({ title: chapter.title, videoUrl: chapter.videoUrl });
-                                        }
-                                        setCourseModalTab("lessons");
-                                        setMobileCourseView("detail");
-                                      }}
-                                      className={`p-3 rounded-2xl flex items-center justify-between gap-3 transition-all ${isUnlocked && chapter.videoUrl ? "cursor-pointer" : "cursor-default"
-                                        } ${isSelected
-                                          ? "border-2 border-[#f0c2a4] bg-[#fff8f4] shadow-xs"
-                                          : "border border-stone-200/80 bg-white hover:bg-stone-50/80 hover:border-stone-300"
-                                        }`}
-                                    >
-                                      {/* Number badge */}
-                                      <div className="w-8 h-8 rounded-full bg-[#fde5d6] text-[#942008] font-bold text-xs flex items-center justify-center shrink-0">
-                                        {idx + 1}
-                                      </div>
-
-                                      {/* Title & Info */}
-                                      <div className="min-w-0 flex-1">
-                                        <h4 className={`text-xs sm:text-sm font-bold leading-snug line-clamp-2 ${isSelected ? "text-stone-950 font-black" : "text-stone-800"
-                                          }`}>
-                                          {chapter.title?.match(/^Lesson/i) ? chapter.title : `Lesson ${idx + 1}: ${chapter.title || "Lesson"}`}
-                                        </h4>
-                                        <div className="flex items-center gap-2 mt-1">
-                                          <span className="text-teal-600 font-bold text-[0.6875rem] flex items-center gap-1">
-                                            <Video size={11} className="text-teal-600" /> HD Video
-                                          </span>
-                                          {chapter.duration && (
-                                            <span className="text-stone-400 text-[0.6875rem] font-mono">
-                                              • {chapter.duration}
-                                            </span>
-                                          )}
-                                          {chapter.pdfUrl && (
-                                            <span className="text-blue-600 font-semibold text-[0.6875rem] flex items-center gap-1">
-                                              • <FileText size={10} /> Notes
-                                            </span>
-                                          )}
-                                        </div>
-                                      </div>
-
-                                      {/* Play / Lock icon */}
-                                      <div className="shrink-0 pl-1">
-                                        {isUnlocked ? (
-                                          chapter.videoUrl ? (
-                                            <PlayCircle size={18} className="text-[#c4431d]" />
-                                          ) : (
-                                            <span className="text-[0.6875rem] text-stone-400 font-medium">Coming Soon</span>
-                                          )
-                                        ) : (
-                                          <Lock size={15} className="text-stone-400" />
-                                        )}
-                                      </div>
-                                    </div>
-                                  );
-                                })
-                              )}
-                            </div>
-                          </>
-                        ) : (
-                          <>
-                            <div className="flex items-center justify-between gap-2 mb-3">
-                              <h3 className="font-serif text-base sm:text-lg font-black text-stone-900">
-                                Courses in {tierName} ({levelCourses.length})
-                              </h3>
-                            </div>
-
-                            <div className="space-y-2.5 overflow-y-auto max-h-[70vh] pr-1">
-                              {levelCourses.length === 0 ? (
-                                <div className="p-8 text-center bg-stone-50/70 rounded-2xl border border-dashed border-stone-200">
-                                  <BookOpen className="w-8 h-8 mx-auto text-stone-300 mb-2" />
-                                  <p className="text-xs font-bold text-stone-700">No Courses Added Yet</p>
-                                  <p className="text-[0.6875rem] text-stone-400 mt-1">Courses for this level will appear once published by admin.</p>
-                                </div>
-                              ) : (
-                                levelCourses.map((c: any, idx: number) => {
-                                  const cUnlocked = isCourseUnlocked(c);
-                                  const isSelected = activeCourse && (
-                                    (activeCourse.id && c.id && String(activeCourse.id) === String(c.id)) ||
-                                    activeCourse.title === c.title
-                                  );
-                                  const progress = getProgress(c);
-                                  const cImg = c.image || c.flyerImage || matchedTier?.thumbnail || TIER_CARD_UI[c.levelCode || currentLvl]?.fallbackImage || "/images/journey/level-0.jpg";
-
-                                  const isHighlighted = highlightedCourseId && c.id && String(highlightedCourseId) === String(c.id);
-                                  return (
-                                    <div
-                                      key={c.id || idx}
-                                      id={c.id ? `modal-course-${c.id}` : undefined}
-                                      onClick={() => {
-                                        handleOpenCourse(c);
-                                        setMobileCourseView("detail");
-                                      }}
-                                      className={`p-3 rounded-2xl flex items-center justify-between gap-3 cursor-pointer transition-all duration-500 ${isHighlighted
-                                        ? "ring-2 ring-[#c4431d] border-2 border-[#c4431d] bg-[#fff5ee] shadow-md scale-[1.01]"
-                                        : isSelected
-                                          ? "border-2 border-[#f0c2a4] bg-[#fff8f4] shadow-xs"
-                                          : "border border-stone-200/80 bg-white hover:bg-stone-50/80 hover:border-stone-300"
-                                        }`}
-                                    >
-                                      {/* Course Thumbnail */}
-                                      <div className="relative w-20 sm:w-24 aspect-video rounded-xl overflow-hidden bg-stone-100 shrink-0 border border-stone-200/70 shadow-xs">
-                                        <img
-                                          src={getImageUrl(cImg)}
-                                          alt={c.title}
-                                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                        />
-                                      </div>
-
-                                      {/* Course Title & Action */}
-                                      <div className="min-w-0 flex-1">
-                                        <h4 className={`text-xs sm:text-sm font-bold leading-snug line-clamp-2 ${isSelected ? "text-stone-950 font-black" : "text-stone-800"
-                                          }`}>
-                                          {c.title.match(/^\d+/) ? c.title : `${idx + 1}. ${c.title}`}
-                                        </h4>
-
-                                        {cUnlocked ? (
-                                          <div className="mt-2 flex items-center">
-                                            <span
-                                              className={`inline-flex items-center gap-1.5 text-xs sm:text-xs font-bold px-2.5 py-1 rounded-xl transition-all ${isSelected
-                                                ? "bg-emerald-600 text-white shadow-xs"
-                                                : "bg-emerald-50 text-emerald-700 border border-emerald-200 group-hover:bg-emerald-100"
-                                                }`}
-                                            >
-                                              <PlayCircle size={13} className={isSelected ? "text-white" : "text-emerald-600"} />
-                                              <span>Open Course →</span>
-                                            </span>
-                                          </div>
-                                        ) : (
-                                          <div className="mt-2">
-                                            <span className="bg-[#fde5d6] text-[#942008] text-xs sm:text-xs font-bold px-2.5 py-1 rounded-xl inline-flex items-center gap-1 border border-[#f5ded0]">
-                                              <Lock size={11} /> Unlock at {c.levelCode && c.levelCode !== "NONE" ? c.levelCode : (currentLvl === "L0" ? "L1" : currentLvl)}
-                                            </span>
-                                          </div>
-                                        )}
-                                      </div>
-
-                                      {/* Status Icon */}
-                                      <div className="shrink-0 pl-1">
-                                        {cUnlocked ? (
-                                          <ChevronRight
-                                            size={16}
-                                            className={isSelected ? "text-[#c4431d]" : "text-stone-400"}
-                                          />
-                                        ) : (
-                                          <Lock size={15} className="text-stone-400" />
-                                        )}
-                                      </div>
-                                    </div>
-                                  );
-                                })
-                              )}
-                            </div>
-                          </>
-                        )}
+                          <button
+                            type="button"
+                            onClick={handleCloseUnifiedModal}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 text-xs font-bold shadow-2xs transition-colors cursor-pointer"
+                          >
+                            <ArrowLeft size={14} />
+                            <span>Back to Membership Cards</span>
+                          </button>
+                        </div>
                       </div>
 
-                      {/* ── RIGHT COLUMN: Selected Course Details & Lessons ── */}
-                      <div className={`lg:col-span-8 space-y-4 ${mobileCourseView === "list" ? "hidden lg:block" : "block"
-                        }`}>
-                        {/* Mobile Back Button */}
-                        <button
-                          onClick={() => setMobileCourseView("list")}
-                          className="lg:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition-all mb-2 cursor-pointer"
-                        >
-                          <ArrowLeft size={14} /> Back to {isStandaloneCourse ? `Lessons (${activeCourse?.chapters?.length || 0})` : `Courses (${levelCourses.length})`}
-                        </button>
+                      {levelCourses.length === 0 ? (
+                        <div className="bg-white rounded-3xl border border-stone-200/80 p-10 text-center shadow-sm">
+                          <div className="w-12 h-12 rounded-2xl bg-[#f6e9d6] text-[#4b7c18] flex items-center justify-center mx-auto mb-3">
+                            <BookOpen size={24} />
+                          </div>
+                          <h3 className="text-base sm:text-lg font-bold text-stone-900">No Courses Added Yet</h3>
+                          <p className="text-xs sm:text-sm text-stone-500 max-w-sm mx-auto mt-1">
+                            Courses for {tierName} will appear here once published by admin.
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                          {levelCourses.map((c: any, idx: number) => {
+                            const cUnlocked = isCourseUnlocked(c);
+                            const progress = getProgress(c);
+                            const cImg = c.image || c.flyerImage || matchedTier?.thumbnail;
+                            const lessonCount = c.chapters?.length || 0;
+                            const assignmentCount = c.assignments?.length || 0;
+                            const COURSE_GRADIENTS = [
+                              "from-[#142729] via-[#133b27] to-[#0f1f21]",
+                              "from-[#f26d52] via-[#eb5b3f] to-[#d94a2f]",
+                              "from-[#6355e8] via-[#5446d9] to-[#4336c2]",
+                              "from-[#4d88c4] via-[#3e78b5] to-[#2e659e]",
+                              "from-[#eab308] via-[#d99b16] to-[#b47b09]",
+                              "from-[#84cc16] via-[#65a30d] to-[#4d7c0f]",
+                            ];
+                            const bannerGrad = COURSE_GRADIENTS[idx % COURSE_GRADIENTS.length];
+                            const initials = (c.title || "C").trim().slice(0, 2).toUpperCase();
 
-                        {activeCourse ? (
-                          <>
-                            {/* Course Banner */}
-                            <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-stone-200/80 bg-stone-900 shadow-sm shrink-0">
-                              <img
-                                src={getImageUrl(activeCourse.image || activeCourse.flyerImage || (!isStandaloneCourse ? (matchedTier?.thumbnail || TIER_CARD_UI[activeCourse.levelCode || currentLvl]?.fallbackImage) : null) || "/images/courses/powder-secrets-flyer.jpeg")}
-                                alt={activeCourse.title}
-                                className="w-full h-full object-cover"
-                              />
-                              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/60 via-transparent to-transparent pointer-events-none" />
-
-                              {/* Top-Left Badge on Banner */}
-                              <div className="absolute top-3 left-3 z-10">
-                                {isUnlocked ? (
-                                  <span className="bg-emerald-600/90 text-white font-bold text-xs px-3 py-1 rounded-full shadow-sm backdrop-blur-sm flex items-center gap-1.5">
-                                    <Crown size={12} className="text-white fill-white" /> Lifetime Access
-                                  </span>
-                                ) : (
-                                  <span className="bg-[#942008]/90 text-white font-bold text-xs px-3 py-1 rounded-full shadow-sm backdrop-blur-sm flex items-center gap-1.5">
-                                    <Lock size={12} /> Locked Course
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-
-                            {/* Course Title & Meta */}
-                            <div>
-                              <span className="px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#fde5d6] text-[#942008] border border-[#f5ded0] inline-block mb-1.5">
-                                {isStandaloneCourse ? "STANDALONE MASTERCLASS" : `${activeCourse.levelCode || currentLvl} • ${tierName}`}
-                              </span>
-                              <h2 className="text-xl sm:text-2xl font-black text-stone-900 leading-tight mb-1">
-                                {cleanCourseTitle || activeCourse.title}
-                              </h2>
-                              <p className="text-xs text-stone-500 leading-relaxed mb-4 line-clamp-2">
-                                {activeCourse.description || "Introduction to epoxy resin, safety protocols, PPE, curing times, and essential toolkit setup."}
-                              </p>
-                            </div>
-
-                            {/* Single Tab Bar - Exactly matching Images 1, 2, 3 */}
-                            <div className="flex items-center gap-6 sm:gap-8 border-b border-stone-200/80 mb-4 overflow-x-auto no-scrollbar">
-                              <button
-                                type="button"
-                                onClick={() => setCourseModalTab("lessons")}
-                                className={`pb-2.5 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer border-b-2 -mb-px shrink-0 ${courseModalTab === "lessons"
-                                  ? "text-[#942008] border-[#942008]"
-                                  : "text-stone-500 border-transparent hover:text-stone-800"
-                                  }`}
+                            return (
+                              <div
+                                key={c.id || idx}
+                                id={c.id ? `modal-course-${c.id}` : undefined}
+                                onClick={() => handleOpenCourse(c)}
+                                className="rounded-3xl bg-white border border-stone-200/80 overflow-hidden shadow-[0_2px_12px_-3px_rgba(0,0,0,0.04)] hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
                               >
-                                <PlayCircle size={15} />
-                                <span>Video Lessons ({activeCourse.chapters?.length || 0})</span>
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => setCourseModalTab("assignments")}
-                                className={`pb-2.5 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer border-b-2 -mb-px shrink-0 ${courseModalTab === "assignments"
-                                  ? "text-[#942008] border-[#942008]"
-                                  : "text-stone-500 border-transparent hover:text-stone-800"
-                                  }`}
-                              >
-                                <ClipboardList size={15} />
-                                <span>Assignments & Tasks ({activeCourse.assignments?.length || 0})</span>
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => setCourseModalTab("about")}
-                                className={`pb-2.5 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer border-b-2 -mb-px shrink-0 ${courseModalTab === "about"
-                                  ? "text-[#942008] border-[#942008]"
-                                  : "text-stone-500 border-transparent hover:text-stone-800"
-                                  }`}
-                              >
-                                <Layers size={15} />
-                                <span>Course Overview</span>
-                              </button>
-                            </div>
-
-                            {/* Tab Content Body */}
-                            <div>
-                              {/* TAB 1: VIDEO LESSONS (Matching Image 1) */}
-                              {courseModalTab === "lessons" && (
-                                <div className="space-y-3">
-                                  {activeCourse.chapters && activeCourse.chapters.length > 0 ? (
-                                    activeCourse.chapters.map((chapter: any, idx: number) => (
-                                      <div
-                                        key={chapter.id || idx}
-                                        className="rounded-2xl border border-stone-200/80 bg-stone-50/40 hover:bg-white p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all shadow-2xs"
-                                      >
-                                        <div className="flex items-center gap-3.5 min-w-0">
-                                          {/* Circle Number Badge */}
-                                          <div className="w-8 h-8 rounded-full bg-[#fde5d6] text-[#942008] font-bold text-xs flex items-center justify-center shrink-0">
-                                            {idx + 1}
-                                          </div>
-
-                                          {/* Title & HD Tag */}
-                                          <div className="min-w-0">
-                                            <h4 className="font-bold text-xs sm:text-sm text-stone-900 leading-snug truncate">
-                                              {chapter.title?.match(/^Lesson/i) ? chapter.title : `Lesson ${idx + 1}: ${chapter.title || "Lesson"}`}
-                                            </h4>
-                                            <div className="flex items-center gap-2 mt-1">
-                                              <span className="text-teal-600 font-bold text-xs flex items-center gap-1">
-                                                <Video size={12} className="text-teal-600" /> HD Video Lesson
-                                              </span>
-                                              {chapter.duration && (
-                                                <span className="text-stone-400 text-xs font-mono">
-                                                  • {chapter.duration}
-                                                </span>
-                                              )}
-                                              {chapter.pdfUrl && (
-                                                <span className="text-blue-600 font-semibold text-xs flex items-center gap-1">
-                                                  • <FileText size={11} /> Notes
-                                                </span>
-                                              )}
-                                            </div>
-                                          </div>
-                                        </div>
-
-                                        {/* Action Button */}
-                                        <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
-                                          {isUnlocked ? (
-                                            <>
-                                              {chapter.videoUrl && (
-                                                <button
-                                                  type="button"
-                                                  onClick={() => setActiveVideoLesson({ title: chapter.title, videoUrl: chapter.videoUrl })}
-                                                  className="bg-gradient-to-r from-[#b53310] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs py-2.5 px-4 rounded-xl flex items-center gap-1.5 shadow-sm cursor-pointer transition-all hover:scale-[1.02]"
-                                                >
-                                                  <PlayCircle size={14} />
-                                                  <span>Watch Lesson</span>
-                                                </button>
-                                              )}
-                                              {chapter.pdfUrl && (
-                                                <a
-                                                  href={getFileUrl(chapter.pdfUrl)}
-                                                  target="_blank"
-                                                  rel="noopener noreferrer"
-                                                  className="px-3.5 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl text-xs font-semibold transition-colors border border-stone-200 flex items-center gap-1.5"
-                                                >
-                                                  <FileText size={12} /> PDF
-                                                </a>
-                                              )}
-                                            </>
-                                          ) : (
-                                            <button
-                                              type="button"
-                                              onClick={() => setPurchaseModal({ isOpen: true, tierCode: activeCourse.levelCode || currentLvl })}
-                                              className="bg-stone-100 hover:bg-[#fde5d6] text-stone-700 hover:text-[#942008] border border-stone-200 hover:border-[#f5ded0] text-xs font-bold py-2.5 px-4 rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer"
-                                            >
-                                              <Lock size={12} /> Unlock
-                                            </button>
-                                          )}
-                                        </div>
-                                      </div>
-                                    ))
-                                  ) : (
-                                    <div className="text-center py-10 border border-dashed border-stone-200/90 rounded-2xl p-6 bg-stone-50/30">
-                                      <PlayCircle size={36} className="text-stone-300 mx-auto mb-2" />
-                                      <p className="text-stone-700 text-sm font-bold">No Video Lessons in this Masterclass Yet</p>
-                                      <p className="text-stone-400 text-xs mt-1">The mentor will upload upcoming video modules shortly.</p>
-                                    </div>
+                                {/* Top Colored Banner or Course Image */}
+                                <div className={`relative w-full aspect-[16/10] p-4 sm:p-5 flex flex-col justify-between overflow-hidden bg-gradient-to-br ${bannerGrad}`}>
+                                  {cImg && (
+                                    <>
+                                      <img
+                                        src={getImageUrl(cImg)}
+                                        alt={c.title}
+                                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                      />
+                                      <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/35 to-stone-950/20" />
+                                    </>
                                   )}
-                                </div>
-                              )}
 
-                              {/* TAB 2: TASKS & ASSIGNMENTS (Matching Image 2) */}
-                              {courseModalTab === "assignments" && (
-                                <div>
-                                  {activeCourse.assignments && activeCourse.assignments.length > 0 ? (
-                                    <div className="space-y-3">
-                                      {activeCourse.assignments.map((assn: any, idx: number) => (
-                                        <div
-                                          key={assn.id || idx}
-                                          className="p-3.5 sm:p-4 rounded-2xl bg-stone-50/50 border border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-white transition-all shadow-2xs"
-                                        >
-                                          <div className="min-w-0 flex-1">
-                                            <div className="flex items-center gap-2 mb-1">
-                                              <span className="px-2 py-0.5 rounded-md bg-[#fde5d6] text-[#942008] text-xs font-black border border-[#f5ded0]">
-                                                +{assn.points || 50} XP
-                                              </span>
-                                              <h4 className="text-sm font-bold text-stone-900 truncate">{assn.title}</h4>
-                                            </div>
-                                            <p className="text-xs text-stone-500 leading-relaxed line-clamp-2">{assn.description}</p>
-                                          </div>
-                                          <Link
-                                            href="/student/tasks"
-                                            className="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 shrink-0"
-                                          >
-                                            <span>Submit Artwork</span>
-                                            <ExternalLink size={12} />
-                                          </Link>
-                                        </div>
-                                      ))}
-                                    </div>
-                                  ) : (
-                                    <div className="border border-dashed border-stone-300/80 rounded-2xl p-8 sm:p-10 flex flex-col items-center justify-center text-center bg-stone-50/20">
-                                      <div className="w-12 h-12 rounded-2xl bg-stone-100 flex items-center justify-center text-stone-400 mb-3">
-                                        <ClipboardList size={26} className="text-stone-400" />
-                                      </div>
-                                      <h4 className="text-sm font-bold text-stone-800 mb-1">
-                                        No Mandatory Tasks for this Masterclass
-                                      </h4>
-                                      <p className="text-xs text-stone-500 max-w-sm mb-4 leading-relaxed">
-                                        Practice freely, follow the video steps, and share your finished creation on the Sisterhood Feed!
-                                      </p>
-                                      <Link
-                                        href="/student/feed"
-                                        className="bg-[#fde5d6] text-[#942008] hover:bg-[#fad3be] border border-[#f5ded0] px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-2xs"
-                                      >
-                                        <Sparkles size={13} />
-                                        <span>Post to Community Feed</span>
-                                      </Link>
-                                    </div>
+                                  {!cImg && (
+                                    <span
+                                      aria-hidden="true"
+                                      className="pointer-events-none absolute right-4 -bottom-3 text-6xl font-black text-white/15 select-none"
+                                    >
+                                      {initials}
+                                    </span>
                                   )}
-                                </div>
-                              )}
 
-                              {/* TAB 3: COURSE OVERVIEW (Matching Image 3) */}
-                              {courseModalTab === "about" && (
-                                <div className="space-y-3.5 text-xs">
-                                  {/* Description Card */}
-                                  <div className="p-4 rounded-2xl border border-stone-200/80 bg-stone-50/30">
-                                    <h4 className="text-xs sm:text-sm font-bold text-stone-900 mb-2 flex items-center gap-2">
-                                      <BookOpen size={15} className="text-[#942008]" />
-                                      <span>Masterclass Description</span>
+                                  <div className="relative z-10 flex items-center justify-between gap-2">
+                                    <span className="px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider">
+                                      {c.levelCode || currentLvl}
+                                    </span>
+                                    <span className="px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-xs text-white text-[10px] font-bold flex items-center gap-1">
+                                      {cUnlocked ? <><Check size={10} strokeWidth={3} /> Unlocked</> : <><Lock size={10} /> Locked</>}
+                                    </span>
+                                  </div>
+
+                                  <div className="relative z-10">
+                                    <span className="block text-[11px] font-medium text-white/80">
+                                      {lessonCount} Lessons
+                                    </span>
+                                    <h3 className="text-base sm:text-lg font-black text-white leading-snug line-clamp-1">
+                                      {c.title}
+                                    </h3>
+                                  </div>
+                                </div>
+
+                                {/* Card Body */}
+                                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                                  <div>
+                                    <div className="text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">
+                                      {tierName} · {lessonCount} LESSONS · {assignmentCount} ASSIGNMENTS
+                                    </div>
+                                    <h4 className="text-sm sm:text-base font-extrabold text-stone-900 line-clamp-1 group-hover:text-[#142729] transition-colors">
+                                      {c.title}
                                     </h4>
-                                    <p className="text-stone-600 text-xs leading-relaxed">
-                                      {activeCourse.description || "Introduction to epoxy resin, safety protocols, PPE, curing times, and essential toolkit setup."}
+                                    <p className="text-xs text-stone-500 mt-1 line-clamp-2 leading-relaxed">
+                                      {c.description || "Structured video masterclass and practical resin techniques."}
                                     </p>
                                   </div>
 
-                                  {/* 2-col info cards */}
-                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div className="p-3.5 rounded-2xl border border-stone-200/80 bg-stone-50/30">
-                                      <span className="text-xs uppercase font-bold tracking-wider text-stone-400 block mb-1.5">
-                                        COURSE FORMAT
-                                      </span>
-                                      <span className="text-stone-800 font-bold text-xs flex items-center gap-2">
-                                        <Video size={14} className="text-[#942008]" />
-                                        <span>Sequential Video Curriculum</span>
-                                      </span>
+                                  {!cUnlocked && (
+                                    <div className="px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-500 text-xs font-medium flex items-center gap-1.5">
+                                      <Lock size={12} className="shrink-0" />
+                                      <span className="truncate">Unlocks with {tierName}</span>
                                     </div>
+                                  )}
 
-                                    <div className="p-3.5 rounded-2xl border border-stone-200/80 bg-stone-50/30">
-                                      <span className="text-xs uppercase font-bold tracking-wider text-stone-400 block mb-1.5">
-                                        ACCESS STATUS
-                                      </span>
-                                      <span className="text-emerald-500 font-bold text-xs flex items-center gap-1.5">
-                                        <CheckCircle2 size={14} className="text-emerald-500" />
-                                        <span>{isUnlocked ? "Permanent Lifetime Unlocked" : "Locked Tier"}</span>
-                                      </span>
-                                    </div>
+                                  <div className="pt-2 border-t border-stone-100 flex items-center justify-between gap-2">
+                                    <span className="text-xs font-medium text-stone-400">
+                                      {assignmentCount} assignments
+                                    </span>
+
+                                    {!cUnlocked && (
+                                      <button
+                                        type="button"
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          setPurchaseModal({ isOpen: true, tierCode: c.levelCode || currentLvl });
+                                        }}
+                                        className="px-4 py-2 rounded-full bg-[#142729] hover:bg-[#155e63] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                                      >
+                                        <Lock size={12} />
+                                        <span>Unlock · {tierPricing.finalPrice}</span>
+                                      </button>
+                                    )}
                                   </div>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    /* ── VIEW 3: COURSE PLAYER & LESSONS VIEW (Image 3 UI) ── */
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                      {/* Left Column (8 Cols): Dark Video Stage + Overview + Videos + Assignments */}
+                      <div className="lg:col-span-8 space-y-5 min-w-0">
+                        {/* Mobile Back Bar */}
+                        <div className="flex lg:hidden items-center justify-between gap-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedCourse(null);
+                              setActiveVideoLesson(null);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-stone-200 text-stone-700 text-xs font-bold cursor-pointer"
+                          >
+                            <ArrowLeft size={14} />
+                            <span>Back to all courses</span>
+                          </button>
+                        </div>
+
+                        {/* Dark Forest-Green Video & Hero Card */}
+                        <div className="rounded-3xl bg-gradient-to-br from-[#142729] via-[#155e63] to-[#0f1f21] border border-[#1d6b70] p-5 sm:p-6 text-white shadow-md">
+                          <div className="flex items-start justify-between gap-3 flex-wrap mb-3">
+                            <div>
+                              <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#d69b53] mb-1">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#f6e9d6]" />
+                                <span>{isStandaloneCourse ? "STANDALONE MASTERCLASS" : `${activeCourse?.levelCode || currentLvl} • ${tierName}`}</span>
+                              </div>
+                              <h2 className="text-xl sm:text-2xl font-black text-white leading-tight">
+                                {cleanCourseTitle || activeCourse?.title}
+                              </h2>
+                              <p className="text-xs text-emerald-100/75 mt-0.5">
+                                {activeVideoLesson
+                                  ? `Now playing: ${activeVideoLesson.title}`
+                                  : `${activeCourse?.chapters?.length || 0} Video Lessons · ${activeCourse?.assignments?.length || 0} Assignments`}
+                              </p>
+                            </div>
+
+                            {isUnlocked ? (
+                              <span className="px-3 py-1 rounded-full bg-[#d69b53] text-[#142729] text-xs font-extrabold flex items-center gap-1.5 shrink-0">
+                                <Crown size={12} /> Unlocked
+                              </span>
+                            ) : (
+                              <span className="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold flex items-center gap-1.5 shrink-0">
+                                <Lock size={12} /> Locked
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Video Stage */}
+                          <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0f1f21] border border-white/10 flex items-center justify-center">
+                            {activeVideoLesson && isUnlocked ? (
+                              activeVideoLesson.videoUrl.match(/\.(mp4|webm|ogg)$/i) || activeVideoLesson.videoUrl.startsWith("/uploads") ? (
+                                <video
+                                  key={activeVideoLesson.videoUrl}
+                                  src={getFileUrl(activeVideoLesson.videoUrl)}
+                                  controls
+                                  autoPlay
+                                  className="w-full h-full object-contain bg-black"
+                                />
+                              ) : (
+                                <iframe
+                                  key={activeVideoLesson.videoUrl}
+                                  src={formatEmbedUrl(activeVideoLesson.videoUrl)}
+                                  title={activeVideoLesson.title}
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                  allowFullScreen
+                                  className="w-full h-full border-0"
+                                />
+                              )
+                            ) : (
+                              <>
+                                <img
+                                  src={getImageUrl(activeCourse?.image || activeCourse?.flyerImage || (!isStandaloneCourse ? (matchedTier?.thumbnail || TIER_CARD_UI[activeCourse?.levelCode || currentLvl]?.fallbackImage) : null) || "/images/courses/powder-secrets-flyer.jpeg")}
+                                  alt={activeCourse?.title}
+                                  className="w-full h-full object-cover opacity-55"
+                                />
+                                {isUnlocked && activeCourse?.chapters?.some((ch: any) => ch.videoUrl) ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      const firstPlayable = activeCourse.chapters.find((ch: any) => ch.videoUrl);
+                                      if (firstPlayable) {
+                                        setActiveVideoLesson({ title: firstPlayable.title, videoUrl: firstPlayable.videoUrl });
+                                      }
+                                    }}
+                                    className="absolute w-14 h-14 rounded-full bg-[#f6e9d6] hover:bg-[#edd9bc] text-[#142729] flex items-center justify-center shadow-xl hover:scale-105 transition-transform cursor-pointer"
+                                    title="Play first lesson"
+                                  >
+                                    <PlayCircle size={28} />
+                                  </button>
+                                ) : (
+                                  !isUnlocked && (
+                                    <button
+                                      type="button"
+                                      onClick={() => setPurchaseModal({ isOpen: true, tierCode: activeCourse?.levelCode || currentLvl })}
+                                      className="absolute px-5 py-2.5 rounded-full bg-[#f6e9d6] hover:bg-[#edd9bc] text-[#142729] text-xs font-extrabold flex items-center gap-2 shadow-xl cursor-pointer"
+                                    >
+                                      <Lock size={14} />
+                                      <span>Unlock Course to Watch</span>
+                                    </button>
+                                  )
+                                )}
+                              </>
+                            )}
+                          </div>
+
+                          <div className="mt-3 flex items-center justify-between text-xs text-emerald-100/75 flex-wrap gap-2">
+                            <span>
+                              {activeCourse?.chapters?.length || 0} lessons · {activeCourse?.assignments?.length || 0} assignments
+                            </span>
+                            {activeVideoLesson && (
+                              <button
+                                type="button"
+                                onClick={() => setActiveVideoLesson(null)}
+                                className="text-xs font-bold text-[#d69b53] hover:underline cursor-pointer"
+                              >
+                                Close player
+                              </button>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Tabs Card */}
+                        <div className="bg-white rounded-3xl border border-stone-200/80 p-5 sm:p-6 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)]">
+                          <div className="flex items-center gap-6 border-b border-stone-200/80 mb-5 overflow-x-auto no-scrollbar">
+                            <button
+                              type="button"
+                              onClick={() => setCourseModalTab("lessons")}
+                              className={`pb-2.5 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer border-b-2 -mb-px shrink-0 ${
+                                courseModalTab === "lessons"
+                                  ? "text-[#142729] border-[#142729]"
+                                  : "text-stone-500 border-transparent hover:text-stone-800"
+                              }`}
+                            >
+                              <PlayCircle size={15} />
+                              <span>Video Lessons ({activeCourse?.chapters?.length || 0})</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setCourseModalTab("assignments")}
+                              className={`pb-2.5 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer border-b-2 -mb-px shrink-0 ${
+                                courseModalTab === "assignments"
+                                  ? "text-[#142729] border-[#142729]"
+                                  : "text-stone-500 border-transparent hover:text-stone-800"
+                              }`}
+                            >
+                              <ClipboardList size={15} />
+                              <span>Assignments &amp; Tasks ({activeCourse?.assignments?.length || 0})</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setCourseModalTab("about")}
+                              className={`pb-2.5 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer border-b-2 -mb-px shrink-0 ${
+                                courseModalTab === "about"
+                                  ? "text-[#142729] border-[#142729]"
+                                  : "text-stone-500 border-transparent hover:text-stone-800"
+                              }`}
+                            >
+                              <Layers size={15} />
+                              <span>Course Overview</span>
+                            </button>
+                          </div>
+
+                          {courseModalTab === "lessons" && (
+                            <div className="space-y-2.5">
+                              {activeCourse?.chapters && activeCourse.chapters.length > 0 ? (
+                                activeCourse.chapters.map((chapter: any, idx: number) => {
+                                  const isPlaying = activeVideoLesson?.title === chapter.title;
+                                  return (
+                                    <div
+                                      key={chapter.id || idx}
+                                      className={`rounded-2xl border p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all ${
+                                        isPlaying
+                                          ? "bg-[#f1f5f2] border-[#f6e9d6]"
+                                          : "bg-stone-50/50 hover:bg-white border-stone-200/80"
+                                      }`}
+                                    >
+                                      <div className="flex items-center gap-3 min-w-0">
+                                        <div className={`w-8 h-8 rounded-full font-bold text-xs flex items-center justify-center shrink-0 ${
+                                          isPlaying ? "bg-[#142729] text-[#d69b53]" : "bg-[#f6e9d6] text-[#3d6b14]"
+                                        }`}>
+                                          {idx + 1}
+                                        </div>
+                                        <div className="min-w-0">
+                                          <h4 className="font-bold text-xs sm:text-sm text-stone-900 truncate">
+                                            {chapter.title?.match(/^Lesson/i) ? chapter.title : `Lesson ${idx + 1}: ${chapter.title || "Lesson"}`}
+                                          </h4>
+                                          <div className="flex items-center gap-2 mt-0.5 text-xs">
+                                            <span className="text-[#4b7c18] font-bold flex items-center gap-1">
+                                              <Video size={12} /> HD Video
+                                            </span>
+                                            {chapter.duration && <span className="text-stone-400 font-mono">• {chapter.duration}</span>}
+                                            {chapter.pdfUrl && (
+                                              <span className="text-blue-600 font-semibold flex items-center gap-1">
+                                                • <FileText size={11} /> Notes
+                                              </span>
+                                            )}
+                                          </div>
+                                        </div>
+                                      </div>
+
+                                      <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+                                        {isUnlocked ? (
+                                          <>
+                                            {chapter.videoUrl && (
+                                              <button
+                                                type="button"
+                                                onClick={() => setActiveVideoLesson({ title: chapter.title, videoUrl: chapter.videoUrl })}
+                                                className="px-4 py-2 rounded-full bg-[#142729] hover:bg-[#155e63] text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+                                              >
+                                                <PlayCircle size={13} />
+                                                <span>{isPlaying ? "Playing" : "Watch Lesson"}</span>
+                                              </button>
+                                            )}
+                                            {chapter.pdfUrl && (
+                                              <a
+                                                href={getFileUrl(chapter.pdfUrl)}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="px-3.5 py-2 bg-white hover:bg-stone-100 text-stone-700 rounded-full text-xs font-bold border border-stone-200 flex items-center gap-1.5"
+                                              >
+                                                <FileText size={12} /> PDF
+                                              </a>
+                                            )}
+                                          </>
+                                        ) : (
+                                          <button
+                                            type="button"
+                                            onClick={() => setPurchaseModal({ isOpen: true, tierCode: activeCourse?.levelCode || currentLvl })}
+                                            className="px-4 py-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                                          >
+                                            <Lock size={12} /> Unlock
+                                          </button>
+                                        )}
+                                      </div>
+                                    </div>
+                                  );
+                                })
+                              ) : (
+                                <div className="text-center py-10 border border-dashed border-stone-200 rounded-2xl bg-stone-50/40">
+                                  <PlayCircle size={34} className="text-stone-300 mx-auto mb-2" />
+                                  <p className="text-stone-700 text-sm font-bold">No Video Lessons Yet</p>
+                                  <p className="text-stone-400 text-xs mt-1">Lessons will appear once published by admin.</p>
                                 </div>
                               )}
                             </div>
+                          )}
 
-                            {/* If entire tier is locked, show bottom Unlock CTA */}
-                            {!isUnlocked && (
-                              <button
-                                type="button"
-                                onClick={() => setPurchaseModal({ isOpen: true, tierCode: activeCourse.levelCode || currentLvl })}
-                                className="mt-4 w-full py-3.5 bg-gradient-to-r from-[#b53310] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold rounded-2xl text-xs sm:text-sm text-center flex items-center justify-center gap-2 transition-all shadow-lg shadow-orange-950/15 cursor-pointer"
-                              >
-                                <Lock size={14} />
-                                <span>Unlock Entire {tierName} ({tierPricing.hasOffer ? `Offer: ${tierPricing.finalPrice}` : tierPricing.finalPrice}) →</span>
-                              </button>
-                            )}
-                          </>
-                        ) : (
-                          <>
-                            {/* Membership Banner */}
-                            <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-stone-200/80 bg-stone-900 shadow-sm shrink-0">
-                              <img
-                                src={getImageUrl(matchedTier?.thumbnail || matchedTier?.image || matchedTier?.bannerImage || TIER_CARD_UI[currentLvl]?.fallbackImage || "/images/courses/powder-secrets-flyer.jpeg")}
-                                alt={tierName}
-                                className="w-full h-full object-cover"
-                              />
-                              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/60 via-transparent to-transparent pointer-events-none" />
-
-                              {/* Top-Left Badge on Banner */}
-                              <div className="absolute top-3 left-3 z-10">
-                                {isUnlocked ? (
-                                  <span className="bg-emerald-600/90 text-white font-bold text-xs px-3 py-1 rounded-full shadow-sm backdrop-blur-sm flex items-center gap-1.5">
-                                    <Crown size={12} className="text-white fill-white" /> Lifetime Access
-                                  </span>
-                                ) : (
-                                  <span className="bg-[#942008]/90 text-white font-bold text-xs px-3 py-1 rounded-full shadow-sm backdrop-blur-sm flex items-center gap-1.5">
-                                    <Lock size={12} /> Locked Membership
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-
-                            {/* Membership Title & Meta */}
+                          {courseModalTab === "assignments" && (
                             <div>
-                              <span className="px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#fde5d6] text-[#942008] border border-[#f5ded0] inline-block mb-1.5">
-                                {isStandaloneCourse ? "STANDALONE MASTERCLASS" : `${currentLvl} • ${tierName}`}
-                              </span>
-                              <h2 className="text-xl sm:text-2xl font-black text-stone-900 leading-tight mb-1">
-                                {tierName}
-                              </h2>
-                              <p className="text-xs text-stone-500 leading-relaxed mb-4 line-clamp-2">
-                                {matchedTier?.description || (
-                                  currentLvl === "L0" ? "Resin fundamentals, safety protocols, and foundational finishing techniques." :
-                                    currentLvl === "L1" ? "Coasters, fridge magnets, marbling, lotus pond, and beach theme creations." :
-                                      currentLvl === "L2" ? "Geode art, vein effect, Tree of Life clocks, and 3D wave masterclasses." :
-                                        "River wood tables, bridal varmala preservation, 3D photo art, concrete candles, and business scaling."
-                                )}
-                              </p>
+                              {activeCourse?.assignments && activeCourse.assignments.length > 0 ? (
+                                <div className="space-y-3">
+                                  {activeCourse.assignments.map((assn: any, idx: number) => (
+                                    <div
+                                      key={assn.id || idx}
+                                      className="p-4 rounded-2xl bg-stone-50/60 border border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                                    >
+                                      <div className="min-w-0 flex-1">
+                                        <div className="flex items-center gap-2 mb-1">
+                                          <span className="px-2 py-0.5 rounded-full bg-[#f6e9d6] text-[#3d6b14] text-xs font-bold">
+                                            +{assn.points || 50} XP
+                                          </span>
+                                          <h4 className="text-sm font-bold text-stone-900 truncate">{assn.title}</h4>
+                                        </div>
+                                        <p className="text-xs text-stone-500 line-clamp-2">{assn.description}</p>
+                                      </div>
+                                      <Link
+                                        href="/student/tasks"
+                                        className="px-4 py-2 rounded-full bg-[#142729] hover:bg-[#155e63] text-white text-xs font-bold flex items-center justify-center gap-1.5 shrink-0"
+                                      >
+                                        <span>Submit Artwork</span>
+                                        <ExternalLink size={12} />
+                                      </Link>
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <div className="border border-dashed border-stone-200 rounded-2xl p-8 text-center bg-stone-50/30">
+                                  <ClipboardList size={28} className="text-stone-400 mx-auto mb-2" />
+                                  <h4 className="text-sm font-bold text-stone-800">No Mandatory Tasks</h4>
+                                  <p className="text-xs text-stone-500 max-w-sm mx-auto mt-1 mb-4">
+                                    Practice freely and share your finished creation on the Sisterhood Feed!
+                                  </p>
+                                  <Link
+                                    href="/student/feed"
+                                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#142729] text-white text-xs font-bold"
+                                  >
+                                    <Sparkles size={13} />
+                                    <span>Post to Community Feed</span>
+                                  </Link>
+                                </div>
+                              )}
                             </div>
+                          )}
 
-                            {/* Empty Courses Message */}
-                            <div className="border border-dashed border-stone-300/80 rounded-2xl p-8 sm:p-10 flex flex-col items-center justify-center text-center bg-stone-50/20">
-                              <div className="w-12 h-12 rounded-2xl bg-[#fff2ea] flex items-center justify-center text-[#c4431d] mb-3">
-                                <BookOpen size={24} />
+                          {courseModalTab === "about" && (
+                            <div className="space-y-3.5 text-xs">
+                              <div className="p-4 rounded-2xl border border-stone-200/80 bg-stone-50/40">
+                                <h4 className="text-sm font-bold text-stone-900 mb-1.5 flex items-center gap-2">
+                                  <BookOpen size={15} className="text-[#4b7c18]" />
+                                  <span>Masterclass Description</span>
+                                </h4>
+                                <p className="text-stone-600 leading-relaxed">
+                                  {activeCourse?.description || "Introduction to epoxy resin, safety protocols, PPE, curing times, and essential toolkit setup."}
+                                </p>
                               </div>
-                              <h3 className="text-base sm:text-lg font-bold text-stone-900">
-                                {isStandaloneCourse ? "No Lessons Available Yet" : "No Courses Added Yet"}
-                              </h3>
-                              <p className="text-xs sm:text-sm text-stone-500 max-w-sm mt-1 leading-relaxed">
-                                {isStandaloneCourse
-                                  ? `There are no video lessons added for ${tierName} yet. Lessons will appear here once published.`
-                                  : `There are no courses added for ${tierName} yet. Courses will appear here once published by admin.`}
-                              </p>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className="p-3.5 rounded-2xl border border-stone-200/80 bg-stone-50/40">
+                                  <span className="text-[10px] uppercase font-bold tracking-wider text-stone-400 block mb-1">
+                                    COURSE FORMAT
+                                  </span>
+                                  <span className="text-stone-800 font-bold flex items-center gap-2">
+                                    <Video size={14} className="text-[#4b7c18]" />
+                                    <span>Sequential Video Curriculum</span>
+                                  </span>
+                                </div>
+                                <div className="p-3.5 rounded-2xl border border-stone-200/80 bg-stone-50/40">
+                                  <span className="text-[10px] uppercase font-bold tracking-wider text-stone-400 block mb-1">
+                                    ACCESS STATUS
+                                  </span>
+                                  <span className="text-[#3d6b14] font-bold flex items-center gap-1.5">
+                                    <CheckCircle2 size={14} />
+                                    <span>{isUnlocked ? "Permanent Lifetime Unlocked" : "Locked Tier"}</span>
+                                  </span>
+                                </div>
+                              </div>
                             </div>
+                          )}
+                        </div>
+                      </div>
 
-                            {/* If entire tier is locked, show bottom Unlock CTA */}
-                            {!isUnlocked && (
-                              <button
-                                type="button"
-                                onClick={() => setPurchaseModal({ isOpen: true, tierCode: currentLvl })}
-                                className="mt-4 w-full py-3.5 bg-gradient-to-r from-[#b53310] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold rounded-2xl text-xs sm:text-sm text-center flex items-center justify-center gap-2 transition-all shadow-lg shadow-orange-950/15 cursor-pointer"
-                              >
-                                <Lock size={14} />
-                                <span>Unlock Entire {tierName} ({tierPricing.hasOffer ? `Offer: ${tierPricing.finalPrice}` : tierPricing.finalPrice}) →</span>
-                              </button>
+                      {/* Right Column (4 Cols): Lesson Outline Sidebar (Image 3 UI) */}
+                      <div className="lg:col-span-4 lg:sticky lg:top-24 min-w-0">
+                        <div className="bg-white rounded-3xl border border-stone-200/80 p-5 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] space-y-4">
+                          <div className="flex items-center justify-between gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (isStandaloneCourse) {
+                                  handleCloseUnifiedModal();
+                                } else {
+                                  setSelectedCourse(null);
+                                  setActiveVideoLesson(null);
+                                }
+                              }}
+                              className="inline-flex items-center gap-1 text-xs font-bold text-stone-500 hover:text-stone-900 cursor-pointer"
+                            >
+                              <ArrowLeft size={13} />
+                              <span>{isStandaloneCourse ? "Back to Masterclasses" : "Back to all courses"}</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={handleCloseUnifiedModal}
+                              className="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 flex items-center justify-center cursor-pointer"
+                              aria-label="Close course view"
+                            >
+                              <X size={14} />
+                            </button>
+                          </div>
+
+                          <div>
+                            <h3 className="text-base font-extrabold text-stone-900 line-clamp-1">
+                              {cleanCourseTitle || activeCourse?.title}
+                            </h3>
+                            <div className="text-xs text-stone-500 mt-1">
+                              <span>{activeCourse?.chapters?.length || 0} lessons</span>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
+                            {(!activeCourse?.chapters || activeCourse.chapters.length === 0) ? (
+                              <p className="text-xs text-stone-400 text-center py-6">No lessons published yet.</p>
+                            ) : (
+                              activeCourse.chapters.map((chapter: any, idx: number) => {
+                                const isPlaying = activeVideoLesson?.title === chapter.title;
+                                return (
+                                  <button
+                                    key={chapter.id || idx}
+                                    type="button"
+                                    onClick={() => {
+                                      if (isUnlocked && chapter.videoUrl) {
+                                        setActiveVideoLesson({ title: chapter.title, videoUrl: chapter.videoUrl });
+                                        setCourseModalTab("lessons");
+                                      }
+                                    }}
+                                    className={`w-full text-left p-2.5 rounded-2xl border flex items-center gap-2.5 transition-all ${
+                                      isUnlocked && chapter.videoUrl ? "cursor-pointer" : "cursor-default"
+                                    } ${
+                                      isPlaying
+                                        ? "bg-[#f1f5f2] border-[#f6e9d6]"
+                                        : "bg-stone-50/50 hover:bg-stone-50 border-stone-200/70"
+                                    }`}
+                                  >
+                                    <div className={`w-6 h-6 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 ${
+                                      isPlaying ? "bg-[#142729] text-[#d69b53]" : "bg-[#f6e9d6] text-[#3d6b14]"
+                                    }`}>
+                                      {idx + 1}
+                                    </div>
+                                    <div className="min-w-0 flex-1">
+                                      <p className="text-xs font-bold text-stone-900 truncate">
+                                        {chapter.title?.match(/^Lesson/i) ? chapter.title : `${chapter.title || `Lesson ${idx + 1}`}`}
+                                      </p>
+                                      <p className="text-[10px] text-stone-400 truncate">
+                                        {chapter.duration || "HD Video"}
+                                      </p>
+                                    </div>
+                                    {!isUnlocked && <Lock size={12} className="text-stone-400 shrink-0" />}
+                                  </button>
+                                );
+                              })
                             )}
-                          </>
-                        )}
+                          </div>
+
+                          {!isUnlocked && (
+                            <button
+                              type="button"
+                              onClick={() => setPurchaseModal({ isOpen: true, tierCode: activeCourse?.levelCode || currentLvl })}
+                              className="w-full py-2.5 rounded-full bg-[#142729] hover:bg-[#155e63] text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                            >
+                              <Lock size={13} />
+                              <span>Unlock {tierName} ({tierPricing.finalPrice})</span>
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </motion.div>
+                  )}
                 </div>
               );
             })()}
 
+            {!(expandedLevel || selectedCourse) && (
+            <>
             {/* Individual Masterclasses Section Header */}
             <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-4">
               <div>
                 <div className="flex items-center gap-2.5">
-                  <span className="p-2 rounded-xl bg-[#fde5d6] text-[#942008] border border-[#f5ded0]">
+                  <span className="p-2 rounded-xl bg-[#f8f7f2] text-[#104b50] border border-[#e5e9e5]">
                     <Sparkles size={18} />
                   </span>
                   <h2 className="text-xl sm:text-2xl font-black text-stone-900">
                     Individual Masterclasses
                   </h2>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-[#fde5d6] text-[#942008] border border-[#f5ded0]">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-[#f8f7f2] text-[#104b50] border border-[#e5e9e5]">
                     {displayedCourses.length}
                   </span>
                 </div>
@@ -1671,11 +1712,11 @@ export default function StudentCourses() {
             </div>
 
             {/* Courses Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
               {displayedCourses.map((course, idx) => {
                 const isStandalone = !course.levelCode || course.levelCode.toUpperCase() === "NONE" || course.levelCode.toUpperCase() === "STANDALONE";
                 const lvl = isStandalone ? "NONE" : (course.levelCode || "L0").toUpperCase();
-                const cfg = LEVEL_TIER_CONFIG[lvl] || { name: "Individual Course", price: "Custom", color: "text-[#942008]", bg: "bg-[#fde5d6]", border: "border-[#f5ded0]" };
+                const cfg = LEVEL_TIER_CONFIG[lvl] || { name: "Individual Course", price: "Custom", color: "text-[#104b50]", bg: "bg-[#f8f7f2]", border: "border-[#e5e9e5]" };
                 const unlocked = isCourseUnlocked(course);
 
                 // Standalone course price & offer calculation
@@ -1691,9 +1732,16 @@ export default function StudentCourses() {
                 const displayOriginalPrice = offer ? offer.originalPrice : (tierPricing?.finalPrice || basePriceStr);
                 const displayFinalPrice = offer ? offer.discountedPrice : (tierPricing?.finalPrice || basePriceStr);
 
-                const cardImage = course.flyerImage || course.image
-                  ? getImageUrl(course.flyerImage || course.image)
-                  : "/images/courses/powder-secrets-flyer.jpeg";
+                const rawImage = course.flyerImage || course.image;
+                const cardImage = rawImage ? getImageUrl(rawImage) : null;
+                const lessonCount = course.chapters?.length || 0;
+                const STANDALONE_GRADIENTS = [
+                  "from-[#142729] via-[#133b27] to-[#0f1f21]",
+                  "from-[#f26d52] via-[#eb5b3f] to-[#d94a2f]",
+                  "from-[#5446e5] via-[#4a3bd6] to-[#3c2ec0]",
+                  "from-[#0f4c5c] via-[#135d70] to-[#0a3642]",
+                ];
+                const cardGradient = STANDALONE_GRADIENTS[idx % STANDALONE_GRADIENTS.length];
 
                 return (
                   <motion.div
@@ -1702,10 +1750,14 @@ export default function StudentCourses() {
                     transition={{ delay: idx * 0.05 }}
                     key={course.id || `standalone-${idx}`}
                     id={course.id ? `standalone-course-${course.id}` : undefined}
-                    className="rounded-3xl bg-white flex flex-col justify-between border border-stone-200/90 hover:border-stone-300 transition-all overflow-hidden shadow-sm hover:shadow-md"
+                    className={`rounded-3xl bg-white p-4 sm:p-5 flex flex-col justify-between border transition-all shadow-[0_2px_12px_-3px_rgba(0,0,0,0.05)] hover:shadow-md ${
+                      unlocked
+                        ? "border-2 border-[#f6e9d6]"
+                        : "border-stone-200/90 hover:border-stone-300"
+                    }`}
                   >
-                    {/* Standalone Course Banner Image Thumbnail (Matches Card 1 UI) */}
-                    <div className="relative w-full aspect-video bg-[#faf8f5] overflow-hidden border-b border-stone-200/80 group/thumb">
+                    {/* Top Visual Card (Image if uploaded, otherwise stylized card) */}
+                    <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden mb-4 group/thumb">
                       {cardImage ? (
                         <>
                           <img
@@ -1713,68 +1765,74 @@ export default function StudentCourses() {
                             alt={course.title}
                             className={`w-full h-full object-cover transition-transform duration-500 group-hover/thumb:scale-105 ${!unlocked ? "filter grayscale-[10%] opacity-95" : ""}`}
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-stone-900/30 via-transparent to-transparent pointer-events-none" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-stone-900/40 via-transparent to-transparent pointer-events-none" />
                           <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
                               setPreviewFlyerModal(cardImage);
                             }}
-                            className="absolute bottom-2 left-2.5 z-20 px-2.5 py-1 rounded-lg bg-white/90 hover:bg-white text-stone-700 hover:text-stone-900 border border-stone-300/80 backdrop-blur-md transition-all shadow-md cursor-pointer opacity-0 group-hover/thumb:opacity-100 flex items-center gap-1.5 text-xs font-bold"
+                            className="absolute bottom-2 left-2.5 z-20 px-2.5 py-1 rounded-full bg-white/90 hover:bg-white text-stone-700 hover:text-stone-900 border border-stone-300/80 backdrop-blur-md transition-all shadow-md cursor-pointer opacity-0 group-hover/thumb:opacity-100 flex items-center gap-1.5 text-xs font-bold"
                             title="View Full Flyer / Poster"
                           >
                             <Maximize2 size={11} /> Full Poster
                           </button>
                         </>
                       ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-stone-100 via-stone-200 to-amber-50 flex flex-col items-center justify-center gap-1.5 p-4 text-center">
-                          <BookOpen size={36} className="text-[#942008]/40" />
-                          <span className="text-xs font-bold text-stone-600">{course.title}</span>
+                        <div className={`w-full h-full bg-gradient-to-br ${cardGradient} p-4 sm:p-5 flex flex-col justify-between text-white relative overflow-hidden`}>
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -right-10 -top-6 w-40 h-40 rounded-full border-[18px] border-white/10"
+                          />
+                          <div className="relative z-10 flex items-center justify-between gap-2">
+                            <span className="text-xs font-black tracking-tight text-white/95">
+                              Coachfyx
+                            </span>
+                            <span className="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-xs text-[10px] font-extrabold uppercase tracking-wider text-white">
+                              {unlocked ? "ACTIVE" : "MASTERCLASS"}
+                            </span>
+                          </div>
+                          <div className="relative z-10 my-auto">
+                            <span className="block text-[9px] font-bold uppercase tracking-widest text-white/70 mb-0.5">
+                              STANDALONE MASTERCLASS
+                            </span>
+                            <h4 className="text-base sm:text-lg font-black leading-tight text-white line-clamp-1">
+                              {course.title}
+                            </h4>
+                          </div>
+                          <div className="relative z-10 pt-2 border-t border-dashed border-white/20 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-white/80">
+                            <span className="truncate">{user?.name || "Student"}</span>
+                            <span>{lessonCount} LESSONS</span>
+                          </div>
                         </div>
                       )}
 
-                      <div className="absolute inset-0 bg-gradient-to-t from-stone-900/30 via-transparent to-transparent pointer-events-none" />
-
-                      {/* Top Left Badge commented out per user request
-                      <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5">
-                        <span className="px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider shadow-sm bg-[#c4431d] text-white">
-                          Standalone Tier
-                        </span>
-                      </div>
-                      */}
                       {!unlocked && offer && (
                         <div className="absolute top-3 right-3 z-10">
-                          <span className="bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-black text-xs px-2.5 py-1 rounded-lg shadow-md shadow-[#c4431d]/25 uppercase tracking-wider">
+                          <span className="bg-[#d69b53] text-[#142729] font-black text-[11px] px-2.5 py-1 rounded-full shadow-sm uppercase tracking-wider">
                             {offer.discountLabel}
                           </span>
                         </div>
                       )}
                     </div>
 
-                    {/* Card Lower Body (Matches Card 1 UI) */}
-                    <div className="p-5 flex-1 flex flex-col justify-between">
+                    {/* Card Lower Body */}
+                    <div className="flex-1 flex flex-col justify-between">
                       <div>
-                        {/* Body Top Row: Price on Right */}
-                        <div className="flex items-center justify-end gap-2 mb-2">
-                          {/* Body badge commented out per user request
-                          <span className="px-3 py-0.5 rounded-full text-xs font-black uppercase tracking-wider border bg-[#fde5d6] text-[#942008] border-[#f5ded0]">
-                            Masterclass
-                          </span>
-                          */}
-                          <div className="flex flex-col items-end">
-                            {unlocked ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                <Check size={11} className="stroke-[3]" /> Unlocked
-                              </span>
-                            ) : offer ? (
-                              <div className="flex items-center gap-1.5">
-                                <span className="text-xs text-stone-400 line-through font-mono">{displayOriginalPrice}</span>
-                                <span className="text-base font-black text-stone-900 font-mono">{displayFinalPrice}</span>
-                              </div>
-                            ) : (
-                              <span className="text-base font-black text-stone-900 font-mono">{displayFinalPrice}</span>
-                            )}
-                          </div>
+                        {/* Title & Status/Count Pill */}
+                        <div className="flex items-start justify-between gap-2 mb-1.5">
+                          <h3 className="text-base sm:text-lg font-black text-stone-900 leading-snug line-clamp-1">
+                            {course.title}
+                          </h3>
+                          {unlocked ? (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#f6e9d6] text-[#3d6b14] border border-[#ebd2b0] shrink-0">
+                              <Check size={10} strokeWidth={3} /> ACTIVE
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#142729] text-white uppercase tracking-wider shrink-0">
+                              {lessonCount} LESSONS
+                            </span>
+                          )}
                         </div>
 
                         {/* Dynamic Category & Validity Tag */}
@@ -1793,7 +1851,7 @@ export default function StudentCourses() {
                               : vInfo.text);
 
                           return (
-                            <div className="flex items-center gap-1.5 text-[0.6875rem] font-bold text-stone-400 uppercase tracking-wider mb-1">
+                            <div className="flex items-center gap-1.5 text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-1.5">
                               {course.category && <span>{course.category}</span>}
                               {course.category && validityDisplay && <span>•</span>}
                               {validityDisplay && <span>{validityDisplay}</span>}
@@ -1801,32 +1859,43 @@ export default function StudentCourses() {
                           );
                         })()}
 
-                        {/* Title */}
-                        <h3 className="text-lg font-black text-stone-900 mt-1 mb-1">{course.title}</h3>
-
                         {/* Description */}
                         <p className="text-xs text-stone-500 mb-3 leading-relaxed line-clamp-2 min-h-[34px]">
                           {course.description || "Confused about which powders to use to achieve those beautiful colours, stunning effects, and flawless finishes in your resin art? Learn master powder blending and effects."}
                         </p>
 
+                        {/* Price Row */}
+                        {!unlocked && (
+                          <div className="flex items-baseline gap-2 mb-3">
+                            <span className="text-2xl font-black text-stone-900 tracking-tight">
+                              {displayFinalPrice}
+                            </span>
+                            {offer && (
+                              <span className="text-xs text-stone-400 line-through">
+                                {displayOriginalPrice}
+                              </span>
+                            )}
+                          </div>
+                        )}
+
                         {/* Dynamic EMI Tag */}
                         {course.installmentsEnabled && (
-                          <div className="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                          <div className="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#f6e9d6] border border-[#ebd2b0] text-[#3d6b14] text-xs font-semibold">
                             <span>💳</span>
                             <span>EMI Available ({course.totalInstallments || 3} parts)</span>
                           </div>
                         )}
 
                         {/* Dynamic Feature Highlights */}
-                        <div className="space-y-2 mb-5 text-xs text-stone-700">
+                        <div className="space-y-1.5 mb-5 text-xs text-stone-600">
                           <div
                             onClick={() => unlocked ? handleOpenCourse(course) : setIndividualCourseModal(course)}
                             className="flex items-center gap-2 cursor-pointer group/mod"
                             title="Click to view course lessons"
                           >
-                            <CheckCircle2 size={14} className="text-[#c4431d] shrink-0" />
-                            <span className="group-hover/mod:text-[#c4431d] transition-colors font-semibold">
-                              Includes {course.chapters?.length || 0} Masterclass Lessons
+                            <CheckCircle2 size={14} className="text-[#4b7c18] shrink-0" />
+                            <span className="group-hover/mod:text-[#142729] transition-colors font-semibold">
+                              Includes {lessonCount} Masterclass Lessons
                             </span>
                           </div>
                           {(() => {
@@ -1849,7 +1918,7 @@ export default function StudentCourses() {
 
                             return displayPoints.map((pt: string, pIdx: number) => (
                               <div key={pIdx} className="flex items-center gap-2">
-                                <CheckCircle2 size={14} className="text-[#c4431d] shrink-0" />
+                                <CheckCircle2 size={14} className="text-[#4b7c18] shrink-0" />
                                 <span className="line-clamp-1">{pt}</span>
                               </div>
                             ));
@@ -1857,42 +1926,45 @@ export default function StudentCourses() {
                         </div>
                       </div>
 
-                      {/* Action Button (Matches Card 1 UI for Unlocked state) */}
+                      {/* Action Button */}
                       <div>
                         {unlocked ? (
                           <button
                             type="button"
                             onClick={() => handleOpenCourse(course)}
-                            className="w-full py-3 bg-[#fde5d6] hover:bg-[#fbdcd0] text-[#942008] border border-[#f0c2a4] rounded-2xl text-xs font-black text-center flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer hover:scale-[1.01]"
+                            className="w-full py-2.5 px-4 bg-white hover:bg-stone-50 text-stone-900 border border-stone-200 rounded-full text-xs font-bold text-center flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                           >
-                            <span>View Included Courses ({course.chapters?.length || 0}) →</span>
+                            <BookOpen size={14} className="text-[#4b7c18]" />
+                            <span>View Lessons ({lessonCount})</span>
                           </button>
                         ) : isStandalone ? (
                           isCourseExpired(course) ? (
                             <button
                               type="button"
                               onClick={() => setIndividualCourseModal(course)}
-                              className="w-full py-3 bg-gradient-to-r from-[#b53310] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black rounded-2xl text-xs text-center flex items-center justify-center gap-1.5 shadow-md shadow-orange-950/15 transition-all cursor-pointer hover:scale-[1.01]"
+                              className="w-full py-2.5 px-4 bg-[#142729] hover:bg-[#155e63] text-white font-bold rounded-full text-xs text-center flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer"
                             >
-                              <Clock size={13} className="text-amber-200" />
-                              <span>Validity Expired · Re-purchase ({displayFinalPrice}) →</span>
+                              <Clock size={13} />
+                              <span>Validity Expired · Re-purchase ({displayFinalPrice})</span>
                             </button>
                           ) : (
                             <button
                               type="button"
                               onClick={() => setIndividualCourseModal(course)}
-                              className="w-full py-3 bg-gradient-to-r from-[#b53310] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold rounded-2xl text-xs text-center flex items-center justify-center gap-1.5 transition-all shadow-md shadow-orange-950/10 hover:scale-[1.01] cursor-pointer"
+                              className="w-full py-2.5 px-4 bg-[#142729] hover:bg-[#155e63] text-white font-bold rounded-full text-xs text-center flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer"
                             >
-                              <span>Unlock Course Standalone ({offer ? `Offer: ${displayFinalPrice}` : displayFinalPrice}) →</span>
+                              <Lock size={13} />
+                              <span>Unlock Course Standalone · {displayFinalPrice}</span>
                             </button>
                           )
                         ) : (
                           <button
                             type="button"
                             onClick={() => setPurchaseModal({ isOpen: true, tierCode: lvl })}
-                            className="w-full py-3 bg-gradient-to-r from-[#b53310] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold rounded-2xl text-xs text-center flex items-center justify-center gap-1.5 transition-all shadow-md shadow-orange-950/10 hover:scale-[1.01] cursor-pointer"
+                            className="w-full py-2.5 px-4 bg-[#142729] hover:bg-[#155e63] text-white font-bold rounded-full text-xs text-center flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer"
                           >
-                            <span>Unlock {tierPricing?.name || course.title} ({displayFinalPrice}) →</span>
+                            <Lock size={13} />
+                            <span>Unlock {tierPricing?.name || course.title} · {displayFinalPrice}</span>
                           </button>
                         )}
                       </div>
@@ -1903,7 +1975,7 @@ export default function StudentCourses() {
 
               {displayedCourses.length === 0 && (
                 <div className="col-span-full py-16 flex flex-col items-center justify-center text-center bg-white border border-dashed border-stone-200 rounded-3xl p-8">
-                  <Sparkles size={48} className="text-[#942008]/40 mb-3" />
+                  <Sparkles size={48} className="text-[#104b50]/40 mb-3" />
                   <h3 className="text-lg font-bold text-stone-900 mb-1">No Standalone Masterclasses Currently</h3>
                   <p className="text-stone-500 text-xs max-w-md">
                     All curriculum courses are organized neatly inside the Membership Levels (L0, L1, L2, L3) above. Click &quot;View Included Courses&quot; on any level card to explore and watch lessons.
@@ -1911,19 +1983,21 @@ export default function StudentCourses() {
                 </div>
               )}
             </div>
+            </>
+            )}
           </>
         )}
       </main>
 
 
 
-      {/* Embedded Video Lesson Player Modal */}
-      {activeVideoLesson && (
-        <div className="fixed inset-0 bg-[#faf8f5]/90 backdrop-blur-md flex items-center justify-center z-50 p-4">
-          <div className="bg-white/95 border border-[#ecdccb] shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] rounded-3xl max-w-4xl w-full p-6 shadow-2xl text-stone-900 relative">
+      {/* Embedded Video Lesson Player Modal (fallback when outside View 3) */}
+      {activeVideoLesson && !(expandedLevel || selectedCourse) && (
+        <div className="fixed inset-0 bg-[#f8f7f2]/90 backdrop-blur-md flex items-center justify-center z-50 p-4">
+          <div className="bg-white/95 border border-[#e5e9e5] shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] rounded-3xl max-w-4xl w-full p-6 shadow-2xl text-stone-900 relative">
             <div className="flex justify-between items-center mb-4">
               <div className="flex items-center gap-2">
-                <Video className="text-[#942008]" size={20} />
+                <Video className="text-[#104b50]" size={20} />
                 <h3 className="text-lg font-black text-stone-900 truncate max-w-md">
                   {activeVideoLesson.title}
                 </h3>
@@ -1977,16 +2051,16 @@ export default function StudentCourses() {
         const hasValidity = Boolean(start || end);
 
         return (
-          <div className="fixed inset-0 bg-[#faf8f5]/85 backdrop-blur-xl flex items-center justify-center z-50 p-4 sm:p-6 overflow-y-auto">
+          <div className="fixed inset-0 bg-[#f8f7f2]/85 backdrop-blur-xl flex items-center justify-center z-50 p-4 sm:p-6 overflow-y-auto">
             <motion.div
               initial={{ scale: 0.94, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               transition={{ type: "spring", duration: 0.4, bounce: 0.2 }}
-              className="relative w-full max-w-lg rounded-[32px] bg-white border border-[#ecdccb] shadow-2xl my-auto text-stone-900"
+              className="relative w-full max-w-lg rounded-[32px] bg-white border border-[#e5e9e5] shadow-2xl my-auto text-stone-900"
             >
-              <div className="bg-[#faf8f5]/95 backdrop-blur-2xl rounded-[31px] overflow-hidden text-stone-900 flex flex-col">
+              <div className="bg-[#f8f7f2]/95 backdrop-blur-2xl rounded-[31px] overflow-hidden text-stone-900 flex flex-col">
                 {/* Header Banner with full cover */}
-                <div className="relative w-full h-60 sm:h-72 bg-[#faf8f5] overflow-hidden border-b border-purple-500/20 flex items-center justify-center">
+                <div className="relative w-full h-60 sm:h-72 bg-[#f8f7f2] overflow-hidden border-b border-purple-500/20 flex items-center justify-center">
                   {(c.image || c.flyerImage) ? (
                     <>
                       {/* Full Cover Banner Display */}
@@ -2000,7 +2074,7 @@ export default function StudentCourses() {
                       <div className="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-transparent to-stone-900/30 pointer-events-none" />
                     </>
                   ) : (
-                    <div className="w-full h-full bg-[#faf8f5] flex items-center justify-center">
+                    <div className="w-full h-full bg-[#f8f7f2] flex items-center justify-center">
                       <BookOpen size={52} className="text-purple-400/80" />
                     </div>
                   )}
@@ -2009,14 +2083,14 @@ export default function StudentCourses() {
                   {/* Top Bar Floating Badges */}
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-20">
                     <span className="px-3 py-1 rounded-full text-xs font-black tracking-wider uppercase bg-purple-500/30 text-purple-200 border border-purple-400/40 backdrop-blur-md shadow-lg flex items-center gap-1.5">
-                      <Sparkles size={11} className="text-amber-300" /> Standalone Masterclass
+                      <Sparkles size={11} className="text-[#d69b53]" /> Standalone Masterclass
                     </span>
                     <div className="flex items-center gap-2">
                       {(c.flyerImage || c.image) && (
                         <button
                           type="button"
                           onClick={() => setPreviewFlyerModal(c.flyerImage || c.image)}
-                          className="px-2.5 py-1 rounded-full bg-[#faf8f5]/80 hover:bg-white/95 text-stone-600 hover:text-stone-900 border border-stone-300/60 text-xs font-semibold flex items-center gap-1 backdrop-blur-md transition-all shadow-md cursor-pointer"
+                          className="px-2.5 py-1 rounded-full bg-[#f8f7f2]/80 hover:bg-white/95 text-stone-600 hover:text-stone-900 border border-stone-300/60 text-xs font-semibold flex items-center gap-1 backdrop-blur-md transition-all shadow-md cursor-pointer"
                           title="View Full Resolution Poster"
                         >
                           <Maximize2 size={12} /> View Poster
@@ -2024,7 +2098,7 @@ export default function StudentCourses() {
                       )}
                       <button
                         onClick={() => setIndividualCourseModal(null)}
-                        className="w-8 h-8 rounded-full bg-[#faf8f5]/80 hover:bg-stone-100 text-stone-500 hover:text-stone-900 border border-stone-300/60 flex items-center justify-center transition-all cursor-pointer shadow-md hover:scale-105"
+                        className="w-8 h-8 rounded-full bg-[#f8f7f2]/80 hover:bg-stone-100 text-stone-500 hover:text-stone-900 border border-stone-300/60 flex items-center justify-center transition-all cursor-pointer shadow-md hover:scale-105"
                       >
                         <X size={16} />
                       </button>
@@ -2128,7 +2202,7 @@ export default function StudentCourses() {
                       </div>
                     </div>
                     <div className="p-3 rounded-2xl bg-white/95 border border-stone-200 flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-lg bg-teal-700/20 text-teal-600 flex items-center justify-center shrink-0">
                         <Award size={15} />
                       </div>
                       <div className="min-w-0">
@@ -2157,13 +2231,13 @@ export default function StudentCourses() {
                   </div>
 
                   {/* Pricing Box */}
-                  <div className="p-4 rounded-2xl bg-[#faf8f5] border border-stone-200 flex items-center justify-between shadow-inner">
+                  <div className="p-4 rounded-2xl bg-[#f8f7f2] border border-stone-200 flex items-center justify-between shadow-inner">
                     <div>
                       <span className="text-xs uppercase tracking-wider text-stone-500 font-bold block mb-0.5">
                         Course Investment
                       </span>
                       <div className="flex items-baseline gap-2.5">
-                        <span className="text-3xl font-black text-amber-400 font-mono tracking-tight">
+                        <span className="text-3xl font-black text-teal-600 font-mono tracking-tight">
                           {finalPriceStr}
                         </span>
                         {offer && (
@@ -2193,9 +2267,9 @@ export default function StudentCourses() {
                       className="w-full py-4 bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-600 hover:from-purple-500 hover:to-indigo-500 text-stone-900 font-black text-sm rounded-2xl shadow-xl shadow-purple-900/40 hover:shadow-purple-900/60 transition-all hover:scale-[1.02] active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                       {isProcessingPayment ? (
-                        <Loader2 size={16} className="animate-spin text-amber-300" />
+                        <Loader2 size={16} className="animate-spin text-[#d69b53]" />
                       ) : (
-                        <Sparkles size={16} className="text-amber-300" />
+                        <Sparkles size={16} className="text-[#d69b53]" />
                       )}
                       <span>
                         {isProcessingPayment
@@ -2222,7 +2296,7 @@ export default function StudentCourses() {
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                      <Zap size={11} className="text-amber-500" /> Instant Access
+                      <Zap size={11} className="text-teal-700" /> Instant Access
                     </span>
                     <span>•</span>
                     <span>Razorpay Verified</span>
@@ -2251,7 +2325,7 @@ export default function StudentCourses() {
             >
               <X size={18} />
             </button>
-            <div className="rounded-2xl overflow-hidden border border-stone-200 shadow-2xl bg-[#faf8f5] max-h-[85vh] flex items-center justify-center p-2">
+            <div className="rounded-2xl overflow-hidden border border-stone-200 shadow-2xl bg-[#f8f7f2] max-h-[85vh] flex items-center justify-center p-2">
               <img
                 src={previewFlyerModal}
                 alt="Course Flyer"

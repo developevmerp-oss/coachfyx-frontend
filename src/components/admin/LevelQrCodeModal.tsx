@@ -121,15 +121,15 @@ export const LevelQrCodeModal: React.FC<LevelQrCodeModalProps> = ({
     ctx.fillRect(0, 0, 900, 1200);
 
     // Decorative Orange Accent border
-    ctx.strokeStyle = "#c4431d";
+    ctx.strokeStyle = "#142729";
     ctx.lineWidth = 4;
     ctx.strokeRect(30, 30, 840, 1140);
 
     // Header Badge: Brand Name
-    ctx.fillStyle = "#c4431d";
+    ctx.fillStyle = "#142729";
     ctx.font = "bold 26px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("RAVISHING ART HUB", 450, 95);
+    ctx.fillText("Coachfyx", 450, 95);
 
     ctx.fillStyle = "#94a3b8";
     ctx.font = "bold 15px sans-serif";
@@ -149,7 +149,7 @@ export const LevelQrCodeModal: React.FC<LevelQrCodeModalProps> = ({
     ctx.fillText(`${tier.icon || "🏆"} ${tier.code} — ${tier.name}`, 450, 220);
 
     // Price Badge
-    ctx.fillStyle = "#f59e0b";
+    ctx.fillStyle = "#1b7478";
     ctx.font = "bold 28px sans-serif";
     ctx.fillText(`Price: ${displayPrice}`, 450, 270);
 
@@ -194,7 +194,7 @@ export const LevelQrCodeModal: React.FC<LevelQrCodeModalProps> = ({
       ctx.stroke();
 
       // Website URL
-      ctx.fillStyle = "#c4431d";
+      ctx.fillStyle = "#142729";
       ctx.font = "bold 22px sans-serif";
       ctx.fillText("www.ravishingarthub.com", 450, 1050);
 
@@ -216,19 +216,19 @@ export const LevelQrCodeModal: React.FC<LevelQrCodeModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white border border-[#ecdccb] rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl relative overflow-hidden animate-scale-up text-stone-900">
+      <div className="bg-white border border-[#e5e9e5] rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl relative overflow-hidden animate-scale-up text-stone-900">
         {/* Glow Effects */}
-        <div className="absolute top-0 right-0 w-48 h-48 bg-[#c4431d]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#ea580c]/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-48 h-48 bg-[#142729]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#155e63]/5 rounded-full blur-3xl pointer-events-none" />
 
         {/* Modal Header */}
         <div className="flex items-center justify-between pb-4 border-b border-stone-200 relative z-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#fde5d6] border border-[#f5ded0] flex items-center justify-center text-[#942008]">
+            <div className="w-10 h-10 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#155e63]">
               <QrIcon size={20} />
             </div>
             <div>
-              <h3 className="text-lg font-black text-[#942008] flex items-center gap-2">
+              <h3 className="text-lg font-black text-[#155e63] flex items-center gap-2">
                 Level QR Code ({tier.code})
               </h3>
               <p className="text-xs text-stone-500">
@@ -245,11 +245,11 @@ export const LevelQrCodeModal: React.FC<LevelQrCodeModalProps> = ({
         </div>
 
         {/* Level Overview Pill */}
-        <div className="my-5 p-3.5 rounded-2xl bg-[#faf8f5] border border-[#ecdccb] flex items-center justify-between">
+        <div className="my-5 p-3.5 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">{tier.icon || "⭐"}</span>
             <div>
-              <div className="text-xs font-black uppercase text-[#942008] tracking-wider">
+              <div className="text-xs font-black uppercase text-[#155e63] tracking-wider">
                 {tier.code} Tier
               </div>
               <div className="text-sm font-black text-stone-900">{tier.name}</div>
@@ -257,7 +257,7 @@ export const LevelQrCodeModal: React.FC<LevelQrCodeModalProps> = ({
           </div>
           <div className="text-right">
             <div className="text-xs font-bold text-stone-500">Price</div>
-            <div className="text-sm font-black text-[#942008] font-mono">
+            <div className="text-sm font-black text-[#155e63] font-mono">
               {displayPrice}
             </div>
           </div>
@@ -265,10 +265,10 @@ export const LevelQrCodeModal: React.FC<LevelQrCodeModalProps> = ({
 
         {/* QR Code Display Container */}
         <div className="flex flex-col items-center justify-center my-4">
-          <div className="p-4 bg-white rounded-3xl shadow-xl border-4 border-[#ecdccb] relative group">
+          <div className="p-4 bg-white rounded-3xl shadow-xl border-4 border-[#e5e9e5] relative group">
             {isGenerating || !qrDataUrl ? (
               <div className="w-56 h-56 flex flex-col items-center justify-center text-stone-400 text-xs">
-                <Smartphone className="animate-bounce mb-2 text-[#c4431d]" size={32} />
+                <Smartphone className="animate-bounce mb-2 text-[#142729]" size={32} />
                 Generating high-res QR...
               </div>
             ) : (
@@ -280,7 +280,7 @@ export const LevelQrCodeModal: React.FC<LevelQrCodeModalProps> = ({
             )}
           </div>
           <div className="text-center mt-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fde5d6] border border-[#f5ded0] text-[#942008] text-xs font-bold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f8f7f2] border border-[#e5e9e5] text-[#155e63] text-xs font-bold">
               <Smartphone size={12} /> Scan with any Camera / Google Lens
             </span>
           </div>
@@ -299,7 +299,7 @@ export const LevelQrCodeModal: React.FC<LevelQrCodeModalProps> = ({
             </span>
           </div>
           <div className="flex items-start gap-1.5 text-stone-600">
-            <span className="text-amber-400">✓</span>
+            <span className="text-teal-600">✓</span>
             <span>
               <strong className="text-stone-900">Not Logged In:</strong> Student is redirected to Login page first, and immediately forward-redirected to {tier.code} subscription after logging in.
             </span>
@@ -309,7 +309,7 @@ export const LevelQrCodeModal: React.FC<LevelQrCodeModalProps> = ({
         {/* Direct Link & Copy */}
         <div className="space-y-1.5 mb-5">
           <label className="text-xs font-bold text-stone-600">Direct Link:</label>
-          <div className="flex items-center gap-2 bg-[#faf8f5] border border-stone-200 rounded-xl p-2 text-xs">
+          <div className="flex items-center gap-2 bg-[#f8f7f2] border border-stone-200 rounded-xl p-2 text-xs">
             <input
               type="text"
               readOnly
@@ -348,7 +348,7 @@ export const LevelQrCodeModal: React.FC<LevelQrCodeModalProps> = ({
           <button
             onClick={handleDownloadBrandedFlyer}
             disabled={!qrDataUrl || isGenerating}
-            className="flex items-center justify-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-xs h-11 px-4 rounded-xl shadow-lg transition-all cursor-pointer disabled:opacity-50"
+            className="flex items-center justify-center gap-2 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-xs h-11 px-4 rounded-xl shadow-lg transition-all cursor-pointer disabled:opacity-50"
           >
             <Download size={15} />
             <span>Download Poster / Flyer</span>

@@ -49,9 +49,9 @@ const STAGES = [
   { key: "new", label: "New", color: "bg-blue-50 border-blue-200 text-blue-700" },
   { key: "contacted", label: "Contacted", color: "bg-sky-50 border-sky-200 text-sky-700" },
   { key: "interested", label: "Interested", color: "bg-indigo-50 border-indigo-200 text-indigo-700" },
-  { key: "followup_required", label: "Follow-up Required", color: "bg-amber-50 border-amber-200 text-amber-800" },
+  { key: "followup_required", label: "Follow-up Required", color: "bg-[#f8f7f2] border-[#e5e9e5] text-teal-900" },
   { key: "demo_attended", label: "Demo / Webinar Attended", color: "bg-purple-50 border-purple-200 text-purple-700" },
-  { key: "payment_pending", label: "Payment Pending", color: "bg-orange-50 border-orange-200 text-orange-800" },
+  { key: "payment_pending", label: "Payment Pending", color: "bg-teal-50 border-teal-200 text-teal-900" },
   { key: "converted", label: "Converted", color: "bg-emerald-50 border-emerald-200 text-emerald-800" },
   { key: "not_interested", label: "Not Interested", color: "bg-stone-100 border-stone-200 text-stone-600" },
   { key: "lost", label: "Lost", color: "bg-red-50 border-red-200 text-red-700" },
@@ -667,16 +667,14 @@ export default function AdminCrmPage() {
   if (isAuthChecking) {
     return (
       <div
-        className="min-h-screen bg-[#faf8f5] text-stone-900 flex items-center justify-center p-4 lg:pl-64"
+        className="min-h-screen bg-[#f8f7f2] text-stone-900 flex items-center justify-center p-4 lg:pl-64"
         style={{
-          backgroundColor: "#faf8f5",
-          backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-          backgroundSize: "24px 24px",
+          backgroundColor: "#f8f7f2",
           backgroundAttachment: "fixed",
         }}
       >
         <div className="text-center space-y-3">
-          <Loader2 className="w-8 h-8 animate-spin text-[#c4431d] mx-auto" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#142729] mx-auto" />
           <p className="text-stone-600 text-xs font-semibold tracking-wide">
             Verifying administrative authorization...
           </p>
@@ -687,11 +685,9 @@ export default function AdminCrmPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64 flex flex-col font-sans selection:bg-[#c4431d] selection:text-white"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64 flex flex-col font-sans selection:bg-[#142729] selection:text-white"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -699,11 +695,11 @@ export default function AdminCrmPage() {
 
       <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col gap-4 sm:gap-5">
         {/* TOP STATUS RIBBON & KPI CARDS */}
-        <section className="bg-white border border-[#ecdccb] rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-[0_4px_20px_-8px_rgba(90,55,20,0.06)] shrink-0">
+        <section className="bg-white border border-[#e5e9e5] rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-[0_4px_20px_-8px_rgba(20, 39, 41,0.06)] shrink-0">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-stone-100">
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap mb-1">
-                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold bg-[#c4431d]/10 text-[#942008] border border-[#c4431d]/30">
+                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold bg-[#142729]/10 text-[#155e63] border border-[#142729]/30">
                   <Sparkles size={12} />
                   Centralized LMS Lead Management
                 </span>
@@ -720,7 +716,7 @@ export default function AdminCrmPage() {
               <button
                 onClick={handleSyncWebinars}
                 disabled={isSyncing}
-                className="px-3.5 py-2 rounded-xl border border-[#ecdccb] hover:bg-[#fff4ed] text-stone-700 hover:text-[#942008] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-3.5 py-2 rounded-xl border border-[#e5e9e5] hover:bg-[#f8f7f2] text-stone-700 hover:text-[#155e63] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 title="Idempotently import webinar registrations into CRM"
               >
                 <RefreshCw size={13} className={isSyncing ? "animate-spin" : ""} />
@@ -729,7 +725,7 @@ export default function AdminCrmPage() {
 
               <button
                 onClick={() => setShowAddModal(true)}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white text-xs font-bold shadow-md shadow-[#c4431d]/20 hover:opacity-95 transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white text-xs font-bold shadow-md shadow-[#142729]/20 hover:opacity-95 transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus size={14} />
                 <span>Add Lead</span>
@@ -746,48 +742,48 @@ export default function AdminCrmPage() {
 
           {/* Quick Metrics Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 pt-4">
-            <div className="bg-[#fbf8f4] border border-[#f0e4d7] rounded-2xl p-3">
+            <div className="bg-[#f8f7f2] border border-[#f0e4d7] rounded-2xl p-3">
               <p className="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Total Leads</p>
               <p className="text-lg font-black text-stone-900 mt-0.5">{stats ? stats.totalLeads : "—"}</p>
             </div>
 
-            <div className="bg-[#fbf8f4] border border-[#f0e4d7] rounded-2xl p-3">
+            <div className="bg-[#f8f7f2] border border-[#f0e4d7] rounded-2xl p-3">
               <p className="text-[10px] font-bold text-stone-500 uppercase tracking-wider">New Today</p>
               <p className="text-lg font-black text-blue-700 mt-0.5">+{stats ? stats.newLeadsToday : 0}</p>
             </div>
 
-            <div className="bg-[#fbf8f4] border border-[#f0e4d7] rounded-2xl p-3">
+            <div className="bg-[#f8f7f2] border border-[#f0e4d7] rounded-2xl p-3">
               <p className="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Contacted</p>
               <p className="text-lg font-black text-sky-700 mt-0.5">{stats ? stats.contactedLeads : 0}</p>
             </div>
 
-            <div className={`rounded-2xl p-3 border ${todayFollowUps.length > 0 ? "bg-amber-50 border-amber-300" : "bg-[#fbf8f4] border-[#f0e4d7]"}`}>
-              <p className="text-[10px] font-bold text-amber-800 uppercase tracking-wider flex items-center gap-1">
+            <div className={`rounded-2xl p-3 border ${todayFollowUps.length > 0 ? "bg-[#f8f7f2] border-[#f6e9d6]" : "bg-[#f8f7f2] border-[#f0e4d7]"}`}>
+              <p className="text-[10px] font-bold text-teal-900 uppercase tracking-wider flex items-center gap-1">
                 <Clock size={11} /> Due Today
               </p>
-              <p className="text-lg font-black text-amber-900 mt-0.5">{todayFollowUps.length}</p>
+              <p className="text-lg font-black text-teal-950 mt-0.5">{todayFollowUps.length}</p>
             </div>
 
-            <div className={`rounded-2xl p-3 border ${overdueFollowUps.length > 0 ? "bg-red-50 border-red-300 animate-pulse" : "bg-[#fbf8f4] border-[#f0e4d7]"}`}>
+            <div className={`rounded-2xl p-3 border ${overdueFollowUps.length > 0 ? "bg-red-50 border-red-300 animate-pulse" : "bg-[#f8f7f2] border-[#f0e4d7]"}`}>
               <p className="text-[10px] font-bold text-red-700 uppercase tracking-wider flex items-center gap-1">
                 <AlertTriangle size={11} /> Overdue
               </p>
               <p className="text-lg font-black text-red-800 mt-0.5">{overdueFollowUps.length}</p>
             </div>
 
-            <div className="bg-[#fbf8f4] border border-[#f0e4d7] rounded-2xl p-3">
+            <div className="bg-[#f8f7f2] border border-[#f0e4d7] rounded-2xl p-3">
               <p className="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Converted</p>
               <p className="text-lg font-black text-emerald-700 mt-0.5">{stats ? stats.convertedLeads : 0}</p>
             </div>
 
-            <div className="bg-[#fbf8f4] border border-[#f0e4d7] rounded-2xl p-3">
+            <div className="bg-[#f8f7f2] border border-[#f0e4d7] rounded-2xl p-3">
               <p className="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Lost</p>
               <p className="text-lg font-black text-stone-500 mt-0.5">{stats ? stats.lostLeads : 0}</p>
             </div>
 
-            <div className="bg-gradient-to-br from-[#fff7ed] to-[#fef2f2] border border-[#fbdcd2] rounded-2xl p-3">
-              <p className="text-[10px] font-bold text-[#942008] uppercase tracking-wider">Win Rate</p>
-              <p className="text-lg font-black text-[#c4431d] mt-0.5">{stats ? `${stats.conversionRate}%` : "0%"}</p>
+            <div className="bg-gradient-to-br from-[#f1f5f2] to-[#fef2f2] border border-[#fbdcd2] rounded-2xl p-3">
+              <p className="text-[10px] font-bold text-[#155e63] uppercase tracking-wider">Win Rate</p>
+              <p className="text-lg font-black text-[#142729] mt-0.5">{stats ? `${stats.conversionRate}%` : "0%"}</p>
             </div>
           </div>
         </section>
@@ -795,11 +791,11 @@ export default function AdminCrmPage() {
         {/* VIEW TABS & FILTERS BAR */}
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {/* Tab Switcher */}
-          <div className="bg-white border border-[#ecdccb] rounded-2xl p-1 flex items-center gap-1 shadow-xs self-start">
+          <div className="bg-white border border-[#e5e9e5] rounded-2xl p-1 flex items-center gap-1 shadow-xs self-start">
             <button
               onClick={() => setActiveTab("kanban")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${activeTab === "kanban"
-                ? "bg-gradient-to-r from-[#942008] to-[#c4431d] text-white shadow-xs"
+                ? "bg-gradient-to-r from-[#155e63] to-[#142729] text-white shadow-xs"
                 : "text-stone-600 hover:text-stone-900"
                 }`}
             >
@@ -810,7 +806,7 @@ export default function AdminCrmPage() {
             <button
               onClick={() => setActiveTab("table")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${activeTab === "table"
-                ? "bg-gradient-to-r from-[#942008] to-[#c4431d] text-white shadow-xs"
+                ? "bg-gradient-to-r from-[#155e63] to-[#142729] text-white shadow-xs"
                 : "text-stone-600 hover:text-stone-900"
                 }`}
             >
@@ -821,7 +817,7 @@ export default function AdminCrmPage() {
             <button
               onClick={() => setActiveTab("followups")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer relative ${activeTab === "followups"
-                ? "bg-gradient-to-r from-[#942008] to-[#c4431d] text-white shadow-xs"
+                ? "bg-gradient-to-r from-[#155e63] to-[#142729] text-white shadow-xs"
                 : "text-stone-600 hover:text-stone-900"
                 }`}
             >
@@ -835,7 +831,7 @@ export default function AdminCrmPage() {
             <button
               onClick={() => setActiveTab("analytics")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${activeTab === "analytics"
-                ? "bg-gradient-to-r from-[#942008] to-[#c4431d] text-white shadow-xs"
+                ? "bg-gradient-to-r from-[#155e63] to-[#142729] text-white shadow-xs"
                 : "text-stone-600 hover:text-stone-900"
                 }`}
             >
@@ -850,7 +846,7 @@ export default function AdminCrmPage() {
                 fetchWhatsAppTemplates();
               }}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${activeTab === "whatsapp_inbox"
-                ? "bg-gradient-to-r from-[#942008] to-[#c4431d] text-white shadow-xs"
+                ? "bg-gradient-to-r from-[#155e63] to-[#142729] text-white shadow-xs"
                 : "text-stone-600 hover:text-stone-900"
                 }`}
             >
@@ -868,14 +864,14 @@ export default function AdminCrmPage() {
                 placeholder="Search name, phone, email, city..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border border-[#ecdccb] text-xs font-medium text-stone-800 placeholder:text-stone-400 focus:outline-hidden focus:border-[#c4431d]"
+                className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border border-[#e5e9e5] text-xs font-medium text-stone-800 placeholder:text-stone-400 focus:outline-hidden focus:border-[#142729]"
               />
             </div>
 
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="bg-white border border-[#ecdccb] text-xs font-semibold text-stone-700 rounded-xl px-2.5 py-1.5 focus:outline-hidden cursor-pointer"
+              className="bg-white border border-[#e5e9e5] text-xs font-semibold text-stone-700 rounded-xl px-2.5 py-1.5 focus:outline-hidden cursor-pointer"
             >
               <option value="all">All Stages</option>
               {STAGES.map((s) => (
@@ -888,7 +884,7 @@ export default function AdminCrmPage() {
             <select
               value={priorityFilter}
               onChange={(e) => setPriorityFilter(e.target.value)}
-              className="bg-white border border-[#ecdccb] text-xs font-semibold text-stone-700 rounded-xl px-2.5 py-1.5 focus:outline-hidden cursor-pointer"
+              className="bg-white border border-[#e5e9e5] text-xs font-semibold text-stone-700 rounded-xl px-2.5 py-1.5 focus:outline-hidden cursor-pointer"
             >
               <option value="all">All Priorities</option>
               <option value="hot">🔥 Hot</option>
@@ -899,7 +895,7 @@ export default function AdminCrmPage() {
             <select
               value={sourceFilter}
               onChange={(e) => setSourceFilter(e.target.value)}
-              className="bg-white border border-[#ecdccb] text-xs font-semibold text-stone-700 rounded-xl px-2.5 py-1.5 focus:outline-hidden cursor-pointer"
+              className="bg-white border border-[#e5e9e5] text-xs font-semibold text-stone-700 rounded-xl px-2.5 py-1.5 focus:outline-hidden cursor-pointer"
             >
               <option value="all">All Sources</option>
               {SOURCES.map((src) => (
@@ -912,12 +908,12 @@ export default function AdminCrmPage() {
             <button
               onClick={() => setHasConflictFilter(!hasConflictFilter)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center gap-1 ${hasConflictFilter
-                ? "bg-amber-100 border-amber-300 text-amber-900"
-                : "bg-white border-[#ecdccb] text-stone-600 hover:bg-stone-50"
+                ? "bg-[#f1f5f2] border-[#f6e9d6] text-teal-950"
+                : "bg-white border-[#e5e9e5] text-stone-600 hover:bg-stone-50"
                 }`}
               title="Show leads with email/phone conflict requiring admin review"
             >
-              <AlertTriangle size={12} className={hasConflictFilter ? "text-amber-700" : "text-stone-400"} />
+              <AlertTriangle size={12} className={hasConflictFilter ? "text-teal-800" : "text-stone-400"} />
               <span>Conflicts</span>
             </button>
           </div>
@@ -947,66 +943,66 @@ export default function AdminCrmPage() {
             }
           > = {
             new: {
-              headerBg: "bg-[#fff4ed] border-[#ecdccb]",
-              headerText: "text-[#942008]",
-              avatarBg: "bg-[#c4431d]/12",
-              avatarText: "text-[#942008]",
+              headerBg: "bg-[#f8f7f2] border-[#e5e9e5]",
+              headerText: "text-[#155e63]",
+              avatarBg: "bg-[#142729]/12",
+              avatarText: "text-[#155e63]",
               Icon: Users,
             },
             demo_attended: {
-              headerBg: "bg-[#fff4ed] border-[#ecdccb]",
-              headerText: "text-[#942008]",
-              avatarBg: "bg-[#c4431d]/12",
-              avatarText: "text-[#942008]",
+              headerBg: "bg-[#f8f7f2] border-[#e5e9e5]",
+              headerText: "text-[#155e63]",
+              avatarBg: "bg-[#142729]/12",
+              avatarText: "text-[#155e63]",
               Icon: Video,
             },
             interested: {
-              headerBg: "bg-[#fff4ed] border-[#ecdccb]",
-              headerText: "text-[#942008]",
-              avatarBg: "bg-[#c4431d]/12",
-              avatarText: "text-[#942008]",
+              headerBg: "bg-[#f8f7f2] border-[#e5e9e5]",
+              headerText: "text-[#155e63]",
+              avatarBg: "bg-[#142729]/12",
+              avatarText: "text-[#155e63]",
               Icon: Target,
             },
             followup_required: {
-              headerBg: "bg-[#fff4ed] border-[#ecdccb]",
-              headerText: "text-[#942008]",
-              avatarBg: "bg-[#c4431d]/12",
-              avatarText: "text-[#942008]",
+              headerBg: "bg-[#f8f7f2] border-[#e5e9e5]",
+              headerText: "text-[#155e63]",
+              avatarBg: "bg-[#142729]/12",
+              avatarText: "text-[#155e63]",
               Icon: Calendar,
             },
             contacted: {
-              headerBg: "bg-[#fff4ed] border-[#ecdccb]",
-              headerText: "text-[#942008]",
-              avatarBg: "bg-[#c4431d]/12",
-              avatarText: "text-[#942008]",
+              headerBg: "bg-[#f8f7f2] border-[#e5e9e5]",
+              headerText: "text-[#155e63]",
+              avatarBg: "bg-[#142729]/12",
+              avatarText: "text-[#155e63]",
               Icon: Phone,
             },
             payment_pending: {
-              headerBg: "bg-[#fff4ed] border-[#ecdccb]",
-              headerText: "text-[#942008]",
-              avatarBg: "bg-[#c4431d]/12",
-              avatarText: "text-[#942008]",
+              headerBg: "bg-[#f8f7f2] border-[#e5e9e5]",
+              headerText: "text-[#155e63]",
+              avatarBg: "bg-[#142729]/12",
+              avatarText: "text-[#155e63]",
               Icon: CreditCard,
             },
             converted: {
-              headerBg: "bg-[#fff4ed] border-[#ecdccb]",
-              headerText: "text-[#942008]",
-              avatarBg: "bg-[#c4431d]/12",
-              avatarText: "text-[#942008]",
+              headerBg: "bg-[#f8f7f2] border-[#e5e9e5]",
+              headerText: "text-[#155e63]",
+              avatarBg: "bg-[#142729]/12",
+              avatarText: "text-[#155e63]",
               Icon: CheckCircle2,
             },
             not_interested: {
-              headerBg: "bg-[#fff4ed] border-[#ecdccb]",
-              headerText: "text-[#942008]",
-              avatarBg: "bg-[#c4431d]/12",
-              avatarText: "text-[#942008]",
+              headerBg: "bg-[#f8f7f2] border-[#e5e9e5]",
+              headerText: "text-[#155e63]",
+              avatarBg: "bg-[#142729]/12",
+              avatarText: "text-[#155e63]",
               Icon: Users,
             },
             lost: {
-              headerBg: "bg-[#fff4ed] border-[#ecdccb]",
-              headerText: "text-[#942008]",
-              avatarBg: "bg-[#c4431d]/12",
-              avatarText: "text-[#942008]",
+              headerBg: "bg-[#f8f7f2] border-[#e5e9e5]",
+              headerText: "text-[#155e63]",
+              avatarBg: "bg-[#142729]/12",
+              avatarText: "text-[#155e63]",
               Icon: Users,
             },
           };
@@ -1034,7 +1030,7 @@ export default function AdminCrmPage() {
               <div
                 key={lead.id}
                 onClick={() => openLeadDrawer(lead.id)}
-                className={`bg-white border border-stone-200/80 hover:border-[#c4431d]/50 rounded-2xl shadow-[0_1px_4px_rgba(0,0,0,0.03)] hover:shadow-md transition-all cursor-pointer group shrink-0 ${compact ? "px-2.5 py-2" : "p-3.5"
+                className={`bg-white border border-stone-200/80 hover:border-[#142729]/50 rounded-2xl shadow-[0_1px_4px_rgba(0,0,0,0.03)] hover:shadow-md transition-all cursor-pointer group shrink-0 ${compact ? "px-2.5 py-2" : "p-3.5"
                   }`}
               >
                 <div className="flex items-start justify-between gap-2.5">
@@ -1048,7 +1044,7 @@ export default function AdminCrmPage() {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <h4 className="text-xs font-bold text-stone-900 group-hover:text-[#942008] transition-colors truncate">
+                        <h4 className="text-xs font-bold text-stone-900 group-hover:text-[#155e63] transition-colors truncate">
                           {lead.fullName}
                         </h4>
                         {leadStage && (
@@ -1073,14 +1069,14 @@ export default function AdminCrmPage() {
                       )}
 
                       {lead.hasConflict && (
-                        <div className="mt-1 px-1.5 py-0.5 bg-amber-50 border border-amber-200 text-amber-900 rounded-md text-[10px] inline-flex items-center gap-1 font-semibold">
-                          <AlertTriangle size={10} className="text-amber-700 shrink-0" />
+                        <div className="mt-1 px-1.5 py-0.5 bg-[#f8f7f2] border border-[#e5e9e5] text-teal-950 rounded-md text-[10px] inline-flex items-center gap-1 font-semibold">
+                          <AlertTriangle size={10} className="text-teal-800 shrink-0" />
                           <span>Conflict Flagged</span>
                         </div>
                       )}
 
                       {lead.nextFollowUpDate && (
-                        <div className={`mt-1 text-[10px] font-bold flex items-center gap-1 ${isOverdue ? "text-red-700" : "text-amber-800"}`}>
+                        <div className={`mt-1 text-[10px] font-bold flex items-center gap-1 ${isOverdue ? "text-red-700" : "text-teal-900"}`}>
                           <Clock size={10} />
                           <span>Follow-up: {new Date(lead.nextFollowUpDate).toLocaleDateString("en-IN", { month: "short", day: "numeric" })}</span>
                         </div>
@@ -1104,7 +1100,7 @@ export default function AdminCrmPage() {
                     {lead.priority === "warm" && (
                       <span
                         title="WARM"
-                        className="w-7 h-7 rounded-full bg-amber-50 border border-amber-200/80 text-amber-600 flex items-center justify-center"
+                        className="w-7 h-7 rounded-full bg-[#f8f7f2] border border-[#e5e9e5]/80 text-teal-800 flex items-center justify-center"
                       >
                         <Flame size={13} />
                       </span>
@@ -1112,16 +1108,16 @@ export default function AdminCrmPage() {
                     {lead.priority === "cold" && (
                       <span
                         title="COLD"
-                        className="w-7 h-7 rounded-full bg-[#fbf8f4] border border-[#ecdccb] text-stone-600 flex items-center justify-center"
+                        className="w-7 h-7 rounded-full bg-[#f8f7f2] border border-[#e5e9e5] text-stone-600 flex items-center justify-center"
                       >
                         <Snowflake size={13} />
                       </span>
                     )}
 
                     <div className="relative inline-flex items-center">
-                      <span className="inline-flex items-center gap-1 bg-[#fbf8f4] hover:bg-[#fff4ed] border border-[#ecdccb] text-[10px] font-bold text-stone-800 rounded-full px-2.5 py-0.5 whitespace-nowrap shadow-2xs transition-colors pointer-events-none">
+                      <span className="inline-flex items-center gap-1 bg-[#f8f7f2] hover:bg-[#f8f7f2] border border-[#e5e9e5] text-[10px] font-bold text-stone-800 rounded-full px-2.5 py-0.5 whitespace-nowrap shadow-2xs transition-colors pointer-events-none">
                         <span>{STAGES.find((s) => s.key === lead.status)?.label || lead.status}</span>
-                        <ChevronDown size={11} className="text-[#942008] shrink-0" />
+                        <ChevronDown size={11} className="text-[#155e63] shrink-0" />
                       </span>
                       <select
                         value={lead.status}
@@ -1156,7 +1152,7 @@ export default function AdminCrmPage() {
             return (
               <div
                 key={group.id}
-                className={`bg-white/95 border border-[#ecdccb]/90 rounded-2xl shadow-[0_2px_12px_-4px_rgba(90,55,20,0.06)] flex flex-col overflow-hidden lg:min-h-0 ${group.flexClass}`}
+                className={`bg-white/95 border border-[#e5e9e5]/90 rounded-2xl shadow-[0_2px_12px_-4px_rgba(20, 39, 41,0.06)] flex flex-col overflow-hidden lg:min-h-0 ${group.flexClass}`}
               >
                 {/* Stage Header Bar */}
                 <div
@@ -1172,7 +1168,7 @@ export default function AdminCrmPage() {
                             type="button"
                             onClick={() => setCombinedSubTab(stage.key as "not_interested" | "lost")}
                             className={`px-2.5 py-0.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${isSubActive
-                              ? "bg-white border-[#c4431d] text-[#942008] shadow-2xs"
+                              ? "bg-white border-[#142729] text-[#155e63] shadow-2xs"
                               : "bg-white/50 border-transparent text-stone-600 hover:text-stone-900 hover:bg-white/80"
                               }`}
                           >
@@ -1187,7 +1183,7 @@ export default function AdminCrmPage() {
                       <span>{matchedStages[0]?.label}</span>
                     </div>
                   )}
-                  <span className="px-2 py-0.5 rounded-full bg-white/95 border border-[#ecdccb] text-[11px] font-extrabold text-[#942008] shrink-0">
+                  <span className="px-2 py-0.5 rounded-full bg-white/95 border border-[#e5e9e5] text-[11px] font-extrabold text-[#155e63] shrink-0">
                     {stageLeads.length}
                   </span>
                 </div>
@@ -1206,7 +1202,7 @@ export default function AdminCrmPage() {
                           <button
                             type="button"
                             onClick={() => setExpandedKanbanStage(isCombined ? combinedSubTab : group.id)}
-                            className="text-xs font-bold leading-none text-[#942008] hover:text-[#c4431d] hover:underline cursor-pointer px-1 inline-flex items-center gap-0.5 transition-colors"
+                            className="text-xs font-bold leading-none text-[#155e63] hover:text-[#142729] hover:underline cursor-pointer px-1 inline-flex items-center gap-0.5 transition-colors"
                           >
                             <span>See more ({stageLeads.length - group.previewLimit} more)</span>
                             <ChevronRight size={13} />
@@ -1249,15 +1245,15 @@ export default function AdminCrmPage() {
               <div className="flex-1 pb-4">
                 <div className="grid grid-cols-1 lg:grid-cols-[30fr_70fr] gap-4 items-start">
                   {/* Left 30%: All individual stage options */}
-                  <div className="bg-white/95 border border-[#ecdccb]/90 rounded-2xl shadow-[0_2px_12px_-4px_rgba(90,55,20,0.06)] overflow-hidden flex flex-col">
-                    <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#fbf8f4] border-b border-[#ecdccb]/80">
+                  <div className="bg-white/95 border border-[#e5e9e5]/90 rounded-2xl shadow-[0_2px_12px_-4px_rgba(20, 39, 41,0.06)] overflow-hidden flex flex-col">
+                    <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#f8f7f2] border-b border-[#e5e9e5]/80">
                       <span className="text-xs font-extrabold text-stone-700 uppercase tracking-wider">
                         Pipeline Stages
                       </span>
                       <button
                         type="button"
                         onClick={() => setExpandedKanbanStage(null)}
-                        className="text-xs font-bold text-[#942008] hover:text-[#c4431d] hover:underline cursor-pointer"
+                        className="text-xs font-bold text-[#155e63] hover:text-[#142729] hover:underline cursor-pointer"
                       >
                         ← Back to Board
                       </button>
@@ -1278,15 +1274,15 @@ export default function AdminCrmPage() {
                             type="button"
                             onClick={() => setExpandedKanbanStage(stage.key)}
                             className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer bg-white ${isSelected
-                              ? "border-[#c4431d] ring-2 ring-[#c4431d]/25 shadow-xs"
-                              : "border-[#ecdccb] hover:border-[#c4431d]/50"
+                              ? "border-[#142729] ring-2 ring-[#142729]/25 shadow-xs"
+                              : "border-[#e5e9e5] hover:border-[#142729]/50"
                               }`}
                           >
                             <div className="flex items-center gap-2 text-xs font-bold text-stone-900">
                               <StageIcon size={14} className="shrink-0 text-stone-700" />
                               <span>{stage.label}</span>
                             </div>
-                            <span className="px-2 py-0.5 rounded-full bg-stone-100 border border-[#ecdccb] text-[11px] font-extrabold text-stone-900 shrink-0">
+                            <span className="px-2 py-0.5 rounded-full bg-stone-100 border border-[#e5e9e5] text-[11px] font-extrabold text-stone-900 shrink-0">
                               {count}
                             </span>
                           </button>
@@ -1296,7 +1292,7 @@ export default function AdminCrmPage() {
                   </div>
 
                   {/* Right 70%: Selected stage's leads & details */}
-                  <div className="bg-white/95 border border-[#ecdccb]/90 rounded-2xl shadow-[0_2px_12px_-4px_rgba(90,55,20,0.06)] overflow-hidden min-h-[580px] flex flex-col">
+                  <div className="bg-white/95 border border-[#e5e9e5]/90 rounded-2xl shadow-[0_2px_12px_-4px_rgba(20, 39, 41,0.06)] overflow-hidden min-h-[580px] flex flex-col">
                     <div
                       className={`flex items-center justify-between px-4 py-2.5 border-b gap-2 ${activePrimaryUi.headerBg}`}
                     >
@@ -1305,7 +1301,7 @@ export default function AdminCrmPage() {
                           <ActiveHeaderIcon size={15} className="shrink-0" />
                           <span>{activeStage.label}</span>
                         </div>
-                        <span className="px-2.5 py-0.5 rounded-full bg-white/95 border border-[#ecdccb] text-xs font-extrabold text-[#942008]">
+                        <span className="px-2.5 py-0.5 rounded-full bg-white/95 border border-[#e5e9e5] text-xs font-extrabold text-[#155e63]">
                           {activeLeads.length}
                         </span>
                       </div>
@@ -1355,11 +1351,11 @@ export default function AdminCrmPage() {
 
         {/* ── TAB 2: TABLE DIRECTORY VIEW ────────────────────────────────────── */}
         {activeTab === "table" && (
-          <div className="bg-white border border-[#ecdccb] rounded-3xl shadow-[0_4px_24px_-8px_rgba(90,55,20,0.06)] overflow-hidden">
+          <div className="bg-white border border-[#e5e9e5] rounded-3xl shadow-[0_4px_24px_-8px_rgba(20, 39, 41,0.06)] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#fbf8f4] border-b border-[#ecdccb] text-stone-500 font-bold uppercase text-[10px] tracking-wider">
+                  <tr className="bg-[#f8f7f2] border-b border-[#e5e9e5] text-stone-500 font-bold uppercase text-[10px] tracking-wider">
                     <th className="py-3 px-4">Lead Name &amp; Contact</th>
                     <th className="py-3 px-4">Source &amp; City</th>
                     <th className="py-3 px-4">Stage / Status</th>
@@ -1381,10 +1377,10 @@ export default function AdminCrmPage() {
                         onClick={() => openLeadDrawer(lead.id)}
                       >
                         <td className="py-3 px-4">
-                          <div className="font-bold text-stone-900 group-hover:text-[#942008] transition-colors flex items-center gap-1.5">
+                          <div className="font-bold text-stone-900 group-hover:text-[#155e63] transition-colors flex items-center gap-1.5">
                             <span>{lead.fullName}</span>
                             {lead.hasConflict && (
-                              <span className="p-0.5 rounded bg-amber-100 text-amber-800" title="Contact Conflict Flagged">
+                              <span className="p-0.5 rounded bg-[#f1f5f2] text-teal-900" title="Contact Conflict Flagged">
                                 <AlertTriangle size={11} />
                               </span>
                             )}
@@ -1415,7 +1411,7 @@ export default function AdminCrmPage() {
                             </span>
                           )}
                           {lead.priority === "warm" && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-50 text-amber-800 border border-amber-200">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#f8f7f2] text-teal-900 border border-[#e5e9e5]">
                               ⚡ WARM
                             </span>
                           )}
@@ -1444,7 +1440,7 @@ export default function AdminCrmPage() {
                         <td className="py-3 px-4 text-right" onClick={(e) => e.stopPropagation()}>
                           <button
                             onClick={() => openLeadDrawer(lead.id)}
-                            className="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-[#fff4ed] text-stone-700 hover:text-[#942008] text-[11px] font-bold transition-all"
+                            className="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-[#f8f7f2] text-stone-700 hover:text-[#155e63] text-[11px] font-bold transition-all"
                           >
                             Details →
                           </button>
@@ -1545,36 +1541,36 @@ export default function AdminCrmPage() {
             </div>
 
             {/* Due Today Column */}
-            <div className="bg-white border border-amber-200 rounded-3xl p-5 shadow-xs flex flex-col">
-              <div className="flex items-center justify-between pb-3 border-b border-amber-100 mb-3">
+            <div className="bg-white border border-[#e5e9e5] rounded-3xl p-5 shadow-xs flex flex-col">
+              <div className="flex items-center justify-between pb-3 border-b border-[#f1f5f2] mb-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-xl bg-[#f1f5f2] text-teal-900 flex items-center justify-center font-bold">
                     <Clock size={16} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-amber-900">Scheduled for Today</h3>
-                    <p className="text-[11px] text-amber-700">Planned student consultations for today</p>
+                    <h3 className="text-sm font-bold text-teal-950">Scheduled for Today</h3>
+                    <p className="text-[11px] text-teal-800">Planned student consultations for today</p>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-xs font-black bg-amber-100 text-amber-800">
+                <span className="px-2 py-0.5 rounded-full text-xs font-black bg-[#f1f5f2] text-teal-900">
                   {todayFollowUps.length}
                 </span>
               </div>
 
               <div className="space-y-3 flex-1 overflow-y-auto max-h-[550px] pr-1">
                 {todayFollowUps.map((fu) => (
-                  <div key={fu.id} className="p-3.5 bg-amber-50/50 border border-amber-200 rounded-2xl flex flex-col gap-2">
+                  <div key={fu.id} className="p-3.5 bg-[#f8f7f2]/50 border border-[#e5e9e5] rounded-2xl flex flex-col gap-2">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <h4 className="text-xs font-bold text-stone-900">{fu.lead?.fullName}</h4>
                         <p className="text-[11px] text-stone-600 mt-0.5">{fu.title}</p>
                       </div>
-                      <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">
+                      <span className="text-[10px] font-bold text-teal-900 bg-[#f1f5f2] px-2 py-0.5 rounded">
                         {new Date(fu.scheduledAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-xs pt-2 border-t border-amber-100">
+                    <div className="flex items-center justify-between text-xs pt-2 border-t border-[#f1f5f2]">
                       <span className="text-[11px] text-stone-500">📞 {fu.lead?.phone || "No phone"}</span>
                       <button
                         onClick={() => handleCompleteFollowUp(fu.id)}
@@ -1601,9 +1597,9 @@ export default function AdminCrmPage() {
         {activeTab === "analytics" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Leads by Source */}
-            <div className="bg-white border border-[#ecdccb] rounded-3xl p-5 shadow-xs">
+            <div className="bg-white border border-[#e5e9e5] rounded-3xl p-5 shadow-xs">
               <h3 className="text-sm font-bold text-stone-900 mb-3 flex items-center gap-2">
-                <BarChart3 size={16} className="text-[#c4431d]" />
+                <BarChart3 size={16} className="text-[#142729]" />
                 <span>Leads by Inbound Acquisition Channel</span>
               </h3>
               <div className="space-y-3 pt-2">
@@ -1618,7 +1614,7 @@ export default function AdminCrmPage() {
                         </div>
                         <div className="w-full bg-stone-100 rounded-full h-2 overflow-hidden">
                           <div
-                            className="bg-gradient-to-r from-[#942008] to-[#c4431d] h-2 rounded-full"
+                            className="bg-gradient-to-r from-[#155e63] to-[#142729] h-2 rounded-full"
                             style={{ width: `${percentage}%` }}
                           />
                         </div>
@@ -1629,9 +1625,9 @@ export default function AdminCrmPage() {
             </div>
 
             {/* Pipeline Stage Distribution */}
-            <div className="bg-white border border-[#ecdccb] rounded-3xl p-5 shadow-xs">
+            <div className="bg-white border border-[#e5e9e5] rounded-3xl p-5 shadow-xs">
               <h3 className="text-sm font-bold text-stone-900 mb-3 flex items-center gap-2">
-                <TrendingUp size={16} className="text-[#c4431d]" />
+                <TrendingUp size={16} className="text-[#142729]" />
                 <span>Pipeline Funnel Distribution</span>
               </h3>
               <div className="space-y-3 pt-2">
@@ -1646,7 +1642,7 @@ export default function AdminCrmPage() {
                         </div>
                         <div className="w-full bg-stone-100 rounded-full h-2 overflow-hidden">
                           <div
-                            className="bg-amber-600 h-2 rounded-full"
+                            className="bg-teal-800 h-2 rounded-full"
                             style={{ width: `${percentage}%` }}
                           />
                         </div>
@@ -1661,7 +1657,7 @@ export default function AdminCrmPage() {
         {activeTab === "whatsapp_inbox" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {/* Left Conversations List */}
-            <div className="lg:col-span-5 bg-white border border-[#ecdccb] rounded-3xl p-4 shadow-xs flex flex-col gap-3">
+            <div className="lg:col-span-5 bg-white border border-[#e5e9e5] rounded-3xl p-4 shadow-xs flex flex-col gap-3">
               <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                 <div>
                   <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2">
@@ -1706,14 +1702,14 @@ export default function AdminCrmPage() {
                           fetchWhatsAppTemplates();
                         }}
                         className={`p-3 rounded-2xl border transition cursor-pointer ${isSelected
-                          ? "bg-[#fff5ee] border-[#c4431d] shadow-xs"
-                          : "bg-[#faf8f5] border-stone-200 hover:border-[#ecdccb]"
+                          ? "bg-[#f8f7f2] border-[#142729] shadow-xs"
+                          : "bg-[#f8f7f2] border-stone-200 hover:border-[#e5e9e5]"
                           }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-bold text-xs text-stone-900 truncate">{conv.leadName}</span>
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${conv.windowOpen ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${conv.windowOpen ? "bg-emerald-100 text-emerald-800" : "bg-[#f1f5f2] text-teal-900"
                               }`}
                           >
                             {conv.windowOpen ? "24h Open" : "Template"}
@@ -1746,7 +1742,7 @@ export default function AdminCrmPage() {
             </div>
 
             {/* Right Active Thread Panel */}
-            <div className="lg:col-span-7 bg-white border border-[#ecdccb] rounded-3xl p-5 shadow-xs flex flex-col justify-between min-h-[460px]">
+            <div className="lg:col-span-7 bg-white border border-[#e5e9e5] rounded-3xl p-5 shadow-xs flex flex-col justify-between min-h-[460px]">
               {!selectedInboxConv ? (
                 <div className="flex-1 flex flex-col items-center justify-center text-center text-stone-400 space-y-2 py-16">
                   <MessageSquare size={36} className="text-stone-300" />
@@ -1783,7 +1779,7 @@ export default function AdminCrmPage() {
                     </div>
                   </div>
 
-                  <div className="max-h-72 overflow-y-auto space-y-2.5 p-3 bg-[#faf8f5] rounded-2xl border border-stone-200">
+                  <div className="max-h-72 overflow-y-auto space-y-2.5 p-3 bg-[#f8f7f2] rounded-2xl border border-stone-200">
                     {waLoading && (!waThread || waThread.messages.length === 0) ? (
                       <div className="py-8 text-center text-xs text-stone-400">Loading thread...</div>
                     ) : !waThread || waThread.messages.length === 0 ? (
@@ -1798,7 +1794,7 @@ export default function AdminCrmPage() {
                                 ? "bg-white border border-stone-200 text-stone-900 rounded-tl-xs"
                                 : m.senderType === "AI_BOT"
                                   ? "bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-tr-xs"
-                                  : "bg-[#c4431d] text-white rounded-tr-xs"
+                                  : "bg-[#142729] text-white rounded-tr-xs"
                                 }`}
                             >
                               <div className="text-[10px] font-bold opacity-75 mb-0.5">
@@ -1863,7 +1859,7 @@ export default function AdminCrmPage() {
                           value={waMessageText}
                           onChange={(e) => setWaMessageText(e.target.value)}
                           placeholder="Type a reply on WhatsApp..."
-                          className="flex-1 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#c4431d]"
+                          className="flex-1 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#142729]"
                         />
                         <button
                           type="submit"
@@ -1936,9 +1932,9 @@ export default function AdminCrmPage() {
       {/* ── LEAD DETAILS DRAWER ──────────────────────────────────────────────── */}
       {selectedLeadId && (
         <div className="fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-xs flex justify-end">
-          <div className="w-full max-w-xl bg-white h-full shadow-2xl flex flex-col border-l border-[#ecdccb] overflow-hidden animate-in slide-in-from-right duration-200">
+          <div className="w-full max-w-xl bg-white h-full shadow-2xl flex flex-col border-l border-[#e5e9e5] overflow-hidden animate-in slide-in-from-right duration-200">
             {/* Drawer Header */}
-            <div className="p-5 border-b border-stone-100 flex items-center justify-between bg-[#fbf8f4]">
+            <div className="p-5 border-b border-stone-100 flex items-center justify-between bg-[#f8f7f2]">
               <div>
                 <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider">
                   Lead Profile &amp; Audit Timeline
@@ -1960,8 +1956,8 @@ export default function AdminCrmPage() {
               <div className="flex-1 overflow-y-auto p-5 space-y-5 custom-scrollbar">
                 {/* Conflict Banner if present */}
                 {leadDetail.hasConflict && (
-                  <div className="p-3.5 bg-amber-50 border border-amber-300 rounded-2xl text-xs text-amber-900 flex items-start gap-2.5">
-                    <AlertTriangle size={16} className="text-amber-700 shrink-0 mt-0.5" />
+                  <div className="p-3.5 bg-[#f8f7f2] border border-[#f6e9d6] rounded-2xl text-xs text-teal-950 flex items-start gap-2.5">
+                    <AlertTriangle size={16} className="text-teal-800 shrink-0 mt-0.5" />
                     <div>
                       <strong className="font-bold">Contact Conflict Flagged:</strong>
                       <p className="mt-0.5">{leadDetail.conflictNotes || "Email and phone match different records. Please review before taking action."}</p>
@@ -1970,14 +1966,14 @@ export default function AdminCrmPage() {
                 )}
 
                 {/* Status & Priority Ribbon */}
-                <div className="bg-[#fbf8f4] border border-[#f0e4d7] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="bg-[#f8f7f2] border border-[#f0e4d7] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <span className="text-[10px] font-bold text-stone-400 uppercase">Current Stage</span>
                     <div className="mt-1">
                       <select
                         value={leadDetail.status}
                         onChange={(e) => handleUpdateStage(leadDetail.id, e.target.value)}
-                        className="bg-white border border-[#ecdccb] text-xs font-bold text-stone-900 rounded-xl px-3 py-1.5 focus:outline-hidden cursor-pointer"
+                        className="bg-white border border-[#e5e9e5] text-xs font-bold text-stone-900 rounded-xl px-3 py-1.5 focus:outline-hidden cursor-pointer"
                       >
                         {STAGES.map((s) => (
                           <option key={s.key} value={s.key}>
@@ -2090,7 +2086,7 @@ export default function AdminCrmPage() {
 
                   <button
                     onClick={() => setShowFollowUpModal(true)}
-                    className="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-[#942008] to-[#c4431d] text-white text-xs font-bold hover:opacity-95 transition-opacity flex items-center justify-center gap-1.5 shadow-xs"
+                    className="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-[#155e63] to-[#142729] text-white text-xs font-bold hover:opacity-95 transition-opacity flex items-center justify-center gap-1.5 shadow-xs"
                   >
                     <Calendar size={13} />
                     <span>Schedule Follow-up</span>
@@ -2098,7 +2094,7 @@ export default function AdminCrmPage() {
                 </div>
 
                 {/* Two-Way WhatsApp Conversation Inbox & Direct Reply */}
-                <div className="p-4 bg-[#faf8f5] border border-[#ecdccb] rounded-2xl space-y-3">
+                <div className="p-4 bg-[#f8f7f2] border border-[#e5e9e5] rounded-2xl space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <MessageSquare size={15} className="text-emerald-600" />
@@ -2112,7 +2108,7 @@ export default function AdminCrmPage() {
                           24h Window Open
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#f1f5f2] text-teal-900">
                           Outside 24h (Template)
                         </span>
                       )}
@@ -2151,7 +2147,7 @@ export default function AdminCrmPage() {
                                     ? "bg-stone-100 text-stone-900 rounded-tl-xs"
                                     : m.senderType === "AI_BOT"
                                       ? "bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-tr-xs"
-                                      : "bg-[#c4431d] text-white rounded-tr-xs"
+                                      : "bg-[#142729] text-white rounded-tr-xs"
                                     }`}
                                 >
                                   <div className="text-[10px] font-bold opacity-75 mb-0.5 flex items-center gap-1.5">
@@ -2222,7 +2218,7 @@ export default function AdminCrmPage() {
                                   ? "Reply on WhatsApp..."
                                   : "Note: Meta only delivers free text if lead messaged within 24h..."
                               }
-                              className="flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#c4431d]"
+                              className="flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#142729]"
                             />
                             <button
                               type="submit"
@@ -2302,7 +2298,7 @@ export default function AdminCrmPage() {
                         key={fu.id}
                         className={`p-3 rounded-xl border text-xs flex items-start justify-between gap-2 ${fu.status === "completed"
                           ? "bg-stone-50 border-stone-200 text-stone-500"
-                          : "bg-[#fffdfa] border-amber-200 text-stone-900"
+                          : "bg-[#fffdfa] border-[#e5e9e5] text-stone-900"
                           }`}
                       >
                         <div>
@@ -2335,7 +2331,7 @@ export default function AdminCrmPage() {
                 {leadDetail.webinarMappings && leadDetail.webinarMappings.length > 0 && (
                   <div className="space-y-2">
                     <h4 className="text-xs font-bold text-stone-900 uppercase tracking-wider flex items-center gap-1">
-                      <Sparkles size={13} className="text-[#c4431d]" /> Webinar Registrations
+                      <Sparkles size={13} className="text-[#142729]" /> Webinar Registrations
                     </h4>
                     {leadDetail.webinarMappings.map((wm: any) => (
                       <div key={wm.id} className="p-3 bg-purple-50/50 border border-purple-200 rounded-xl text-xs">
@@ -2353,11 +2349,11 @@ export default function AdminCrmPage() {
                   <h4 className="text-xs font-bold text-stone-900 uppercase tracking-wider">
                     Activity Audit Timeline
                   </h4>
-                  <div className="border-l-2 border-[#ecdccb] ml-2 space-y-4 pl-4">
+                  <div className="border-l-2 border-[#e5e9e5] ml-2 space-y-4 pl-4">
                     {leadDetail.activities &&
                       leadDetail.activities.map((act: any) => (
                         <div key={act.id} className="relative text-xs">
-                          <span className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-[#c4431d]" />
+                          <span className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-[#142729]" />
                           <div className="font-bold text-stone-900 flex items-center justify-between">
                             <span>{act.title}</span>
                             <span className="text-[10px] text-stone-400 font-normal">
@@ -2381,7 +2377,7 @@ export default function AdminCrmPage() {
               </div>
             ) : (
               <div className="flex-1 flex items-center justify-center">
-                <Loader2 size={24} className="animate-spin text-[#c4431d]" />
+                <Loader2 size={24} className="animate-spin text-[#142729]" />
               </div>
             )}
           </div>
@@ -2391,7 +2387,7 @@ export default function AdminCrmPage() {
       {/* ── MODAL: ADD LEAD ─────────────────────────────────────────────────── */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#ecdccb] space-y-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#e5e9e5] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <h3 className="text-base font-bold text-stone-900">Add New Prospective Lead</h3>
               <button onClick={() => setShowAddModal(false)} className="text-stone-400 hover:text-stone-800">
@@ -2400,8 +2396,8 @@ export default function AdminCrmPage() {
             </div>
 
             {duplicateWarning && (
-              <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-900 flex items-start gap-2">
-                <AlertTriangle size={15} className="text-amber-700 shrink-0 mt-0.5" />
+              <div className="p-3 bg-[#f8f7f2] border border-[#f6e9d6] rounded-xl text-xs text-teal-950 flex items-start gap-2">
+                <AlertTriangle size={15} className="text-teal-800 shrink-0 mt-0.5" />
                 <div>
                   <strong>Duplicate Detected:</strong> {duplicateWarning}
                 </div>
@@ -2417,7 +2413,7 @@ export default function AdminCrmPage() {
                   placeholder="e.g. Aarti Mehta"
                   value={addForm.fullName}
                   onChange={(e) => setAddForm({ ...addForm, fullName: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 text-stone-900 focus:outline-hidden focus:border-[#c4431d]"
+                  className="w-full px-3 py-2 rounded-xl border border-stone-300 text-stone-900 focus:outline-hidden focus:border-[#142729]"
                 />
               </div>
 
@@ -2429,7 +2425,7 @@ export default function AdminCrmPage() {
                     placeholder="e.g. +91 98765 43210"
                     value={addForm.phone}
                     onChange={(e) => setAddForm({ ...addForm, phone: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-stone-900 focus:outline-hidden focus:border-[#c4431d]"
+                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-stone-900 focus:outline-hidden focus:border-[#142729]"
                   />
                 </div>
 
@@ -2440,7 +2436,7 @@ export default function AdminCrmPage() {
                     placeholder="e.g. aarti@example.com"
                     value={addForm.email}
                     onChange={(e) => setAddForm({ ...addForm, email: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-stone-900 focus:outline-hidden focus:border-[#c4431d]"
+                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-stone-900 focus:outline-hidden focus:border-[#142729]"
                   />
                 </div>
               </div>
@@ -2453,7 +2449,7 @@ export default function AdminCrmPage() {
                     placeholder="e.g. Ahmedabad, Mumbai"
                     value={addForm.city}
                     onChange={(e) => setAddForm({ ...addForm, city: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-stone-900 focus:outline-hidden focus:border-[#c4431d]"
+                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-stone-900 focus:outline-hidden focus:border-[#142729]"
                   />
                 </div>
 
@@ -2517,7 +2513,7 @@ export default function AdminCrmPage() {
                     type="checkbox"
                     checked={addForm.whatsappOptIn}
                     onChange={(e) => setAddForm({ ...addForm, whatsappOptIn: e.target.checked })}
-                    className="rounded text-[#c4431d]"
+                    className="rounded text-[#142729]"
                   />
                   <span>WhatsApp marketing communication consent provided</span>
                 </label>
@@ -2526,7 +2522,7 @@ export default function AdminCrmPage() {
                     type="checkbox"
                     checked={addForm.emailOptIn}
                     onChange={(e) => setAddForm({ ...addForm, emailOptIn: e.target.checked })}
-                    className="rounded text-[#c4431d]"
+                    className="rounded text-[#142729]"
                   />
                   <span>Email updates and webinar invites consent provided</span>
                 </label>
@@ -2543,7 +2539,7 @@ export default function AdminCrmPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#942008] to-[#c4431d] text-white font-bold hover:opacity-95"
+                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#155e63] to-[#142729] text-white font-bold hover:opacity-95"
                 >
                   {isSubmitting ? "Saving..." : "Create Lead"}
                 </button>
@@ -2556,7 +2552,7 @@ export default function AdminCrmPage() {
       {/* ── MODAL: SCHEDULE FOLLOW-UP ───────────────────────────────────────── */}
       {showFollowUpModal && (
         <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#ecdccb] space-y-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#e5e9e5] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <h3 className="text-base font-bold text-stone-900">Schedule Follow-up</h3>
               <button onClick={() => setShowFollowUpModal(false)} className="text-stone-400 hover:text-stone-800">
@@ -2608,7 +2604,7 @@ export default function AdminCrmPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#942008] to-[#c4431d] text-white font-bold"
+                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#155e63] to-[#142729] text-white font-bold"
                 >
                   Schedule
                 </button>
@@ -2621,7 +2617,7 @@ export default function AdminCrmPage() {
       {/* ── MODAL: LOG ACTIVITY ─────────────────────────────────────────────── */}
       {showActivityModal && (
         <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#ecdccb] space-y-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#e5e9e5] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <h3 className="text-base font-bold text-stone-900">Log Interaction / Activity</h3>
               <button onClick={() => setShowActivityModal(false)} className="text-stone-400 hover:text-stone-800">
@@ -2677,7 +2673,7 @@ export default function AdminCrmPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#942008] to-[#c4431d] text-white font-bold"
+                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#155e63] to-[#142729] text-white font-bold"
                 >
                   Save Activity
                 </button>
@@ -2690,7 +2686,7 @@ export default function AdminCrmPage() {
       {/* ── MODAL: CONVERT TO STUDENT ───────────────────────────────────────── */}
       {showConvertModal && (
         <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#ecdccb] space-y-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#e5e9e5] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <h3 className="text-base font-bold text-stone-900">Mark Lead as Converted</h3>
               <button onClick={() => setShowConvertModal(false)} className="text-stone-400 hover:text-stone-800">

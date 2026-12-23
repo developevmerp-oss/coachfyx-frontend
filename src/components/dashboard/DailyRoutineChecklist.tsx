@@ -174,142 +174,132 @@ export const DailyRoutineChecklist = ({
     (completedItems.length / ROUTINE_ITEMS_CONFIG.length) * 100
   );
 
+  const HABIT_ICON_STYLES = [
+    'bg-[#fdebe6] text-[#d9583b]',
+    'bg-[#e8f4fc] text-[#1d72b8]',
+    'bg-[#efeafd] text-[#6d4ce6]',
+    'bg-[#fce7f3] text-[#be185d]',
+    'bg-[#fef6d8] text-[#b47b09]',
+    'bg-[#f6e9d6] text-[#4b7c18]',
+  ];
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2 }}
-      className="bg-white/95 border border-[#ecdccb] p-5 sm:p-6 rounded-3xl h-full shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex flex-col justify-between"
+      className="bg-white border border-stone-200/80 p-5 sm:p-6 rounded-3xl shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex flex-col justify-between"
     >
       <div>
         {/* Header */}
-        <div className="flex items-start justify-between gap-2 mb-2">
-          <div>
-            <div className="flex items-center gap-1.5">
-              <Flame size={18} className="text-[#e86034] shrink-0" />
-              <h2 className="text-base sm:text-lg font-bold text-stone-900 leading-tight">
+        <div className="flex items-start justify-between gap-3 flex-wrap mb-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-full bg-[#f6e9d6] border border-[#ebd2b0] flex items-center justify-center text-[#4b7c18] shrink-0">
+              <Target size={18} />
+            </div>
+            <div className="min-w-0">
+              <span className="block text-[10px] font-bold uppercase tracking-widest text-stone-400 leading-none">
+                DAILY RITUAL
+              </span>
+              <h2 className="text-base sm:text-lg font-extrabold text-stone-900 leading-tight mt-0.5">
                 Daily Habit Streak
               </h2>
             </div>
-            <p className="text-xs sm:text-xs text-stone-500 mt-0.5 leading-snug">
-              Complete your 6 habits daily to build consistency.
-            </p>
           </div>
 
-          {/* Right badge: Flame + Days count */}
-          <div className="flex flex-col items-center justify-center shrink-0">
-            <Flame size={16} className="text-[#e86034]" />
-            <span className="text-xs sm:text-xs font-black text-stone-900 leading-tight">
-              {streak || 0} Days
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fdebe6] text-[#d9583b] text-xs font-bold">
+              <Flame size={13} className="shrink-0" />
+              <span>{streak || 0}-day streak</span>
+            </span>
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-stone-100 text-stone-600 text-xs font-bold">
+              {completedItems.length}/{ROUTINE_ITEMS_CONFIG.length} done
             </span>
           </div>
         </div>
 
-        {/* Progress Bar & Text */}
-        <div className="space-y-1.5 mt-2.5">
-          <div className="flex justify-between text-xs sm:text-xs font-semibold text-stone-600">
-            <span>
-              {completedItems.length} of {ROUTINE_ITEMS_CONFIG.length} Habits Completed
-            </span>
-            <span className="text-stone-900 font-bold">{progressPercent}%</span>
-          </div>
-          <div className="w-full bg-[#f4eee6] rounded-full h-1.5 sm:h-2 overflow-hidden">
-            <div
-              className="bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] h-full rounded-full transition-all duration-500"
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
-        </div>
+        <p className="text-xs sm:text-sm text-stone-500 leading-snug mb-4">
+          Complete your 6 habits daily to build consistency and earn bonus XP.
+        </p>
 
-        {/* 6 Habit Cards with Icon, Title, and Checklist button below title */}
-        <div className="mt-3.5 sm:mt-4">
-          <div className="grid grid-cols-6 gap-1.5 sm:gap-2 items-start">
-            {ROUTINE_ITEMS_CONFIG.map((item) => {
-              const isDone = completedItems.includes(item.id);
-              const Icon = item.icon;
+        {/* 6 Habit Cards in 3x2 Responsive Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5 sm:gap-3">
+          {ROUTINE_ITEMS_CONFIG.map((item, idx) => {
+            const isDone = completedItems.includes(item.id);
+            const Icon = item.icon;
+            const iconStyle = HABIT_ICON_STYLES[idx % HABIT_ICON_STYLES.length];
 
-              return (
-                <div
-                  key={item.id}
-                  className="relative flex flex-col items-center"
-                  onMouseEnter={() => setActiveTooltip(item.id)}
-                  onMouseLeave={() => setActiveTooltip(null)}
-                >
-                  {/* Top Habit Icon Button (Toggle on click) */}
-                  <button
-                    type="button"
-                    onClick={() => toggleItem(item.id)}
-                    disabled={isDayDone || isSyncing}
-                    className={`w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center transition-all shadow-2xs cursor-pointer ${
-                      isDone
-                        ? 'bg-[#e86034] text-white border border-[#d24e23] scale-105'
-                        : 'bg-[#fff4ed] text-[#e86034] border border-[#fcdcd0] hover:bg-[#ffe8dc] hover:scale-105'
-                    } ${isDayDone ? 'cursor-default' : ''}`}
-                    title={
-                      isDayDone
-                        ? 'Completed for today (locked)'
-                        : isDone
-                        ? '✓ Completed (Click to undo)'
-                        : `Click to complete ${item.title}`
-                    }
-                  >
-                    {isDone ? (
-                      <Check size={18} strokeWidth={3} />
-                    ) : (
-                      <Icon size={18} />
-                    )}
-                  </button>
-
-                  {/* Habit Title */}
-                  <span
-                    className={`text-xs sm:text-xs font-bold text-center leading-tight mt-1.5 line-clamp-2 px-0.5 transition-colors ${
-                      isDone ? 'text-[#c4431d]' : 'text-stone-700'
-                    }`}
-                    title={item.title}
-                  >
-                    {item.title}
-                  </span>
-
-                  {/* Hover Tooltip showing habit details */}
-                  {activeTooltip === item.id && (
-                    <div className="absolute bottom-full mb-2 z-30 pointer-events-none w-44 p-2 rounded-xl bg-stone-900 text-white text-xs shadow-xl text-center animate-in fade-in zoom-in-95 duration-150">
-                      <p className="font-bold text-[#fde5d6]">
-                        {item.title}
-                      </p>
-                      <p className="text-stone-300 mt-0.5 leading-tight text-xs">
-                        {item.subtitle}
-                      </p>
-                      <p className="text-[#fbdcd0] font-semibold mt-1">
-                        {isDayDone
-                          ? '✓ Completed today (Locked)'
-                          : isDone
-                          ? '✓ Done for today'
-                          : '○ Click icon to mark done'}
-                      </p>
-                    </div>
-                  )}
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => toggleItem(item.id)}
+                disabled={isDayDone || isSyncing}
+                onMouseEnter={() => setActiveTooltip(item.id)}
+                onMouseLeave={() => setActiveTooltip(null)}
+                className={`relative flex items-center justify-between gap-2.5 p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                  isDone
+                    ? 'bg-[#f1f5f2] border-[#f6e9d6]'
+                    : 'bg-stone-50/60 hover:bg-white border-stone-200/80 hover:border-stone-300'
+                } ${isDayDone ? 'cursor-default' : ''}`}
+                title={
+                  isDayDone
+                    ? 'Completed for today (locked)'
+                    : isDone
+                    ? '✓ Completed (Click to undo)'
+                    : `Click to complete ${item.title}`
+                }
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${iconStyle}`}>
+                    <Icon size={16} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className={`text-xs font-bold truncate ${isDone ? 'text-[#142729]' : 'text-stone-900'}`}>
+                      {item.title}
+                    </p>
+                    <p className="text-[11px] text-stone-500 truncate mt-0.5">
+                      {item.subtitle}
+                    </p>
+                  </div>
                 </div>
-              );
-            })}
-          </div>
+
+                <div
+                  className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-all ${
+                    isDone
+                      ? 'bg-[#142729] text-[#d69b53]'
+                      : 'border border-stone-300 bg-white'
+                  }`}
+                >
+                  {isDone && <Check size={11} strokeWidth={3} />}
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Bottom Footer Status: single check notice when completed today */}
-      <div className="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+      {/* Bottom Progress Bar & XP Pill */}
+      <div className="mt-4 pt-3.5 border-t border-stone-100 flex items-center gap-3">
+        <div className="flex-1 bg-stone-100 rounded-full h-1.5 overflow-hidden">
+          <div
+            className="bg-[#142729] h-full rounded-full transition-all duration-500"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
+        <span className="text-xs font-semibold text-stone-500 shrink-0">
+          {completedItems.length}/{ROUTINE_ITEMS_CONFIG.length} done
+        </span>
         {isDayDone ? (
-          <span className="flex items-center gap-1 font-bold text-emerald-600">
-            <CheckCircle2 size={13} />
-            <span>All 6 habits completed today! (+10 XP claimed)</span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#f6e9d6] text-[#3d6b14] text-[11px] font-bold shrink-0">
+            <CheckCircle2 size={12} />
+            <span>+10 XP claimed</span>
           </span>
         ) : (
-          <span className="flex items-center gap-1 font-medium text-stone-400">
-            <span className="text-emerald-500 font-bold">✓</span> Complete all 6 daily for streak
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#fef6d8] text-[#9a6b08] text-[11px] font-bold shrink-0">
+            +10 XP / day
           </span>
         )}
-        <span className="text-[#e86034] font-bold">
-          {isDayDone ? 'Completed' : '+10 XP / day'}
-        </span>
       </div>
     </motion.div>
   );

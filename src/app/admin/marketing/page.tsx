@@ -84,7 +84,7 @@ const EVENT_DEFINITIONS = [
     label: "Lead (Lead)",
     description: "Fires when visitors register for free webinars or submit enquiry forms.",
     badge: "Marketing",
-    badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
+    badgeColor: "bg-[#f8f7f2] text-teal-800 border-[#e5e9e5]",
   },
   {
     key: "registration" as keyof MetaEventsState,
@@ -116,7 +116,7 @@ const EVENT_DEFINITIONS = [
     label: "Initiate Checkout (InitiateCheckout)",
     description: "Fires whenever a student clicks 'Upgrade / Subscribe' and opens the checkout dialog.",
     badge: "Funnel",
-    badgeColor: "bg-[#fde5d6] text-[#942008] border-[#f5ded0]",
+    badgeColor: "bg-[#f8f7f2] text-[#155e63] border-[#e5e9e5]",
   },
   {
     key: "purchase" as keyof MetaEventsState,
@@ -791,11 +791,9 @@ export default function AdminMarketingPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -807,7 +805,7 @@ export default function AdminMarketingPage() {
           <button
             onClick={() => fetchSettings()}
             disabled={isLoading}
-            className="px-3.5 py-2 text-xs font-bold text-stone-600 bg-white border border-[#ecdccb] rounded-xl hover:bg-stone-100 transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+            className="px-3.5 py-2 text-xs font-bold text-stone-600 bg-white border border-[#e5e9e5] rounded-xl hover:bg-stone-100 transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
           >
             <RefreshCw size={13} className={isLoading ? "animate-spin" : ""} />
             Refresh
@@ -815,7 +813,7 @@ export default function AdminMarketingPage() {
           <button
             onClick={() => handleSave()}
             disabled={isSaving || isLoading}
-            className="px-5 py-2 text-sm font-bold text-white bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 active:scale-95 rounded-xl transition-all shadow-md shadow-[#c4431d]/25 flex items-center gap-2 disabled:opacity-50 cursor-pointer"
+            className="px-5 py-2 text-sm font-bold text-white bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 active:scale-95 rounded-xl transition-all shadow-md shadow-[#142729]/25 flex items-center gap-2 disabled:opacity-50 cursor-pointer"
           >
             {isSaving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
             {isSaving ? "Saving..." : "Save Settings"}
@@ -844,13 +842,13 @@ export default function AdminMarketingPage() {
         ) : (
           <>
           {/* Platform Selection Tabs */}
-        <div className="flex gap-2 p-1.5 bg-white border border-[#ecdccb] rounded-2xl mb-8 shadow-sm overflow-x-auto">
+        <div className="flex gap-2 p-1.5 bg-white border border-[#e5e9e5] rounded-2xl mb-8 shadow-sm overflow-x-auto">
           <button
             onClick={() => setActiveTab("meta")}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
               activeTab === "meta"
-                ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-xs"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#fcfaf7]"
+                ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-xs"
+                : "text-stone-600 hover:text-stone-900 hover:bg-[#f1f5f2]"
             }`}
           >
             <span className="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
@@ -866,11 +864,11 @@ export default function AdminMarketingPage() {
             onClick={() => setActiveTab("social")}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
               activeTab === "social"
-                ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-xs"
-                : "text-stone-600 hover:text-stone-900 hover:bg-[#fcfaf7]"
+                ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-xs"
+                : "text-stone-600 hover:text-stone-900 hover:bg-[#f1f5f2]"
             }`}
           >
-            <Share2 size={16} className={activeTab === "social" ? "text-white" : "text-[#c4431d]"} />
+            <Share2 size={16} className={activeTab === "social" ? "text-white" : "text-[#142729]"} />
             Social Media & Instagram
             {socialPages.length > 0 && (
               <span className="ml-1.5 px-2 py-0.5 text-xs font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-400 rounded-full">
@@ -883,13 +881,13 @@ export default function AdminMarketingPage() {
             onClick={() => setActiveTab("ga4")}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
               activeTab === "ga4"
-                ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-xs"
-                : "text-stone-400 hover:text-stone-600 hover:bg-[#fcfaf7]"
+                ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-xs"
+                : "text-stone-400 hover:text-stone-600 hover:bg-[#f1f5f2]"
             }`}
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
             Google Analytics 4
-            <span className="px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-stone-100 text-stone-500 rounded-full border border-[#ecdccb]">
+            <span className="px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-stone-100 text-stone-500 rounded-full border border-[#e5e9e5]">
               Soon
             </span>
           </button>
@@ -898,13 +896,13 @@ export default function AdminMarketingPage() {
             onClick={() => setActiveTab("google_ads")}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
               activeTab === "google_ads"
-                ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-xs"
-                : "text-stone-400 hover:text-stone-600 hover:bg-[#fcfaf7]"
+                ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-xs"
+                : "text-stone-400 hover:text-stone-600 hover:bg-[#f1f5f2]"
             }`}
           >
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
             Google Ads Conversion
-            <span className="px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-stone-100 text-stone-500 rounded-full border border-[#ecdccb]">
+            <span className="px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-stone-100 text-stone-500 rounded-full border border-[#e5e9e5]">
               Soon
             </span>
           </button>
@@ -913,13 +911,13 @@ export default function AdminMarketingPage() {
             onClick={() => setActiveTab("tiktok")}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
               activeTab === "tiktok"
-                ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-xs"
-                : "text-stone-400 hover:text-stone-600 hover:bg-[#fcfaf7]"
+                ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-xs"
+                : "text-stone-400 hover:text-stone-600 hover:bg-[#f1f5f2]"
             }`}
           >
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
             TikTok Pixel
-            <span className="px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-stone-100 text-stone-500 rounded-full border border-[#ecdccb]">
+            <span className="px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-stone-100 text-stone-500 rounded-full border border-[#e5e9e5]">
               Soon
             </span>
           </button>
@@ -928,10 +926,10 @@ export default function AdminMarketingPage() {
         {activeTab === "social" ? (
           <div className="space-y-8 animate-fade-in">
             {/* Social Header Banner */}
-            <div className="bg-white rounded-3xl border border-[#ecdccb] p-6 sm:p-8 shadow-sm">
+            <div className="bg-white rounded-3xl border border-[#e5e9e5] p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-200/80">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#942008] via-[#c4431d] to-[#ea580c] text-white flex items-center justify-center shrink-0 shadow-md">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#155e63] via-[#142729] to-[#155e63] text-white flex items-center justify-center shrink-0 shadow-md">
                     <Share2 size={24} />
                   </div>
                   <div>
@@ -947,7 +945,7 @@ export default function AdminMarketingPage() {
                     type="button"
                     onClick={handleRunPreflight}
                     disabled={isPreflightLoading}
-                    className="px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#942008] to-[#c4431d] hover:opacity-95 rounded-xl transition flex items-center gap-1.5 cursor-pointer shadow-xs disabled:opacity-50"
+                    className="px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#155e63] to-[#142729] hover:opacity-95 rounded-xl transition flex items-center gap-1.5 cursor-pointer shadow-xs disabled:opacity-50"
                   >
                     <ShieldCheck size={14} className={isPreflightLoading ? "animate-spin" : ""} />
                     {isPreflightLoading ? "Auditing..." : "Safe Preflight Audit"}
@@ -970,11 +968,11 @@ export default function AdminMarketingPage() {
                   Discovered Pages & Instagram Business Accounts
                 </h3>
                 {socialPages.length === 0 ? (
-                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-sm flex items-start gap-3">
-                    <AlertCircle size={20} className="shrink-0 text-amber-600 mt-0.5" />
+                  <div className="p-4 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] text-teal-900 text-sm flex items-start gap-3">
+                    <AlertCircle size={20} className="shrink-0 text-teal-800 mt-0.5" />
                     <div>
                       <p className="font-semibold">No Meta Pages connected yet</p>
-                      <p className="text-xs text-amber-700 mt-1">
+                      <p className="text-xs text-teal-800 mt-1">
                         Configure <code className="font-mono bg-white/70 px-1 py-0.5 rounded">META_SYSTEM_USER_TOKEN</code> or{" "}
                         <code className="font-mono bg-white/70 px-1 py-0.5 rounded">META_PAGE_ACCESS_TOKEN</code> in your environment, or test your token below.
                       </p>
@@ -1000,7 +998,7 @@ export default function AdminMarketingPage() {
                         }}
                         className={`p-4 rounded-2xl border transition-all cursor-pointer ${
                           selectedPageId === page.id
-                            ? "bg-[#faf6f0] border-[#c4431d] shadow-sm"
+                            ? "bg-[#faf6f0] border-[#142729] shadow-sm"
                             : "bg-stone-50 border-stone-200 hover:border-stone-300"
                         }`}
                       >
@@ -1026,9 +1024,9 @@ export default function AdminMarketingPage() {
 
             {/* Social Post Composer */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              <div className="lg:col-span-2 bg-white rounded-3xl border border-[#ecdccb] p-6 sm:p-8 shadow-sm">
+              <div className="lg:col-span-2 bg-white rounded-3xl border border-[#e5e9e5] p-6 sm:p-8 shadow-sm">
                 <h3 className="text-lg font-bold text-stone-900 mb-4 flex items-center gap-2">
-                  <Send size={18} className="text-[#c4431d]" />
+                  <Send size={18} className="text-[#142729]" />
                   <span>Publish New Social Media Post</span>
                 </h3>
 
@@ -1089,7 +1087,7 @@ export default function AdminMarketingPage() {
                       value={socialMessage}
                       onChange={(e) => setSocialMessage(e.target.value)}
                       placeholder="Announce masterclass, share student artwork, or post workshop updates..."
-                      className="w-full p-4 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#c4431d] text-sm text-stone-900"
+                      className="w-full p-4 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#142729] text-sm text-stone-900"
                       required
                     />
                     <div className="text-right text-xs text-stone-400 mt-1">
@@ -1107,9 +1105,9 @@ export default function AdminMarketingPage() {
                       </label>
                       <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold transition cursor-pointer self-start sm:self-auto">
                         {isUploadingSocialMedia ? (
-                          <Loader2 size={13} className="animate-spin text-[#c4431d]" />
+                          <Loader2 size={13} className="animate-spin text-[#142729]" />
                         ) : (
-                          <Upload size={13} className="text-[#c4431d]" />
+                          <Upload size={13} className="text-[#142729]" />
                         )}
                         <span>{isUploadingSocialMedia ? "Uploading..." : "Upload Image / Video"}</span>
                         <input
@@ -1131,7 +1129,7 @@ export default function AdminMarketingPage() {
                           if (!e.target.value) setUploadedSocialUrl(null);
                         }}
                         placeholder="Upload a file above OR paste https://... image/video URL"
-                        className="flex-1 p-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#c4431d] text-sm text-stone-900"
+                        className="flex-1 p-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#142729] text-sm text-stone-900"
                         required={socialTargetPlatform === "INSTAGRAM_BUSINESS"}
                       />
                       {socialImageUrl && (
@@ -1184,7 +1182,7 @@ export default function AdminMarketingPage() {
                       value={socialLink}
                       onChange={(e) => setSocialLink(e.target.value)}
                       placeholder="https://www.ravishingarthub.com/courses"
-                      className="w-full p-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#c4431d] text-sm text-stone-900"
+                      className="w-full p-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#142729] text-sm text-stone-900"
                     />
                   </div>
 
@@ -1192,7 +1190,7 @@ export default function AdminMarketingPage() {
                     <button
                       type="submit"
                       disabled={isPublishingSocial || !socialMessage.trim()}
-                      className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-sm shadow-md shadow-[#c4431d]/25 flex items-center justify-center gap-2 disabled:opacity-50 transition cursor-pointer"
+                      className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-bold text-sm shadow-md shadow-[#142729]/25 flex items-center justify-center gap-2 disabled:opacity-50 transition cursor-pointer"
                     >
                       {isPublishingSocial ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
                       {isPublishingSocial ? "Publishing to Meta..." : "Publish Post Live"}
@@ -1204,9 +1202,9 @@ export default function AdminMarketingPage() {
               {/* Social Insights & Token Inspector */}
               <div className="space-y-6">
                 {/* Insights Card */}
-                <div className="bg-white rounded-3xl border border-[#ecdccb] p-6 shadow-sm">
+                <div className="bg-white rounded-3xl border border-[#e5e9e5] p-6 shadow-sm">
                   <h3 className="font-bold text-stone-900 mb-4 flex items-center gap-2">
-                    <Sparkles size={18} className="text-amber-500" />
+                    <Sparkles size={18} className="text-teal-700" />
                     <span>Audience & Engagement Insights</span>
                   </h3>
 
@@ -1250,9 +1248,9 @@ export default function AdminMarketingPage() {
                 </div>
 
                 {/* Token Health Tester */}
-                <div className="bg-white rounded-3xl border border-[#ecdccb] p-6 shadow-sm">
+                <div className="bg-white rounded-3xl border border-[#e5e9e5] p-6 shadow-sm">
                   <h3 className="font-bold text-stone-900 mb-2 flex items-center gap-2">
-                    <Key size={18} className="text-[#c4431d]" />
+                    <Key size={18} className="text-[#142729]" />
                     <span>Meta Token Health Tester</span>
                   </h3>
                   <p className="text-xs text-stone-500 mb-3">
@@ -1265,7 +1263,7 @@ export default function AdminMarketingPage() {
                       value={testTokenInput}
                       onChange={(e) => setTestTokenInput(e.target.value)}
                       placeholder="Paste token or leave empty to test env token..."
-                      className="w-full p-2.5 rounded-xl border border-stone-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#c4431d]"
+                      className="w-full p-2.5 rounded-xl border border-stone-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#142729]"
                     />
                     <button
                       type="button"
@@ -1304,11 +1302,11 @@ export default function AdminMarketingPage() {
             </div>
 
             {/* Live Social Media Feed (Facebook & Instagram Posts) */}
-            <div className="bg-white rounded-3xl border border-[#ecdccb] p-6 sm:p-8 shadow-sm">
+            <div className="bg-white rounded-3xl border border-[#e5e9e5] p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-stone-200/80">
                 <div>
                   <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
-                    <Globe size={18} className="text-[#c4431d]" />
+                    <Globe size={18} className="text-[#142729]" />
                     <span>Live Published Posts &amp; Engagement</span>
                   </h3>
                   <p className="text-xs text-stone-500 mt-1">
@@ -1330,7 +1328,7 @@ export default function AdminMarketingPage() {
                       onClick={() => setSocialFeedFilter(pill.id)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
                         socialFeedFilter === pill.id
-                          ? "bg-[#c4431d] text-white border-[#c4431d]"
+                          ? "bg-[#142729] text-white border-[#142729]"
                           : "bg-stone-50 text-stone-600 border-stone-200 hover:bg-stone-100"
                       }`}
                     >
@@ -1351,7 +1349,7 @@ export default function AdminMarketingPage() {
               </div>
 
               {(socialFeedMeta.errors?.facebook || socialFeedMeta.errors?.instagram) && (
-                <div className="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 space-y-1">
+                <div className="mt-4 p-3 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] text-xs text-teal-900 space-y-1">
                   {socialFeedMeta.errors?.facebook && (
                     <div><strong>Facebook Feed Notice:</strong> {socialFeedMeta.errors.facebook}</div>
                   )}
@@ -1363,7 +1361,7 @@ export default function AdminMarketingPage() {
 
               {socialLoading && socialPosts.length === 0 ? (
                 <div className="py-12 text-center text-sm text-stone-500 flex items-center justify-center gap-2">
-                  <Loader2 size={18} className="animate-spin text-[#c4431d]" />
+                  <Loader2 size={18} className="animate-spin text-[#142729]" />
                   <span>Loading live posts from Meta...</span>
                 </div>
               ) : (() => {
@@ -1495,7 +1493,7 @@ export default function AdminMarketingPage() {
                                 href={post.permalink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 font-bold text-[#c4431d] hover:underline ml-0.5"
+                                className="inline-flex items-center gap-1 font-bold text-[#142729] hover:underline ml-0.5"
                               >
                                 <span>View</span>
                                 <ExternalLink size={12} />
@@ -1511,11 +1509,11 @@ export default function AdminMarketingPage() {
             </div>
 
             {/* Real-Time Page Feed Webhook Activity */}
-            <div className="bg-white rounded-3xl border border-[#ecdccb] p-6 sm:p-8 shadow-sm">
+            <div className="bg-white rounded-3xl border border-[#e5e9e5] p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200/80">
                 <div>
                   <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-                    <Zap size={17} className="text-[#c4431d]" />
+                    <Zap size={17} className="text-[#142729]" />
                     <span>Real-Time Page Feed Webhook Activity</span>
                   </h3>
                   <p className="text-xs text-stone-500 mt-0.5">
@@ -1564,7 +1562,7 @@ export default function AdminMarketingPage() {
             </div>
           </div>
         ) : activeTab !== "meta" ? (
-          <div className="bg-white rounded-3xl border border-[#ecdccb] p-12 text-center shadow-sm">
+          <div className="bg-white rounded-3xl border border-[#e5e9e5] p-12 text-center shadow-sm">
             <div className="w-16 h-16 bg-stone-100 text-stone-400 rounded-3xl flex items-center justify-center mx-auto mb-4">
               <Layers size={28} />
             </div>
@@ -1575,7 +1573,7 @@ export default function AdminMarketingPage() {
             </p>
             <button
               onClick={() => setActiveTab("meta")}
-              className="px-5 py-2 text-xs font-bold bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white rounded-xl hover:opacity-95 transition-all shadow-xs cursor-pointer"
+              className="px-5 py-2 text-xs font-bold bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white rounded-xl hover:opacity-95 transition-all shadow-xs cursor-pointer"
             >
               Back to Meta Pixel
             </button>
@@ -1583,7 +1581,7 @@ export default function AdminMarketingPage() {
         ) : (
           <div className="space-y-8">
             {/* Status Overview Card */}
-            <div className="bg-white rounded-3xl border border-[#ecdccb] p-6 sm:p-8 shadow-sm">
+            <div className="bg-white rounded-3xl border border-[#e5e9e5] p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-stone-200/80">
                 <div className="flex items-start gap-4">
                   <div
@@ -1603,7 +1601,7 @@ export default function AdminMarketingPage() {
                           Active & Tracking
                         </span>
                       ) : (
-                        <span className="px-2.5 py-0.5 text-xs font-black uppercase tracking-wider bg-stone-100 text-stone-600 rounded-full border border-[#ecdccb]">
+                        <span className="px-2.5 py-0.5 text-xs font-black uppercase tracking-wider bg-stone-100 text-stone-600 rounded-full border border-[#e5e9e5]">
                           Inactive / Standby
                         </span>
                       )}
@@ -1648,7 +1646,7 @@ export default function AdminMarketingPage() {
                       value={pixelId}
                       onChange={(e) => setPixelId(e.target.value.trim())}
                       placeholder="e.g. 123456789012345"
-                      className="w-full px-4 py-3 bg-[#fcfaf7] border border-[#ecdccb] rounded-2xl text-stone-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#c4431d]/20 focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-all"
+                      className="w-full px-4 py-3 bg-[#f1f5f2] border border-[#e5e9e5] rounded-2xl text-stone-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#142729]/20 focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-all"
                     />
                   </div>
                   <button
@@ -1656,13 +1654,13 @@ export default function AdminMarketingPage() {
                     onClick={handleTestPixel}
                     className="px-4 py-3 text-xs font-bold text-stone-700 bg-stone-100 hover:bg-stone-200 active:scale-95 rounded-2xl transition-all whitespace-nowrap flex items-center justify-center gap-1.5"
                   >
-                    <Zap size={14} className="text-amber-500" />
+                    <Zap size={14} className="text-teal-700" />
                     Test Pixel
                   </button>
                 </div>
 
                 {pixelId && !isNumericOnly && (
-                  <p className="text-xs text-amber-600 font-bold mt-2 flex items-center gap-1.5">
+                  <p className="text-xs text-teal-800 font-bold mt-2 flex items-center gap-1.5">
                     <AlertCircle size={13} />
                     Note: Meta Pixel IDs usually contain only numbers (15-16 digits). Please verify.
                   </p>
@@ -1676,7 +1674,7 @@ export default function AdminMarketingPage() {
             </div>
 
             {/* Granular Event Switches */}
-            <div className="bg-white rounded-3xl border border-[#ecdccb] p-6 sm:p-8 shadow-sm">
+            <div className="bg-white rounded-3xl border border-[#e5e9e5] p-6 sm:p-8 shadow-sm">
               <div className="flex items-center justify-between pb-6 border-b border-stone-200/80 mb-6">
                 <div>
                   <h2 className="text-lg font-black text-stone-900">Conversion Event Triggers</h2>
@@ -1699,8 +1697,8 @@ export default function AdminMarketingPage() {
                       onClick={() => handleToggleEvent(evt.key)}
                       className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start justify-between gap-4 select-none ${
                         isChecked
-                          ? "bg-[#fcfaf7]/70 border-stone-300 hover:border-stone-400"
-                          : "bg-white border-[#ecdccb] opacity-60 hover:opacity-80"
+                          ? "bg-[#f1f5f2]/70 border-stone-300 hover:border-stone-400"
+                          : "bg-white border-[#e5e9e5] opacity-60 hover:opacity-80"
                       }`}
                     >
                       <div className="space-y-1">
@@ -1723,7 +1721,7 @@ export default function AdminMarketingPage() {
                             handleToggleEvent(evt.key);
                           }}
                           className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                            isChecked ? "bg-[#c4431d]" : "bg-stone-300"
+                            isChecked ? "bg-[#142729]" : "bg-stone-300"
                           }`}
                         >
                           <span
@@ -1813,7 +1811,7 @@ export default function AdminMarketingPage() {
             </div>
 
             {/* Bottom Save Bar */}
-            <div className="sticky bottom-6 p-4 bg-white/90 backdrop-blur-md border border-[#ecdccb] rounded-2xl shadow-xl flex items-center justify-between gap-4">
+            <div className="sticky bottom-6 p-4 bg-white/90 backdrop-blur-md border border-[#e5e9e5] rounded-2xl shadow-xl flex items-center justify-between gap-4">
               <div className="text-xs text-stone-500 hidden sm:block">
                 All changes take effect immediately across all marketing pages upon saving.
               </div>
@@ -1829,7 +1827,7 @@ export default function AdminMarketingPage() {
                   type="button"
                   onClick={() => handleSave()}
                   disabled={isSaving || isLoading}
-                  className="px-6 py-2.5 text-sm font-bold text-white bg-[#c4431d] hover:bg-rose-700 active:scale-95 rounded-xl transition-all shadow-md shadow-rose-200 flex items-center gap-2 disabled:opacity-50"
+                  className="px-6 py-2.5 text-sm font-bold text-white bg-[#142729] hover:bg-rose-700 active:scale-95 rounded-xl transition-all shadow-md shadow-rose-200 flex items-center gap-2 disabled:opacity-50"
                 >
                   {isSaving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
                   {isSaving ? "Saving Settings..." : "Save Marketing Settings"}
@@ -1847,7 +1845,7 @@ export default function AdminMarketingPage() {
             <div className="bg-white rounded-3xl border border-stone-200 shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-stone-200">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#942008] to-[#c4431d] text-white flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#155e63] to-[#142729] text-white flex items-center justify-center">
                     <ShieldCheck size={20} />
                   </div>
                   <div>
@@ -1931,7 +1929,7 @@ export default function AdminMarketingPage() {
                           className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
                             cap.status === "READY"
                               ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                              : "bg-amber-50 text-amber-700 border border-amber-200"
+                              : "bg-[#f8f7f2] text-teal-800 border border-[#e5e9e5]"
                           }`}
                         >
                           {cap.status}
@@ -1987,7 +1985,7 @@ export default function AdminMarketingPage() {
                         href={activeCommentPost.permalink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#c4431d] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#142729] hover:underline"
                       >
                         <span>Open Live</span>
                         <ExternalLink size={12} />
@@ -2028,13 +2026,13 @@ export default function AdminMarketingPage() {
                     value={newPostCommentText}
                     onChange={(e) => setNewPostCommentText(e.target.value)}
                     placeholder="Write a comment..."
-                    className="flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#c4431d]"
+                    className="flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#142729]"
                   />
                   <button
                     type="button"
                     disabled={replySubmitting || !newPostCommentText.trim()}
                     onClick={() => handleSubmitCommentReply(activeCommentPost.id, "post", newPostCommentText)}
-                    className="px-4 py-2 rounded-xl bg-[#c4431d] hover:bg-[#a83514] text-white text-xs font-bold disabled:opacity-50 transition cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#142729] hover:bg-[#a83514] text-white text-xs font-bold disabled:opacity-50 transition cursor-pointer"
                   >
                     {replySubmitting ? "Posting..." : "Comment"}
                   </button>
@@ -2044,11 +2042,11 @@ export default function AdminMarketingPage() {
               {/* Comments Thread List */}
               {commentsLoading ? (
                 <div className="py-8 flex items-center justify-center gap-2 text-sm text-stone-500">
-                  <Loader2 size={18} className="animate-spin text-[#c4431d]" />
+                  <Loader2 size={18} className="animate-spin text-[#142729]" />
                   <span>Loading comments from Meta...</span>
                 </div>
               ) : commentsError ? (
-                <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
+                <div className="p-4 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] text-xs text-teal-900">
                   <strong>Meta Comments Notice:</strong> {commentsError}
                 </div>
               ) : postComments.length === 0 ? (
@@ -2076,7 +2074,7 @@ export default function AdminMarketingPage() {
                             setReplyingToCommentId(replyingToCommentId === c.id ? null : c.id);
                             setCommentReplyText("");
                           }}
-                          className="text-xs font-bold text-[#c4431d] hover:underline cursor-pointer"
+                          className="text-xs font-bold text-[#142729] hover:underline cursor-pointer"
                         >
                           {replyingToCommentId === c.id ? "Cancel" : "Reply"}
                         </button>
@@ -2089,7 +2087,7 @@ export default function AdminMarketingPage() {
                             value={commentReplyText}
                             onChange={(e) => setCommentReplyText(e.target.value)}
                             placeholder={`Reply to ${c.authorName}...`}
-                            className="flex-1 rounded-xl border border-stone-300 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#c4431d]"
+                            className="flex-1 rounded-xl border border-stone-300 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#142729]"
                           />
                           <button
                             type="button"
@@ -2103,7 +2101,7 @@ export default function AdminMarketingPage() {
                       )}
 
                       {Array.isArray(c.replies) && c.replies.length > 0 && (
-                        <div className="mt-2 pl-4 border-l-2 border-orange-200 space-y-2">
+                        <div className="mt-2 pl-4 border-l-2 border-teal-200 space-y-2">
                           {c.replies.map((r: any) => (
                             <div key={r.id} className="text-xs bg-stone-50 p-2.5 rounded-xl">
                               <div className="flex items-center justify-between">
@@ -2151,7 +2149,7 @@ export default function AdminMarketingPage() {
               <div className="flex items-center justify-between border-b border-stone-200 pb-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Pencil size={16} className="text-[#c4431d]" />
+                    <Pencil size={16} className="text-[#142729]" />
                     <h3 className="text-base font-bold text-stone-900">
                       Edit {editingPost.platform === "instagram" ? "Instagram" : "Facebook"} Post
                     </h3>
@@ -2207,17 +2205,17 @@ export default function AdminMarketingPage() {
                   </button>
                 </div>
               ) : (
-                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2">
+                <div className="p-3 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] text-xs text-teal-950 space-y-2">
                   <div>
                     <strong>Meta Instagram API Rule:</strong> Instagram does not allow editing captions or swapping images on an already-published post ID in place. Saving publishes your updated post first, then removes the previous one (if permitted by your token).
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-amber-200/70">
-                    <span className="font-bold text-amber-950">Quick In-Place Comment Control:</span>
+                  <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[#e5e9e5]/70">
+                    <span className="font-bold text-teal-950">Quick In-Place Comment Control:</span>
                     <button
                       type="button"
                       disabled={isTogglingComments}
                       onClick={() => handleToggleInstagramComments(true)}
-                      className="px-2.5 py-1 rounded-lg bg-white border border-amber-300 hover:bg-emerald-50 text-emerald-800 font-bold text-[11px] cursor-pointer disabled:opacity-50"
+                      className="px-2.5 py-1 rounded-lg bg-white border border-[#f6e9d6] hover:bg-emerald-50 text-emerald-800 font-bold text-[11px] cursor-pointer disabled:opacity-50"
                     >
                       Enable Comments
                     </button>
@@ -2225,7 +2223,7 @@ export default function AdminMarketingPage() {
                       type="button"
                       disabled={isTogglingComments}
                       onClick={() => handleToggleInstagramComments(false)}
-                      className="px-2.5 py-1 rounded-lg bg-white border border-amber-300 hover:bg-rose-50 text-rose-800 font-bold text-[11px] cursor-pointer disabled:opacity-50"
+                      className="px-2.5 py-1 rounded-lg bg-white border border-[#f6e9d6] hover:bg-rose-50 text-rose-800 font-bold text-[11px] cursor-pointer disabled:opacity-50"
                     >
                       Disable Comments
                     </button>
@@ -2241,7 +2239,7 @@ export default function AdminMarketingPage() {
                   rows={4}
                   value={editPostMessage}
                   onChange={(e) => setEditPostMessage(e.target.value)}
-                  className="w-full p-3.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#c4431d] text-sm text-stone-900"
+                  className="w-full p-3.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#142729] text-sm text-stone-900"
                   placeholder="Update post caption..."
                 />
               </div>
@@ -2254,7 +2252,7 @@ export default function AdminMarketingPage() {
                     </label>
                     <div className="flex flex-wrap items-center gap-2 mb-2">
                       <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-stone-300 hover:bg-stone-100 text-xs font-bold text-stone-700 cursor-pointer transition">
-                        {isUploadingEditMedia ? <Loader2 size={13} className="animate-spin text-[#c4431d]" /> : <Upload size={13} className="text-[#c4431d]" />}
+                        {isUploadingEditMedia ? <Loader2 size={13} className="animate-spin text-[#142729]" /> : <Upload size={13} className="text-[#142729]" />}
                         <span>{isUploadingEditMedia ? "Uploading..." : "Upload New Image / Video"}</span>
                         <input
                           type="file"
@@ -2279,7 +2277,7 @@ export default function AdminMarketingPage() {
                       value={editPostMediaUrl}
                       onChange={(e) => setEditPostMediaUrl(e.target.value)}
                       placeholder="https://... (public image or MP4 video URL)"
-                      className="w-full p-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#c4431d] text-xs font-mono text-stone-800"
+                      className="w-full p-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#142729] text-xs font-mono text-stone-800"
                     />
                   </div>
 
@@ -2307,7 +2305,7 @@ export default function AdminMarketingPage() {
                         value={editPostLink}
                         onChange={(e) => setEditPostLink(e.target.value)}
                         placeholder="https://www.ravishingarthub.com/courses"
-                        className="w-full p-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#c4431d] text-xs text-stone-800"
+                        className="w-full p-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#142729] text-xs text-stone-800"
                       />
                     </div>
                   )}
@@ -2317,7 +2315,7 @@ export default function AdminMarketingPage() {
                       type="checkbox"
                       checked={editDeletePrevious}
                       onChange={(e) => setEditDeletePrevious(e.target.checked)}
-                      className="mt-0.5 accent-[#c4431d]"
+                      className="mt-0.5 accent-[#142729]"
                     />
                     <span>
                       <strong>Automatically delete old post</strong> after the updated version publishes cleanly (uncheck to keep both posts).
@@ -2349,7 +2347,7 @@ export default function AdminMarketingPage() {
                     (editingPost.platform === "instagram" && editPostMode === "republish" && !editPostMediaUrl.trim())
                   }
                   onClick={handleSavePostEdit}
-                  className="px-5 py-2 rounded-xl bg-[#c4431d] hover:bg-[#a83514] text-white text-xs font-bold disabled:opacity-50 transition cursor-pointer inline-flex items-center gap-1.5"
+                  className="px-5 py-2 rounded-xl bg-[#142729] hover:bg-[#a83514] text-white text-xs font-bold disabled:opacity-50 transition cursor-pointer inline-flex items-center gap-1.5"
                 >
                   {isSavingPostEdit && <Loader2 size={13} className="animate-spin" />}
                   <span>

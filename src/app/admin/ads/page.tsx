@@ -124,11 +124,9 @@ export default function AdminAdsPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -139,7 +137,7 @@ export default function AdminAdsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-4 sm:p-6 rounded-2xl border border-stone-200 shadow-sm">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="p-2 bg-[#c4431d]/10 text-[#c4431d] rounded-xl shrink-0">
+              <span className="p-2 bg-[#142729]/10 text-[#142729] rounded-xl shrink-0">
                 <Target size={22} />
               </span>
               <h2 className="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight">Meta & Google Ads Hub</h2>
@@ -159,7 +157,7 @@ export default function AdminAdsPage() {
             </button>
             <button
               onClick={() => setShowDraftModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#c4431d] hover:bg-[#a83514] text-white font-medium rounded-xl shadow-sm transition"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#142729] hover:bg-[#a83514] text-white font-medium rounded-xl shadow-sm transition"
             >
               <Plus size={18} />
               <span>Propose Ad Draft</span>
@@ -174,7 +172,7 @@ export default function AdminAdsPage() {
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
                   className={`w-3 h-3 rounded-full ${
-                    data.isLiveConnected ? "bg-emerald-500 animate-pulse" : "bg-amber-400"
+                    data.isLiveConnected ? "bg-emerald-500 animate-pulse" : "bg-teal-600"
                   }`}
                 />
                 <span className="font-semibold text-stone-900">
@@ -203,7 +201,7 @@ export default function AdminAdsPage() {
               <div className="flex items-center gap-2.5">
                 <span
                   className={`w-2.5 h-2.5 rounded-full ${
-                    data.isGoogleLiveConnected ? "bg-emerald-500 animate-pulse" : "bg-amber-400"
+                    data.isGoogleLiveConnected ? "bg-emerald-500 animate-pulse" : "bg-teal-600"
                   }`}
                 />
                 <span className="text-xs font-semibold text-stone-800">
@@ -222,8 +220,8 @@ export default function AdminAdsPage() {
         )}
 
         {/* Zero-spend safety banner */}
-        <div className="flex items-center gap-3 bg-amber-50 border border-amber-200 p-4 rounded-xl text-amber-800 text-sm">
-          <AlertTriangle size={20} className="shrink-0 text-amber-600" />
+        <div className="flex items-center gap-3 bg-[#f8f7f2] border border-[#e5e9e5] p-4 rounded-xl text-teal-900 text-sm">
+          <AlertTriangle size={20} className="shrink-0 text-teal-800" />
           <p>
             <strong>Zero-Spend Safety Guard Active:</strong> Automated billing or unreviewed ad spend is disabled directly from LMS. All campaign proposals are created as drafts for manual review inside Meta Ads Manager or Google Ads.
           </p>
@@ -235,7 +233,7 @@ export default function AdminAdsPage() {
             <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
               <div className="flex items-center justify-between text-stone-500 text-xs font-semibold uppercase tracking-wider">
                 <span>Total Ad Spend</span>
-                <DollarSign size={16} className="text-[#c4431d]" />
+                <DollarSign size={16} className="text-[#142729]" />
               </div>
               <div className="text-2xl font-bold mt-2">₹{data.totalSpentInr.toLocaleString("en-IN")}</div>
               <div className="text-xs text-stone-400 mt-1">Combined Meta + Google</div>
@@ -288,7 +286,7 @@ export default function AdminAdsPage() {
                   className={`px-2.5 py-1 text-xs font-semibold rounded-full border ${
                     data.isGoogleLiveConnected
                       ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                      : "bg-amber-50 text-amber-700 border-amber-200"
+                      : "bg-[#f8f7f2] text-teal-800 border-[#e5e9e5]"
                   }`}
                 >
                   {data.isGoogleLiveConnected ? "Connected" : "Config Required"}
@@ -305,7 +303,7 @@ export default function AdminAdsPage() {
                 </div>
                 <div>
                   <div className="text-xs text-stone-500">Leads</div>
-                  <div className="text-lg font-bold mt-1 text-[#c4431d]">{data.platformBreakdown.facebook.conversions}</div>
+                  <div className="text-lg font-bold mt-1 text-[#142729]">{data.platformBreakdown.facebook.conversions}</div>
                 </div>
               </div>
             </div>
@@ -325,7 +323,7 @@ export default function AdminAdsPage() {
                   className={`px-2.5 py-1 text-xs font-semibold rounded-full border ${
                     data.isGoogleLiveConnected
                       ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                      : "bg-amber-50 text-amber-700 border-amber-200"
+                      : "bg-[#f8f7f2] text-teal-800 border-[#e5e9e5]"
                   }`}
                 >
                   {data.isGoogleLiveConnected ? "Connected" : "Config Required"}
@@ -342,7 +340,7 @@ export default function AdminAdsPage() {
                 </div>
                 <div>
                   <div className="text-xs text-stone-500">Enquiries</div>
-                  <div className="text-lg font-bold mt-1 text-[#c4431d]">{data.platformBreakdown.google.conversions}</div>
+                  <div className="text-lg font-bold mt-1 text-[#142729]">{data.platformBreakdown.google.conversions}</div>
                 </div>
               </div>
             </div>
@@ -353,7 +351,7 @@ export default function AdminAdsPage() {
         <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
           <div className="p-5 border-b border-stone-100 flex items-center justify-between">
             <h3 className="font-bold text-stone-900 flex items-center gap-2">
-              <Layers size={18} className="text-[#c4431d]" />
+              <Layers size={18} className="text-[#142729]" />
               <span>Active Ad Campaigns</span>
             </h3>
           </div>
@@ -385,7 +383,7 @@ export default function AdminAdsPage() {
                       <td className="px-6 py-4">₹{camp.budgetInr.toLocaleString("en-IN")}</td>
                       <td className="px-6 py-4 font-semibold">₹{camp.spentInr.toLocaleString("en-IN")}</td>
                       <td className="px-6 py-4">{camp.ctrPercent}%</td>
-                      <td className="px-6 py-4 font-bold text-[#c4431d]">{camp.conversions}</td>
+                      <td className="px-6 py-4 font-bold text-[#142729]">{camp.conversions}</td>
                       <td className="px-6 py-4">₹{camp.costPerConversionInr}</td>
                       <td className="px-6 py-4">
                         <span className="px-2 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -412,7 +410,7 @@ export default function AdminAdsPage() {
             <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-stone-200 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-lg text-stone-900 flex items-center gap-2">
-                  <Sparkles size={20} className="text-[#c4431d]" />
+                  <Sparkles size={20} className="text-[#142729]" />
                   <span>Propose Ad Campaign Draft</span>
                 </h3>
                 <button onClick={() => setShowDraftModal(false)} className="text-stone-400 hover:text-stone-600">✕</button>
@@ -461,7 +459,7 @@ export default function AdminAdsPage() {
                           creativeBody: "",
                         });
                       }}
-                      className="px-5 py-2 bg-[#c4431d] text-white rounded-xl text-sm font-semibold hover:bg-[#a83514]"
+                      className="px-5 py-2 bg-[#142729] text-white rounded-xl text-sm font-semibold hover:bg-[#a83514]"
                     >
                       Done
                     </button>
@@ -551,7 +549,7 @@ export default function AdminAdsPage() {
                     </button>
                     <button
                       type="submit"
-                      className="px-5 py-2 bg-[#c4431d] hover:bg-[#a83514] text-white font-medium text-sm rounded-xl shadow-sm"
+                      className="px-5 py-2 bg-[#142729] hover:bg-[#a83514] text-white font-medium text-sm rounded-xl shadow-sm"
                     >
                       Save Draft
                     </button>

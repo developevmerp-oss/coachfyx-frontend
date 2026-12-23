@@ -6,7 +6,7 @@ import Link from "next/link";
 import { CardGridSkeleton } from "@/components/ui/SkeletonLoader";
 import { API_BASE_URL, getImageUrl } from "@/config/api";
 import { StudentNav } from "@/components/layout/StudentNav";
-import { Download, ExternalLink, Loader2, X } from "lucide-react";
+import { Download, ExternalLink, Loader2, X, Award, CheckCircle2, Sparkles, ArrowRight } from "lucide-react";
 
 export default function StudentCertificates() {
   const { token, user, logout } = useAuth();
@@ -70,100 +70,197 @@ export default function StudentCertificates() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
       <StudentNav user={user} level={user?.membershipLevel || "General"} points={user?.points || 0} logout={logout} />
 
-      <main className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-        {/*
-        <header className="mb-6">
-          <div className="flex items-center gap-1.5 text-xs text-stone-500 mb-1 font-medium">
-            <span>Student Hub</span>
-            <span className="text-stone-300">/</span>
-            <span className="text-stone-700 font-medium">My Certificates</span>
+      <main className="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6">
+        {isLoading ? (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="h-24 rounded-2xl bg-white border border-stone-200/80 shimmer-box" />
+              ))}
+            </div>
+            <CardGridSkeleton count={2} />
           </div>
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-stone-900 tracking-tight">
-            My Certificates
-          </h1>
-          <p className="text-stone-500 text-xs sm:text-sm mt-0.5">
-            View and download your earned credentials.
-          </p>
-        </header>
-        */}
+        ) : (() => {
+          const latestCert = certificates[0];
+          const latestCertTitle = latestCert
+            ? cleanCourseTitle(latestCert.course?.title || latestCert.title || "Certificate")
+            : "None yet";
+          const latestCertDate = latestCert
+            ? new Date(latestCert.createdAt).toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })
+            : "Complete a course to earn";
 
-          {isLoading ? (
-          <CardGridSkeleton count={2} />
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {certificates.length === 0 && (
-              <div className="col-span-full py-12 text-center text-stone-400">
-                You haven't earned any certificates yet. Complete a course to get certified!
-              </div>
-            )}
-            
-            {certificates.map(cert => (
-              <div key={cert.id} className="relative bg-white/95 rounded-3xl border border-[#ecdccb] p-8 overflow-hidden group shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
-                {/* Decorative background elements */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-yellow-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
-                <div className="absolute bottom-0 left-0 w-24 h-24 bg-teal-500/10 rounded-tr-full -ml-4 -mb-4 transition-transform group-hover:scale-110"></div>
-                
-                <div className="relative z-10 text-center">
-                  <div className="mb-6 inline-block p-4 bg-yellow-500/20 rounded-full text-yellow-400">
-                    <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
+          return (
+            <>
+              {/* Top 3 Pill Stat Cards (Reference Image 3 UI) */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="rounded-2xl border border-stone-200/80 bg-white p-4 sm:p-5 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-xl bg-[#fef6d8] border border-[#f5e6b3] flex items-center justify-center text-[#b47b09] shrink-0">
+                    <Award size={20} />
                   </div>
-                  
-                  <h3 className="text-xl font-bold text-stone-900 mb-2">Certificate of Completion</h3>
-                  <p className="text-[#942008] font-semibold mb-6">{cleanCourseTitle(cert.course?.title || cert.title || "Special Course")}</p>
-                  
-                  <div className="text-sm text-stone-500 mb-8 border-t border-b border-stone-200 py-4">
-                    Awarded on {new Date(cert.createdAt).toLocaleDateString()}
+                  <div className="min-w-0">
+                    <span className="text-xs font-medium text-stone-500 block">Certificates earned</span>
+                    <p className="text-xl sm:text-2xl font-black text-stone-900 leading-tight">{certificates.length}</p>
+                    <p className="text-[11px] text-stone-400 truncate">Verified by your mentor</p>
                   </div>
-                  
-                  <div className="flex flex-wrap items-center justify-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setPreviewCert({
-                          url: getImageUrl(cert.pdfUrl || cert.certificateUrl),
-                          title: cleanCourseTitle(cert.course?.title || cert.title || "Certificate"),
-                          id: cert.id,
-                        })
-                      }
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#fff5ee] text-[#942008] border border-[#f5ded0] hover:bg-[#fde5d6] font-bold rounded-full transition-colors shadow-xs cursor-pointer text-sm"
-                    >
-                      <ExternalLink size={15} /> View Certificate
-                    </button>
-                    <button
-                      type="button"
-                      disabled={downloadingId === cert.id}
-                      onClick={() =>
-                        handleDownloadCertificate(
-                          cert.pdfUrl || cert.certificateUrl,
-                          cleanCourseTitle(cert.course?.title || cert.title || "Certificate"),
-                          cert.id
-                        )
-                      }
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 disabled:opacity-60 text-white font-bold rounded-full transition-opacity shadow-md cursor-pointer text-sm"
-                    >
-                      {downloadingId === cert.id ? (
-                        <Loader2 size={15} className="animate-spin" />
-                      ) : (
-                        <Download size={15} />
-                      )}
-                      <span>{downloadingId === cert.id ? "Downloading..." : "Download"}</span>
-                    </button>
+                </div>
+
+                <div className="rounded-2xl border border-stone-200/80 bg-white p-4 sm:p-5 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)] flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-xl bg-[#efeafd] border border-[#dfd5fa] flex items-center justify-center text-[#6d4ce6] shrink-0">
+                    <CheckCircle2 size={20} />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-xs font-medium text-stone-500 block">Verified credentials</span>
+                    <p className="text-xl sm:text-2xl font-black text-stone-900 leading-tight">{certificates.length}</p>
+                    <p className="text-[11px] text-stone-400 truncate">Completed masterclasses</p>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl border border-[#1d6b70] bg-[#142729] p-4 sm:p-5 shadow-sm flex items-center gap-3.5 text-white">
+                  <div className="w-11 h-11 rounded-xl bg-[#155e63] border border-white/15 flex items-center justify-center text-[#d69b53] shrink-0">
+                    <Sparkles size={20} />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-xs font-medium text-emerald-100/75 block">Latest certificate</span>
+                    <p className="text-base sm:text-lg font-black text-white leading-tight truncate">{latestCertTitle}</p>
+                    <p className="text-[11px] text-[#d69b53] truncate">{latestCertDate}</p>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-          )}
+
+              {/* Certificates 2-Column Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {certificates.length === 0 && (
+                  <div className="col-span-full py-14 text-center text-stone-500 bg-white rounded-3xl border border-stone-200/80 p-8 shadow-2xs">
+                    You haven&apos;t earned any certificates yet. Complete a course to get certified!
+                  </div>
+                )}
+
+                {certificates.map((cert) => {
+                  const certTitle = cleanCourseTitle(cert.course?.title || cert.title || "Special Course");
+                  const certImageUrl = getImageUrl(cert.pdfUrl || cert.certificateUrl);
+                  return (
+                    <div
+                      key={cert.id}
+                      className="bg-white rounded-3xl border border-stone-200/80 p-4 sm:p-5 shadow-[0_2px_12px_-3px_rgba(0,0,0,0.04)] hover:shadow-md transition-all flex flex-col justify-between gap-4"
+                    >
+                      {/* Original Certificate Image Preview Frame */}
+                      {certImageUrl ? (
+                        <div
+                          onClick={() =>
+                            setPreviewCert({
+                              url: certImageUrl,
+                              title: certTitle,
+                              id: cert.id,
+                            })
+                          }
+                          className="relative rounded-2xl border border-[#e9dfb8] bg-[#fffdf7] overflow-hidden aspect-[16/11] flex items-center justify-center cursor-pointer group"
+                        >
+                          <img
+                            src={certImageUrl}
+                            alt={certTitle}
+                            className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
+                          />
+                        </div>
+                      ) : (
+                        <div className="relative rounded-2xl border border-[#e9dfb8] bg-gradient-to-br from-[#fffdf7] via-[#fdf9eb] to-[#f8f0d8] p-5 sm:p-6 overflow-hidden">
+                          <div className="relative z-10 text-center py-4">
+                            <span className="block text-[10px] font-bold uppercase tracking-widest text-[#9a7b2c]">
+                              CERTIFICATE OF COMPLETION
+                            </span>
+                            <h3 className="text-xl font-black text-stone-900 mt-1">{certTitle}</h3>
+                            <p className="text-xs text-stone-500 mt-1">
+                              Issued {new Date(cert.createdAt).toLocaleDateString()}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Card Footer Actions */}
+                      <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3d6b14]">
+                          <CheckCircle2 size={14} />
+                          <span>Verified by Coachfyx</span>
+                        </span>
+
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPreviewCert({
+                                url: getImageUrl(cert.pdfUrl || cert.certificateUrl),
+                                title: certTitle,
+                                id: cert.id,
+                              })
+                            }
+                            className="inline-flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-stone-50 text-stone-800 border border-stone-200 font-bold rounded-full transition-colors cursor-pointer text-xs"
+                          >
+                            <ExternalLink size={13} />
+                            <span>View</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            disabled={downloadingId === cert.id}
+                            onClick={() =>
+                              handleDownloadCertificate(
+                                cert.pdfUrl || cert.certificateUrl,
+                                certTitle,
+                                cert.id
+                              )
+                            }
+                            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#142729] hover:bg-[#155e63] disabled:opacity-60 text-white font-bold rounded-full transition-colors shadow-xs cursor-pointer text-xs"
+                          >
+                            {downloadingId === cert.id ? (
+                              <Loader2 size={13} className="animate-spin" />
+                            ) : (
+                              <Download size={13} />
+                            )}
+                            <span>{downloadingId === cert.id ? "Downloading..." : "Download"}</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Bottom Info Banner */}
+              <div className="rounded-2xl border border-stone-200/80 bg-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_2px_10px_-3px_rgba(0,0,0,0.04)]">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#efeafd] border border-[#dfd5fa] text-[#6d4ce6] flex items-center justify-center shrink-0">
+                    <Award size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-extrabold text-stone-900">How do I earn a certificate?</h4>
+                    <p className="text-xs text-stone-500 mt-0.5">
+                      Complete all lessons in a course. Your mentor reviews your final project, then your certificate appears here.
+                    </p>
+                  </div>
+                </div>
+
+                <Link
+                  href="/student/courses"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-stone-50 border border-stone-200 text-stone-900 text-xs font-bold shrink-0 self-start sm:self-auto transition-colors"
+                >
+                  <span>Browse courses</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
+            </>
+          );
+        })()}
       </main>
 
       {/* Certificate Preview Modal */}
@@ -184,7 +281,7 @@ export default function StudentCertificates() {
                   onClick={() =>
                     handleDownloadCertificate(previewCert.url, previewCert.title, previewCert.id)
                   }
-                  className="flex items-center gap-1.5 px-3.5 py-2 bg-[#fff5ee] text-[#942008] border border-[#f5ded0] rounded-xl text-xs font-bold hover:bg-[#fde5d6] transition-colors cursor-pointer shadow-2xs disabled:opacity-60"
+                  className="flex items-center gap-1.5 px-3.5 py-2 bg-[#f8f7f2] text-[#104b50] border border-[#e5e9e5] rounded-xl text-xs font-bold hover:bg-[#f8f7f2] transition-colors cursor-pointer shadow-2xs disabled:opacity-60"
                 >
                   {downloadingId === previewCert.id ? (
                     <Loader2 size={14} className="animate-spin" />

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
@@ -41,8 +41,8 @@ const GoldenCrown = () => (
     <defs>
       <linearGradient id="goldCrownGradient" x1="50%" y1="0%" x2="50%" y2="100%">
         <stop offset="0%" stopColor="#FDE047" />
-        <stop offset="45%" stopColor="#F59E0B" />
-        <stop offset="100%" stopColor="#D97706" />
+        <stop offset="45%" stopColor="#1b7478" />
+        <stop offset="100%" stopColor="#155e63" />
       </linearGradient>
     </defs>
     {/* 5 balls on tips */}
@@ -148,11 +148,9 @@ export default function StudentLeaderboard() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 flex flex-col transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 flex flex-col transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -271,7 +269,7 @@ export default function StudentLeaderboard() {
                   </div>
 
                   {/* Avatar Circle */}
-                  <div className="w-20 h-20 sm:w-26 sm:h-26 md:w-32 md:h-32 rounded-full border-3 sm:border-4 border-[#FBBF24] shadow-lg shadow-amber-300/30 overflow-hidden bg-stone-100">
+                  <div className="w-20 h-20 sm:w-26 sm:h-26 md:w-32 md:h-32 rounded-full border-3 sm:border-4 border-[#e7b36b] shadow-lg shadow-[#f6e9d6]/30 overflow-hidden bg-stone-100">
                     <img
                       src={getAvatarSrc(top1, 0)}
                       alt={top1.name}
@@ -283,13 +281,13 @@ export default function StudentLeaderboard() {
                   </div>
 
                   {/* 1 Badge */}
-                  <div className="absolute -bottom-2.5 sm:-bottom-3 left-1/2 -translate-x-1/2 bg-gradient-to-b from-[#FBBF24] to-[#F59E0B] text-white w-6 h-6 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full flex items-center justify-center font-black text-xs sm:text-sm md:text-base border-2 border-white shadow-sm z-30">
+                  <div className="absolute -bottom-2.5 sm:-bottom-3 left-1/2 -translate-x-1/2 bg-gradient-to-b from-[#e7b36b] to-[#1b7478] text-white w-6 h-6 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full flex items-center justify-center font-black text-xs sm:text-sm md:text-base border-2 border-white shadow-sm z-30">
                     1
                   </div>
                 </div>
 
                 {/* Card Box */}
-                <div className="w-full bg-gradient-to-b from-[#FFFDF7] via-[#FFF9EE] to-[#FFF3E3] rounded-2xl sm:rounded-3xl border border-[#FDE68A] pt-12 sm:pt-16 md:pt-18 pb-5 sm:pb-7 px-2 sm:px-3 md:px-4 text-center shadow-md shadow-amber-900/5">
+                <div className="w-full bg-gradient-to-b from-[#FFFDF7] via-[#FFF9EE] to-[#FFF3E3] rounded-2xl sm:rounded-3xl border border-[#e5e9e5] pt-12 sm:pt-16 md:pt-18 pb-5 sm:pb-7 px-2 sm:px-3 md:px-4 text-center shadow-md shadow-teal-950/5">
                   <p className="font-bold text-stone-900 text-xs sm:text-base md:text-lg lg:text-xl truncate w-full">
                     {top1.name}
                   </p>
@@ -313,7 +311,7 @@ export default function StudentLeaderboard() {
               >
                 {/* Avatar + Badge */}
                 <div className="relative -mb-8 sm:-mb-12 md:-mb-14 z-10">
-                  <div className="w-16 h-16 sm:w-22 sm:h-22 md:w-26 md:h-26 rounded-full border-3 sm:border-4 border-[#D97706]/40 shadow-md overflow-hidden bg-stone-100">
+                  <div className="w-16 h-16 sm:w-22 sm:h-22 md:w-26 md:h-26 rounded-full border-3 sm:border-4 border-[#155e63]/40 shadow-md overflow-hidden bg-stone-100">
                     <img
                       src={getAvatarSrc(top3rd, 2)}
                       alt={top3rd.name}
@@ -323,7 +321,7 @@ export default function StudentLeaderboard() {
                       }}
                     />
                   </div>
-                  <div className="absolute -bottom-2 sm:-bottom-2.5 left-1/2 -translate-x-1/2 bg-gradient-to-b from-[#D97706] to-[#B45309] text-white w-5 h-5 sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center font-black text-[0.6875rem] sm:text-xs md:text-sm border-2 border-white shadow-sm z-20">
+                  <div className="absolute -bottom-2 sm:-bottom-2.5 left-1/2 -translate-x-1/2 bg-gradient-to-b from-[#155e63] to-[#155e63] text-white w-5 h-5 sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center font-black text-[0.6875rem] sm:text-xs md:text-sm border-2 border-white shadow-sm z-20">
                     3
                   </div>
                 </div>
@@ -380,14 +378,14 @@ export default function StudentLeaderboard() {
                     transition={{ delay: index * 0.03 }}
                     className={`grid grid-cols-12 items-center py-3 sm:py-3.5 md:py-4 px-2.5 sm:px-4 transition-colors ${
                       isMe
-                        ? "bg-[#FFF6EF] rounded-xl sm:rounded-2xl border border-[#FDE6D2]/60 my-1 text-[#C4431D]"
+                        ? "bg-[#f8f7f2] rounded-xl sm:rounded-2xl border border-[#FDE6D2]/60 my-1 text-[#155e63]"
                         : "border-b border-stone-100/80 last:border-b-0 hover:bg-stone-50/70"
                     }`}
                   >
                     {/* Rank (e.g. 04, 05, 08) */}
                     <div
                       className={`col-span-2 sm:col-span-1 text-left font-bold text-xs sm:text-sm md:text-base shrink-0 ${
-                        isMe ? "text-[#C4431D]" : "text-stone-900"
+                        isMe ? "text-[#155e63]" : "text-stone-900"
                       }`}
                     >
                       {formattedRank}
@@ -406,7 +404,7 @@ export default function StudentLeaderboard() {
                       />
                       <span
                         className={`font-semibold text-xs sm:text-sm md:text-base truncate ${
-                          isMe ? "text-[#C4431D] font-bold" : "text-stone-900"
+                          isMe ? "text-[#155e63] font-bold" : "text-stone-900"
                         }`}
                       >
                         {displayName}
@@ -416,7 +414,7 @@ export default function StudentLeaderboard() {
                     {/* Streak (e.g. 28 Days, 12 Days) */}
                     <div
                       className={`col-span-3 sm:col-span-4 md:col-span-4 text-center text-xs sm:text-sm md:text-base shrink-0 ${
-                        isMe ? "text-[#C4431D] font-semibold" : "text-stone-700 font-medium sm:font-semibold"
+                        isMe ? "text-[#155e63] font-semibold" : "text-stone-700 font-medium sm:font-semibold"
                       }`}
                     >
                       {student.streak || 1} Days
@@ -425,7 +423,7 @@ export default function StudentLeaderboard() {
                     {/* XP (e.g. 7,980 XP, 5,980 XP) */}
                     <div
                       className={`col-span-3 sm:col-span-3 md:col-span-3 text-right pr-2 sm:pr-4 font-bold text-xs sm:text-sm md:text-base shrink-0 ${
-                        isMe ? "text-[#C4431D]" : "text-stone-900"
+                        isMe ? "text-[#155e63]" : "text-stone-900"
                       }`}
                     >
                       {(student.points || 0).toLocaleString()} XP

@@ -206,15 +206,15 @@ export const AdminGlobalSearch = ({ navItems }: AdminGlobalSearchProps) => {
   const getCategoryIcon = (category: AdminSearchResultItem['category']) => {
     switch (category) {
       case 'Student':
-        return <Users size={14} className="text-[#942008]" />;
+        return <Users size={14} className="text-[#104b50]" />;
       case 'Course':
-        return <BookOpen size={14} className="text-[#c4431d]" />;
+        return <BookOpen size={14} className="text-[#155e63]" />;
       case 'Webinar':
-        return <Calendar size={14} className="text-amber-600" />;
+        return <Calendar size={14} className="text-teal-800" />;
       case 'Live Class':
         return <Video size={14} className="text-emerald-600" />;
       case 'Offer':
-        return <Tag size={14} className="text-[#c4431d]" />;
+        return <Tag size={14} className="text-[#155e63]" />;
       default:
         return <Compass size={14} className="text-stone-500" />;
     }
@@ -240,7 +240,7 @@ export const AdminGlobalSearch = ({ navItems }: AdminGlobalSearchProps) => {
             loadSearchIndex();
           }}
           placeholder="Search students, courses, pages..."
-          className="w-36 sm:w-56 md:w-72 bg-stone-50 hover:bg-white focus:bg-white border border-stone-200 focus:border-[#c4431d] rounded-2xl pl-9 pr-8 py-2 text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 outline-none transition-all"
+          className="w-36 sm:w-56 md:w-72 bg-stone-50 hover:bg-white focus:bg-white border border-stone-200 focus:border-[#155e63] rounded-2xl pl-9 pr-8 py-2 text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 outline-none transition-all"
         />
         {query && (
           <button
@@ -255,7 +255,7 @@ export const AdminGlobalSearch = ({ navItems }: AdminGlobalSearchProps) => {
       </div>
 
       {isOpen && (
-        <div className="fixed left-3 right-3 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 rounded-2xl bg-white border border-[#ecdccb] shadow-2xl p-2 z-50 max-h-80 overflow-y-auto custom-scrollbar animate-in fade-in duration-150">
+        <div className="fixed left-3 right-3 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 rounded-2xl bg-white border border-[#e5e9e5] shadow-2xl p-2 z-50 max-h-80 overflow-y-auto custom-scrollbar animate-in fade-in duration-150">
           <div className="px-2.5 py-1 text-[11px] font-bold text-stone-400 uppercase tracking-wider">
             {query.trim() ? 'Search Results' : 'Quick Navigation'}
           </div>
@@ -277,7 +277,7 @@ export const AdminGlobalSearch = ({ navItems }: AdminGlobalSearchProps) => {
                       {getCategoryIcon(item.category)}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-stone-800 group-hover:text-[#942008] truncate">
+                      <p className="text-xs font-bold text-stone-800 group-hover:text-[#104b50] truncate">
                         {item.title}
                       </p>
                       {item.subtitle && (

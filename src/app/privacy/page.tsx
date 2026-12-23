@@ -4,9 +4,10 @@ import SiteNavbar from "@/components/layout/SiteNavbar";
 import SiteFooter from "@/components/layout/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy & Data Deletion | Ravishing Art Hub",
+  title: "Privacy Policy & Data Deletion",
+  alternates: { canonical: "/privacy" },
   description:
-    "Privacy Policy, WhatsApp & Meta Lead Ads data practices, and User Data Deletion instructions for Ravishing Art Hub.",
+    "Privacy Policy, WhatsApp & Meta Lead Ads data practices, and User Data Deletion instructions for Coachfyx.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -15,19 +16,19 @@ export default function PrivacyPolicyPage() {
       <SiteNavbar />
 
       <main className="flex-1 mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-orange-200/70 bg-white p-6 sm:p-10 shadow-[0_12px_36px_-16px_rgba(90,55,20,0.12)]">
+        <div className="rounded-3xl border border-teal-200/70 bg-white p-6 sm:p-10 shadow-[0_12px_36px_-16px_rgba(20, 39, 41,0.12)]">
           <div className="border-b border-stone-200 pb-6">
-            <span className="inline-block rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-700 border border-orange-200">
+            <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-teal-800 border border-teal-200">
               Legal &amp; Compliance
             </span>
             <h1 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-stone-900">
               Privacy Policy
             </h1>
             <p className="mt-2 text-sm text-stone-500">
-              Effective Date: December 1, 2026 &middot; Ravishing Art Hub (
+              Effective Date: December 1, 2026 &middot; Coachfyx (
               <Link
                 href="/"
-                className="text-orange-600 hover:underline font-medium"
+                className="text-teal-800 hover:underline font-medium"
               >
                 ravishingarthub.com
               </Link>
@@ -41,7 +42,7 @@ export default function PrivacyPolicyPage() {
                 1. Overview
               </h2>
               <p>
-                Ravishing Art Hub (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or
+                Coachfyx (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or
                 &ldquo;us&rdquo;) respects your privacy and is committed to
                 protecting the personal information you share with us when you
                 visit our website, register for free masterclasses or webinars,
@@ -134,7 +135,7 @@ export default function PrivacyPolicyPage() {
 
             <section
               id="data-deletion"
-              className="rounded-2xl border border-orange-200 bg-orange-50/60 p-5 sm:p-6 scroll-mt-24"
+              className="rounded-2xl border border-teal-200 bg-teal-50/60 p-5 sm:p-6 scroll-mt-24"
             >
               <h2 className="text-xl font-bold text-stone-900 mb-2">
                 6. User Data Deletion Instructions
@@ -150,7 +151,7 @@ export default function PrivacyPolicyPage() {
                   Send an email to{" "}
                   <a
                     href="mailto:vrajangnapatel@gmail.com?subject=Data%20Deletion%20Request%20-%20Ravishing%20Art%20Hub"
-                    className="font-semibold text-orange-700 hover:underline"
+                    className="font-semibold text-teal-800 hover:underline"
                   >
                     vrajangnapatel@gmail.com
                   </a>{" "}
@@ -180,7 +181,7 @@ export default function PrivacyPolicyPage() {
                 is handled, contact us at{" "}
                 <a
                   href="mailto:vrajangnapatel@gmail.com"
-                  className="font-semibold text-orange-600 hover:underline"
+                  className="font-semibold text-teal-800 hover:underline"
                 >
                   vrajangnapatel@gmail.com
                 </a>

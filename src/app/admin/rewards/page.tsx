@@ -405,11 +405,9 @@ export default function AdminRewardsManager() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 font-sans transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 font-sans transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -442,7 +440,7 @@ export default function AdminRewardsManager() {
 
         {/* Unread Reward Claims Admin Notice Banner */}
         {claimsSummary.unreadCount > 0 && (
-          <div className="mb-5 p-4 rounded-2xl bg-[#fff4ed] border border-[#f5c2a3] text-[#9b2c16] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+          <div className="mb-5 p-4 rounded-2xl bg-[#f8f7f2] border border-[#f5c2a3] text-[#142729] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-[#c2410c] text-white flex items-center justify-center shrink-0">
                 <Bell size={18} />
@@ -451,7 +449,7 @@ export default function AdminRewardsManager() {
                 <p className="text-xs sm:text-sm font-extrabold">
                   {claimsSummary.unreadCount} New Student Reward Redemption{claimsSummary.unreadCount > 1 ? "s" : ""}!
                 </p>
-                <p className="text-[11px] sm:text-xs text-[#9b2c16]/80 font-medium">
+                <p className="text-[11px] sm:text-xs text-[#142729]/80 font-medium">
                   Student{claimsSummary.unreadCount > 1 ? "s have" : " has"} redeemed a reward from the Merch Store.
                 </p>
               </div>
@@ -469,7 +467,7 @@ export default function AdminRewardsManager() {
                 <button
                   type="button"
                   onClick={handleMarkAllClaimsRead}
-                  className="px-3.5 py-2 rounded-xl bg-white hover:bg-stone-50 border border-[#f5c2a3] text-[#9b2c16] text-xs font-bold transition-colors cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-white hover:bg-stone-50 border border-[#f5c2a3] text-[#142729] text-xs font-bold transition-colors cursor-pointer"
                 >
                   Mark All Noticed
                 </button>
@@ -563,7 +561,7 @@ export default function AdminRewardsManager() {
 
             {/* Stat Pill 2: XP Range
             <div className="bg-white border border-stone-200/90 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold text-stone-800 flex items-center gap-2 shadow-2xs shrink-0 whitespace-nowrap">
-              <Star size={16} className="text-amber-500" />
+              <Star size={16} className="text-teal-700" />
               <span>{rewards.length > 0 ? `${minXP} – ${maxXP} XP` : "0 XP"}</span>
             </div>
             */}
@@ -607,7 +605,7 @@ export default function AdminRewardsManager() {
               {filteredRewards.map((item) => (
                 <div
                   key={item.id}
-                  className="hover:bg-[#faf8f5]/60 transition-colors"
+                  className="hover:bg-[#f8f7f2]/60 transition-colors"
                 >
                   {/* Desktop & Tablet Row (md+) */}
                   <div className="hidden md:flex items-center px-5 sm:px-6 py-4">
@@ -641,7 +639,7 @@ export default function AdminRewardsManager() {
 
                     {/* Column 2: XP Cost */}
                     <div className="w-44 shrink-0 flex justify-center">
-                      <span className="bg-[#fff5ee] border border-[#fde5d6] text-[#c2410c] text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 whitespace-nowrap">
+                      <span className="bg-[#f8f7f2] border border-[#f8f7f2] text-[#c2410c] text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 whitespace-nowrap">
                         <Star size={13} className="text-[#c2410c] fill-[#c2410c]/20" />
                         {item.pointCost.toLocaleString()} XP
                       </span>
@@ -705,7 +703,7 @@ export default function AdminRewardsManager() {
                     </div>
 
                     <div className="flex items-center justify-between gap-2 pt-2 border-t border-stone-50">
-                      <span className="bg-[#fff5ee] border border-[#fde5d6] text-[#c2410c] text-xs font-bold px-3 py-1 rounded-full inline-flex items-center gap-1.5 whitespace-nowrap">
+                      <span className="bg-[#f8f7f2] border border-[#f8f7f2] text-[#c2410c] text-xs font-bold px-3 py-1 rounded-full inline-flex items-center gap-1.5 whitespace-nowrap">
                         <Star size={12} className="text-[#c2410c] fill-[#c2410c]/20" />
                         {item.pointCost.toLocaleString()} XP
                       </span>
@@ -754,9 +752,9 @@ export default function AdminRewardsManager() {
                 <p className="text-xs font-bold text-emerald-700">Rewards Redeemed</p>
                 <p className="text-2xl font-black text-emerald-700 mt-1">{claimsSummary.totalRedeemed}</p>
               </div>
-              <div className="bg-white rounded-2xl border border-amber-200/80 p-4 shadow-2xs">
-                <p className="text-xs font-bold text-amber-700">Unlocked (By Student XP)</p>
-                <p className="text-2xl font-black text-amber-700 mt-1">{claimsSummary.totalUnlocked}</p>
+              <div className="bg-white rounded-2xl border border-[#e5e9e5]/80 p-4 shadow-2xs">
+                <p className="text-xs font-bold text-teal-800">Unlocked (By Student XP)</p>
+                <p className="text-2xl font-black text-teal-800 mt-1">{claimsSummary.totalUnlocked}</p>
               </div>
               <div className="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-2xs">
                 <p className="text-xs font-bold text-stone-500">Total XP Redeemed</p>
@@ -830,14 +828,14 @@ export default function AdminRewardsManager() {
                   {combinedClaimRows.map((row) => (
                     <div
                       key={`${row.kind}-${row.id}`}
-                      className={`p-4 sm:px-6 sm:py-4 transition-colors hover:bg-[#faf8f5]/70 ${
-                        row.kind === "redeemed" && !row.isReadByAdmin ? "bg-[#fffaf6]" : ""
+                      className={`p-4 sm:px-6 sm:py-4 transition-colors hover:bg-[#f8f7f2]/70 ${
+                        row.kind === "redeemed" && !row.isReadByAdmin ? "bg-[#f8f7f2]" : ""
                       }`}
                     >
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 items-center">
                         {/* Student Info */}
                         <div className="lg:col-span-4 flex items-center gap-3 min-w-0">
-                          <div className="w-10 h-10 rounded-full bg-[#c4431d]/10 text-[#c4431d] font-bold text-sm flex items-center justify-center shrink-0 overflow-hidden">
+                          <div className="w-10 h-10 rounded-full bg-[#142729]/10 text-[#142729] font-bold text-sm flex items-center justify-center shrink-0 overflow-hidden">
                             {row.student?.avatarUrl ? (
                               <img
                                 src={row.student.avatarUrl}
@@ -908,7 +906,7 @@ export default function AdminRewardsManager() {
                               <CheckCircle2 size={12} /> Redeemed
                             </span>
                           ) : (
-                            <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 inline-flex items-center gap-1">
+                            <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-[#f8f7f2] text-teal-900 border border-[#e5e9e5] inline-flex items-center gap-1">
                               <LockOpen size={12} /> Unlocked
                             </span>
                           )}
@@ -956,7 +954,7 @@ export default function AdminRewardsManager() {
       {/* Modal: Create / Edit Merch Item */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-[#ecdccb] rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative text-stone-900 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white border border-[#e5e9e5] rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative text-stone-900 max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setIsModalOpen(false)}
               className="absolute top-6 right-6 text-stone-400 hover:text-stone-700 p-2 rounded-xl hover:bg-stone-100 transition-colors cursor-pointer"
@@ -965,7 +963,7 @@ export default function AdminRewardsManager() {
             </button>
 
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] font-black">
+              <div className="w-12 h-12 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#142729] font-black">
                 <ShoppingBag size={24} />
               </div>
               <div>
@@ -992,7 +990,7 @@ export default function AdminRewardsManager() {
                   placeholder="e.g. Custom Hardcover Artistry Journal with Pen"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-sm text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-sm text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                 />
               </div>
 
@@ -1010,9 +1008,9 @@ export default function AdminRewardsManager() {
                     placeholder="1500"
                     value={formData.pointCost}
                     onChange={(e) => setFormData({ ...formData, pointCost: Number(e.target.value) })}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl pl-4 pr-12 py-3 text-sm text-stone-900 font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl pl-4 pr-12 py-3 text-sm text-stone-900 font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                   />
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-black text-amber-400">
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-black text-teal-600">
                     XP
                   </span>
                 </div>
@@ -1029,7 +1027,7 @@ export default function AdminRewardsManager() {
                   placeholder="List all contents, specifications, and inclusions (e.g. 9-Piece Merch Bundle: Badge, Magnet, Goal Card, Lanyard, Notebook, Pen, Voucher...)"
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-sm text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 leading-relaxed transition-colors"
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-sm text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 leading-relaxed transition-colors"
                 />
               </div>
 
@@ -1055,7 +1053,7 @@ export default function AdminRewardsManager() {
 
                 {/* Upload File Input */}
                 <div className="flex flex-col sm:flex-row gap-2 mb-2">
-                  <label className="flex-1 cursor-pointer bg-[#fff5ee] hover:bg-[#fde5d6] border border-dashed border-[#f5ded0] rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2 text-xs font-bold text-[#c2410c]">
+                  <label className="flex-1 cursor-pointer bg-[#f8f7f2] hover:bg-[#f8f7f2] border border-dashed border-[#e5e9e5] rounded-xl p-3 text-center transition-all flex items-center justify-center gap-2 text-xs font-bold text-[#c2410c]">
                     <Upload size={16} /> Upload Image File From Device
                     <input
                       type="file"
@@ -1072,7 +1070,7 @@ export default function AdminRewardsManager() {
                   placeholder="Or paste external Unsplash/CDN image URL (e.g. https://...)"
                   value={formData.imageUrl}
                   onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#c2410c] focus:ring-1 focus:ring-[#c2410c]/30 transition-colors"
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#c2410c] focus:ring-1 focus:ring-[#c2410c]/30 transition-colors"
                 />
               </div>
 

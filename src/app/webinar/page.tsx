@@ -2,12 +2,13 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import SiteFooter from "@/components/layout/SiteFooter";
-import SiteNavbar from "@/components/layout/SiteNavbar";
+import "@/components/landing/landing.css";
+import SiteHeader from "@/components/landing/site-header";
+import SiteFooter from "@/components/landing/site-footer";
 import { WebinarCountdown } from "@/components/webinar/WebinarCountdown";
 import WebinarHero, { WebinarFormData } from "@/components/webinar/WebinarHero";
 import CommunityStories from "@/components/webinar/CommunityStories";
-import WebinarFaqs from "@/components/webinar/WebinarFaqs";
+import ContactFaqSection from "@/components/webinar/ContactFaqSection";
 import WebinarMentor from "@/components/webinar/WebinarMentor";
 import { SocialProofToaster } from "@/components/webinar/SocialProofToaster";
 import { ExitIntentModal } from "@/components/webinar/ExitIntentModal";
@@ -367,9 +368,9 @@ const AGENDA = {
 const MENTOR_SECTION = {
   eyebrow: "YOUR MENTOR",
   name: "Vrajangna Patel",
-  role: "Resin Art Business Coach • Founder, Ravishing Art Hub",
+  role: "Resin Art Business Coach • Founder, Coachfyx",
   bio: [
-    "Vrajangna Patel is a Resin Art Business Coach, mentor, entrepreneur and the founder of Ravishing Art Hub.",
+    "Vrajangna Patel is a Resin Art Business Coach, mentor, entrepreneur and the founder of Coachfyx.",
     "With 10+ years of coaching experience, she has helped build a community around resin art, creativity, confidence and entrepreneurship. Her work goes beyond teaching techniques — she helps women connect their creative abilities with identity, purpose and financial opportunity.",
     "She has served a community of 54,000+ webinar attendees, received the Hall of Fame Award from her mentor Siddharth Rajsekar in 2022, contributed to the international bestseller I Can Coach, and has been featured in Sylph Magazine and other art publications."
   ],
@@ -387,7 +388,7 @@ const MENTOR_SECTION = {
 const COMMUNITY_SECTION = {
   eyebrow: "COMMUNITY",
   heading: "Women like you are turning creativity into confidence",
-  subheading: "Stories and transformations from the Ravishing Art Hub sisterhood.",
+  subheading: "Stories and transformations from the Coachfyx sisterhood.",
   items: [
     {
       quote: "The masterclass completely changed how I look at resin art. I stopped ruining expensive pours and gained the confidence to start taking custom client orders!",
@@ -738,20 +739,17 @@ export default function WebinarPage() {
   }, [activeWebinar?.durationMinutes]);
 
   return (
-    <div className="landing-page webinar-page relative min-h-screen bg-[#ffffff] pb-20 text-stone-900 selection:bg-orange-500 selection:text-white">
+    <div className="landing-page webinar-page relative min-h-screen bg-white pt-24 pb-20 text-[#202b2c] selection:bg-[#155e63] selection:text-white">
       <SocialProofToaster />
 
       {/* ─── 1. TOP ANNOUNCEMENT BANNER (DESKTOP ONLY: BEFORE NAVBAR) ─── */}
       {showBanner && (
-        <div className="hidden lg:block relative z-50 border-b border-[#f3d7c4]"
+        <div className="hidden lg:block relative z-50 border-b border-[#e5e9e5]"
           style={{
             backgroundColor: "#ffffff",
-            backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-            backgroundAttachment: "fixed",
-          }}>
+            }}>
           <div className="nav-width flex items-center justify-center gap-2 py-2.5 text-center text-sm sm:text-base md:text-base lg:text-base font-medium text-stone-800">
             <span className="flex items-center gap-1.5">
-              <Flame size={16} className="text-orange-500" />
               <strong>🔥 LIVE MASTERCLASS — LIMITED SEATS.</strong> Registration closes when live-seat capacity is reached.
             </span>
           </div>
@@ -766,23 +764,19 @@ export default function WebinarPage() {
         </div>
       )}
 
-      <SiteNavbar />
+      <div className="coachfyx-landing js" style={{ minHeight: 0 }}><SiteHeader /></div>
 
       {/* ─── 1. ANNOUNCEMENT BANNER (MOBILE & TABLET ONLY: AFTER NAVBAR WITH PROPER GAP) ─── */}
       {showBanner && (
         <div
-          className="block lg:hidden relative z-40 w-full border-t border-b border-[#f3d7c4]"
+          className="block lg:hidden relative z-40 w-full border-t border-b border-[#e5e9e5]"
           style={{
             backgroundColor: "#ffffff",
-            backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-            backgroundSize: "24px 24px",
-            backgroundAttachment: "fixed",
-          }}
+            }}
         >
           <div className="relative mx-auto max-w-7xl px-3 sm:px-6 py-2 sm:py-2.5 pr-11 sm:pr-14 flex items-center justify-center">
             <div className="flex flex-col sm:flex-row items-center justify-center text-center gap-0.5 sm:gap-2 leading-snug">
               <span className="inline-flex items-center gap-1.5 font-bold text-stone-900 text-xs sm:text-sm tracking-tight">
-                <Flame size={14} className="text-orange-500 fill-orange-500 shrink-0" />
                 <span>LIVE MASTERCLASS — LIMITED SEATS.</span>
               </span>
               <span className="text-stone-600 text-[11px] sm:text-xs font-medium">
@@ -820,21 +814,18 @@ export default function WebinarPage() {
 
         {/* ─── TOP GAP ABOVE MARQUEE WITH WHITE DOT STYLE ─── */}
         <div
-          className="w-full py-8 sm:py-12 border-b border-[#eadfd4]/60"
+          className="w-full py-8 sm:py-12 border-b border-[#e5e9e5]/60"
           style={{
             backgroundColor: "#ffffff",
-            backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-            backgroundSize: "24px 24px",
-            backgroundAttachment: "fixed",
-          }}
+            }}
           aria-hidden="true"
         />
 
         {/* ─── 5. BIG STAT COUNTERS MARQUEE (CONTINUOUS SCROLLING RIGHT TO LEFT) ─── */}
-        <section className="relative w-full overflow-hidden bg-[#f7f6f0] py-12 sm:py-16 select-none border-b border-[#eadfd4]/70">
+        <section className="relative w-full overflow-hidden bg-[#f8f7f2] py-12 sm:py-16 select-none border-b border-[#e5e9e5]/70">
           {/* Subtle gradient fades on left and right for seamless edge transitions */}
-          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-[#f7f6f0] to-transparent z-10" />
-          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#f7f6f0] to-transparent z-10" />
+          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-[#f8f7f2] to-transparent z-10" />
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#f8f7f2] to-transparent z-10" />
 
           {/* Marquee Track: duplicated list seamlessly moving right-to-left */}
           <div
@@ -846,9 +837,9 @@ export default function WebinarPage() {
             {[...STAT_COUNTERS, ...STAT_COUNTERS].map((stat, idx) => (
               <div
                 key={idx}
-                className="w-[260px] sm:w-[300px] shrink-0 rounded-3xl border border-[#eadfd4] bg-white px-6 py-6 sm:py-7 text-center shadow-[0_16px_36px_-28px_rgba(90,55,20,0.45)] hover:shadow-[0_20px_40px_-20px_rgba(148,32,8,0.25)] transition-all duration-300 flex flex-col justify-center min-h-[140px]"
+                className="w-[260px] sm:w-[300px] shrink-0 rounded-3xl border border-[#e5e9e5] bg-white px-6 py-6 sm:py-7 text-center shadow-[0_16px_36px_-28px_rgba(20, 39, 41,0.45)] hover:shadow-[0_20px_40px_-20px_rgba(16, 75, 80,0.25)] transition-all duration-300 flex flex-col justify-center min-h-[140px]"
               >
-                <dt className="text-2xl sm:text-3xl md:text-3xl lg:text-3xl font-black tracking-tight text-[#942008] leading-tight flex items-center justify-center min-h-[3.25rem]">
+                <dt className="text-2xl sm:text-3xl md:text-3xl lg:text-3xl font-black tracking-tight text-[#104b50] leading-tight flex items-center justify-center min-h-[3.25rem]">
                   {stat.value}
                 </dt>
                 <dd className="mt-1.5 text-base sm:text-xl lg:text-base text-stone-500 leading-snug">
@@ -865,22 +856,19 @@ export default function WebinarPage() {
           className="relative z-10 py-16 sm:py-20"
           style={{
             backgroundColor: "#ffffff",
-            backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-            backgroundSize: "24px 24px",
-            backgroundAttachment: "fixed",
-          }}
+            }}
         >
           <div className="nav-width">
-            <div className="mx-auto max-w-3xl rounded-[2rem] border border-[#f3d3c0] bg-[linear-gradient(180deg,#fffaf6_0%,#fff_100%)] px-6 py-12 text-center shadow-[0_24px_50px_-32px_rgba(90,55,20,0.4)] sm:px-12">
+            <div className="mx-auto max-w-3xl rounded-[2rem] border border-[#e5e9e5] bg-[linear-gradient(180deg,#fffaf6_0%,#fff_100%)] px-6 py-12 text-center shadow-[0_24px_50px_-32px_rgba(20, 39, 41,0.4)] sm:px-12">
               <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight text-neutral-950">
-                Want to know what makes this <span className="text-[#942008]">Masterclass different?</span>
+                Want to know what makes this <span className="text-[#104b50]">Masterclass different?</span>
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-sm sm:text-xl lg:text-lg leading-relaxed text-neutral-600">
                 I&apos;ve designed this session around the three things most aspiring resin artists need — mastery, mindset and monetization.
               </p>
               <button
                 onClick={() => setIsUnlocked(!isUnlocked)}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-8 py-3 text-sm sm:text-base md:text-base lg:text-base font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:from-orange-600 hover:to-amber-600 cursor-pointer mt-8"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#155e63] to-[#1b7478] px-8 py-3 text-sm sm:text-base md:text-base lg:text-base font-semibold text-white shadow-lg shadow-[#155e63]/20 transition hover:from-[#104b50] hover:to-[#155e63] cursor-pointer mt-8"
               >
                 {isUnlocked ? "Hide what you'll learn" : "Show me what I'll learn"}
                 {isUnlocked ? <ChevronUp className="ml-1 size-4" /> : <ChevronDown className="ml-1 size-4" />}
@@ -916,18 +904,15 @@ export default function WebinarPage() {
               className="py-16 sm:py-20"
               style={{
                 backgroundColor: "#ffffff",
-                backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-                backgroundSize: "24px 24px",
-                backgroundAttachment: "fixed",
-              }}
+                }}
             >
               <div className="nav-width">
                 <div className="text-center max-w-3xl mx-auto mb-14">
-                  <span className="mb-4 inline-flex items-center text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#942008]">
+                  <span className="mb-4 inline-flex items-center text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#104b50]">
                     {THE_SHIFT.eyebrow}
                   </span>
                   <h2 className="mb-4 text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight text-neutral-950">
-                    Stop learning resin the <span className="text-[#942008]">hard way</span>
+                    Stop learning resin the <span className="text-[#104b50]">hard way</span>
                   </h2>
                   <p className="mx-auto max-w-2xl text-sm sm:text-xl lg:text-lg text-neutral-600 leading-relaxed">
                     {THE_SHIFT.subheading}
@@ -935,14 +920,14 @@ export default function WebinarPage() {
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full overflow-hidden rounded-3xl border border-[#eadfd4] text-left text-sm sm:text-base md:text-base lg:text-base shadow-[0_18px_40px_-30px_rgba(90,55,20,0.45)]">
+                  <table className="w-full overflow-hidden rounded-3xl border border-[#e5e9e5] text-left text-sm sm:text-base md:text-base lg:text-base shadow-[0_18px_40px_-30px_rgba(20, 39, 41,0.45)]">
                     <thead>
-                      <tr className="border-b border-[#eadfd4] bg-[#fff6f0]">
+                      <tr className="border-b border-[#e5e9e5] bg-[#f1f5f2]">
                         <th className="p-4 font-bold text-stone-500 uppercase text-xs sm:text-base md:text-base lg:text-sm tracking-wider">{THE_SHIFT.beforeHeading}</th>
                         <th className="p-4 font-bold text-stone-800 uppercase text-xs sm:text-base md:text-base lg:text-sm tracking-wider">{THE_SHIFT.afterHeading}</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#eadfd4] bg-white">
+                    <tbody className="divide-y divide-[#e5e9e5] bg-white">
                       {THE_SHIFT.pairs.map((pair, idx) => (
                         <tr key={idx}>
                           <td className="p-4 text-stone-500 text-sm sm:text-xl lg:text-base">
@@ -970,18 +955,15 @@ export default function WebinarPage() {
               className="py-16 sm:py-20"
               style={{
                 backgroundColor: "#ffffff",
-                backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-                backgroundSize: "24px 24px",
-                backgroundAttachment: "fixed",
-              }}
+                }}
             >
               <div className="nav-width">
                 <div className="text-center max-w-3xl mx-auto mb-14">
-                  <span className="mb-4 inline-flex items-center text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#942008]">
+                  <span className="mb-4 inline-flex items-center text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#104b50]">
                     {CLARITY_KIT.eyebrow}
                   </span>
                   <h2 className="mb-4 text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight text-neutral-950">
-                    Register free & get the <span className="text-[#942008]">Resin Artist Clarity Kit</span>
+                    Register free & get the <span className="text-[#104b50]">Resin Artist Clarity Kit</span>
                   </h2>
                   <p className="mx-auto max-w-2xl text-sm sm:text-xl lg:text-lg text-neutral-600 leading-relaxed">
                     {CLARITY_KIT.subheading}
@@ -990,8 +972,8 @@ export default function WebinarPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
                   {CLARITY_KIT.items.map((item, idx) => (
-                    <div key={idx} className="rounded-3xl border border-[#eadfd4] bg-white p-6 shadow-[0_18px_40px_-30px_rgba(90,55,20,0.5)]">
-                      <span className="mb-3 block h-1 w-8 rounded-full bg-gradient-to-r from-orange-500 to-amber-400" />
+                    <div key={idx} className="group rounded-3xl border border-[#e5e9e5] bg-white p-6 shadow-[0_18px_40px_-30px_rgba(20,39,41,0.5)] transition-all duration-300 hover:border-[#155e63]/40">
+                      <span className="mb-3 block h-1 w-8 rounded-full bg-[#155e63] transition-all duration-300 group-hover:w-16" />
                       <h3 className="mb-2 text-xl sm:text-2xl lg:text-xl font-bold text-neutral-950">{item.title}</h3>
                       <p className="text-base sm:text-lg lg:text-base text-neutral-600 leading-relaxed">{item.body}</p>
                     </div>
@@ -1001,7 +983,7 @@ export default function WebinarPage() {
                 <div className="text-center">
                   <button
                     onClick={scrollToRegister}
-                    className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-6 text-sm sm:text-base md:text-base lg:text-base font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:from-orange-600 hover:to-amber-600"
+                    className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#155e63] to-[#1b7478] px-6 text-sm sm:text-base md:text-base lg:text-base font-semibold text-white shadow-lg shadow-[#155e63]/20 transition hover:from-[#104b50] hover:to-[#155e63]"
                   >
                     {CLARITY_KIT.cta}
                     <ArrowRight size={14} />
@@ -1014,40 +996,40 @@ export default function WebinarPage() {
             <section className="bg-transparent py-16 sm:py-20">
               <div className="nav-width">
                 <div className="text-center max-w-2xl mx-auto mb-12">
-                  <span className="mb-4 inline-flex items-center text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#942008]">
+                  <span className="mb-4 inline-flex items-center text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#104b50]">
                     {VALUE_STACK.eyebrow}
                   </span>
                   <h2 className="mb-4 text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight text-neutral-950">
-                    Everything you need to start seeing your <span className="text-[#942008]">resin journey differently</span>
+                    Everything you need to start seeing your <span className="text-[#104b50]">resin journey differently</span>
                   </h2>
                 </div>
 
                 <div className="space-y-4 mb-8">
                   {VALUE_STACK.items.map((item, idx) => (
-                    <div key={idx} className="border border-[#eadfd4] bg-white shadow-[0_16px_40px_-30px_rgba(90,55,20,0.45)] rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div key={idx} className="border border-[#e5e9e5] bg-white shadow-[0_16px_40px_-30px_rgba(20, 39, 41,0.45)] rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
                         <h3 className="text-lg sm:text-2xl md:text-2xl lg:text-xl font-bold text-neutral-950">{item.title}</h3>
                         <p className="text-base sm:text-xl lg:text-base text-neutral-600 mt-1">{item.body}</p>
                       </div>
-                      <span className="text-sm sm:text-lg lg:text-base font-bold text-[#942008] shrink-0 bg-[#fff6f0] border border-[#eadfd4] px-3 py-1.5 rounded-lg text-center">
+                      <span className="text-sm sm:text-lg lg:text-base font-bold text-[#104b50] shrink-0 bg-[#f1f5f2] border border-[#e5e9e5] px-3 py-1.5 rounded-lg text-center">
                         {item.value}
                       </span>
                     </div>
                   ))}
                 </div>
 
-                <div className="border border-[#eadfd4] bg-white shadow-[0_16px_40px_-30px_rgba(90,55,20,0.45)] rounded-2xl p-6 flex flex-col lg:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                <div className="border border-[#e5e9e5] bg-white shadow-[0_16px_40px_-30px_rgba(20, 39, 41,0.45)] rounded-2xl p-6 flex flex-col lg:flex-row items-center justify-between gap-4 text-center sm:text-left">
                   <div>
                     <p className="text-xs sm:text-base md:text-base lg:text-sm text-stone-500 uppercase tracking-widest">{VALUE_STACK.totalLabel}</p>
                     <p className="text-lg sm:text-2xl lg:text-2xl font-bold text-stone-500 line-through">{VALUE_STACK.totalValue}</p>
                   </div>
                   <div>
-                    <p className="text-xs sm:text-base md:text-base lg:text-sm text-[#942008] uppercase tracking-widest font-bold">{VALUE_STACK.priceLabel}</p>
+                    <p className="text-xs sm:text-base md:text-base lg:text-sm text-[#104b50] uppercase tracking-widest font-bold">{VALUE_STACK.priceLabel}</p>
                     <p className="text-2xl sm:text-4xl lg:text-3xl font-black text-emerald-600">{VALUE_STACK.priceValue}</p>
                   </div>
                   <button
                     onClick={scrollToRegister}
-                    className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-6 text-base sm:text-[1.3rem] lg:text-base font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:from-orange-600 hover:to-amber-600"
+                    className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#155e63] to-[#1b7478] px-6 text-base sm:text-[1.3rem] lg:text-base font-semibold text-white shadow-lg shadow-[#155e63]/20 transition hover:from-[#104b50] hover:to-[#155e63]"
                   >
                     Reserve my free seat
                     <ArrowRight size={14} />
@@ -1063,11 +1045,11 @@ export default function WebinarPage() {
             <section className="bg-transparent py-16 sm:py-20">
               <div className="nav-width">
                 <div className="text-center max-w-3xl mx-auto mb-14">
-                  <span className="mb-4 inline-flex items-center text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#942008]">
+                  <span className="mb-4 inline-flex items-center text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#104b50]">
                     {AGENDA.eyebrow}
                   </span>
                   <h2 className="mb-4 text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight text-neutral-950">
-                    How the <span className="text-[#942008]">90 minutes run</span>
+                    How the <span className="text-[#104b50]">90 minutes run</span>
                   </h2>
                   <p className="mx-auto max-w-2xl text-sm sm:text-xl lg:text-lg text-neutral-600 leading-relaxed">
                     {AGENDA.subheading}
@@ -1076,7 +1058,7 @@ export default function WebinarPage() {
 
                 <div className="space-y-4 max-w-3xl mx-auto">
                   {AGENDA.items.map((item, idx) => (
-                    <div key={idx} className="border border-[#eadfd4] bg-white shadow-[0_16px_40px_-30px_rgba(90,55,20,0.45)] rounded-xl p-4 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                    <div key={idx} className="border border-[#e5e9e5] bg-white shadow-[0_16px_40px_-30px_rgba(20, 39, 41,0.45)] rounded-xl p-4 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                       <span className="text-stone-500 font-mono text-base sm:text-lg lg:text-base font-bold shrink-0">
                         {item.time}
                       </span>
@@ -1098,7 +1080,7 @@ export default function WebinarPage() {
             {/* 14. COMMUNITY / TESTIMONIALS (ae -> d2) */}
             <CommunityStories section={COMMUNITY_SECTION} />
 
-            <WebinarFaqs faqs={EXACT_FAQS} />
+            <ContactFaqSection onScrollToRegister={scrollToRegister} />
 
           </div>
         )}
@@ -1108,15 +1090,12 @@ export default function WebinarPage() {
           className="relative z-10 py-16 text-center sm:py-24"
           style={{
             backgroundColor: "#ffffff",
-            backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-            backgroundSize: "24px 24px",
-            backgroundAttachment: "fixed",
-          }}
+            }}
         >
           <div className="nav-width">
-            <div className="mx-auto max-w-3xl rounded-[2rem] bg-[#2a211c] px-6 py-12 sm:px-12 sm:py-16">
+            <div className="mx-auto max-w-3xl rounded-[2rem] bg-[#142729] px-6 py-12 sm:px-12 sm:py-16">
               <h2 className="mb-4 text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight text-white">
-                Your art deserves more than a <span className="text-[#ea580c]">place on your phone</span>
+                Your art deserves more than a <span className="text-[#e7b36b]">place on your phone</span>
               </h2>
               <p className="mx-auto mb-8 max-w-2xl text-sm sm:text-xl lg:text-lg leading-relaxed text-stone-300">
                 You already have the spark. Now you need the skills, confidence and roadmap to give that spark a direction. Join the Resin Mastery Masterclass and discover how Mastery + Mindset + Monetization can change the way you see your resin journey.
@@ -1128,13 +1107,13 @@ export default function WebinarPage() {
 
               <button
                 onClick={scrollToRegister}
-                className="mt-4 inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-8 text-sm sm:text-base md:text-base lg:text-base font-semibold text-white shadow-lg shadow-orange-500/25 transition hover:from-orange-600 hover:to-amber-600"
+                className="mt-4 inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#155e63] to-[#1b7478] px-8 text-sm sm:text-base md:text-base lg:text-base font-semibold text-white shadow-lg shadow-[#155e63]/25 transition hover:from-[#104b50] hover:to-[#155e63]"
               >
                 Reserve my free seat
                 <ArrowRight className="ml-1.5 size-4" />
               </button>
 
-              <p className="mt-4 text-sm sm:text-base md:text-base lg:text-base font-semibold text-[#ea580c]">
+              <p className="mt-4 text-sm sm:text-base md:text-base lg:text-base font-semibold text-[#e7b36b]">
                 🔥 Live seats are limited. Register now before registration closes.
               </p>
               <p className="mt-2 text-xs sm:text-sm md:text-sm lg:text-xs uppercase tracking-[0.14em] text-stone-400">
@@ -1147,7 +1126,7 @@ export default function WebinarPage() {
 
       {/* ─── 9. STICKY BOTTOM REGISTRATION BAR ─── */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-50 border-t border-[#f3d3c0] bg-[#fffaf6]/95 backdrop-blur-xl transition-transform duration-300 ${showStickyBottom ? "translate-y-0" : "translate-y-full"
+        className={`fixed inset-x-0 bottom-0 z-50 border-t border-[#e5e9e5] bg-[#f8f7f2]/95 backdrop-blur-xl transition-transform duration-300 ${showStickyBottom ? "translate-y-0" : "translate-y-full"
           }`}
       >
         <div className="nav-width flex flex-wrap items-center justify-between gap-3 py-3">
@@ -1157,7 +1136,7 @@ export default function WebinarPage() {
           </div>
           <button
             onClick={scrollToRegister}
-            className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-5 text-sm sm:text-base md:text-base lg:text-base font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:from-orange-600 hover:to-amber-600"
+            className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#155e63] to-[#1b7478] px-5 text-sm sm:text-base md:text-base lg:text-base font-semibold text-white shadow-lg shadow-[#155e63]/20 transition hover:from-[#104b50] hover:to-[#155e63]"
           >
             Get my free seat
             <ArrowRight size={13} />
@@ -1165,7 +1144,7 @@ export default function WebinarPage() {
         </div>
       </div>
 
-      <SiteFooter />
+      <div className="coachfyx-landing js" style={{ minHeight: 0 }}><SiteFooter /></div>
       <ExitIntentModal onClaimSeat={scrollToRegister} />
     </div>
   );

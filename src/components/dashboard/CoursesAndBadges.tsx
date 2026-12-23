@@ -44,11 +44,11 @@ export const CoursesAndBadges = ({ badges, courses, allCourses = [] }: CoursesAn
         initial={{ opacity: 0, x: -15 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.2 }}
-        className="bg-white/95 border border-[#ecdccb] p-5 sm:p-6 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]"
+        className="bg-white/95 border border-[#e5e9e5] p-5 sm:p-6 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]"
       >
         <div>
           <h2 className="text-base sm:text-lg font-bold text-stone-900 mb-4 flex items-center gap-2">
-            <BookOpen className="text-[#c4431d]" size={18} /> My Courses
+            <BookOpen className="text-[#155e63]" size={18} /> My Courses
           </h2>
           
           <div className="space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
@@ -56,23 +56,23 @@ export const CoursesAndBadges = ({ badges, courses, allCourses = [] }: CoursesAn
               <Link
                 key={course.id || i}
                 href="/student/courses"
-                className="flex items-center gap-3 p-3 bg-[#fde5d6]/40 border border-[#f5ded0] rounded-2xl hover:bg-[#fff5ee] transition-colors cursor-pointer"
+                className="flex items-center gap-3 p-3 bg-[#f8f7f2]/40 border border-[#e5e9e5] rounded-2xl hover:bg-[#f8f7f2] transition-colors cursor-pointer"
               >
                 {(course.image || course.flyerImage) ? (
-                  <img src={(course.image || course.flyerImage)!} alt={course.title} className="w-8 h-8 rounded-lg object-cover border border-[#f5ded0] shrink-0" />
+                  <img src={(course.image || course.flyerImage)!} alt={course.title} className="w-8 h-8 rounded-lg object-cover border border-[#e5e9e5] shrink-0" />
                 ) : (
-                  <Zap size={18} className="text-[#942008] shrink-0" />
+                  <Zap size={18} className="text-[#104b50] shrink-0" />
                 )}
                 <div className="flex-1 min-w-0">
                   <p className="text-xs sm:text-sm text-stone-900 font-bold truncate">{course.title}</p>
                   <div className="w-full bg-stone-100 rounded-full h-1.5 mt-1.5 border border-stone-200/50">
                     <div 
-                      className="bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] rounded-full h-1.5 transition-all"
+                      className="bg-gradient-to-r from-[#104b50] via-[#155e63] to-[#104b50] rounded-full h-1.5 transition-all"
                       style={{ width: `${course.UserCourse?.progress || 0}%` }}
                     />
                   </div>
                 </div>
-                <span className="text-xs text-[#942008] font-bold shrink-0">{course.UserCourse?.progress || 0}%</span>
+                <span className="text-xs text-[#104b50] font-bold shrink-0">{course.UserCourse?.progress || 0}%</span>
               </Link>
             ))}
 
@@ -120,7 +120,7 @@ export const CoursesAndBadges = ({ badges, courses, allCourses = [] }: CoursesAn
         initial={{ opacity: 0, x: 15 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.25 }}
-        className="bg-white/95 border border-[#ecdccb] p-5 sm:p-6 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]"
+        className="bg-white/95 border border-[#e5e9e5] p-5 sm:p-6 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]"
       >
         <div>
           <div className="flex items-center justify-between mb-1">
@@ -139,14 +139,14 @@ export const CoursesAndBadges = ({ badges, courses, allCourses = [] }: CoursesAn
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: 0.05 * i }}
-                className="flex flex-col items-center justify-center p-3.5 rounded-2xl border border-[#f5ded0] bg-gradient-to-b from-[#fde5d6]/40 to-[#fff5ee]/30 text-center hover:scale-[1.02] transition-transform cursor-pointer shadow-xs"
+                className="flex flex-col items-center justify-center p-3.5 rounded-2xl border border-[#e5e9e5] bg-gradient-to-b from-[#f8f7f2]/40 to-[#f8f7f2]/30 text-center hover:scale-[1.02] transition-transform cursor-pointer shadow-xs"
               >
                 <div className="text-2xl mb-1.5">{badge.icon || '🏅'}</div>
                 <span className="text-stone-900 text-xs font-bold leading-tight">{badge.name || 'Achievement'}</span>
                 {badge.description && (
                   <span className="text-stone-500 text-[0.65rem] mt-1 leading-snug line-clamp-2">{badge.description}</span>
                 )}
-                <span className="mt-2 text-[0.65rem] bg-[#fde5d6] text-[#942008] border border-[#f5ded0] px-2 py-0.5 rounded-full font-bold">
+                <span className="mt-2 text-[0.65rem] bg-[#f8f7f2] text-[#104b50] border border-[#e5e9e5] px-2 py-0.5 rounded-full font-bold">
                   ✓ Earned
                 </span>
               </motion.div>

@@ -110,7 +110,7 @@ export default function WebinarMentor({ section, onKnowMore }: WebinarMentorProp
               className={`mb-3 transition-all duration-700 delay-100 ease-out ${isVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
                 }`}
             >
-              <span className="inline-flex items-center text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#942008]">
+              <span className="inline-flex items-center text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#104b50]">
                 {section.eyebrow || "YOUR MENTOR"}
               </span>
             </div>
@@ -120,7 +120,7 @@ export default function WebinarMentor({ section, onKnowMore }: WebinarMentorProp
               className={`mb-2 text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight text-neutral-950 leading-tight transition-all duration-700 delay-150 ease-out ${isVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
                 }`}
             >
-              Meet <span className="text-[#942008]">{section.name}</span>
+              Meet <span className="text-[#104b50]">{section.name}</span>
             </h2>
 
             {/* Role / Subtitle */}
@@ -129,8 +129,8 @@ export default function WebinarMentor({ section, onKnowMore }: WebinarMentorProp
                 }`}
             >
               <span>Resin Art Business Coach</span>
-              <span className="font-bold text-[#942008]">•</span>
-              <span>Founder, Ravishing Art Hub</span>
+              <span className="font-bold text-[#104b50]">•</span>
+              <span>Founder, Coachfyx</span>
             </p>
 
             {/* Bio Paragraphs */}

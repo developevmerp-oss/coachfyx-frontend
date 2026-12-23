@@ -468,11 +468,9 @@ export default function AdminClassesPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 font-sans transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 font-sans transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -498,12 +496,12 @@ export default function AdminClassesPage() {
               }}
               className="inline-flex items-center gap-2 bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 font-bold text-xs h-11 px-3.5 lg:px-4 rounded-2xl shadow-xs transition-all cursor-pointer whitespace-nowrap shrink-0"
             >
-              <History size={16} className="text-[#c4431d] shrink-0" /> Attendance History
+              <History size={16} className="text-[#142729] shrink-0" /> Attendance History
             </button>
 
             <button
               onClick={openCreateModal}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-sm h-11 px-4 lg:px-5 rounded-2xl shadow-md shadow-[#c4431d]/25 transition-all hover:scale-105 cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-sm h-11 px-4 lg:px-5 rounded-2xl shadow-md shadow-[#142729]/25 transition-all hover:scale-105 cursor-pointer whitespace-nowrap shrink-0"
             >
               <Plus size={18} className="shrink-0" /> Schedule Live Class
             </button>
@@ -523,7 +521,7 @@ export default function AdminClassesPage() {
             onClick={() => setActiveTab("scheduled")}
             className={`px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === "scheduled"
-                ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-md shadow-[#c4431d]/25"
+                ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-md shadow-[#142729]/25"
                 : "bg-white text-stone-600 hover:text-stone-900 border border-stone-200"
             }`}
           >
@@ -536,7 +534,7 @@ export default function AdminClassesPage() {
             onClick={() => setActiveTab("completed")}
             className={`px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === "completed"
-                ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-md shadow-[#c4431d]/25"
+                ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-md shadow-[#142729]/25"
                 : "bg-white text-stone-600 hover:text-stone-900 border border-stone-200"
             }`}
           >
@@ -546,7 +544,7 @@ export default function AdminClassesPage() {
         </div>
 
         {/* Search Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 bg-white/95 border border-[#ecdccb] p-4 rounded-2xl shadow-xs">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 bg-white/95 border border-[#e5e9e5] p-4 rounded-2xl shadow-xs">
           <div className="relative w-full sm:w-80">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" size={16} />
             <input
@@ -554,7 +552,7 @@ export default function AdminClassesPage() {
               placeholder="Search classes by title or level..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl pl-10 pr-4 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+              className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl pl-10 pr-4 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
             />
           </div>
 
@@ -582,7 +580,7 @@ export default function AdminClassesPage() {
             {activeTab === "scheduled" && (
               <button
                 onClick={openCreateModal}
-                className="bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-bold text-xs h-10 px-5 rounded-xl shadow-xs cursor-pointer"
+                className="bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-bold text-xs h-10 px-5 rounded-xl shadow-xs cursor-pointer"
               >
                 + Schedule First Class
               </button>
@@ -611,7 +609,7 @@ export default function AdminClassesPage() {
               return (
                 <div
                   key={cls.id}
-                  className={`relative rounded-3xl border border-[#ecdccb] bg-white p-5 sm:p-6 flex flex-col justify-between hover:border-[#c4431d]/40 transition-all shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] ${isMenuOpen ? "z-30" : ""}`}
+                  className={`relative rounded-3xl border border-[#e5e9e5] bg-white p-5 sm:p-6 flex flex-col justify-between hover:border-[#142729]/40 transition-all shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] ${isMenuOpen ? "z-30" : ""}`}
                 >
                   <div>
                     {/* Top Row: Status & Level Pills */}
@@ -638,7 +636,7 @@ export default function AdminClassesPage() {
                     {/* Horizontal Metadata Strip */}
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-4 mb-5 text-xs text-stone-700 font-medium">
                       <span className="inline-flex items-center gap-1 whitespace-nowrap">
-                        <Calendar size={14} className="text-[#c4431d] shrink-0" />
+                        <Calendar size={14} className="text-[#142729] shrink-0" />
                         <span>
                           {eventDate.toLocaleDateString("en-IN", {
                             weekday: "short",
@@ -652,7 +650,7 @@ export default function AdminClassesPage() {
                       <span className="h-3.5 w-px bg-stone-200 shrink-0" aria-hidden="true" />
 
                       <span className="inline-flex items-center gap-1 whitespace-nowrap">
-                        <Clock size={14} className="text-[#c4431d] shrink-0" />
+                        <Clock size={14} className="text-[#142729] shrink-0" />
                         <span className="uppercase">
                           {eventDate.toLocaleTimeString("en-IN", {
                             hour: "2-digit",
@@ -667,7 +665,7 @@ export default function AdminClassesPage() {
                         className="inline-flex items-center gap-1 whitespace-nowrap"
                         title={`${cls.durationMinutes} Minutes Duration`}
                       >
-                        <Hourglass size={14} className="text-[#c4431d] shrink-0" />
+                        <Hourglass size={14} className="text-[#142729] shrink-0" />
                         <span>{cls.durationMinutes} Min</span>
                       </span>
 
@@ -688,7 +686,7 @@ export default function AdminClassesPage() {
                         href={cls.meetingUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 min-w-[6.25rem] h-10 px-3.5 rounded-full bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-xs shadow-md shadow-[#c4431d]/25 inline-flex items-center justify-center gap-1.5 transition-all hover:scale-[1.02] cursor-pointer whitespace-nowrap"
+                        className="flex-1 min-w-[6.25rem] h-10 px-3.5 rounded-full bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-xs shadow-md shadow-[#142729]/25 inline-flex items-center justify-center gap-1.5 transition-all hover:scale-[1.02] cursor-pointer whitespace-nowrap"
                       >
                         <ExternalLink size={14} className="shrink-0" />
                         <span>Join Call</span>
@@ -702,9 +700,9 @@ export default function AdminClassesPage() {
                         setRosterSearch("");
                       }}
                       title="View Attendance Roster"
-                      className="group flex-1 min-w-[7.25rem] h-10 px-3.5 rounded-full bg-white hover:bg-[#fff5ee] text-stone-800 hover:text-[#942008] font-bold text-xs border border-stone-200 hover:border-[#f5ded0] shadow-xs inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
+                      className="group flex-1 min-w-[7.25rem] h-10 px-3.5 rounded-full bg-white hover:bg-[#f8f7f2] text-stone-800 hover:text-[#155e63] font-bold text-xs border border-stone-200 hover:border-[#e5e9e5] shadow-xs inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
                     >
-                      <Users size={14} className="text-stone-600 group-hover:text-[#942008] transition-colors shrink-0" />
+                      <Users size={14} className="text-stone-600 group-hover:text-[#155e63] transition-colors shrink-0" />
                       <span>View Roster ({cls.totalAttendees || 0})</span>
                     </button>
 
@@ -719,8 +717,8 @@ export default function AdminClassesPage() {
                         aria-expanded={isMenuOpen}
                         title="More class actions"
                         className={`w-10 h-10 rounded-full flex items-center justify-center transition-all cursor-pointer border ${isMenuOpen
-                          ? "bg-[#fff5ee] text-[#942008] border-[#f5ded0] shadow-xs"
-                          : "bg-white text-stone-700 border-stone-200 hover:bg-[#fff5ee] hover:text-[#942008] hover:border-[#f5ded0]"
+                          ? "bg-[#f8f7f2] text-[#155e63] border-[#e5e9e5] shadow-xs"
+                          : "bg-white text-stone-700 border-stone-200 hover:bg-[#f8f7f2] hover:text-[#155e63] hover:border-[#e5e9e5]"
                           }`}
                       >
                         <Ellipsis size={17} />
@@ -730,7 +728,7 @@ export default function AdminClassesPage() {
                         <div
                           role="menu"
                           onClick={(e) => e.stopPropagation()}
-                          className="absolute right-0 bottom-full mb-2 w-60 bg-white border border-[#ecdccb] rounded-2xl shadow-[0_14px_34px_-10px_rgba(90,55,20,0.22)] p-1.5 z-40 animate-in fade-in duration-150"
+                          className="absolute right-0 bottom-full mb-2 w-60 bg-white border border-[#e5e9e5] rounded-2xl shadow-[0_14px_34px_-10px_rgba(20, 39, 41,0.22)] p-1.5 z-40 animate-in fade-in duration-150"
                         >
                           <button
                             type="button"
@@ -753,14 +751,14 @@ export default function AdminClassesPage() {
                                 setOpenActionMenuId(null);
                                 openEditModal(cls);
                               }}
-                              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-stone-700 hover:bg-[#fff5ee] hover:text-[#942008] transition-colors cursor-pointer"
+                              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-stone-700 hover:bg-[#f8f7f2] hover:text-[#155e63] transition-colors cursor-pointer"
                             >
                               <Edit2 size={15} className="shrink-0 text-stone-600" />
                               <span>Edit Class</span>
                             </button>
                           )}
 
-                          <div className="my-1 border-t border-[#f5ded0]/70" />
+                          <div className="my-1 border-t border-[#e5e9e5]/70" />
 
                           <button
                             type="button"
@@ -788,10 +786,10 @@ export default function AdminClassesPage() {
         {/* Create / Edit Class Modal */}
         {isModalOpen && (
           <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white border border-[#ecdccb] rounded-3xl max-w-lg w-full p-6 shadow-2xl relative text-stone-900 animate-scale-up max-h-[90vh] overflow-y-auto">
+            <div className="bg-white border border-[#e5e9e5] rounded-3xl max-w-lg w-full p-6 shadow-2xl relative text-stone-900 animate-scale-up max-h-[90vh] overflow-y-auto">
               <div className="flex justify-between items-center mb-5 pb-3 border-b border-stone-200">
                 <h3 className="text-lg font-black text-stone-900 flex items-center gap-2">
-                  <Video className="text-[#c4431d]" size={18} />
+                  <Video className="text-[#142729]" size={18} />
                   {editingClass ? "Edit Live Class" : "Schedule Live Class"}
                 </h3>
                 <button
@@ -810,7 +808,7 @@ export default function AdminClassesPage() {
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                     placeholder="e.g. Weekly Resin Masterclass & Live Q&A"
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                     required
                   />
                 </div>
@@ -823,7 +821,7 @@ export default function AdminClassesPage() {
                       min={!editingClass ? formatIsoForLocalInput(new Date()) : undefined}
                       value={formData.scheduledAt}
                       onChange={(e) => setFormData({ ...formData, scheduledAt: e.target.value })}
-                      className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                      className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                       required
                     />
                   </div>
@@ -835,7 +833,7 @@ export default function AdminClassesPage() {
                       value={formData.durationMinutes}
                       onChange={(e) => setFormData({ ...formData, durationMinutes: parseInt(e.target.value) || 60 })}
                       placeholder="60"
-                      className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                      className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                     />
                   </div>
                 </div>
@@ -843,19 +841,19 @@ export default function AdminClassesPage() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <label className="block text-xs font-bold text-stone-700">
-                      Target Level Access <span className="text-[#c4431d] font-semibold">(Multi-Select Supported)</span>
+                      Target Level Access <span className="text-[#142729] font-semibold">(Multi-Select Supported)</span>
                     </label>
                     <span className="text-xs font-bold text-stone-500">
-                      Target: <span className="text-[#c4431d] font-bold">{selectedLevels.includes("All") ? "All Membership Levels" : selectedLevels.join(", ")}</span>
+                      Target: <span className="text-[#142729] font-bold">{selectedLevels.includes("All") ? "All Membership Levels" : selectedLevels.join(", ")}</span>
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 p-3 bg-[#fcfaf7] border border-stone-300 rounded-2xl">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 p-3 bg-[#f1f5f2] border border-stone-300 rounded-2xl">
                     <button
                       type="button"
                       onClick={() => toggleLevelSelection("All")}
                       className={`col-span-2 sm:col-span-3 px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all cursor-pointer ${selectedLevels.includes("All")
-                        ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-black shadow-xs"
+                        ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white font-black shadow-xs"
                         : "bg-white border border-stone-200 text-stone-700 hover:border-stone-300"
                         }`}
                     >
@@ -875,7 +873,7 @@ export default function AdminClassesPage() {
                           className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition-all cursor-pointer ${selectedLevels.includes("All")
                             ? "bg-stone-50 border border-stone-200 text-stone-400 opacity-70"
                             : isExplicit
-                              ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-black shadow-xs"
+                              ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white font-black shadow-xs"
                               : "bg-white border border-stone-200 text-stone-700 hover:border-stone-300"
                             }`}
                         >
@@ -887,13 +885,13 @@ export default function AdminClassesPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3 bg-[#fcfaf7] border border-stone-200 rounded-2xl">
+                <div className="flex items-start gap-3 p-3 bg-[#f1f5f2] border border-stone-200 rounded-2xl">
                   <input
                     type="checkbox"
                     id="sendNotification"
                     checked={sendNotification}
                     onChange={(e) => setSendNotification(e.target.checked)}
-                    className="w-4 h-4 mt-0.5 rounded text-[#c4431d] accent-[#c4431d] cursor-pointer shrink-0"
+                    className="w-4 h-4 mt-0.5 rounded text-[#142729] accent-[#142729] cursor-pointer shrink-0"
                   />
                   <label htmlFor="sendNotification" className="text-xs text-stone-700 cursor-pointer select-none">
                     <span className="font-bold text-stone-900 flex items-center gap-1.5">
@@ -910,7 +908,7 @@ export default function AdminClassesPage() {
                   <select
                     value={formData.status}
                     onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30"
                   >
                     <option value="upcoming">Upcoming</option>
                     <option value="live">🔴 Live Now</option>
@@ -926,7 +924,7 @@ export default function AdminClassesPage() {
                     value={formData.meetingUrl}
                     onChange={(e) => setFormData({ ...formData, meetingUrl: e.target.value })}
                     placeholder="https://zoom.us/j/123456789"
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 font-mono transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 font-mono transition-colors"
                   />
                 </div>
 
@@ -937,7 +935,7 @@ export default function AdminClassesPage() {
                     value={formData.recordingUrl}
                     onChange={(e) => setFormData({ ...formData, recordingUrl: e.target.value })}
                     placeholder="https://youtube.com/watch?v=xxx or Vimeo URL"
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 font-mono transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 font-mono transition-colors"
                   />
                 </div>
 
@@ -948,7 +946,7 @@ export default function AdminClassesPage() {
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     placeholder="What will students learn in this live coaching session?"
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl p-3 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 resize-none transition-colors"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl p-3 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 resize-none transition-colors"
                   />
                 </div>
 
@@ -956,7 +954,7 @@ export default function AdminClassesPage() {
                   <button
                     type="submit"
                     disabled={isSavingClass}
-                    className="flex-1 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-sm h-11 rounded-xl shadow-md shadow-[#c4431d]/25 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="flex-1 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-sm h-11 rounded-xl shadow-md shadow-[#142729]/25 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {isSavingClass && <Loader2 size={16} className="animate-spin" />}
                     <span>{isSavingClass ? "Saving..." : editingClass ? "Update Live Class" : "Schedule Live Class"}</span>
@@ -977,9 +975,9 @@ export default function AdminClassesPage() {
         {/* Attendance Roster Modal */}
         {rosterModal.isOpen && rosterModal.liveClass && (
           <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-            <div className="bg-white border border-[#ecdccb] rounded-3xl max-w-2xl w-full p-5 sm:p-8 shadow-2xl relative overflow-hidden text-stone-900 animate-scale-up max-h-[90vh] my-auto flex flex-col">
+            <div className="bg-white border border-[#e5e9e5] rounded-3xl max-w-2xl w-full p-5 sm:p-8 shadow-2xl relative overflow-hidden text-stone-900 animate-scale-up max-h-[90vh] my-auto flex flex-col">
               {/* Subtle top-right peach accent glow */}
-              <div className="pointer-events-none absolute -top-12 -right-8 w-44 h-36 rounded-full bg-[#fde5d6]/85 blur-xl" />
+              <div className="pointer-events-none absolute -top-12 -right-8 w-44 h-36 rounded-full bg-[#f8f7f2]/85 blur-xl" />
 
               {/* Header */}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5 relative z-10 shrink-0">
@@ -988,7 +986,7 @@ export default function AdminClassesPage() {
                     <Users size={13} className="shrink-0" /> Live Attendance Roster
                   </span>
                   <div className="flex items-center gap-2.5 sm:gap-3">
-                    <span className="w-1 sm:w-1.5 h-6 sm:h-7 rounded-full bg-gradient-to-b from-[#942008] via-[#c4431d] to-[#ea580c] shrink-0" />
+                    <span className="w-1 sm:w-1.5 h-6 sm:h-7 rounded-full bg-gradient-to-b from-[#155e63] via-[#142729] to-[#155e63] shrink-0" />
                     <h3 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight leading-snug break-words">
                       {rosterModal.liveClass.title}
                     </h3>
@@ -1004,7 +1002,7 @@ export default function AdminClassesPage() {
                 <div className="flex items-center gap-2 self-end sm:self-start shrink-0">
                   <button
                     onClick={() => handleExportClassAttendance(rosterModal.liveClass?.id, rosterModal.liveClass?.title)}
-                    className="px-4 sm:px-5 py-2.5 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white rounded-full text-xs sm:text-sm font-bold shadow-md shadow-[#c4431d]/25 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+                    className="px-4 sm:px-5 py-2.5 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white rounded-full text-xs sm:text-sm font-bold shadow-md shadow-[#142729]/25 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap"
                     title="Download this class's attendance sheet (.csv)"
                   >
                     <Download size={14} className="shrink-0" /> Export Sheet
@@ -1012,7 +1010,7 @@ export default function AdminClassesPage() {
                   <button
                     onClick={() => setRosterModal({ isOpen: false, liveClass: null })}
                     aria-label="Close roster modal"
-                    className="w-10 h-10 rounded-full bg-[#faf5f0] text-stone-700 hover:bg-[#fde5d6]/80 hover:text-[#942008] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                    className="w-10 h-10 rounded-full bg-[#f8f7f2] text-stone-700 hover:bg-[#f8f7f2]/80 hover:text-[#155e63] flex items-center justify-center transition-colors cursor-pointer shrink-0"
                   >
                     <X size={17} />
                   </button>
@@ -1021,7 +1019,7 @@ export default function AdminClassesPage() {
 
               {/* Roster Search */}
               <div className="mb-4 relative z-10 shrink-0">
-                <div className="flex items-center gap-2.5 w-full bg-white border border-stone-200 focus-within:border-[#c4431d] focus-within:ring-2 focus-within:ring-[#c4431d]/15 rounded-full px-4 py-2.5 transition-all">
+                <div className="flex items-center gap-2.5 w-full bg-white border border-stone-200 focus-within:border-[#142729] focus-within:ring-2 focus-within:ring-[#142729]/15 rounded-full px-4 py-2.5 transition-all">
                   <Search size={16} className="text-stone-400 shrink-0" />
                   <input
                     type="text"
@@ -1036,8 +1034,8 @@ export default function AdminClassesPage() {
               {/* Attendees List */}
               <div className="overflow-y-auto flex-1 space-y-2.5 pr-1 relative z-10">
                 {(rosterModal.liveClass.attendees || []).length === 0 ? (
-                  <div className="p-8 sm:p-10 text-center bg-[#fcfaf7] border border-[#ecdccb]/70 rounded-2xl">
-                    <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#fdeee2] text-[#c4431d] flex items-center justify-center">
+                  <div className="p-8 sm:p-10 text-center bg-[#f1f5f2] border border-[#e5e9e5]/70 rounded-2xl">
+                    <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#fdeee2] text-[#142729] flex items-center justify-center">
                       <Users size={26} />
                     </div>
                     <p className="text-stone-900 text-base sm:text-lg font-black">No Students Joined Yet</p>
@@ -1056,16 +1054,16 @@ export default function AdminClassesPage() {
                       return (
                         <div
                           key={att.userId}
-                          className="p-3.5 bg-[#fcfaf7] border border-stone-200 rounded-2xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 hover:border-[#c4431d]/30 transition-colors"
+                          className="p-3.5 bg-[#f1f5f2] border border-stone-200 rounded-2xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 hover:border-[#142729]/30 transition-colors"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-10 h-10 rounded-xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center font-bold text-[#942008] text-sm shrink-0">
+                            <div className="w-10 h-10 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center font-bold text-[#155e63] text-sm shrink-0">
                               {att.studentName.charAt(0).toUpperCase()}
                             </div>
                             <div className="min-w-0">
                               <h4 className="font-bold text-stone-900 text-sm truncate">{att.studentName}</h4>
                               <p className="text-xs text-stone-500 truncate">{att.studentEmail}</p>
-                              <span className="text-xs text-amber-600 font-semibold block mt-0.5">
+                              <span className="text-xs text-teal-800 font-semibold block mt-0.5">
                                 {att.membershipLevel}
                               </span>
                             </div>
@@ -1119,11 +1117,11 @@ export default function AdminClassesPage() {
         {/* Full Attendance History Modal */}
         {isHistoryModalOpen && (
           <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white border border-[#ecdccb] rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl relative text-stone-900 animate-scale-up max-h-[85vh] flex flex-col">
+            <div className="bg-white border border-[#e5e9e5] rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl relative text-stone-900 animate-scale-up max-h-[85vh] flex flex-col">
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-stone-200 shrink-0">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f5ded0] bg-[#fde5d6] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#942008] mb-1">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5e9e5] bg-[#f8f7f2] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#155e63] mb-1">
                     <History size={13} /> Complete Attendance History &amp; Records
                   </span>
                   <h3 className="text-xl font-black text-stone-900">All Sessions Attendance Ledger</h3>
@@ -1156,7 +1154,7 @@ export default function AdminClassesPage() {
             onClick={() => setActiveTab("scheduled")}
             className={`px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === "scheduled"
-                ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-md shadow-[#c4431d]/25"
+                ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-md shadow-[#142729]/25"
                 : "bg-white text-stone-600 hover:text-stone-900 border border-stone-200"
             }`}
           >
@@ -1169,7 +1167,7 @@ export default function AdminClassesPage() {
             onClick={() => setActiveTab("completed")}
             className={`px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === "completed"
-                ? "bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white shadow-md shadow-[#c4431d]/25"
+                ? "bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white shadow-md shadow-[#142729]/25"
                 : "bg-white text-stone-600 hover:text-stone-900 border border-stone-200"
             }`}
           >
@@ -1185,7 +1183,7 @@ export default function AdminClassesPage() {
                   placeholder="Search by student name, email, level, or class title..."
                   value={historySearch}
                   onChange={(e) => setHistorySearch(e.target.value)}
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 transition-colors"
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 transition-colors"
                 />
                 <span className="text-xs text-stone-500 shrink-0 hidden sm:inline">
                   Total Records: <strong className="text-stone-900 font-mono">{historyRecords.length}</strong>
@@ -1197,7 +1195,7 @@ export default function AdminClassesPage() {
                 {isHistoryLoading ? (
                   <div className="space-y-3 p-2">
                     {Array.from({ length: 4 }).map((_, i) => (
-                      <div key={i} className="p-3.5 bg-[#fcfaf7] border border-stone-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div key={i} className="p-3.5 bg-[#f1f5f2] border border-stone-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
                           <div className="w-9 h-9 rounded-full shimmer-box shrink-0" />
                           <div className="space-y-2">
@@ -1210,7 +1208,7 @@ export default function AdminClassesPage() {
                     ))}
                   </div>
                 ) : historyRecords.length === 0 ? (
-                  <div className="p-12 text-center bg-[#fcfaf7] border border-stone-200 rounded-2xl">
+                  <div className="p-12 text-center bg-[#f1f5f2] border border-stone-200 rounded-2xl">
                     <Users size={32} className="text-stone-300 mx-auto mb-2" />
                     <p className="text-stone-700 text-sm font-bold">No Attendance History Recorded Yet</p>
                     <p className="text-stone-400 text-xs mt-1">
@@ -1230,16 +1228,16 @@ export default function AdminClassesPage() {
                       return (
                         <div
                           key={rec.id}
-                          className="p-3.5 bg-[#fcfaf7] border border-stone-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-[#c4431d]/30 transition-colors"
+                          className="p-3.5 bg-[#f1f5f2] border border-stone-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-[#142729]/30 transition-colors"
                         >
                           <div className="flex items-start sm:items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center font-bold text-[#942008] text-sm shrink-0 mt-0.5 sm:mt-0">
+                            <div className="w-10 h-10 rounded-xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center font-bold text-[#155e63] text-sm shrink-0 mt-0.5 sm:mt-0">
                               {rec.studentName?.charAt(0).toUpperCase()}
                             </div>
                             <div>
                               <div className="flex items-center gap-2 flex-wrap">
                                 <h4 className="font-bold text-stone-900 text-xs sm:text-sm">{rec.studentName}</h4>
-                                <span className="text-xs text-amber-400 font-semibold px-2 py-0.5 bg-amber-500/10 border border-amber-500/20 rounded-md">
+                                <span className="text-xs text-teal-600 font-semibold px-2 py-0.5 bg-teal-700/10 border border-teal-700/20 rounded-md">
                                   {rec.studentLevel}
                                 </span>
                                 {rec.classStatus && rec.classStatus.includes("Removed") && (

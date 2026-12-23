@@ -16,14 +16,14 @@ interface Particle {
 }
 
 const COLORS = [
-  "#c4431d",
-  "#ea580c",
+  "#155e63",
+  "#104b50",
   "#f59e0b",
   "#10b981",
   "#3b82f6",
   "#ec4899",
   "#8b5cf6",
-  "#942008",
+  "#104b50",
 ];
 
 export const ConfettiBlast = () => {

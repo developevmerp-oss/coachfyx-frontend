@@ -5,6 +5,6 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="admin-panel w-full min-h-screen">{children}</div>;
+  return <div className="admin-panel w-full min-h-screen bg-[#f8f7f2]">{children}</div>;
 }
 

@@ -84,7 +84,7 @@ export default function AdminIntegrationsPage() {
     }
     if (status === "Configuration Required") {
       return (
-        <span className="px-2.5 py-1 text-xs font-semibold rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+        <span className="px-2.5 py-1 text-xs font-semibold rounded-full bg-[#f8f7f2] text-teal-800 border border-[#e5e9e5]">
           Configuration Required
         </span>
       );
@@ -105,11 +105,9 @@ export default function AdminIntegrationsPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -120,7 +118,7 @@ export default function AdminIntegrationsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-4 sm:p-6 rounded-2xl border border-stone-200 shadow-sm">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="p-2 bg-[#c4431d]/10 text-[#c4431d] rounded-xl shrink-0">
+              <span className="p-2 bg-[#142729]/10 text-[#142729] rounded-xl shrink-0">
                 <ShieldCheck size={22} />
               </span>
               <h2 className="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight">Integration Settings & Cost Ledger</h2>
@@ -303,7 +301,7 @@ export default function AdminIntegrationsPage() {
               </div>
               <div className="flex justify-between">
                 <span>Leads Ingested:</span>
-                <span className="text-[#c4431d] font-bold">{health?.meta_lead_ads?.leadsIngested || 0} leads</span>
+                <span className="text-[#142729] font-bold">{health?.meta_lead_ads?.leadsIngested || 0} leads</span>
               </div>
               <div className="flex justify-between">
                 <span>Duplicate Protection:</span>
@@ -373,7 +371,7 @@ export default function AdminIntegrationsPage() {
             <div className="space-y-2 text-xs text-stone-600 border-t border-stone-100 pt-3">
               <div className="flex justify-between">
                 <span>Integration State:</span>
-                <span className={`font-semibold ${health?.google_ads?.status === "Connected" ? "text-emerald-700" : "text-amber-700"}`}>
+                <span className={`font-semibold ${health?.google_ads?.status === "Connected" ? "text-emerald-700" : "text-teal-800"}`}>
                   {health?.google_ads?.status || "Configuration Required"}
                 </span>
               </div>
@@ -412,7 +410,7 @@ export default function AdminIntegrationsPage() {
           <div className="p-6 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <h3 className="font-bold text-lg text-stone-900 flex items-center gap-2">
-                <IndianRupee size={20} className="text-[#c4431d]" />
+                <IndianRupee size={20} className="text-[#142729]" />
                 <span>30-Day Operational Cost Ledger</span>
               </h3>
               <p className="text-xs text-stone-500 mt-1">

@@ -116,13 +116,10 @@ export default function WebinarFaqs({ faqs }: { faqs: WebinarFaq[] }) {
       className="faq-sticky-container relative w-full"
       style={{
         height: outerHeight ? `${outerHeight}px` : "220vh",
-        backgroundColor: "#ffffff",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
-        backgroundAttachment: "fixed",
-      }}
+        backgroundColor: "#f8f7f2",
+        }}
     >
-      <section className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden flex flex-col justify-start bg-[#f7f6f0] rounded-t-[32px] sm:rounded-t-[40px] lg:rounded-t-[48px] border-t border-[#F4E9DF]/80 shadow-[0_-12px_32px_rgba(41,37,34,0.04)]">
+      <section className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden flex flex-col justify-start bg-[#f7f6f0] rounded-t-[32px] sm:rounded-t-[40px] lg:rounded-t-[48px] border-t border-[#e5e9e5]/80 shadow-[0_-12px_32px_rgba(41,37,34,0.04)]">
         {/* DESKTOP FULL-HEIGHT LEFT ARTWORK: Full height from top to bottom of section */}
         <div className="hidden lg:block absolute left-0 top-0 bottom-0 w-[44%] xl:w-[46%] h-full overflow-hidden select-none pointer-events-none z-0">
           <img
@@ -154,19 +151,19 @@ export default function WebinarFaqs({ faqs }: { faqs: WebinarFaq[] }) {
             <div className="shrink-0 mb-3 sm:mb-4 lg:mb-5">
               {/* Mobile FAQ Badge */}
               <div className="lg:hidden mb-1.5">
-                <span className="inline-block text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#942008]">
+                <span className="inline-block text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#104b50]">
                   FAQ
                 </span>
               </div>
 
               {/* Desktop Eyebrow */}
-              <p className="hidden lg:block text-xs sm:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#942008] mb-2 sm:mb-2.5">
+              <p className="hidden lg:block text-xs sm:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#104b50] mb-2 sm:mb-2.5">
                 HAVE QUESTIONS?
               </p>
 
               {/* Title with two-tone styling matching Reference Image 2 */}
               <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight text-neutral-950 leading-[1.15]">
-                Frequently Asked <span className="text-[#942008]">Questions</span>
+                Frequently Asked <span className="text-[#104b50]">Questions</span>
               </h2>
 
               {/* Subtitle */}
@@ -197,8 +194,8 @@ export default function WebinarFaqs({ faqs }: { faqs: WebinarFaq[] }) {
                       <article
                         key={faq.q}
                         className={`transition-all duration-300 rounded-2xl border ${expanded
-                          ? "bg-[#FFF6F2] border-[#E86A24]/35 shadow-[0_8px_24px_-8px_rgba(232,106,36,0.12)]"
-                          : "bg-white border-[#F4E9DF]/80 shadow-[0_4px_16px_-6px_rgba(41,37,34,0.06)] hover:border-[#E86A24]/30 hover:shadow-md"
+                          ? "bg-[#f1f5f2] border-[#155e63]/35 shadow-[0_8px_24px_-8px_rgba(232,106,36,0.12)]"
+                          : "bg-white border-[#e5e9e5]/80 shadow-[0_4px_16px_-6px_rgba(41,37,34,0.06)] hover:border-[#155e63]/30 hover:shadow-md"
                           }`}
                       >
                         <button
@@ -213,13 +210,13 @@ export default function WebinarFaqs({ faqs }: { faqs: WebinarFaq[] }) {
                           }}
                           className="w-full flex items-center justify-between gap-3 p-3.5 sm:p-4 text-left cursor-pointer group select-none"
                         >
-                          <span className="font-bold text-sm sm:text-xl lg:text-base text-neutral-900 group-hover:text-[#942008] transition-colors leading-snug">
+                          <span className="font-bold text-sm sm:text-xl lg:text-base text-neutral-900 group-hover:text-[#104b50] transition-colors leading-snug">
                             {faq.q}
                           </span>
                           <span
                             className={`inline-flex w-7 h-7 sm:w-8 sm:h-8 rounded-full items-center justify-center shrink-0 transition-all duration-300 ${expanded
-                              ? "bg-[#F0DDD1] text-[#B94F1B] rotate-180"
-                              : "bg-[#F5F2EE] text-[#77716C] group-hover:bg-[#F4E9DF] group-hover:text-[#B94F1B]"
+                              ? "bg-[#dcebe5] text-[#104b50] rotate-180"
+                              : "bg-[#f8f7f2] text-[#77716C] group-hover:bg-[#e5e9e5] group-hover:text-[#104b50]"
                               }`}
                             aria-hidden="true"
                           >

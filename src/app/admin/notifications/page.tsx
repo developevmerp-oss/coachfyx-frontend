@@ -30,10 +30,10 @@ import { ListSkeleton } from "@/components/ui/SkeletonLoader";
 import { API_BASE_URL } from "@/config/api";
 
 const TARGET_AUDIENCE_OPTIONS = [
-  { id: "all", label: "All Students (Global Broadcast)", icon: "👥", color: "text-[#942008]", bg: "bg-[#fde5d6]", border: "border-[#f5ded0]" },
+  { id: "all", label: "All Students (Global Broadcast)", icon: "👥", color: "text-[#155e63]", bg: "bg-[#f8f7f2]", border: "border-[#e5e9e5]" },
   { id: "L0", label: "Level 0: Fast Track Students", icon: "🌱", color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/30" },
   { id: "L1", label: "Level 1: Silver Members", icon: "🥈", color: "text-stone-700", bg: "bg-stone-100", border: "border-stone-200" },
-  { id: "L2", label: "Level 2: Gold Members", icon: "🥇", color: "text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/30" },
+  { id: "L2", label: "Level 2: Gold Members", icon: "🥇", color: "text-teal-600", bg: "bg-teal-700/10", border: "border-teal-700/30" },
   { id: "L3", label: "Level 3: Diamond Club", icon: "💎", color: "text-cyan-400", bg: "bg-cyan-500/10", border: "border-cyan-500/30" },
   { id: "general", label: "General Members (No Level)", icon: "👤", color: "text-indigo-400", bg: "bg-indigo-500/10", border: "border-indigo-500/30" },
   { id: "webinar", label: "Webinar Leads & Attendees", icon: "🎟️", color: "text-purple-400", bg: "bg-purple-500/10", border: "border-purple-500/30" },
@@ -43,7 +43,7 @@ const NOTIFICATION_TYPES = [
   { id: "offer", label: "Special Offer / Discount", icon: <Flame size={14} className="text-red-400" />, badgeBg: "bg-red-500/20 text-red-400 border-red-500/40" },
   { id: "event", label: "Live Class / Workshop", icon: <Video size={14} className="text-blue-400" />, badgeBg: "bg-blue-500/20 text-blue-400 border-blue-500/40" },
   { id: "info", label: "General Announcement", icon: <Info size={14} className="text-emerald-400" />, badgeBg: "bg-emerald-500/20 text-emerald-400 border-emerald-500/40" },
-  { id: "alert", label: "Important Alert / Reminder", icon: <AlertTriangle size={14} className="text-amber-400" />, badgeBg: "bg-amber-500/20 text-amber-400 border-amber-500/40" },
+  { id: "alert", label: "Important Alert / Reminder", icon: <AlertTriangle size={14} className="text-teal-600" />, badgeBg: "bg-teal-700/20 text-teal-600 border-teal-700/40" },
 ];
 
 const QUICK_TEMPLATES = [
@@ -293,11 +293,9 @@ export default function AdminNotifications() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 flex flex-col font-sans transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 flex flex-col font-sans transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -319,9 +317,9 @@ export default function AdminNotifications() {
         <div className="grid grid-cols-1 md:grid-cols-12 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1.5fr)_minmax(0,1.15fr)] gap-5 xl:gap-6 items-start">
 
           {/* Left Column: Audience & Presets */}
-          <div className="md:col-span-5 xl:col-span-1 bg-white/95 border border-[#ecdccb] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] space-y-6">
+          <div className="md:col-span-5 xl:col-span-1 bg-white/95 border border-[#e5e9e5] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] space-y-6">
             <h2 className="text-base md:text-xl lg:text-lg font-black text-stone-900 flex items-center gap-2">
-              <Users size={18} className="text-[#c4431d] shrink-0" /> Audience &amp; Presets
+              <Users size={18} className="text-[#142729] shrink-0" /> Audience &amp; Presets
             </h2>
 
             {/* Quick Templates */}
@@ -335,9 +333,9 @@ export default function AdminNotifications() {
                     key={i}
                     type="button"
                     onClick={() => applyTemplate(tpl)}
-                    className="w-full text-left px-3 py-2.5 rounded-xl bg-[#fcfaf7] border border-stone-200 hover:border-[#c4431d]/40 hover:bg-[#fff5ee]/60 transition-all cursor-pointer group"
+                    className="w-full text-left px-3 py-2.5 rounded-xl bg-[#f1f5f2] border border-stone-200 hover:border-[#142729]/40 hover:bg-[#f8f7f2]/60 transition-all cursor-pointer group"
                   >
-                    <div className="flex items-center justify-between gap-2 text-xs md:text-sm lg:text-xs font-bold text-stone-800 group-hover:text-[#942008]">
+                    <div className="flex items-center justify-between gap-2 text-xs md:text-sm lg:text-xs font-bold text-stone-800 group-hover:text-[#155e63]">
                       <span className="truncate">{tpl.title}</span>
                       <ArrowRight size={13} className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
                     </div>
@@ -349,7 +347,7 @@ export default function AdminNotifications() {
             {/* 1. Target Audience Segment - Dropdown List */}
             <div>
               <label className="block text-xs md:text-sm lg:text-xs font-bold text-stone-700 mb-2 flex items-center gap-1.5">
-                <Users size={14} className="text-[#c4431d] shrink-0" /> Select Target Student Segment:
+                <Users size={14} className="text-[#142729] shrink-0" /> Select Target Student Segment:
               </label>
 
               <div className="relative" ref={audienceDropdownRef}>
@@ -358,14 +356,14 @@ export default function AdminNotifications() {
                   onClick={() => setIsAudienceDropdownOpen((prev) => !prev)}
                   className={`w-full p-3 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
                     isAudienceDropdownOpen
-                      ? "bg-[#fff5ee] border-[#c4431d] ring-2 ring-[#c4431d]/15 shadow-sm"
-                      : "bg-[#fcfaf7] border-stone-200 hover:border-[#c4431d]/60 shadow-xs"
+                      ? "bg-[#f8f7f2] border-[#142729] ring-2 ring-[#142729]/15 shadow-sm"
+                      : "bg-[#f1f5f2] border-stone-200 hover:border-[#142729]/60 shadow-xs"
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="text-xl shrink-0 leading-none">{selectedAudience?.icon}</span>
                     <div className="min-w-0 flex flex-col">
-                      <span className="text-xs font-black text-[#942008] uppercase tracking-wide leading-tight">
+                      <span className="text-xs font-black text-[#155e63] uppercase tracking-wide leading-tight">
                         {selectedAudience?.code || selectedAudience?.id.toUpperCase()}
                       </span>
                       <span className="text-xs md:text-sm lg:text-xs font-bold text-stone-800 truncate leading-snug">
@@ -376,13 +374,13 @@ export default function AdminNotifications() {
                   <ChevronDown
                     size={18}
                     className={`text-stone-400 shrink-0 transition-transform duration-200 ${
-                      isAudienceDropdownOpen ? "rotate-180 text-[#c4431d]" : ""
+                      isAudienceDropdownOpen ? "rotate-180 text-[#142729]" : ""
                     }`}
                   />
                 </button>
 
                 {isAudienceDropdownOpen && (
-                  <div className="absolute top-full left-0 right-0 mt-1.5 z-50 bg-white border border-[#ecdccb] rounded-2xl shadow-[0_16px_36px_-8px_rgba(90,55,20,0.18)] max-h-80 overflow-y-auto p-1.5 divide-y divide-stone-100 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="absolute top-full left-0 right-0 mt-1.5 z-50 bg-white border border-[#e5e9e5] rounded-2xl shadow-[0_16px_36px_-8px_rgba(20, 39, 41,0.18)] max-h-80 overflow-y-auto p-1.5 divide-y divide-stone-100 animate-in fade-in zoom-in-95 duration-150">
                     {[
                       { groupName: "Global", items: targetAudienceOptions.filter((o) => o.group === "Global") },
                       { groupName: "Level Memberships", items: targetAudienceOptions.filter((o) => o.group === "Level Memberships") },
@@ -408,8 +406,8 @@ export default function AdminNotifications() {
                                   }}
                                   className={`w-full px-3 py-2 rounded-xl text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
                                     isSelected
-                                      ? "bg-[#fff5ee] text-[#942008] border border-[#f5ded0] font-bold"
-                                      : "hover:bg-[#faf8f5] text-stone-700"
+                                      ? "bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5] font-bold"
+                                      : "hover:bg-[#f8f7f2] text-stone-700"
                                   }`}
                                 >
                                   <div className="flex items-center gap-2.5 min-w-0">
@@ -417,7 +415,7 @@ export default function AdminNotifications() {
                                     <div className="min-w-0 flex flex-col">
                                       <span
                                         className={`text-[11px] font-black uppercase leading-tight ${
-                                          isSelected ? "text-[#942008]" : "text-stone-900"
+                                          isSelected ? "text-[#155e63]" : "text-stone-900"
                                         }`}
                                       >
                                         {opt.code}
@@ -427,7 +425,7 @@ export default function AdminNotifications() {
                                       </span>
                                     </div>
                                   </div>
-                                  {isSelected && <Check size={16} className="text-[#c4431d] shrink-0" />}
+                                  {isSelected && <Check size={16} className="text-[#142729] shrink-0" />}
                                 </button>
                               );
                             })}
@@ -442,7 +440,7 @@ export default function AdminNotifications() {
             {/* 2. Notification Type */}
             <div>
               <label className="block text-xs md:text-sm lg:text-xs font-bold text-stone-700 mb-2.5 flex items-center gap-1.5">
-                <Tag size={14} className="text-[#c4431d] shrink-0" /> Notification Category:
+                <Tag size={14} className="text-[#142729] shrink-0" /> Notification Category:
               </label>
               <div className="flex flex-col gap-2">
                 {NOTIFICATION_TYPES.map((t) => (
@@ -452,8 +450,8 @@ export default function AdminNotifications() {
                     onClick={() => setForm({ ...form, type: t.id })}
                     className={`w-full px-3.5 py-2.5 rounded-xl border text-xs md:text-sm lg:text-xs font-bold transition-all cursor-pointer flex items-center gap-2.5 text-left ${
                       form.type === t.id
-                        ? "bg-[#fff5ee] border-[#c4431d] text-[#942008] font-black shadow-xs"
-                        : "bg-[#fcfaf7] border-stone-200 text-stone-700 hover:text-stone-900 hover:border-stone-300"
+                        ? "bg-[#f8f7f2] border-[#142729] text-[#155e63] font-black shadow-xs"
+                        : "bg-[#f1f5f2] border-stone-200 text-stone-700 hover:text-stone-900 hover:border-stone-300"
                     }`}
                   >
                     <span className="shrink-0">{t.icon}</span>
@@ -465,9 +463,9 @@ export default function AdminNotifications() {
           </div>
 
           {/* Center Column: Broadcast Composer */}
-          <div className="md:col-span-7 xl:col-span-1 bg-white/95 border border-[#ecdccb] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)] flex flex-col">
+          <div className="md:col-span-7 xl:col-span-1 bg-white/95 border border-[#e5e9e5] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)] flex flex-col">
             <h2 className="text-base md:text-xl lg:text-lg font-black text-stone-900 mb-5 flex items-center gap-2">
-              <Send size={18} className="text-[#c4431d] shrink-0" /> Compose Broadcast Notification
+              <Send size={18} className="text-[#142729] shrink-0" /> Compose Broadcast Notification
             </h2>
 
             <form onSubmit={handleSendBroadcast} className="space-y-5 flex-1 flex flex-col">
@@ -479,7 +477,7 @@ export default function AdminNotifications() {
                   required
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-4 py-3 text-sm md:text-base lg:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:border-[#c4431d] focus:ring-2 focus:ring-[#c4431d]/15 transition-all"
+                  className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-4 py-3 text-sm md:text-base lg:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:border-[#142729] focus:ring-2 focus:ring-[#142729]/15 transition-all"
                   placeholder="e.g. 🔥 Special 20% OFF Offer on Resin Art Clocks!"
                 />
               </div>
@@ -492,7 +490,7 @@ export default function AdminNotifications() {
                   required
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full min-h-[11rem] flex-1 bg-[#fcfaf7] border border-stone-300 rounded-xl p-3.5 text-sm md:text-base lg:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:border-[#c4431d] focus:ring-2 focus:ring-[#c4431d]/15 resize-y leading-relaxed transition-all"
+                  className="w-full min-h-[11rem] flex-1 bg-[#f1f5f2] border border-stone-300 rounded-xl p-3.5 text-sm md:text-base lg:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:border-[#142729] focus:ring-2 focus:ring-[#142729]/15 resize-y leading-relaxed transition-all"
                   placeholder="Write clear instructions, offer details, Zoom links, or deadlines..."
                 />
               </div>
@@ -500,35 +498,35 @@ export default function AdminNotifications() {
               {/* 5. Destination Link */}
               <div>
                 <label className="block text-xs md:text-sm lg:text-xs font-bold text-stone-700 mb-1.5 flex items-center gap-1.5">
-                  <LinkIcon size={13} className="text-[#c4431d] shrink-0" /> Redirect Action Link (Optional)
+                  <LinkIcon size={13} className="text-[#142729] shrink-0" /> Redirect Action Link (Optional)
                 </label>
                 <div className="flex flex-wrap items-center gap-2">
                   <input
                     type="text"
                     value={form.link}
                     onChange={(e) => setForm({ ...form, link: e.target.value })}
-                    className="flex-1 min-w-[11rem] bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm lg:text-xs text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:border-[#c4431d] focus:ring-2 focus:ring-[#c4431d]/15 font-mono transition-all"
+                    className="flex-1 min-w-[11rem] bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs md:text-sm lg:text-xs text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:border-[#142729] focus:ring-2 focus:ring-[#142729]/15 font-mono transition-all"
                     placeholder="/student/courses or https://..."
                   />
                   <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => setForm({ ...form, link: "/student/courses" })}
-                      className="px-2.5 py-1.5 text-xs md:text-sm lg:text-xs font-bold rounded-lg bg-stone-100 text-stone-700 hover:bg-[#fff5ee] hover:text-[#942008] border border-stone-200 transition-colors cursor-pointer whitespace-nowrap"
+                      className="px-2.5 py-1.5 text-xs md:text-sm lg:text-xs font-bold rounded-lg bg-stone-100 text-stone-700 hover:bg-[#f8f7f2] hover:text-[#155e63] border border-stone-200 transition-colors cursor-pointer whitespace-nowrap"
                     >
                       Courses
                     </button>
                     <button
                       type="button"
                       onClick={() => setForm({ ...form, link: "/student/classes" })}
-                      className="px-2.5 py-1.5 text-xs md:text-sm lg:text-xs font-bold rounded-lg bg-stone-100 text-stone-700 hover:bg-[#fff5ee] hover:text-[#942008] border border-stone-200 transition-colors cursor-pointer whitespace-nowrap"
+                      className="px-2.5 py-1.5 text-xs md:text-sm lg:text-xs font-bold rounded-lg bg-stone-100 text-stone-700 hover:bg-[#f8f7f2] hover:text-[#155e63] border border-stone-200 transition-colors cursor-pointer whitespace-nowrap"
                     >
                       Live Classes
                     </button>
                     <button
                       type="button"
                       onClick={() => setForm({ ...form, link: "/student/webinar" })}
-                      className="px-2.5 py-1.5 text-xs md:text-sm lg:text-xs font-bold rounded-lg bg-stone-100 text-stone-700 hover:bg-[#fff5ee] hover:text-[#942008] border border-stone-200 transition-colors cursor-pointer whitespace-nowrap"
+                      className="px-2.5 py-1.5 text-xs md:text-sm lg:text-xs font-bold rounded-lg bg-stone-100 text-stone-700 hover:bg-[#f8f7f2] hover:text-[#155e63] border border-stone-200 transition-colors cursor-pointer whitespace-nowrap"
                     >
                       Webinar
                     </button>
@@ -613,7 +611,7 @@ export default function AdminNotifications() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 md:py-4 rounded-2xl bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 disabled:opacity-60 text-white font-black text-sm md:text-base lg:text-sm transition-all shadow-md shadow-[#c4431d]/25 hover:scale-[1.01] cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3.5 md:py-4 rounded-2xl bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 disabled:opacity-60 text-white font-black text-sm md:text-base lg:text-sm transition-all shadow-md shadow-[#142729]/25 hover:scale-[1.01] cursor-pointer flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <Loader2 size={16} className="animate-spin shrink-0" />
@@ -629,19 +627,19 @@ export default function AdminNotifications() {
           <div className="md:col-span-12 xl:col-span-1 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-5 xl:gap-6">
             
             {/* Live Student Preview Card */}
-            <div className="bg-white/95 border border-[#ecdccb] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+            <div className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
               <h3 className="text-sm md:text-lg lg:text-base font-black text-stone-900 mb-3.5 flex items-center gap-2">
-                <Bell size={16} className="text-[#c4431d] shrink-0" /> Live Student View Preview:
+                <Bell size={16} className="text-[#142729] shrink-0" /> Live Student View Preview:
               </h3>
 
-              <div className="bg-[#fcfaf7] border border-[#f5ded0] rounded-2xl p-4 shadow-xs">
+              <div className="bg-[#f1f5f2] border border-[#e5e9e5] rounded-2xl p-4 shadow-xs">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#142729] shrink-0">
                     <Bell size={16} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
-                      <span className="text-xs md:text-sm lg:text-xs font-bold text-[#942008] bg-[#fde5d6] px-2 py-0.5 rounded-md uppercase tracking-wider">
+                      <span className="text-xs md:text-sm lg:text-xs font-bold text-[#155e63] bg-[#f8f7f2] px-2 py-0.5 rounded-md uppercase tracking-wider">
                         {form.type.toUpperCase()} • {selectedAudience?.code || form.targetAudience.toUpperCase()}
                       </span>
                       <span className="text-xs md:text-sm lg:text-xs text-stone-400 font-medium">Just Now</span>
@@ -653,7 +651,7 @@ export default function AdminNotifications() {
                       {form.message || "Your message preview will render here for students on mobile and desktop."}
                     </p>
                     {form.link && (
-                      <div className="mt-2.5 text-xs md:text-sm lg:text-xs font-bold text-[#c4431d] flex items-center gap-1 break-all">
+                      <div className="mt-2.5 text-xs md:text-sm lg:text-xs font-bold text-[#142729] flex items-center gap-1 break-all">
                         <span>Click to Open: {form.link}</span>
                         <ArrowRight size={12} className="shrink-0" />
                       </div>
@@ -664,7 +662,7 @@ export default function AdminNotifications() {
             </div>
 
             {/* Broadcast History */}
-            <div className="bg-white/95 border border-[#ecdccb] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(90,55,20,0.08)]">
+            <div className="bg-white/95 border border-[#e5e9e5] rounded-3xl p-5 sm:p-6 shadow-[0_10px_30px_-12px_rgba(20, 39, 41,0.08)]">
               <div className="flex items-center justify-between gap-2 mb-4">
                 <h3 className="text-sm md:text-lg lg:text-base font-black text-stone-900 flex items-center gap-2">
                   <Clock size={16} className="text-stone-400 shrink-0" /> Recent Broadcasts
@@ -672,7 +670,7 @@ export default function AdminNotifications() {
                 <button
                   type="button"
                   onClick={fetchHistory}
-                  className="text-xs md:text-sm lg:text-xs text-[#c4431d] hover:underline font-bold cursor-pointer shrink-0"
+                  className="text-xs md:text-sm lg:text-xs text-[#142729] hover:underline font-bold cursor-pointer shrink-0"
                 >
                   Refresh
                 </button>
@@ -689,11 +687,11 @@ export default function AdminNotifications() {
                   {history.slice(0, 15).map((n) => (
                     <div
                       key={n.id}
-                      className="p-3.5 bg-[#fcfaf7] border border-stone-200/90 rounded-2xl hover:border-[#c4431d]/30 transition-colors"
+                      className="p-3.5 bg-[#f1f5f2] border border-stone-200/90 rounded-2xl hover:border-[#142729]/30 transition-colors"
                     >
                       <div className="flex items-center justify-between gap-2 mb-1.5">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="px-2 py-0.5 rounded-md text-[0.6875rem] font-black bg-[#fde5d6] text-[#942008] border border-[#f5ded0]">
+                          <span className="px-2 py-0.5 rounded-md text-[0.6875rem] font-black bg-[#f8f7f2] text-[#155e63] border border-[#e5e9e5]">
                             {n.targetAudience?.toUpperCase() || "ALL"}
                           </span>
                           <span className={`px-2 py-0.5 rounded-md text-[0.6875rem] font-bold ${
@@ -711,7 +709,7 @@ export default function AdminNotifications() {
                           <button
                             type="button"
                             onClick={() => setViewingItem(n)}
-                            className="p-1.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-stone-600 hover:text-[#942008] transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-stone-600 hover:text-[#155e63] transition-colors cursor-pointer"
                             title="View Broadcast Details"
                             aria-label="View"
                           >
@@ -728,7 +726,7 @@ export default function AdminNotifications() {
                                 link: n.link || "/student/courses",
                               });
                             }}
-                            className="p-1.5 rounded-lg bg-white hover:bg-[#fff5ee] border border-[#f5ded0] text-[#c4431d] transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg bg-white hover:bg-[#f8f7f2] border border-[#e5e9e5] text-[#142729] transition-colors cursor-pointer"
                             title="Resend / Load in Composer"
                             aria-label="Resend"
                           >
@@ -755,12 +753,12 @@ export default function AdminNotifications() {
             onClick={() => setViewingItem(null)}
           >
             <div
-              className="w-full max-w-lg bg-white border border-[#ecdccb] rounded-3xl p-6 shadow-2xl space-y-4"
+              className="w-full max-w-lg bg-white border border-[#e5e9e5] rounded-3xl p-6 shadow-2xl space-y-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#142729] shrink-0">
                     <Bell size={18} />
                   </div>
                   <div>
@@ -782,12 +780,12 @@ export default function AdminNotifications() {
                 </button>
               </div>
 
-              <div className="bg-[#fcfaf7] border border-[#ecdccb]/80 rounded-2xl p-4 text-sm text-stone-700 leading-relaxed whitespace-pre-wrap">
+              <div className="bg-[#f1f5f2] border border-[#e5e9e5]/80 rounded-2xl p-4 text-sm text-stone-700 leading-relaxed whitespace-pre-wrap">
                 {viewingItem.message}
               </div>
 
               {viewingItem.link && (
-                <div className="text-xs font-mono text-[#c4431d] bg-[#fff5ee] p-2.5 rounded-xl border border-[#f5ded0] break-all">
+                <div className="text-xs font-mono text-[#142729] bg-[#f8f7f2] p-2.5 rounded-xl border border-[#e5e9e5] break-all">
                   Link: {viewingItem.link}
                 </div>
               )}
@@ -814,7 +812,7 @@ export default function AdminNotifications() {
                     });
                     setViewingItem(null);
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white text-xs font-bold shadow-sm cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white text-xs font-bold shadow-sm cursor-pointer"
                 >
                   <Send size={13} /> Resend in Composer
                 </button>

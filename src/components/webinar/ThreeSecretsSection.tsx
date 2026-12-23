@@ -119,12 +119,12 @@ export default function ThreeSecretsSection({
           }`}
         >
           {eyebrow && (
-            <span className="mb-4 inline-flex items-center text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#942008]">
+            <span className="mb-4 inline-flex items-center text-sm sm:text-base md:text-base lg:text-sm font-semibold uppercase tracking-[0.18em] text-[#104b50]">
               {eyebrow}
             </span>
           )}
           <h2 className="mb-4 text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight text-neutral-950">
-            The three secrets we'll <span className="text-[#942008]">unpack together</span>
+            The three secrets we'll <span className="text-[#104b50]">unpack together</span>
           </h2>
           <p className="mx-auto max-w-2xl text-sm sm:text-xl lg:text-lg text-neutral-600 leading-relaxed">
             {subheading}
@@ -167,7 +167,7 @@ export default function ThreeSecretsSection({
                   </div>
 
                   {/* Card Title */}
-                  <h3 className="mb-3 text-lg sm:text-2xl md:text-2xl lg:text-xl font-bold leading-snug tracking-tight text-neutral-950 transition-colors duration-300 group-hover:text-[#942008]">
+                  <h3 className="mb-3 text-lg sm:text-2xl md:text-2xl lg:text-xl font-bold leading-snug tracking-tight text-neutral-950 transition-colors duration-300 group-hover:text-[#104b50]">
                     {secret.title}
                   </h3>
 

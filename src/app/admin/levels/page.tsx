@@ -145,7 +145,7 @@ const CATEGORY_OPTIONS = [
 const COLOR_OPTIONS = [
   { label: 'Emerald / Green', value: 'emerald', bg: 'bg-emerald-500', text: 'text-emerald-400', border: 'border-emerald-500/40' },
   { label: 'Silver / Slate', value: 'slate', bg: 'bg-stone-400', text: 'text-stone-700', border: 'border-stone-400/40' },
-  { label: 'Amber / Gold', value: 'amber', bg: 'bg-amber-500', text: 'text-amber-400', border: 'border-amber-500/40' },
+  { label: 'Amber / Gold', value: 'amber', bg: 'bg-teal-700', text: 'text-teal-600', border: 'border-teal-700/40' },
   { label: 'Cyan / Diamond', value: 'cyan', bg: 'bg-cyan-500', text: 'text-cyan-400', border: 'border-cyan-500/40' },
   { label: 'Purple / Royal', value: 'purple', bg: 'bg-purple-500', text: 'text-purple-400', border: 'border-purple-500/40' },
   { label: 'Rose / Pink', value: 'rose', bg: 'bg-rose-500', text: 'text-rose-400', border: 'border-rose-500/40' },
@@ -601,11 +601,9 @@ export default function AdminLevels() {
 
   return (
     <div
-      className="min-h-screen bg-[#faf8f5] text-stone-900 font-sans transition-colors lg:pl-64"
+      className="min-h-screen bg-[#f8f7f2] text-stone-900 font-sans transition-colors lg:pl-64"
       style={{
-        backgroundColor: "#faf8f5",
-        backgroundImage: "radial-gradient(circle, #e2ded4 1.5px, transparent 1.5px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#f8f7f2",
         backgroundAttachment: "fixed",
       }}
     >
@@ -616,7 +614,7 @@ export default function AdminLevels() {
         <div className="flex flex-wrap items-center justify-start gap-4 mb-6">
           <button
             onClick={openCreateModal}
-            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-sm sm:text-base h-11 px-6 rounded-2xl shadow-md shadow-[#c4431d]/25 transition-all hover:scale-[1.02] cursor-pointer self-start sm:self-auto w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-sm sm:text-base h-11 px-6 rounded-2xl shadow-md shadow-[#142729]/25 transition-all hover:scale-[1.02] cursor-pointer self-start sm:self-auto w-full sm:w-auto"
           >
             <Plus size={18} /> Create New Level Tier
           </button>
@@ -630,9 +628,9 @@ export default function AdminLevels() {
         )}
 
         {/* Razorpay Gateway Live Settings */}
-        <div className="mb-6 p-4 sm:p-5 rounded-3xl bg-white/95 border border-[#ecdccb] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
+        <div className="mb-6 p-4 sm:p-5 rounded-3xl bg-white/95 border border-[#e5e9e5] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_4px_16px_-4px_rgba(45,30,15,0.06)]">
           <div className="flex items-start sm:items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d] shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#142729] shrink-0">
               <CreditCard size={20} />
             </div>
             <div className="min-w-0">
@@ -646,7 +644,7 @@ export default function AdminLevels() {
                     Live Key Active: {activeRazorpayKey}
                   </span>
                 ) : (
-                  <span className="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 break-all">
+                  <span className="text-xs font-bold text-teal-900 bg-[#f8f7f2] border border-[#e5e9e5] px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 break-all">
                     ⚠️ Using Dummy Fallback Key ({activeRazorpayKey || 'None'})
                   </span>
                 )}
@@ -662,15 +660,15 @@ export default function AdminLevels() {
               setRzpForm({ keyId: activeRazorpayKey.includes('1DP5mmOlF5G5ag') ? '' : activeRazorpayKey, keySecret: '' });
               setIsRazorpayModalOpen(true);
             }}
-            className="px-4 py-2.5 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-xs sm:text-sm rounded-xl shadow-md shadow-[#c4431d]/25 cursor-pointer whitespace-nowrap flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] shrink-0"
+            className="px-4 py-2.5 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-xs sm:text-sm rounded-xl shadow-md shadow-[#142729]/25 cursor-pointer whitespace-nowrap flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] shrink-0"
           >
             ⚙️ Configure Razorpay Keys
           </button>
         </div>
 
         {/* Info Note */}
-        <div className="mb-6 p-4 rounded-2xl bg-white/95 border border-[#ecdccb] text-stone-700 text-xs sm:text-sm flex items-start sm:items-center gap-3 shadow-xs">
-          <Info size={18} className="text-[#c4431d] shrink-0 mt-0.5 sm:mt-0" />
+        <div className="mb-6 p-4 rounded-2xl bg-white/95 border border-[#e5e9e5] text-stone-700 text-xs sm:text-sm flex items-start sm:items-center gap-3 shadow-xs">
+          <Info size={18} className="text-[#142729] shrink-0 mt-0.5 sm:mt-0" />
           <span>
             <strong>Dynamic Level Pricing:</strong> Click <strong>&quot;Edit Tier &amp; Price&quot;</strong> on any level card below to update its <strong>Offer Price</strong>, title, badge color, or description. Changes immediately reflect across the entire portal.
           </span>
@@ -684,8 +682,8 @@ export default function AdminLevels() {
               type="button"
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${selectedCategory === cat
-                ? 'bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-black shadow-lg shadow-[#c4431d]/25'
-                : 'bg-white border border-[#ecdccb] text-stone-600 hover:border-[#c4431d]/50 hover:text-[#942008]'
+                ? 'bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white font-black shadow-lg shadow-[#142729]/25'
+                : 'bg-white border border-[#e5e9e5] text-stone-600 hover:border-[#142729]/50 hover:text-[#155e63]'
                 }`}
             >
               {cat === 'All' ? '🌟 All Categories' : `📂 ${cat}`}
@@ -703,7 +701,7 @@ export default function AdminLevels() {
             <p className="text-xs sm:text-sm lg:text-base text-stone-500 mb-4">Create your first level tier to configure membership access.</p>
             <button
               onClick={openCreateModal}
-              className="bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-bold text-xs sm:text-sm h-10 px-5 rounded-xl cursor-pointer"
+              className="bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white font-bold text-xs sm:text-sm h-10 px-5 rounded-xl cursor-pointer"
             >
               + Create Level Tier
             </button>
@@ -792,8 +790,8 @@ export default function AdminLevels() {
                     key={tier.id}
                     data-color={colorConfig.value}
                     className={`rounded-3xl border flex flex-col justify-between transition-all duration-200 overflow-hidden ${isPub
-                      ? 'border-[#ecdccb] bg-white shadow-[0_10px_28px_-10px_rgba(45,30,15,0.08)] hover:border-[#c4431d]/40'
-                      : 'border-stone-200 bg-[#fcfaf7] opacity-85'
+                      ? 'border-[#e5e9e5] bg-white shadow-[0_10px_28px_-10px_rgba(45,30,15,0.08)] hover:border-[#142729]/40'
+                      : 'border-stone-200 bg-[#f1f5f2] opacity-85'
                       }`}
                   >
                     {/* Top Visual Area: Banner Image OR Level Code Center Box matching Attached Reference Image */}
@@ -930,7 +928,7 @@ export default function AdminLevels() {
                                     <button
                                       type="button"
                                       onClick={() => openEditOfferModal(primaryOffer, tier.code)}
-                                      className="px-2 py-0.5 rounded-lg bg-stone-100 hover:bg-[#fde5d6] text-stone-700 hover:text-[#942008] border border-stone-200 text-xs font-bold inline-flex items-center gap-1 transition-colors cursor-pointer shadow-2xs"
+                                      className="px-2 py-0.5 rounded-lg bg-stone-100 hover:bg-[#f8f7f2] text-stone-700 hover:text-[#155e63] border border-stone-200 text-xs font-bold inline-flex items-center gap-1 transition-colors cursor-pointer shadow-2xs"
                                       title="Edit this offer (Title, Dates, Discount)"
                                     >
                                       <Edit2 size={11} />
@@ -960,7 +958,7 @@ export default function AdminLevels() {
 
                             {/* Active / Selected Offer Banner */}
                             {primaryOffer && !isOffersExpanded && (
-                              <div className="mt-2 flex items-center justify-between gap-2 text-xs bg-[#fcfaf7] px-3 py-2 rounded-xl border border-[#ecdccb]/80">
+                              <div className="mt-2 flex items-center justify-between gap-2 text-xs bg-[#f1f5f2] px-3 py-2 rounded-xl border border-[#e5e9e5]/80">
                                 <div className="flex flex-col min-w-0">
                                   <div className="flex items-center gap-1.5 min-w-0">
                                     <span className="shrink-0">🎁</span>
@@ -980,7 +978,7 @@ export default function AdminLevels() {
                                   <button
                                     type="button"
                                     onClick={() => openEditOfferModal(primaryOffer, tier.code)}
-                                    className="p-1 rounded-lg hover:bg-stone-200 text-stone-500 hover:text-[#942008] transition-colors cursor-pointer"
+                                    className="p-1 rounded-lg hover:bg-stone-200 text-stone-500 hover:text-[#155e63] transition-colors cursor-pointer"
                                     title="Edit this offer"
                                   >
                                     <Edit2 size={12} />
@@ -1003,8 +1001,8 @@ export default function AdminLevels() {
                                       <div
                                         key={off.id}
                                         className={`flex flex-col gap-1 text-xs px-2.5 py-2 rounded-xl border transition-all ${isCurrentSelected
-                                            ? 'bg-[#fff5ee] border-[#f5ded0] shadow-2xs'
-                                            : 'bg-[#fcfaf7] hover:bg-stone-50 border-[#ecdccb]/80'
+                                            ? 'bg-[#f8f7f2] border-[#e5e9e5] shadow-2xs'
+                                            : 'bg-[#f1f5f2] hover:bg-stone-50 border-[#e5e9e5]/80'
                                           }`}
                                       >
                                         <div className="flex items-center justify-between gap-2">
@@ -1028,7 +1026,7 @@ export default function AdminLevels() {
                                             <button
                                               type="button"
                                               onClick={() => openEditOfferModal(off, tier.code)}
-                                              className="p-1 rounded-md bg-stone-100 hover:bg-[#fde5d6] text-stone-600 hover:text-[#942008] border border-stone-200 transition-colors cursor-pointer"
+                                              className="p-1 rounded-md bg-stone-100 hover:bg-[#f8f7f2] text-stone-600 hover:text-[#155e63] border border-stone-200 transition-colors cursor-pointer"
                                               title="Edit offer details & dates"
                                             >
                                               <Edit2 size={11} />
@@ -1088,7 +1086,7 @@ export default function AdminLevels() {
                                     {activeFreqs.map((f) => (
                                       <span
                                         key={f.frequency}
-                                        className="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-[#fcfaf7] border border-stone-200 text-stone-700"
+                                        className="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-[#f1f5f2] border border-stone-200 text-stone-700"
                                       >
                                         🗓️ {f.label}
                                       </span>
@@ -1099,7 +1097,7 @@ export default function AdminLevels() {
                                   </p>
                                 </>
                               ) : (
-                                <p className="text-xs text-amber-800 font-medium">
+                                <p className="text-xs text-teal-900 font-medium">
                                   Installments active. Edit tier to check allowed frequencies.
                                 </p>
                               )}
@@ -1167,7 +1165,7 @@ export default function AdminLevels() {
                                   }}
                                   className="w-full px-3 py-2 rounded-xl text-left font-bold text-stone-800 hover:bg-stone-50 flex items-center gap-2.5 cursor-pointer transition-colors"
                                 >
-                                  <Tag size={14} className="text-[#c4431d]" /> {hasDiscount ? 'Modify Offer' : '+ Add Offer'}
+                                  <Tag size={14} className="text-[#142729]" /> {hasDiscount ? 'Modify Offer' : '+ Add Offer'}
                                 </button>
                                 <button
                                   type="button"
@@ -1195,15 +1193,15 @@ export default function AdminLevels() {
         {/* Modal for Editing / Creating Tier */}
         {isModalOpen && (
           <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 md:p-6">
-            <div className="bg-white border border-[#ecdccb] rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl relative overflow-hidden animate-scale-up">
+            <div className="bg-white border border-[#e5e9e5] rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl relative overflow-hidden animate-scale-up">
               {/* Decorative Background Glows */}
-              <div className="absolute top-0 right-0 w-72 h-72 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c]/10 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-72 h-72 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63]/10 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute bottom-0 left-0 w-72 h-72 bg-teal-700/10 rounded-full blur-3xl pointer-events-none" />
 
               {/* Fixed Header */}
               <div className="flex justify-between items-center px-6 py-4 md:px-8 md:py-5 border-b border-stone-200 shrink-0 bg-white/95 backdrop-blur-md relative z-10">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d]">
+                  <div className="w-10 h-10 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#142729]">
                     <Trophy size={20} />
                   </div>
                   <div>
@@ -1229,8 +1227,8 @@ export default function AdminLevels() {
                 <div className="overflow-y-auto px-6 py-5 md:px-8 md:py-6 space-y-5 flex-1 relative z-10">
 
                   {/* Card 1: Core Tier Identity & Pricing */}
-                  <div className="p-4 md:p-5 rounded-2xl bg-[#fcfaf7] border border-stone-200 space-y-4">
-                    <div className="text-xs font-black uppercase text-[#c4431d] tracking-wider flex items-center gap-2">
+                  <div className="p-4 md:p-5 rounded-2xl bg-[#f1f5f2] border border-stone-200 space-y-4">
+                    <div className="text-xs font-black uppercase text-[#142729] tracking-wider flex items-center gap-2">
                       <Tag size={13} /> Tier Identity &amp; Pricing
                     </div>
 
@@ -1242,7 +1240,7 @@ export default function AdminLevels() {
                           value={formData.code}
                           onChange={(e) => setFormData({ ...formData, code: e.target.value })}
                           placeholder="e.g. L1"
-                          className="w-full bg-white border border-[#ecdccb] rounded-xl px-3.5 py-2.5 text-sm text-stone-900 font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
+                          className="w-full bg-white border border-[#e5e9e5] rounded-xl px-3.5 py-2.5 text-sm text-stone-900 font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30"
                           required
                         />
                       </div>
@@ -1254,7 +1252,7 @@ export default function AdminLevels() {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="e.g. Silver Member"
-                          className="w-full bg-white border border-[#ecdccb] rounded-xl px-3.5 py-2.5 text-sm text-stone-900 font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
+                          className="w-full bg-white border border-[#e5e9e5] rounded-xl px-3.5 py-2.5 text-sm text-stone-900 font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30"
                           required
                         />
                       </div>
@@ -1279,13 +1277,13 @@ export default function AdminLevels() {
                           value={formData.price}
                           onChange={(e) => setFormData({ ...formData, price: e.target.value })}
                           placeholder="e.g. ₹4,999"
-                          className="w-full bg-white border border-[#ecdccb] rounded-xl px-3.5 py-2.5 text-sm text-amber-800 font-mono font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
+                          className="w-full bg-white border border-[#e5e9e5] rounded-xl px-3.5 py-2.5 text-sm text-teal-900 font-mono font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30"
                         />
                       </div>
 
                       <div className="sm:col-span-2">
                         <label className="block text-xs font-bold text-stone-500 mb-1.5 flex items-center gap-1.5">
-                          <Clock size={13} className="text-[#c4431d]" /> Level Tier Validity Duration
+                          <Clock size={13} className="text-[#142729]" /> Level Tier Validity Duration
                         </label>
                         <select
                           value={String(formData.validityDays ?? 0)}
@@ -1297,7 +1295,7 @@ export default function AdminLevels() {
                               category: days === 0 ? 'Lifetime Validity' : 'Single Validity',
                             });
                           }}
-                          className="w-full bg-white border border-[#ecdccb] rounded-xl px-3.5 py-2.5 text-xs text-stone-900 font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 cursor-pointer"
+                          className="w-full bg-white border border-[#e5e9e5] rounded-xl px-3.5 py-2.5 text-xs text-stone-900 font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 cursor-pointer"
                         >
                           <option value="30">1 Month (30 Days from student registration / purchase)</option>
                           <option value="90">3 Months (90 Days from student registration / purchase)</option>
@@ -1316,7 +1314,7 @@ export default function AdminLevels() {
                   {/* Card 2: Publication Status & Installment Payments */}
                   <div className="space-y-4">
                     {/* Published / Active Toggle */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-[#fcfaf7] border border-stone-200 gap-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-[#f1f5f2] border border-stone-200 gap-3">
                       <div>
                         <span className="text-xs md:text-sm lg:text-xs font-bold text-stone-800 flex items-center gap-1.5">
                           {formData.isPublished ? <Eye size={14} className="text-emerald-600" /> : <EyeOff size={14} className="text-rose-600" />}
@@ -1334,7 +1332,7 @@ export default function AdminLevels() {
                           onClick={() => setFormData({ ...formData, isPublished: true })}
                           className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${formData.isPublished
                             ? "bg-emerald-500 text-white font-black shadow-md shadow-emerald-500/20"
-                            : "bg-white border border-[#ecdccb] text-stone-600 hover:border-emerald-400 hover:text-emerald-700"
+                            : "bg-white border border-[#e5e9e5] text-stone-600 hover:border-emerald-400 hover:text-emerald-700"
                             }`}
                         >
                           <Check size={13} /> Enabled
@@ -1344,7 +1342,7 @@ export default function AdminLevels() {
                           onClick={() => setFormData({ ...formData, isPublished: false })}
                           className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${!formData.isPublished
                             ? "bg-red-500 text-white font-black shadow-md shadow-red-500/20"
-                            : "bg-white border border-[#ecdccb] text-stone-600 hover:border-rose-400 hover:text-rose-700"
+                            : "bg-white border border-[#e5e9e5] text-stone-600 hover:border-rose-400 hover:text-rose-700"
                             }`}
                         >
                           <X size={13} /> Disabled
@@ -1353,11 +1351,11 @@ export default function AdminLevels() {
                     </div>
 
                     {/* Level Banner Image (Thumbnail) Studio */}
-                    <div className="p-4 md:p-5 rounded-2xl bg-[#fcfaf7] border border-stone-200 space-y-4">
+                    <div className="p-4 md:p-5 rounded-2xl bg-[#f1f5f2] border border-stone-200 space-y-4">
                       <div className="flex items-center justify-between gap-2">
                         <div>
                           <div className="flex items-center gap-2">
-                            <ImageIcon className="w-4 h-4 text-[#c4431d]" />
+                            <ImageIcon className="w-4 h-4 text-[#142729]" />
                             <span className="text-xs md:text-sm lg:text-xs font-bold text-stone-800">Level Banner Image (16:9 Ratio)</span>
                           </div>
                           <p className="text-xs text-stone-500 mt-0.5">
@@ -1381,7 +1379,7 @@ export default function AdminLevels() {
                             type="url"
                             value={formData.thumbnail}
                             onChange={(e) => setFormData({ ...formData, thumbnail: e.target.value })}
-                            className="w-full bg-white border border-[#ecdccb] rounded-xl px-3 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 pr-8"
+                            className="w-full bg-white border border-[#e5e9e5] rounded-xl px-3 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 pr-8"
                             placeholder="Paste banner image URL or upload below..."
                           />
                           <LinkIcon size={13} className="absolute right-2.5 top-2.5 text-stone-400" />
@@ -1438,11 +1436,11 @@ export default function AdminLevels() {
                     </div>
 
                     {/* Installment Payment Plans Configuration */}
-                    <div className="p-4 md:p-5 rounded-2xl bg-[#fcfaf7] border border-stone-200 space-y-4">
+                    <div className="p-4 md:p-5 rounded-2xl bg-[#f1f5f2] border border-stone-200 space-y-4">
                       <div className="flex items-center justify-between gap-3">
                         <div>
                           <div className="flex items-center gap-2">
-                            <CreditCard className="w-4 h-4 text-[#c4431d]" />
+                            <CreditCard className="w-4 h-4 text-[#142729]" />
                             <span className="text-xs md:text-sm lg:text-xs font-bold text-stone-900">Enable Installment Payment Plans</span>
                           </div>
                           <p className="text-xs text-stone-500 mt-0.5">
@@ -1456,18 +1454,18 @@ export default function AdminLevels() {
                             onChange={(e) => setFormData({ ...formData, installmentsEnabled: e.target.checked })}
                             className="sr-only peer"
                           />
-                          <div className="w-9 h-5 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c]"></div>
+                          <div className="w-9 h-5 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63]"></div>
                         </label>
                       </div>
 
                       {formData.installmentsEnabled && (
                         <div className="space-y-4 pt-3 border-t border-stone-200/80">
                           {/* Total Number of Installments set by Admin */}
-                          <div className="p-4 rounded-2xl bg-white border border-amber-200 space-y-2.5">
+                          <div className="p-4 rounded-2xl bg-white border border-[#e5e9e5] space-y-2.5">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                               <div>
-                                <label className="text-xs font-black text-amber-800 uppercase tracking-wide flex items-center gap-1.5">
-                                  <CreditCard size={14} className="text-amber-600" /> Total Number of Installments (Fixed for Students)
+                                <label className="text-xs font-black text-teal-900 uppercase tracking-wide flex items-center gap-1.5">
+                                  <CreditCard size={14} className="text-teal-800" /> Total Number of Installments (Fixed for Students)
                                 </label>
                                 <p className="text-xs text-stone-600 mt-0.5">
                                   Students cannot edit this count. When a student chooses installments, the fee is automatically divided into this exact number of installments.
@@ -1491,7 +1489,7 @@ export default function AdminLevels() {
                                       })),
                                     }));
                                   }}
-                                  className="w-24 bg-[#fcfaf7] border border-amber-300 rounded-xl px-3 py-2 text-sm text-amber-800 font-mono font-black text-center focus:outline-none focus:border-[#c4431d] shadow-inner"
+                                  className="w-24 bg-[#f1f5f2] border border-[#f6e9d6] rounded-xl px-3 py-2 text-sm text-teal-900 font-mono font-black text-center focus:outline-none focus:border-[#142729] shadow-inner"
                                 />
                                 <span className="text-xs font-bold text-stone-700">Installments</span>
                               </div>
@@ -1515,7 +1513,7 @@ export default function AdminLevels() {
 
                           <div className="flex items-center justify-between gap-2">
                             <div>
-                              <span className="text-xs font-bold text-amber-800 block">
+                              <span className="text-xs font-bold text-teal-900 block">
                                 Allowed Installment Frequencies ({formData.installmentFrequencies.filter((f) => f.enabled).length} Enabled)
                               </span>
                               <span className="text-xs text-stone-500">
@@ -1525,7 +1523,7 @@ export default function AdminLevels() {
                             <button
                               type="button"
                               onClick={() => setShowAddCustomFreq(!showAddCustomFreq)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold bg-[#fff5ee] text-[#942008] hover:bg-[#fde5d6] border border-[#f5ded0] rounded-xl transition-all cursor-pointer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold bg-[#f8f7f2] text-[#155e63] hover:bg-[#f8f7f2] border border-[#e5e9e5] rounded-xl transition-all cursor-pointer"
                             >
                               <Plus className="w-3.5 h-3.5" /> Add Custom Frequency
                             </button>
@@ -1533,7 +1531,7 @@ export default function AdminLevels() {
 
                           {/* Add Custom Frequency Inline Form */}
                           {showAddCustomFreq && (
-                            <div className="p-3.5 rounded-2xl bg-white border border-[#f5ded0] space-y-3">
+                            <div className="p-3.5 rounded-2xl bg-white border border-[#e5e9e5] space-y-3">
                               <span className="text-xs font-bold text-stone-900 block">Add Custom Frequency Option</span>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
@@ -1543,7 +1541,7 @@ export default function AdminLevels() {
                                     value={customFreqLabel}
                                     onChange={(e) => setCustomFreqLabel(e.target.value)}
                                     placeholder="e.g. Every 45 Days, Every 4 Months"
-                                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
+                                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30"
                                   />
                                 </div>
                                 <div>
@@ -1554,7 +1552,7 @@ export default function AdminLevels() {
                                     value={customFreqDays}
                                     onChange={(e) => setCustomFreqDays(parseInt(e.target.value) || 30)}
                                     placeholder="Days e.g. 45"
-                                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3 py-2 text-xs text-amber-800 font-mono font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
+                                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3 py-2 text-xs text-teal-900 font-mono font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30"
                                   />
                                 </div>
                               </div>
@@ -1588,7 +1586,7 @@ export default function AdminLevels() {
                                     setShowAddCustomFreq(false);
                                     setCustomFreqLabel("");
                                   }}
-                                  className="px-4 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white hover:opacity-90 cursor-pointer shadow-md"
+                                  className="px-4 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white hover:opacity-90 cursor-pointer shadow-md"
                                 >
                                   Add Frequency
                                 </button>
@@ -1602,8 +1600,8 @@ export default function AdminLevels() {
                               <div
                                 key={item.frequency}
                                 className={`p-3 rounded-2xl border flex flex-col justify-between gap-2.5 transition-all ${item.enabled
-                                  ? "bg-white border-[#c4431d]/40 text-stone-900 shadow-xs"
-                                  : "bg-[#fcfaf7] border-stone-200/80 text-stone-500"
+                                  ? "bg-white border-[#142729]/40 text-stone-900 shadow-xs"
+                                  : "bg-[#f1f5f2] border-stone-200/80 text-stone-500"
                                   }`}
                               >
                                 <div className="flex items-center justify-between gap-2">
@@ -1659,7 +1657,7 @@ export default function AdminLevels() {
 
                                 {item.enabled && (
                                   <div className="pt-2 border-t border-stone-200/80 flex items-center justify-between gap-1 text-xs">
-                                    <span className="text-amber-800 font-bold">EMIs:</span>
+                                    <span className="text-teal-900 font-bold">EMIs:</span>
                                     <div className="flex items-center gap-1">
                                       <input
                                         type="number"
@@ -1676,7 +1674,7 @@ export default function AdminLevels() {
                                             ),
                                           }));
                                         }}
-                                        className="w-14 bg-[#fcfaf7] border border-amber-300 rounded-lg px-2 py-0.5 text-xs text-amber-800 font-bold font-mono text-center focus:outline-none focus:border-[#c4431d]"
+                                        className="w-14 bg-[#f1f5f2] border border-[#f6e9d6] rounded-lg px-2 py-0.5 text-xs text-teal-900 font-bold font-mono text-center focus:outline-none focus:border-[#142729]"
                                       />
                                       <span className="text-xs text-stone-500">EMIs</span>
                                     </div>
@@ -1697,7 +1695,7 @@ export default function AdminLevels() {
                           </div>
 
                           <div className="p-3 rounded-xl bg-white/80 border border-stone-200/80 text-xs text-stone-600 flex items-start gap-2">
-                            <Sparkles className="w-4 h-4 text-[#c4431d] shrink-0 mt-0.5" />
+                            <Sparkles className="w-4 h-4 text-[#142729] shrink-0 mt-0.5" />
                             <span>
                               <strong>Smart Multi-Frequency EMIs:</strong> When enabled, students select from your checked frequencies during checkout. The total installments and pricing auto-calculate dynamically based on your settings above.
                             </span>
@@ -1708,8 +1706,8 @@ export default function AdminLevels() {
                   </div>
 
                   {/* Card 3: Visual Styling & Description */}
-                  <div className="p-4 md:p-5 rounded-2xl bg-[#fcfaf7] border border-stone-200 space-y-4">
-                    <div className="text-xs font-black uppercase text-[#c4431d] tracking-wider flex items-center gap-2">
+                  <div className="p-4 md:p-5 rounded-2xl bg-[#f1f5f2] border border-stone-200 space-y-4">
+                    <div className="text-xs font-black uppercase text-[#142729] tracking-wider flex items-center gap-2">
                       <Sparkles size={13} /> Visual Appearance &amp; Details
                     </div>
 
@@ -1724,7 +1722,7 @@ export default function AdminLevels() {
                               type="button"
                               onClick={() => setFormData({ ...formData, icon: em })}
                               className={`w-9 h-9 rounded-xl border flex items-center justify-center text-lg transition-all cursor-pointer ${formData.icon === em
-                                ? 'bg-[#fff5ee] border-[#c4431d] scale-110 shadow-xs'
+                                ? 'bg-[#f8f7f2] border-[#142729] scale-110 shadow-xs'
                                 : 'bg-white border-stone-200 hover:border-stone-300'
                                 }`}
                             >
@@ -1737,7 +1735,7 @@ export default function AdminLevels() {
                           value={formData.icon}
                           onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
                           placeholder="Or type custom emoji"
-                          className="w-full bg-white border border-[#ecdccb] rounded-xl px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
+                          className="w-full bg-white border border-[#e5e9e5] rounded-xl px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30"
                         />
                       </div>
 
@@ -1771,7 +1769,7 @@ export default function AdminLevels() {
                         value={formData.description}
                         onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                         placeholder="e.g. Access to live interactive masterclasses, weekly Q&A calls, and replay vault."
-                        className="w-full bg-white border border-[#ecdccb] rounded-xl p-3.5 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 resize-none leading-relaxed"
+                        className="w-full bg-white border border-[#e5e9e5] rounded-xl p-3.5 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 resize-none leading-relaxed"
                       />
                     </div>
                   </div>
@@ -1790,7 +1788,7 @@ export default function AdminLevels() {
                   <button
                     type="submit"
                     disabled={isSavingTier}
-                    className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-sm h-11 px-8 rounded-xl shadow-lg transition-all hover:scale-[1.02] cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-sm h-11 px-8 rounded-xl shadow-lg transition-all hover:scale-[1.02] cursor-pointer disabled:opacity-50"
                   >
                     {isSavingTier && <Loader2 size={16} className="animate-spin" />}
                     <span>{isSavingTier ? 'Saving...' : editingTier ? 'Update Level Tier & Price' : 'Create Level Tier'}</span>
@@ -1804,7 +1802,7 @@ export default function AdminLevels() {
         {/* Quick Add / Edit Offer Modal directly for Level Card */}
         {isOfferModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm">
-            <div className="relative w-full max-w-md rounded-3xl border border-[#ecdccb] bg-white p-6 sm:p-7 shadow-2xl text-stone-900 animate-in fade-in zoom-in-95 duration-150">
+            <div className="relative w-full max-w-md rounded-3xl border border-[#e5e9e5] bg-white p-6 sm:p-7 shadow-2xl text-stone-900 animate-in fade-in zoom-in-95 duration-150">
               <button
                 type="button"
                 onClick={() => {
@@ -1839,7 +1837,7 @@ export default function AdminLevels() {
                     value={offerFormData.title}
                     onChange={(e) => setOfferFormData({ ...offerFormData, title: e.target.value })}
                     placeholder="e.g. Diwali Flash Sale 20% OFF"
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30 font-bold"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30 font-bold"
                   />
                 </div>
 
@@ -1849,7 +1847,7 @@ export default function AdminLevels() {
                     <select
                       value={offerFormData.discountType}
                       onChange={(e) => setOfferFormData({ ...offerFormData, discountType: e.target.value as any })}
-                      className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
+                      className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30"
                     >
                       <option value="percentage">Percentage (%)</option>
                       <option value="flat">Flat (₹)</option>
@@ -1865,7 +1863,7 @@ export default function AdminLevels() {
                       value={offerFormData.discountValue}
                       onChange={(e) => setOfferFormData({ ...offerFormData, discountValue: parseFloat(e.target.value) || 0 })}
                       placeholder={offerFormData.discountType === "percentage" ? "20 for 20%" : "1000 for ₹1,000"}
-                      className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3 py-2 text-xs text-rose-700 font-mono font-bold focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
+                      className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3 py-2 text-xs text-rose-700 font-mono font-bold focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30"
                     />
                   </div>
                 </div>
@@ -1877,7 +1875,7 @@ export default function AdminLevels() {
                       type="datetime-local"
                       value={offerFormData.startDate}
                       onChange={(e) => setOfferFormData({ ...offerFormData, startDate: e.target.value })}
-                      className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
+                      className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30"
                     />
                   </div>
 
@@ -1887,7 +1885,7 @@ export default function AdminLevels() {
                       type="datetime-local"
                       value={offerFormData.endDate}
                       onChange={(e) => setOfferFormData({ ...offerFormData, endDate: e.target.value })}
-                      className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
+                      className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30"
                     />
                   </div>
                 </div>
@@ -1899,7 +1897,7 @@ export default function AdminLevels() {
                       type="checkbox"
                       checked={offerFormData.isActive}
                       onChange={(e) => setOfferFormData({ ...offerFormData, isActive: e.target.checked })}
-                      className="rounded text-[#c4431d] focus:ring-[#c4431d]"
+                      className="rounded text-[#142729] focus:ring-[#142729]"
                     />
                     <span className={offerFormData.isActive ? "text-emerald-700 font-bold" : "text-stone-500 font-medium"}>
                       {offerFormData.isActive ? "Active (Live)" : "Inactive"}
@@ -1911,7 +1909,7 @@ export default function AdminLevels() {
                   <button
                     type="submit"
                     disabled={isSavingOffer}
-                    className="flex-1 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] text-white font-black text-xs h-10 rounded-xl shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
+                    className="flex-1 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] text-white font-black text-xs h-10 rounded-xl shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
                   >
                     {isSavingOffer && <Loader2 size={13} className="animate-spin" />}
                     <span>{isSavingOffer ? "Saving..." : editingOffer ? "Update Offer" : `+ Add Offer to ${offerTargetCode}`}</span>
@@ -1947,10 +1945,10 @@ export default function AdminLevels() {
         {/* Razorpay Credentials Modal */}
         {isRazorpayModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-            <div className="bg-white border border-[#ecdccb] rounded-3xl p-6 max-w-lg w-full shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+            <div className="bg-white border border-[#e5e9e5] rounded-3xl p-6 max-w-lg w-full shadow-2xl animate-in fade-in zoom-in-95 duration-150">
               <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-[#c4431d]">
+                  <div className="w-10 h-10 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-[#142729]">
                     <CreditCard size={20} />
                   </div>
                   <div>
@@ -2003,7 +2001,7 @@ export default function AdminLevels() {
               >
                 <div>
                   <label className="block text-xs font-bold text-stone-700 mb-1.5">
-                    Razorpay Key ID <span className="text-[#c4431d]">*</span>
+                    Razorpay Key ID <span className="text-[#142729]">*</span>
                   </label>
                   <input
                     type="text"
@@ -2011,16 +2009,16 @@ export default function AdminLevels() {
                     placeholder="rzp_test_... or rzp_live_..."
                     value={rzpForm.keyId}
                     onChange={(e) => setRzpForm({ ...rzpForm, keyId: e.target.value })}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 font-mono placeholder:text-stone-400 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 font-mono placeholder:text-stone-400 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30"
                   />
                   <span className="text-xs text-stone-500 mt-1 block">
-                    Starts with <code className="text-[#c4431d]">rzp_test_</code> (Test mode) or <code className="text-emerald-700">rzp_live_</code> (Live mode).
+                    Starts with <code className="text-[#142729]">rzp_test_</code> (Test mode) or <code className="text-emerald-700">rzp_live_</code> (Live mode).
                   </span>
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold text-stone-700 mb-1.5">
-                    Razorpay Key Secret <span className="text-[#c4431d]">*</span>
+                    Razorpay Key Secret <span className="text-[#142729]">*</span>
                   </label>
                   <input
                     type="password"
@@ -2028,24 +2026,24 @@ export default function AdminLevels() {
                     placeholder="Enter Key Secret provided by Razorpay"
                     value={rzpForm.keySecret}
                     onChange={(e) => setRzpForm({ ...rzpForm, keySecret: e.target.value })}
-                    className="w-full bg-[#fcfaf7] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 font-mono placeholder:text-stone-400 outline-none focus:border-[#c4431d] focus:ring-1 focus:ring-[#c4431d]/30"
+                    className="w-full bg-[#f1f5f2] border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 font-mono placeholder:text-stone-400 outline-none focus:border-[#142729] focus:ring-1 focus:ring-[#142729]/30"
                   />
                   <span className="text-xs text-stone-500 mt-1 block">
                     Used to cryptographically sign orders and verify genuine student transactions.
                   </span>
                 </div>
 
-                <div className="p-3 bg-[#fcfaf7] rounded-xl border border-stone-200 text-xs text-stone-500 space-y-1">
+                <div className="p-3 bg-[#f1f5f2] rounded-xl border border-stone-200 text-xs text-stone-500 space-y-1">
                   <p className="font-semibold text-stone-700">💡 Tip for Production (Render):</p>
                   <p className="text-xs">
-                    You can also add <code className="text-[#c4431d]">RAZORPAY_KEY_ID</code> and <code className="text-[#c4431d]">RAZORPAY_KEY_SECRET</code> in Render Dashboard &gt; lms-backend &gt; Environment for permanent cloud deployment.
+                    You can also add <code className="text-[#142729]">RAZORPAY_KEY_ID</code> and <code className="text-[#142729]">RAZORPAY_KEY_SECRET</code> in Render Dashboard &gt; lms-backend &gt; Environment for permanent cloud deployment.
                   </p>
                 </div>
 
                 <div className="flex items-center gap-3 pt-2">
                   <button
                     type="submit"
-                    className="flex-1 bg-gradient-to-r from-[#942008] via-[#c4431d] to-[#ea580c] hover:opacity-95 text-white font-black text-sm h-11 rounded-xl shadow-lg cursor-pointer"
+                    className="flex-1 bg-gradient-to-r from-[#155e63] via-[#142729] to-[#155e63] hover:opacity-95 text-white font-black text-sm h-11 rounded-xl shadow-lg cursor-pointer"
                   >
                     💾 Save &amp; Persist Configuration
                   </button>
@@ -2067,14 +2065,14 @@ export default function AdminLevels() {
           const isEnabling = statusModalTier.isPublished === false;
           return (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/50 backdrop-blur-sm">
-              <div className="relative w-full max-w-md rounded-3xl border border-[#ecdccb] bg-white p-6 shadow-2xl text-stone-900 space-y-5">
+              <div className="relative w-full max-w-md rounded-3xl border border-[#e5e9e5] bg-white p-6 shadow-2xl text-stone-900 space-y-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-11 h-11 rounded-2xl bg-[#fff5ee] border border-[#f5ded0] flex items-center justify-center text-xl shrink-0">
+                    <div className="w-11 h-11 rounded-2xl bg-[#f8f7f2] border border-[#e5e9e5] flex items-center justify-center text-xl shrink-0">
                       {statusModalTier.icon || '⭐'}
                     </div>
                     <div className="min-w-0">
-                      <span className="text-xs md:text-sm lg:text-xs font-black text-[#942008] uppercase tracking-wider block">
+                      <span className="text-xs md:text-sm lg:text-xs font-black text-[#155e63] uppercase tracking-wider block">
                         {statusModalTier.code} Tier
                       </span>
                       <h3 className="text-lg md:text-xl lg:text-lg font-black text-stone-900 truncate mt-0.5">
